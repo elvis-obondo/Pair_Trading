@@ -1,0 +1,21 @@
+# HL-TARGET2 step C: NOT LAUNCHED. For Checker review, then the user's own yes typed in the builder's chat (AWS spend + S3 write).
+# Before the launch (each needs the user's yes):
+#   1. Build the payload tarball from the committed code plus the SEARCH label file (research/model/logs/s2/s2_labels_search.parquet, 394 MB; NEVER the vault label file) and
+#      upload it to s3://pair-trading-hl-289869684922/s2c_run/<sha>.tar.gz   (S3 write)
+#   2. Substitute __PAYLOAD_SHA__, __FOLDS__ and __GATE__ in aws_s2c_userdata.sh into aws_s2c_userdata_run.sh
+# One machine, r7i.8xlarge (32 vCPU, 256 GiB): S1's folds peaked at about 55 GB resident, step C holds one X (fold 7: train + val about 45 GB) at a time; spot, Tokyo, same AMI/profile/network as the S1 run.
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --instance-market-options '{"MarketType":"spot","SpotOptions":{"MaxPrice":"3.00","SpotInstanceType":"one-time","InstanceInterruptionBehavior":"terminate"}}' \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3","Throughput":1000,"Iops":16000}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=s2c-run},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-TARGET2-step-C-refit-y_taker}]' \
+  --user-data file://research/model/aws_s2c_userdata_run.sh \
+  --count 1
+# Cost note: r7i.8xlarge spot, MaxPrice $3.00/hr (cap), 6 h hard shutdown in the user-data: at most about $18; expected 2 to 3 h at the spot price (about half the 16xlarge's).
+# A watcher (background shell polling the instance state) wakes the builder when the instance stops (standing rule).

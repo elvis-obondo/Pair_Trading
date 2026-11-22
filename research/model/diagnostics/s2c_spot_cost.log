@@ -1,0 +1,4 @@
+[S2C-COST] i-024116861fca98103 r7i.8xlarge ap-northeast-1d; launch 2026-11-21T19:41:24Z; end 2026-11-21T23:59:09Z (end time given on the command line (the watcher's first sighting of terminated); AWS no longer returns the stop time); seconds 15465
+[S2C-COST]   from 11-21 19:41:24Z price $0.8035/h for 11916 s
+[S2C-COST]   from 11-21 23:00:00Z price $0.8007/h for 3549 s
+[S2C-COST] total spot cost $3.45 (instance only; EBS and data transfer not included); the cap was $3.00/h x 4.30 h = $12.89
