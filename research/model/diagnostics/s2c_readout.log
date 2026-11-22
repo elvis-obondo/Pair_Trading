@@ -1,0 +1,74 @@
+[S2C-READ] script sha256 be17c13ad856; predictions dir /Users/elvisobondo/Pair_Trading/research/model/logs/s2c; B 2000, seed 20261120, block 7 days
+[STEPB] self-tests passed: bootstrap collapses on a constant, centres on 0 for zero-mean noise, sits above 0 for a clear mean; the pass rule fails at n 999, interval touching 0, 4 positive folds, NaN interval (a 4-fold broken variant would pass the 4-fold case); ranks put the highest p first and ties are not row order
+[S2C-READ] ########## BANNER: Selected fit hit the 20,000-sweep cap in folds 1, 2, 3, 4, 7 (not converged) ##########
+[S2C-READ] ########## BANNER: Refit hit the 20,000-sweep cap in folds 1, 2, 3, 4, 7 (not converged) ##########
+[S2C-READ] per-fold table (from done.json / grid.json; test folds 1..7):
+[S2C-READ]   fold | selected fit capped | refit capped | refit sweeps | refit KKT | validation top-10% mean (bp)
+[S2C-READ]   1 | y | y | 20000 | 2.38e-04 | -8.71
+[S2C-READ]   2 | y | y | 20000 | 8.21e-05 | +18.55
+[S2C-READ]   3 | y | y | 20000 | 5.94e-04 | -2.98
+[S2C-READ]   4 | y | y | 20000 | 1.25e-04 | -14.02
+[S2C-READ]   5 | n | n | 67 | 3.30e-10 | -3.52
+[S2C-READ]   6 | n | n | 1253 | 2.40e-10 | -0.21
+[S2C-READ]   7 | y | y | 20000 | 2.66e-05 | +2.98
+[S2C-READ] labelled test events 3,042,993 (status ok, folds 1..7); predictions 3,042,993; every labelled test event has exactly one prediction; fold = harness TEST_BLOCK_STARTS block (equal to the file's on every row)
+[S2C-READ] bootstrap: 203 UTC days from 2025-12-21, 29 blocks of 7 days, B 2000, seed 20261120 (the step B resamples); group sizes per fold are ceil(k% x the fold's labelled events)
+[S2C-READ] ===== FIT SUMMARY per fold (selection on validation, refit on train + val) =====
+[S2C-READ] fold 1: *** THE SELECTED FIT HIT THE SWEEP CAP (not converged; KKT 1.33e-04, sweeps 20000) ***
+[S2C-READ] fold 1: rows train/val/test labelled 1,610,891/368,118/463,203 of 1,742,072/511,899/463,203; excluded train {'no_entry_mid': 124015, 'no_exit_mid': 7166, 'no_exit_mid_cap': 0, 'no_spread': 0}; winsor selection p1 -879.76 p99 447.22 (clipped 32,218), refit p1 -852.14 p99 436.60 (clipped 39,582); selected l1_ratio 1.0 lam 0.033768 validation top-10% mean -8.71 (fits tied at the top 1); fits not converged 6 of 16; selected fit converged False; refit converged False nonzero 890
+[S2C-READ] fold 2: *** THE SELECTED FIT HIT THE SWEEP CAP (not converged; KKT 1.31e-04, sweeps 20000) ***
+[S2C-READ] fold 2: rows train/val/test labelled 1,820,012/619,044/476,503 of 2,100,263/619,044/481,419; excluded train {'no_entry_mid': 266122, 'no_exit_mid': 14039, 'no_exit_mid_cap': 90, 'no_spread': 0}; winsor selection p1 -868.04 p99 443.32 (clipped 36,402), refit p1 -806.37 p99 424.69 (clipped 48,782); selected l1_ratio 1.0 lam 0.083903 validation top-10% mean 18.55 (fits tied at the top 1); fits not converged 6 of 16; selected fit converged False; refit converged False nonzero 635
+[S2C-READ] fold 3: *** THE SELECTED FIT HIT THE SWEEP CAP (not converged; KKT 8.80e-05, sweeps 20000) ***
+[S2C-READ] fold 3: rows train/val/test labelled 2,171,208/730,325/471,642 of 2,451,459/735,241/476,768; excluded train {'no_entry_mid': 266122, 'no_exit_mid': 14039, 'no_exit_mid_cap': 90, 'no_spread': 0}; winsor selection p1 -828.05 p99 428.39 (clipped 43,426), refit p1 -811.26 p99 425.01 (clipped 58,032); selected l1_ratio 1.0 lam 0.011911 validation top-10% mean -2.98 (fits tied at the top 1); fits not converged 7 of 16; selected fit converged False; refit converged False nonzero 1177
+[S2C-READ] fold 4: *** THE SELECTED FIT HIT THE SWEEP CAP (not converged; KKT 5.67e-05, sweeps 20000) ***
+[S2C-READ] fold 4: rows train/val/test labelled 2,535,475/835,790/471,982 of 2,816,283/844,257/477,137; excluded train {'no_entry_mid': 266122, 'no_exit_mid': 14039, 'no_exit_mid_cap': 90, 'no_spread': 557}; winsor selection p1 -795.02 p99 423.03 (clipped 50,710), refit p1 -786.43 p99 412.70 (clipped 67,426); selected l1_ratio 1.0 lam 0.010508 validation top-10% mean -14.02 (fits tied at the top 1); fits not converged 7 of 16; selected fit converged False; refit converged False nonzero 1216
+[S2C-READ] fold 5: rows train/val/test labelled 2,919,837/927,190/456,598 of 3,205,004/937,391/465,201; excluded train {'no_entry_mid': 266122, 'no_exit_mid': 14039, 'no_exit_mid_cap': 90, 'no_spread': 4916}; winsor selection p1 -811.03 p99 424.41 (clipped 58,398), refit p1 -765.07 p99 404.71 (clipped 76,942); selected l1_ratio 0.5 lam 9.9583 validation top-10% mean -3.52 (fits tied at the top 1); fits not converged 7 of 16; selected fit converged True; refit converged True nonzero 39
+[S2C-READ] fold 6: rows train/val/test labelled 3,306,349/1,014,070/411,750 of 3,595,542/1,028,723/421,678; excluded train {'no_entry_mid': 266122, 'no_exit_mid': 14039, 'no_exit_mid_cap': 90, 'no_spread': 8942}; winsor selection p1 -783.66 p99 414.02 (clipped 66,128), refit p1 -758.41 p99 401.13 (clipped 86,410); selected l1_ratio 0.5 lam 0.26234 validation top-10% mean -0.21 (fits tied at the top 1); fits not converged 6 of 16; selected fit converged True; refit converged True nonzero 807
+[S2C-READ] fold 7: *** THE SELECTED FIT HIT THE SWEEP CAP (not converged; KKT 4.16e-08, sweeps 20000) ***
+[S2C-READ] fold 7: rows train/val/test labelled 3,686,395/1,037,328/291,315 of 3,979,894/1,057,348/311,654; excluded train {'no_entry_mid': 266122, 'no_exit_mid': 14039, 'no_exit_mid_cap': 90, 'no_spread': 13248}; winsor selection p1 -760.65 p99 405.42 (clipped 73,728), refit p1 -749.61 p99 400.74 (clipped 94,476); selected l1_ratio 1.0 lam 0.31389 validation top-10% mean 2.98 (fits tied at the top 1); fits not converged 6 of 16; selected fit converged False; refit converged False nonzero 278
+[S2C-READ] ===== READOUT: top k% by prediction within each fold, pooled; y_taker (3 groups, no correction) =====
+[S2C-READ]   top 1% by the step C prediction: n 30,434; mean +29.06 bp; 7-day-block 95% [-0.64, +61.71]; single-day 95% [+0.28, +57.93]; share > 0 57.3%; folds with mean > 0: 5 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +44.9, +45.0, -28.0, +74.1, +46.6, -46.4, +76.3); not pass
+[S2C-READ]   top 5% by the step C prediction: n 152,154; mean -2.36 bp; 7-day-block 95% [-15.46, +13.53]; single-day 95% [-14.66, +9.78]; share > 0 55.4%; folds with mean > 0: 3 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +24.1, -6.8, -23.7, +8.4, -14.4, -14.0, +15.3); not pass
+[S2C-READ]   top 10% by the step C prediction: n 304,303; mean -7.00 bp; 7-day-block 95% [-16.89, +4.83]; single-day 95% [-16.42, +1.78]; share > 0 55.0%; folds with mean > 0: 2 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +14.7, -13.1, -20.8, -0.2, -21.2, -8.7, +4.5); not pass
+[S2C-READ] groups examined 3, passing 0 (no multiple-testing correction; one passing group is not a finding)
+[S2C-READ] ===== descriptive, decides nothing: pooled over the folds whose refit converged (5, 6); same groups, same resamples, no verdict =====
+[S2C-READ]   top 1% by the step C prediction, converged-refit folds only: n 8,684; mean +2.53 bp; 7-day-block 95% [-65.63, +104.16]; single-day 95% [-57.22, +70.69]; share > 0 53.5%; folds with mean > 0: 1 of 2 (folds 5, 6: +46.6, -46.4); descriptive, no verdict
+[S2C-READ]   top 5% by the step C prediction, converged-refit folds only: n 43,418; mean -14.22 bp; 7-day-block 95% [-50.00, +22.80]; single-day 95% [-43.20, +12.07]; share > 0 53.6%; folds with mean > 0: 0 of 2 (folds 5, 6: -14.4, -14.0); descriptive, no verdict
+[S2C-READ]   top 10% by the step C prediction, converged-refit folds only: n 86,835; mean -15.28 bp; 7-day-block 95% [-41.78, +6.77]; single-day 95% [-36.14, +1.63]; share > 0 53.6%; folds with mean > 0: 0 of 2 (folds 5, 6: -21.2, -8.7); descriptive, no verdict
+[S2C-READ]   ALL labelled test events, converged-refit folds only: n 868,348; mean -15.84 bp; 7-day-block 95% [-25.79, -8.05]; single-day 95% [-23.51, -8.56]; share > 0 52.6%; folds with mean > 0: 0 of 2 (folds 5, 6: -17.9, -13.5); descriptive, no verdict
+[S2C-READ] ===== BASELINES recomputed here from the label file (same code, same resamples) =====
+[S2C-READ]   ALL labelled test events: n 3,042,993; mean -12.54 bp; 7-day-block 95% [-16.82, -7.99]; single-day 95% [-17.36, -8.14]; share > 0 53.6%; folds with mean > 0: 0 of 7 (folds 1, 2, 3, 4, 5, 6, 7: -8.1, -16.0, -12.2, -14.7, -17.9, -13.5, -1.0); not pass
+[S2C-READ]   |z0_mid| 5 and above (step B's best fixed group): n 41,118; mean +34.13 bp; 7-day-block 95% [-2.93, +68.71]; single-day 95% [+0.83, +66.17]; share > 0 60.6%; folds with mean > 0: 5 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +55.2, +63.9, +35.7, -4.3, +15.9, -16.5, +107.0); not pass
+[S2C-READ] ===== MAKER SCENARIO (fee 1.5 bp, no spread, every order fills at mid; labelled scenario, not a bound), same groups =====
+[S2C-READ]   top 1% by the step C prediction (y_maker): n 30,434; mean +48.96 bp; 7-day-block 95% [+17.75, +84.24]; single-day 95% [+20.10, +78.72]; share > 0 60.6%; folds with mean > 0: 5 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +62.4, +61.4, -11.2, +95.9, +80.7, -31.3, +92.2); PASS
+[S2C-READ]   top 5% by the step C prediction (y_maker): n 152,154; mean +14.24 bp; 7-day-block 95% [+0.77, +30.49]; single-day 95% [+1.73, +26.59]; share > 0 59.0%; folds with mean > 0: 5 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +38.7, +8.7, -9.0, +25.6, +10.7, -0.1, +29.3); PASS
+[S2C-READ]   top 10% by the step C prediction (y_maker): n 304,303; mean +8.56 bp; 7-day-block 95% [-1.37, +20.26]; single-day 95% [-0.87, +17.18]; share > 0 58.9%; folds with mean > 0: 6 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +28.6, +2.2, -6.6, +15.7, +0.3, +5.0, +18.1); not pass
+[S2C-READ]   ALL labelled test events (y_maker): n 3,042,993; mean +2.09 bp; 7-day-block 95% [-2.13, +6.50]; single-day 95% [-2.71, +6.42]; share > 0 57.6%; folds with mean > 0: 5 of 7 (folds 1, 2, 3, 4, 5, 6, 7: +5.3, -0.8, +2.5, +0.6, -2.6, +0.5, +13.1); not pass
+[S2C-READ] ===== TOP 25 WEIGHTS (standardised scale; each fold's own refit; mean over folds 1..7, a fold without the column counts 0) =====
+[S2C-READ]   rv_idx_24h: mean w +30.5307, mean |w| 30.5307, non-zero in 6 of 7 folds
+[S2C-READ]   ticker_b__code113: mean w +28.8993, mean |w| 28.8993, non-zero in 4 of 7 folds
+[S2C-READ]   rv_idx_24h_seg: mean w -28.3805, mean |w| 28.4026, non-zero in 5 of 7 folds
+[S2C-READ]   ret_idx_24h: mean w -22.5463, mean |w| 22.5463, non-zero in 6 of 7 folds
+[S2C-READ]   rank90_idx_abs_ret_7d__isnan: mean w -20.6678, mean |w| 20.6678, non-zero in 6 of 7 folds
+[S2C-READ]   net_vault_absorb_ratio_60: mean w -20.0310, mean |w| 20.0410, non-zero in 5 of 7 folds
+[S2C-READ]   ticker_b__code174: mean w -18.8138, mean |w| 18.8138, non-zero in 2 of 7 folds
+[S2C-READ]   d_chg1h_slip_sell_1k__isnan: mean w +17.6288, mean |w| 17.6288, non-zero in 3 of 7 folds
+[S2C-READ]   ticker_a__code113: mean w +17.0300, mean |w| 17.0300, non-zero in 3 of 7 folds
+[S2C-READ]   d_rv_24h_rel90__isnan: mean w -16.9877, mean |w| 16.9877, non-zero in 4 of 7 folds
+[S2C-READ]   prev_reach_shrunk__isnan: mean w +16.6876, mean |w| 16.6876, non-zero in 4 of 7 folds
+[S2C-READ]   net_backstop_ratio_60: mean w +16.1460, mean |w| 16.1460, non-zero in 4 of 7 folds
+[S2C-READ]   ticker_b__code162: mean w -15.9714, mean |w| 15.9714, non-zero in 5 of 7 folds
+[S2C-READ]   ticker_a__code54: mean w -15.6705, mean |w| 15.6705, non-zero in 4 of 7 folds
+[S2C-READ]   ticker_b__code84: mean w +15.3256, mean |w| 15.3256, non-zero in 3 of 7 folds
+[S2C-READ]   ticker_b__code221: mean w -14.9423, mean |w| 14.9423, non-zero in 5 of 7 folds
+[S2C-READ]   ticker_a__code117: mean w -12.7252, mean |w| 12.7252, non-zero in 4 of 7 folds
+[S2C-READ]   b_rv_24h_rel90__isnan: mean w +12.5969, mean |w| 12.5969, non-zero in 4 of 7 folds
+[S2C-READ]   net_imb_1440__isnan: mean w -12.5758, mean |w| 12.5758, non-zero in 4 of 7 folds
+[S2C-READ]   ticker_a__code30: mean w -12.4836, mean |w| 12.4836, non-zero in 5 of 7 folds
+[S2C-READ]   d_imb_25__isnan: mean w -12.0527, mean |w| 12.0527, non-zero in 5 of 7 folds
+[S2C-READ]   ticker_b__code219: mean w +11.9738, mean |w| 11.9738, non-zero in 4 of 7 folds
+[S2C-READ]   b_ret_30d__isnan: mean w +11.1501, mean |w| 11.1501, non-zero in 5 of 7 folds
+[S2C-READ]   ticker_b__code215: mean w +10.9733, mean |w| 10.9733, non-zero in 2 of 7 folds
+[S2C-READ]   ret_idx_7d__isnan: mean w +10.7996, mean |w| 10.7996, non-zero in 5 of 7 folds
+[S2C-READ] CAVEATS: per-event equal-weighted, not a portfolio return; many events share a coin and a minute; no multiple-testing correction; the maker scenario is a labelled scenario; the vault is not opened (vault scoring is a separate later call).
+[S2C-READ] no vault label file was opened and vault_loader was never imported

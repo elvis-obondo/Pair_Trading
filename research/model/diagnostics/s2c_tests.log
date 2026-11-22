@@ -1,0 +1,43 @@
+[S2C-TEST] data: 20,000 rows x 58 columns (40 numeric, 8 missing indicators, 6 one-hot, 4 binary), y winsorised at -315.87 / 354.87 (400 clipped)
+[S2C-TEST] T1 chunked Gram (3,000-row blocks) equals the one-shot centred system: max relative diff 3.66e-15
+[S2C-TEST] T2 a=1.0 lam=13.508: sweeps 10, KKT 1.50e-11; nonzero mine 3 sklearn 3; max |w diff| 1.63e-11; |intercept diff| 3.55e-15; objective mine 5502.9733063713 sklearn 5502.9733063713
+[S2C-TEST] T2 a=1.0 lam=0.94167: sweeps 63, KKT 9.22e-11; nonzero mine 12 sklearn 12; max |w diff| 1.98e-10; |intercept diff| 2.49e-13; objective mine 4825.7626124867 sklearn 4825.7626124867
+[S2C-TEST] T2 a=1.0 lam=0.027017: sweeps 1206, KKT 4.70e-10; nonzero mine 54 sklearn 54; max |w diff| 2.63e-08; |intercept diff| 8.01e-11; objective mine 4680.4642924715 sklearn 4680.4642924715
+[S2C-TEST] T2 a=0.5 lam=27.017: sweeps 5, KKT 3.18e-13; nonzero mine 4 sklearn 4; max |w diff| 2.10e-14; |intercept diff| 3.55e-15; objective mine 5602.0385800552 sklearn 5602.0385800552
+[S2C-TEST] T2 a=0.5 lam=1.8833: sweeps 48, KKT 1.19e-10; nonzero mine 36 sklearn 36; max |w diff| 7.67e-11; |intercept diff| 1.07e-13; objective mine 5184.9492906559 sklearn 5184.9492906559
+[S2C-TEST] T2 a=0.5 lam=0.054033: sweeps 603, KKT 3.64e-10; nonzero mine 56 sklearn 56; max |w diff| 6.46e-09; |intercept diff| 2.55e-11; objective mine 4725.1324035391 sklearn 4725.1324035391
+[S2C-TEST] T2 PASS: worst |w diff| 2.63e-08 (< 1e-6), worst relative objective diff 1.94e-16 (< 1e-9), worst intercept diff 8.01e-11
+[S2C-TEST] T2 broken variants differ from sklearn: uncentred Gram 8.88e+00, wrong l1_ratio 1.75e+01, a column's signal removed 3.27e-01 (all must exceed 1e-4)
+[S2C-TEST] T3 PASS: at lambda_max (both ratios) every weight is exactly 0, 1% below it some are not; the formula without the 1/l1_ratio leaves weights non-zero (broken variant caught)
+[S2C-TEST] T4 PASS: a capped fit (max_sweeps 1) reports converged=False with its sweeps and KKT; normal fits report converged=True
+[S2C-TEST] T5 PASS: top-10% mean on RAW y 10.596 vs on winsorised y 0.767 (broken variant, differs); top set size 500 = ceil(0.10 x 5000)
+[S2C-TEST] T6 PASS: tied predictions are ordered by the seeded key (30 seeds give more than one first row; row order is not used)
+[S2C-TEST] T7 PASS: exact validation tie goes to the larger penalty, then l1_ratio 1.0 (a smaller-penalty-first variant is caught)
+[S2C] fold 5: harness rows train 12,000 / val 4,000 / test 4,000; labelled (status ok) used: train 10,787 (89.9%) / val 3,600 (90.0%) / test 3,631 (90.8%) [0s]
+[S2C] fold 5: EXCLUDED unlabelled by status  train {'no_entry_mid': 288, 'no_exit_mid': 297, 'no_exit_mid_cap': 324, 'no_spread': 304}  val {'no_entry_mid': 96, 'no_exit_mid': 97, 'no_exit_mid_cap': 105, 'no_spread': 102}  test {'no_entry_mid': 87, 'no_exit_mid': 94, 'no_exit_mid_cap': 91, 'no_spread': 97} [0s]
+[S2C] fold 5: caveat: no_entry_mid concentrates on the G8-absent days of 2025-10 (17-22) and 2025-11 (18-25); those events are not in any split, so the training AND validation blocks that cover 2025-10/11 see fewer rows there (see the labelled shares above) [0s]
+[S2C] fold 5: train stats + X ready: n_features 58 (degenerate dropped 0, sd0 dropped 0); y_taker winsorised at p1 -301.929 / p99 351.150 bp, clipped 216 of 10,787; VmHWM None MB [0s]
+[S2C] fold 5: train Gram done (n 10,787, p 58) [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 0 lam 13.9526 (lambda_max 27.9051): sweeps 10, converged True, KKT 3.42e-12, nonzero 3, objective 5315.303269, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 1 lam 5.74231 (lambda_max 27.9051): sweeps 15, converged True, KKT 4.69e-11, nonzero 7, objective 4989.334807, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 2 lam 2.36331 (lambda_max 27.9051): sweeps 34, converged True, KKT 3.46e-11, nonzero 11, objective 4720.509019, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 3 lam 0.972641 (lambda_max 27.9051): sweeps 38, converged True, KKT 8.52e-11, nonzero 22, objective 4578.588705, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 4 lam 0.4003 (lambda_max 27.9051): sweeps 376, converged True, KKT 2.23e-10, nonzero 41, objective 4510.281234, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 5 lam 0.164747 (lambda_max 27.9051): sweeps 402, converged True, KKT 2.65e-10, nonzero 48, objective 4477.755388, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 6 lam 0.0678034 (lambda_max 27.9051): sweeps 501, converged True, KKT 2.98e-10, nonzero 53, objective 4462.366058, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 1.0 lam_idx 7 lam 0.0279051 (lambda_max 27.9051): sweeps 1407, converged True, KKT 5.62e-10, nonzero 57, objective 4455.363069, 0.1s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 0 lam 27.9051 (lambda_max 55.8103): sweeps 5, converged True, KKT 4.80e-14, nonzero 4, objective 5422.601548, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 1 lam 11.4846 (lambda_max 55.8103): sweeps 15, converged True, KKT 1.18e-11, nonzero 17, objective 5355.642654, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 2 lam 4.72661 (lambda_max 55.8103): sweeps 12, converged True, KKT 1.95e-11, nonzero 31, objective 5184.240286, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 3 lam 1.94528 (lambda_max 55.8103): sweeps 35, converged True, KKT 5.61e-11, nonzero 44, objective 4947.407361, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 4 lam 0.8006 (lambda_max 55.8103): sweeps 58, converged True, KKT 1.68e-10, nonzero 49, objective 4735.083817, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 5 lam 0.329495 (lambda_max 55.8103): sweeps 100, converged True, KKT 1.39e-10, nonzero 52, objective 4595.956279, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 6 lam 0.135607 (lambda_max 55.8103): sweeps 225, converged True, KKT 1.81e-10, nonzero 58, objective 4520.375290, 0.0s [0s]
+[S2C] fold 5: fit l1_ratio 0.5 lam_idx 7 lam 0.0558103 (lambda_max 55.8103): sweeps 201, converged True, KKT 1.04e-09, nonzero 58, objective 4482.622691, 0.0s [0s]
+[S2C] fold 5: coordinate descent total 0s over 16 fits (sweeps 3,434) [0s]
+[S2C] fold 5: SELECTED l1_ratio 1.0 lam_idx 3 lam 0.972641: validation top-10% mean raw y_taker 101.935 bp over 360 rows; fits tied at that value: 1; validation means of all 16: 83.38, 97.18, 100.42, 101.93, 101.75, 101.67, 100.80, 101.86, 86.11, 87.13, 92.83, 98.90, 100.45, 100.58, 99.29, 101.17 [0s]
+[S2C] fold 5: REFIT on train+val 14,387 rows: n_features 58; y_taker p1 -310.094 / p99 351.150, clipped 288; lam 0.972641 (the selected absolute value; refit lambda_max 27.212); sweeps 65, converged True, KKT 1.01e-10, nonzero 22, objective 4668.516948, 0s [0s]
+[S2C] fold 5: DONE (0s); fits not converged 0 of 16, refit converged True; VmHWM None MB [0s]
+[S2C-TEST] T8 smoke of run_one_fold: passes in the required order (train stats for selection; stats re-fitted on train+val for the refit and the test rows), row and exclusion counts correct, winsor bounds from the rows fitted; selected l1_ratio 1.0 lam 0.9726; saved test predictions vs an independent scikit-learn refit: max abs diff 9.53e-10 (< 1e-4)
+[S2C-TEST] T8 broken variant (test rows standardised with the train-only stats) differs from the refit's predictions by 9.29e-01
+[S2C-TEST] all proofs passed
