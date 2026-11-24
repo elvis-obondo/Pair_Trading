@@ -1,0 +1,13 @@
+[MAKER1-TESTS] script sha256 9c61a7d4c108; maker1_lib.py 855c95bd69a8
+[MAKER1-TESTS] 1 PASS lenient fills on a touch, strict needs one tick through (a strict test that ignores the tick would fill: caught)
+[MAKER1-TESTS] 2 PASS a fill only in bar t0 is missed in the headline (bars t0+1 ..) and kept in the extra line (bars t0 ..); ignoring the start offset would keep it in both: caught
+[MAKER1-TESTS] 3 PASS the window holds exactly W bars from the start (fill at label +3 is in W=5 and 15, not 1; label +7 only in W=15)
+[MAKER1-TESTS] 4 PASS a fill stamped at k_x is unfilled and one stamped before it is filled (a '<=' variant would count the fill at k_x: caught by the status 1 assertion)
+[MAKER1-TESTS] 5 PASS both legs filled, timeout exit: gross 100.0500, fee in 1.50075, fee out 4.50218, net 94.0470675 equal the hand values (94.0470675); an all-taker mid-weighted fee would differ by more than 1 bp
+[MAKER1-TESTS] 6 PASS one leg filled: status 1, net 46.9305225 = that leg's gross - maker entry fee - taker exit fee (both legs would give 94.05: caught); no passive exit even for reason mu
+[MAKER1-TESTS] 7 PASS passive exit: leg a fills at the ask (maker fee 1.5), leg b crosses at the window-end book (taker 4.5, price 49 x 1.002); fee and gross equal the hand values; a bar-k_x fill counts only in the extra line
+[MAKER1-TESTS] 8 PASS funding pays hours H = floor_hour(fill)+1 .. exit hour (hours 3..6 for a fill at 02:05 and exit 06:10), 0 inside one hour, and a short leg receives what a long leg pays; including the fill hour would differ: caught
+[MAKER1-TESTS] 9 PASS book rule: at a placement stamp a good row only at +1 is NO row (look-ahead refused); crossing stamps take +1; the stamp beats -1 and -1 beats +1 on a tie; an allow_later placement would have returned the +1 row: caught
+[MAKER1-TESTS] 10 PASS a missing bar (no trade) never fills; with no tick, strict equals lenient
+[MAKER1-TESTS] 11 PASS identical events give identical results in a 5-event batch
+[MAKER1-TESTS] ALL PROOFS PASSED
