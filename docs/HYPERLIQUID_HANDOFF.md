@@ -67,7 +67,7 @@ Every "win" so far has been matched by chance.
   Checker PASS on code and rules (build 37d51eb86821, rules 0612678b8ad9). User: vault y built now in its own file (not at
   end of step C); never printed or read until vault scoring. Trial on a few days first, then the full run. Column-only G8 S3
   read (~1.5 GB) approved by the user in the builder session. Unlabelled events kept with status; the user has a plan for them.
-  Stored tier column is not point-in-time: never a feature. Step B needs the planner's go; step C needs the user's yes.
+  Stored tier column is not point-in-time: never a feature. Step B DONE 2026-11-20, checker PASS (s2_target_stepb.log): taker 0/18 pass, ALL -12.5 bp; maker scenario 2/18 (|z0_mid| 4-5, 5+). Step C DONE 2026-11-21, checker PASS (s2c_readout.log): refit on y_taker, taker 0/3 pass (top 1% +29.06 bp, 7-day [-0.64,+61.71], 5/7 folds); no better than |z0_mid|>=5; refit capped in 5/7 folds (banner ruling). Maker scenario passes top 1%/5%. Next: user's call (planner recommends HL-MAKER1).
 
 1. Payoff measurement for top-5% and top-1% at 60 min: wins, losses, fees,
    under a fixed exit rule (top 5% first).
