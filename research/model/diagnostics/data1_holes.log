@@ -1,0 +1,137 @@
+[DATA1A] script sha256 b134f3525213
+[DATA1A] scope: 195 coins (build2 1-minute cache), window 2025-05-25 .. 2026-07-11 (413 days, 594,720 minutes per coin); in-scope coin-minutes 105,043,660; ctxs day files used 203 (first 20251220), good ctxs rows 53,631,156; G8 slim day files used 398, good G8 rows 98,683,228; coins without a tier 3
+[DATA1A] rule note: a real mid here is a G8 row with mid > 0 and NOT crossed (the brief); the label build (s2_target_build.load_matrices) counted any G8 mid > 0, crossed rows included, so this map can show more missing minutes than the label build saw.
+[DATA1A] ===== 1. BY MONTH, ALL COINS =====
+[DATA1A] ----- all coins  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A] 2025-05  train                             1,459,221  100.00%    0.00%    0.00%     0.00%
+[DATA1A] 2025-06  train                             6,905,059   99.56%    0.44%    0.22%     0.22%
+[DATA1A] 2025-07  train                             7,218,508   99.81%    0.19%    0.06%     0.13%
+[DATA1A] 2025-08  train                             7,310,744   99.89%    0.11%    0.05%     0.05%
+[DATA1A] 2025-09  train                             7,304,387   99.97%    0.03%    0.02%     0.01%
+[DATA1A] 2025-10  train                             7,931,689   78.70%   21.30%   17.34%     3.96%
+[DATA1A] 2025-11  train                             7,837,301   64.90%   35.10%   29.34%     5.76%
+[DATA1A] 2025-12  mixed (test from 12-21)           8,201,782   99.99%    0.01%    0.01%     0.01%
+[DATA1A] 2026-01  test                              8,299,488   99.98%    0.02%    0.00%     0.02%
+[DATA1A] 2026-02  test                              7,595,990   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-03  test                              8,392,320   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-04  test                              8,134,409   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-05  test                              8,091,889   99.92%    0.08%    0.05%     0.03%
+[DATA1A] 2026-06  test                              7,605,565   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-07  test                              2,755,308   90.89%    9.11%    7.56%     1.54%
+[DATA1A] all                                      105,043,660   95.47%    4.53%    3.72%     0.80%
+[DATA1A] ===== 2. BY LIQUIDITY TIER AND MONTH =====
+[DATA1A] ----- most liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A] 2025-05  train                               451,044  100.00%    0.00%    0.00%     0.00%
+[DATA1A] 2025-06  train                             2,116,800   99.55%    0.45%    0.27%     0.18%
+[DATA1A] 2025-07  train                             2,218,828   99.80%    0.20%    0.08%     0.13%
+[DATA1A] 2025-08  train                             2,258,173   99.89%    0.11%    0.06%     0.05%
+[DATA1A] 2025-09  train                             2,263,049   99.97%    0.03%    0.02%     0.01%
+[DATA1A] 2025-10  train                             2,443,331   78.64%   21.36%   19.45%     1.91%
+[DATA1A] 2025-11  train                             2,480,501   63.89%   36.11%   33.55%     2.56%
+[DATA1A] 2025-12  mixed (test from 12-21)           2,636,338   99.99%    0.01%    0.01%     0.01%
+[DATA1A] 2026-01  test                              2,722,287   99.98%    0.02%    0.00%     0.02%
+[DATA1A] 2026-02  test                              2,499,840   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-03  test                              2,767,680   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-04  test                              2,691,209   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-05  test                              2,812,320   99.91%    0.09%    0.06%     0.02%
+[DATA1A] 2026-06  test                              2,696,867   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-07  test                                980,074   90.88%    9.12%    8.48%     0.64%
+[DATA1A] all                                       34,038,341   95.51%    4.49%    4.12%     0.37%
+[DATA1A] ----- middle third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A] 2025-05  train                               451,035  100.00%    0.00%    0.00%     0.00%
+[DATA1A] 2025-06  train                             2,153,059   99.56%    0.44%    0.22%     0.22%
+[DATA1A] 2025-07  train                             2,276,640   99.81%    0.19%    0.06%     0.13%
+[DATA1A] 2025-08  train                             2,276,640   99.89%    0.11%    0.05%     0.06%
+[DATA1A] 2025-09  train                             2,319,738   99.97%    0.03%    0.02%     0.01%
+[DATA1A] 2025-10  train                             2,676,038   78.71%   21.29%   17.59%     3.70%
+[DATA1A] 2025-11  train                             2,635,200   65.97%   34.03%   28.38%     5.65%
+[DATA1A] 2025-12  mixed (test from 12-21)           2,723,040   99.99%    0.01%    0.01%     0.01%
+[DATA1A] 2026-01  test                              2,720,241   99.98%    0.02%    0.00%     0.02%
+[DATA1A] 2026-02  test                              2,515,670   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-03  test                              2,767,680   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-04  test                              2,678,400   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-05  test                              2,729,360   99.91%    0.09%    0.06%     0.03%
+[DATA1A] 2026-06  test                              2,635,200   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-07  test                                966,240   90.90%    9.10%    7.34%     1.77%
+[DATA1A] all                                       34,524,181   95.44%    4.56%    3.76%     0.80%
+[DATA1A] ----- least liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A] 2025-05  train                               557,142  100.00%    0.00%    0.00%     0.00%
+[DATA1A] 2025-06  train                             2,635,200   99.57%    0.43%    0.18%     0.25%
+[DATA1A] 2025-07  train                             2,723,040   99.82%    0.18%    0.04%     0.13%
+[DATA1A] 2025-08  train                             2,775,931   99.89%    0.11%    0.05%     0.06%
+[DATA1A] 2025-09  train                             2,721,600   99.97%    0.03%    0.01%     0.01%
+[DATA1A] 2025-10  train                             2,812,320   78.75%   21.25%   15.26%     6.00%
+[DATA1A] 2025-11  train                             2,721,600   64.80%   35.20%   26.43%     8.77%
+[DATA1A] 2025-12  mixed (test from 12-21)           2,842,404   99.99%    0.01%    0.01%     0.01%
+[DATA1A] 2026-01  test                              2,856,960   99.98%    0.02%    0.00%     0.02%
+[DATA1A] 2026-02  test                              2,580,480   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-03  test                              2,856,960   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-04  test                              2,764,800   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-05  test                              2,550,209   99.95%    0.05%    0.02%     0.03%
+[DATA1A] 2026-06  test                              2,273,498   99.99%    0.01%    0.00%     0.01%
+[DATA1A] 2026-07  test                                807,840   90.90%    9.10%    6.74%     2.36%
+[DATA1A] all                                       36,479,984   95.47%    4.53%    3.32%     1.21%
+[DATA1A] ----- no tier (3 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A] 2025-05  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-06  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-07  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-08  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-09  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-10  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-11  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A] 2025-12  mixed (test from 12-21)                   0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-01  test                                      0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-02  test                                      0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-03  test                                      0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-04  test                                      0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-05  test                                      0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-06  test                                      0     n/a      n/a      n/a       n/a 
+[DATA1A] 2026-07  test                                  1,154   99.83%    0.17%    0.09%     0.09%
+[DATA1A] all                                            1,154   99.83%    0.17%    0.09%     0.09%
+[DATA1A] ===== 3. THE 20 COINS WITH THE MOST MISSING MINUTES (whole window) =====
+[DATA1A] coin       tier                  missing of in-scope  fillable share of missing
+[DATA1A] ME         least liquid third     28,214       4.75%                     77.46%
+[DATA1A] W          middle third           28,214       4.75%                     82.02%
+[DATA1A] IO         middle third           28,209       4.75%                     82.60%
+[DATA1A] ZK         middle third           28,208       4.75%                     84.84%
+[DATA1A] OP         most liquid third      28,196       4.75%                     84.76%
+[DATA1A] AR         middle third           28,193       4.75%                     85.08%
+[DATA1A] ADA        most liquid third      28,185       4.75%                     95.76%
+[DATA1A] ENA        most liquid third      28,184       4.75%                     98.23%
+[DATA1A] TIA        most liquid third      28,182       4.75%                     91.04%
+[DATA1A] BNB        most liquid third      28,180       4.75%                     97.70%
+[DATA1A] ARB        most liquid third      28,176       4.74%                     94.18%
+[DATA1A] TRB        least liquid third     28,175       4.74%                     72.19%
+[DATA1A] ETC        middle third           28,171       4.74%                     75.12%
+[DATA1A] LTC        most liquid third      28,171       4.74%                     93.62%
+[DATA1A] WLD        most liquid third      28,170       4.74%                     93.38%
+[DATA1A] ACE        least liquid third     28,166       4.74%                     73.86%
+[DATA1A] WIF        most liquid third      28,164       4.74%                     91.61%
+[DATA1A] YGG        least liquid third     28,164       4.74%                     83.16%
+[DATA1A] APE        middle third           28,163       4.74%                     83.27%
+[DATA1A] BCH        most liquid third      28,158       4.74%                     87.46%
+[DATA1A] ===== 4. SAVED SEARCH EVENTS WHOSE LABEL FAILED FOR LACK OF A MID (status no_entry_mid / no_exit_mid), BY MONTH =====
+[DATA1A] month    marked                       events  no_entry_mid  no_exit_mid   either
+[DATA1A] 2025-06  train                       288,638     593   0.21%    690   0.24%    0.44%
+[DATA1A] 2025-07  train                       240,431     433   0.18%      0   0.00%    0.18%
+[DATA1A] 2025-08  train                       303,836   1,058   0.35%      0   0.00%    0.35%
+[DATA1A] 2025-09  train                       331,781       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2025-10  train                       390,774  97,922  25.06%  5,392   1.38%   26.44%
+[DATA1A] 2025-11  train                       440,946 166,116  37.67%  7,957   1.80%   39.48%
+[DATA1A] 2025-12  mixed (test from 12-21)     455,053       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2026-01  test                        484,058       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2026-02  test                        447,658       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2026-03  test                        500,646       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2026-04  test                        476,855       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2026-05  test                        452,664     233   0.05%    481   0.11%    0.16%
+[DATA1A] 2026-06  test                        418,460       0   0.00%      0   0.00%    0.00%
+[DATA1A] 2026-07  test                        146,629  12,229   8.34%  4,298   2.93%   11.27%
+[DATA1A] all                                5,378,429 278,584   5.18% 18,818   0.35%    5.53%
+[DATA1A] ===== 5. SAMPLE ctxs DAYS BEFORE 2025-12-20 =====
+[DATA1A] the local ctxs cache holds 298 day files, the first 20251220: no day before 2025-12-20 is local, so the 3-day sample check CANNOT run without reading S3 (needs the user's own yes in the builder's chat).
+[DATA1A] check: vault_loader not imported; the vault label file was not opened
