@@ -11,6 +11,12 @@ OUTPUT    (1) by calendar month, all coins; (2) by liquidity tier and month (the
           coins it does not tier are "no tier"); (3) the 20 coins with the most missing minutes; (4) the share of saved SEARCH events whose label failed for lack of a mid (status no_entry_mid / no_exit_mid), by month.
           Months are marked train, test, or mixed (test blocks start 2025-12-21). All shares are of in-scope coin-minutes (events: of that month's events).
 SAMPLE    the 3 sample ctxs days before 2025-12-20: the local ctxs cache starts 2025-12-20, so no earlier day is local; the check is reported as not possible without an S3 read (needs the user's yes).
+
+PART A2   `--a2` (brief: Part A2, user's yes 2026-11-25 via the planner; the download is covered by the user's own HL-DATA1 yes in the builder's chat, 2026-11-26). Only 2025-10 and 2025-11 are tabulated. The
+          real-mid rule gains one source: the ctxs day files of our bucket 2025-10-01 .. 2025-11-30 (s3://pair-trading-hl-289869684922/ctxs/{YYYYMMDD}.parquet, downloaded once to
+          research/model/logs/data1/ctxs/, data, never committed) with the same exact-minute, mid_px > 0 rule. Output: the by-month table and the by-tier tables for those two months, each printed twice,
+          "A (G8 only: no ctxs before 2025-12-20 is local)" and "A2 (G8 or the downloaded ctxs)", same columns (real / missing / fillable / not fillable). Nothing else is printed; the file is
+          re-downloaded only if it is not already there; the S3 calls are counted and printed. The ctxs files are the minute-stamped context rows of the day (as the local ctxs cache; same reader).
 """
 import os
 import sys
@@ -27,6 +33,9 @@ import harness as H  # noqa: E402
 
 log, sha = S1D.log, S1D.sha
 T = S1D.T
+A2 = "--a2" in sys.argv
+BUCKET_OURS = "pair-trading-hl-289869684922"
+CTX_RAW = os.path.join(MODEL, "logs", "data1", "ctxs") + os.sep
 S2 = os.path.join(MODEL, "logs", "s2") + os.sep
 C1 = os.path.join(MODEL, "logs", "costs1") + os.sep
 D0 = pd.Timestamp("2025-05-25", tz="UTC")
@@ -71,17 +80,21 @@ def main():
     n_ctx = n_g8 = 0
     cdir = T + "ctxs_cache"
     cdays = sorted(f for f in os.listdir(cdir) if f.endswith(".parquet"))
-    for f in cdays:
-        if f[:8] > D1.strftime("%Y%m%d"):
-            continue
-        p = pd.read_parquet(cdir + "/" + f, columns=["time", "coin", "mid_px"])
+
+    def add_ctxs(path, into):
+        p = pd.read_parquet(path, columns=["time", "coin", "mid_px"])
         on = (p["time"].dt.second == 0) & (p["time"].dt.microsecond == 0)
         p = p[on.to_numpy()]
         q = epoch_min(p["time"]) - BASE
         c_ = p["coin"].astype(str).map(cid)
         ok = c_.notna().to_numpy() & (q >= 0) & (q < N) & (p["mid_px"].to_numpy(float) > 0)
-        real[c_.to_numpy()[ok].astype(np.int64), q[ok]] = True
-        n_ctx += int(ok.sum())
+        into[c_.to_numpy()[ok].astype(np.int64), q[ok]] = True
+        return int(ok.sum())
+
+    for f in cdays:
+        if f[:8] > D1.strftime("%Y%m%d"):
+            continue
+        n_ctx += add_ctxs(cdir + "/" + f, real)
     g8dir = S2 + "g8_slim/"
     g8 = sorted(f for f in os.listdir(g8dir) if f.endswith(".parquet") and D0.strftime("%Y%m%d") <= f[:8] <= D1.strftime("%Y%m%d"))
     for f in g8:
@@ -104,27 +117,66 @@ def main():
         sel = np.flatnonzero(mon == i)
         share = float(((BASE + sel) >= TEST_START).mean())
         tmark.append("train" if share == 0 else ("test" if share == 1 else f"mixed (test from {H.TEST_BLOCK_STARTS[1].strftime('%m-%d')})"))
-    R = np.zeros((nc, nm), np.int64)
-    MF = np.zeros((nc, nm), np.int64)
-    MN = np.zeros((nc, nm), np.int64)
-    for i in range(nc):
-        s = scope[i]
-        R[i] = np.bincount(mon[s & real[i]], minlength=nm)
-        MF[i] = np.bincount(mon[s & ~real[i] & trade[i]], minlength=nm)
-        MN[i] = np.bincount(mon[s & ~real[i] & ~trade[i]], minlength=nm)
+    def counts(rl):
+        R_ = np.zeros((nc, nm), np.int64)
+        MF_ = np.zeros((nc, nm), np.int64)
+        MN_ = np.zeros((nc, nm), np.int64)
+        for i in range(nc):
+            s = scope[i]
+            R_[i] = np.bincount(mon[s & rl[i]], minlength=nm)
+            MF_[i] = np.bincount(mon[s & ~rl[i] & trade[i]], minlength=nm)
+            MN_[i] = np.bincount(mon[s & ~rl[i] & ~trade[i]], minlength=nm)
+        return R_, MF_, MN_
+
+    R, MF, MN = counts(real)
     pc = lambda x, d: f"{100 * x / d:6.2f}%" if d else "   n/a "  # noqa: E731
     hdr = f"{'month':<8} {'marked':<24} {'in-scope coin-min':>18} {'real mid':>8} {'missing':>8} {'fillable':>8} {'not fill.':>9}"
 
-    def table(sel, title):
-        log(f"[DATA1A] ----- {title}  (shares of in-scope coin-minutes; missing = fillable + not fillable)")
-        log("[DATA1A] " + hdr)
-        for i in range(nm):
-            r, mf, mn = int(R[sel, i].sum()), int(MF[sel, i].sum()), int(MN[sel, i].sum())
+    def table(sel, title, cnt=None, months=None, tag="DATA1A"):
+        R_, MF_, MN_ = cnt if cnt is not None else (R, MF, MN)
+        log(f"[{tag}] ----- {title}  (shares of in-scope coin-minutes; missing = fillable + not fillable)")
+        log(f"[{tag}] " + hdr)
+        for i in (range(nm) if months is None else months):
+            r, mf, mn = int(R_[sel, i].sum()), int(MF_[sel, i].sum()), int(MN_[sel, i].sum())
             d = r + mf + mn
-            log(f"[DATA1A] {labels[i]:<8} {tmark[i]:<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
-        r, mf, mn = int(R[sel].sum()), int(MF[sel].sum()), int(MN[sel].sum())
-        d = r + mf + mn
-        log(f"[DATA1A] {'all':<8} {'':<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
+            log(f"[{tag}] {labels[i]:<8} {tmark[i]:<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
+        if months is None:
+            r, mf, mn = int(R_[sel].sum()), int(MF_[sel].sum()), int(MN_[sel].sum())
+            d = r + mf + mn
+            log(f"[{tag}] {'all':<8} {'':<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
+
+    if A2:
+        # ---- PART A2: download the 2025-10-01 .. 2025-11-30 ctxs day files from OUR bucket, add them as a real-mid source, tabulate 2025-10 and 2025-11 beside the G8-only rows
+        import boto3
+        s3 = boto3.client("s3", region_name="ap-northeast-1")
+        os.makedirs(CTX_RAW, exist_ok=True)
+        days = [d.strftime("%Y%m%d") for d in pd.date_range("2025-10-01", "2025-11-30")]
+        n_calls = n_bytes = n_have = 0
+        real2 = real.copy()
+        n_a2 = 0
+        for d in days:
+            pth = CTX_RAW + f"{d}.parquet"
+            if os.path.exists(pth):
+                n_have += 1
+            else:
+                s3.download_file(BUCKET_OURS, f"ctxs/{d}.parquet", pth)
+                n_calls += 1
+            n_bytes += os.path.getsize(pth)
+            n_a2 += add_ctxs(pth, real2)
+        log(f"[DATA1A2] ctxs day files 2025-10-01 .. 2025-11-30: {len(days)} files, {n_bytes / 1e6:,.1f} MB; download_file calls to our bucket {n_calls} ({n_have} already local); good exact-minute rows with mid_px > 0 in them {n_a2:,}")
+        R2, MF2, MN2 = counts(real2)
+        mo = [labels.index("2025-10"), labels.index("2025-11")]
+        for name, cnt in (("A  (G8 only: no ctxs before 2025-12-20 is local)", (R, MF, MN)), ("A2 (G8 or the downloaded ctxs)", (R2, MF2, MN2))):
+            log(f"[DATA1A2] ===== {name}: BY MONTH, ALL COINS =====")
+            table(np.ones(nc, bool), "all coins", cnt, mo, "DATA1A2")
+            log(f"[DATA1A2] ===== {name}: BY LIQUIDITY TIER AND MONTH =====")
+            for t in tiers:
+                sel = coin_tier == t
+                if sel.any():
+                    table(sel, f"{t} ({int(sel.sum())} coins)", cnt, mo, "DATA1A2")
+        assert "vault_loader" not in sys.modules
+        log("[DATA1A2] check: vault_loader not imported; the vault label file was not opened")
+        return
 
     log("[DATA1A] ===== 1. BY MONTH, ALL COINS =====")
     table(np.ones(nc, bool), "all coins")
