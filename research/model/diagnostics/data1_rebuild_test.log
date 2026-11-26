@@ -1,0 +1,42 @@
+[DATA1C] script sha256 714c93006dd5; mode full (S3 pull)
+[DATA1C] scope: 195 coins (build2 1-minute cache); node-fills listing read from the saved file (no S3 request): 10,667 by-block hourly files
+[DATA1C] W1 2025-10/11: G8 days 47, with the node-fills files 47, complete (missing share <= window median + 1% = 1.07%) 31; missing share of the days with files: min 0.00%, median 0.07%, max 58.58%; picks (positions int(n/3), int(2n/3)): 20251011, 20251028
+[DATA1C] W2 2025-07..09: G8 days 65, with the node-fills files 65, complete (missing share <= window median + 1% = 1.00%) 65; missing share of the days with files: min 0.00%, median 0.00%, max 0.76%; picks (positions int(n/3), int(2n/3)): 20250818, 20250909
+[DATA1C] W3 test months: G8 days 202, with the node-fills files 202, complete (missing share <= window median + 1% = 4.06%) 177; missing share of the days with files: min 0.00%, median 3.06%, max 48.81%; picks (positions int(n/3), int(2n/3)): 20260305, 20260505
+[DATA1C]   sample day 20251011 (W1 2025-10/11): 25 files, 1,029 MB lz4
+[DATA1C]   sample day 20251028 (W1 2025-10/11): 25 files, 637 MB lz4
+[DATA1C]   sample day 20250818 (W2 2025-07..09): 25 files, 606 MB lz4
+[DATA1C]   sample day 20250909 (W2 2025-07..09): 25 files, 686 MB lz4
+[DATA1C]   sample day 20260305 (W3 test months): 25 files, 783 MB lz4
+[DATA1C]   sample day 20260505 (W3 test months): 25 files, 799 MB lz4
+[DATA1C] DOWNLOAD: 6 days, 150 files (GET requests), 4.54 GB; transfer cost at an assumed 0.090-0.114 USD/GB (typed in the script, not looked up) = 0.41-0.52 USD (GET request charges are a few cents per 100,000 and not counted); nothing is stored raw, each file is streamed
+[DATA1C] 20251011: pulled 12,825,257 fills in 317.5s; perp fills in the day 11,137,278; bad tids (not exactly one taker) 0; taker on-book fills kept 5,567,681; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 111 / 0 ms
+[DATA1C] R1 20251011: rebuilt coin-minutes 217,360, cache bars with volume > 0 217,360, in both 217,360 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[DATA1C] 20251028: pulled 7,732,498 fills in 197.1s; perp fills in the day 6,534,702; bad tids (not exactly one taker) 0; taker on-book fills kept 3,267,348; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 160 / 0 ms
+[DATA1C] R1 20251028: rebuilt coin-minutes 214,696, cache bars with volume > 0 214,696, in both 214,696 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[DATA1C] 20250818: pulled 7,277,838 fills in 277.3s; perp fills in the day 5,997,414; bad tids (not exactly one taker) 0; taker on-book fills kept 2,998,554; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 112 / 0 ms
+[DATA1C] R1 20250818: rebuilt coin-minutes 190,457, cache bars with volume > 0 190,457, in both 190,457 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+/Users/elvisobondo/Pair_Trading/research/model/diagnostics/data1_rebuild_test.py:191: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  R = pd.concat(parts, ignore_index=True)
+[DATA1C] 20250909: pulled 8,162,310 fills in 270.5s; perp fills in the day 6,605,260; bad tids (not exactly one taker) 0; taker on-book fills kept 3,302,602; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 155 / 0 ms
+[DATA1C] R1 20250909: rebuilt coin-minutes 198,885, cache bars with volume > 0 198,885, in both 198,885 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[DATA1C] 20260305: pulled 9,856,230 fills in 229.0s; perp fills in the day 4,130,194; bad tids (not exactly one taker) 0; taker on-book fills kept 2,064,829; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 186 / 0 ms
+[DATA1C] R1 20260305: rebuilt coin-minutes 187,956, cache bars with volume > 0 187,956, in both 187,956 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[DATA1C] 20260505: pulled 9,303,802 fills in 264.0s; perp fills in the day 4,962,328; bad tids (not exactly one taker) 0; taker on-book fills kept 2,478,677; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 179 / 0 ms
+[DATA1C] R1 20260505: rebuilt coin-minutes 202,859, cache bars with volume > 0 202,859, in both 202,859 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[DATA1C] ===== RESULTS: synthetic mid from fills only, against the G8 mid and half-spread of the same stamp =====
+[DATA1C] population: in-scope coin-minutes with a good G8 row, stamps 00:05 .. 23:59, 6 days, 1,500,753 coin-minutes; floored = share of synthetic values where ask_hat < bid_hat so the half-spread was set to 0
+[DATA1C] ----- ALL COINS AND DAYS, by L
+[DATA1C] group                         L   coin-min  coverage  floored mid err bp med mid err p90 half-sp err med half-sp err p90
+[DATA1C] all                           1  1,500,753    32.01%   17.95%           3.12       13.06            1.35            6.50
+[DATA1C] all                           5  1,500,753    85.28%   23.54%           4.86       18.54            2.08            9.42
+[DATA1C] ----- BY LIQUIDITY TIER and L (the COSTS1 test-period tiers; a grouping label, not point-in-time)
+[DATA1C] group                         L   coin-min  coverage  floored mid err bp med mid err p90 half-sp err med half-sp err p90
+[DATA1C] least liquid third            1    532,528    16.29%   12.58%           4.02       16.80            1.84            7.77
+[DATA1C] least liquid third            5    532,528    73.96%   22.42%           6.19       22.53            2.76           10.45
+[DATA1C] middle third                  1    490,901    27.62%   16.81%           4.18       16.70            1.84            8.19
+[DATA1C] middle third                  5    490,901    86.82%   24.13%           5.74       20.57            2.40           10.52
+[DATA1C] most liquid third             1    477,324    54.08%   20.36%           2.51        9.85            1.04            5.12
+[DATA1C] most liquid third             5    477,324    96.33%   23.95%           3.37       12.80            1.36            7.32
+[DATA1C] caveats: on-book taker fills only (build2's rule); the synthetic value uses fills strictly before the stamp's minute start while the G8 row is the first snapshot of that minute (G8 slim keeps no snapshot offset, so the gap between them is not measured); errors are over coin-minutes with a synthetic value, so they do not describe the minutes with no value; tiers are the test-period grouping applied to all days; 6 days, not a random sample of the window.
+[DATA1C] check: vault_loader not imported; the vault label file was not opened

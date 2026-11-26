@@ -1,0 +1,49 @@
+[DATA1A] script sha256 029d2ec1df56
+[DATA1A] scope: 195 coins (build2 1-minute cache), window 2025-05-25 .. 2026-07-11 (413 days, 594,720 minutes per coin); in-scope coin-minutes 105,043,660; ctxs day files used 203 (first 20251220), good ctxs rows 53,631,156; G8 slim day files used 398, good G8 rows 98,683,228; coins without a tier 3
+[DATA1A] rule note: a real mid here is a G8 row with mid > 0 and NOT crossed (the brief); the label build (s2_target_build.load_matrices) counted any G8 mid > 0, crossed rows included, so this map can show more missing minutes than the label build saw.
+[DATA1A2] ctxs day files 2025-10-01 .. 2025-11-30: 61 files, 875.2 MB; download_file calls to our bucket 61 (0 already local); good exact-minute rows with mid_px > 0 in them 15,767,004
+[DATA1A2] ===== A  (G8 only: no ctxs before 2025-12-20 is local): BY MONTH, ALL COINS =====
+[DATA1A2] ----- all coins  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             7,931,689   78.70%   21.30%   17.34%     3.96%
+[DATA1A2] 2025-11  train                             7,837,301   64.90%   35.10%   29.34%     5.76%
+[DATA1A2] ===== A  (G8 only: no ctxs before 2025-12-20 is local): BY LIQUIDITY TIER AND MONTH =====
+[DATA1A2] ----- most liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             2,443,331   78.64%   21.36%   19.45%     1.91%
+[DATA1A2] 2025-11  train                             2,480,501   63.89%   36.11%   33.55%     2.56%
+[DATA1A2] ----- middle third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             2,676,038   78.71%   21.29%   17.59%     3.70%
+[DATA1A2] 2025-11  train                             2,635,200   65.97%   34.03%   28.38%     5.65%
+[DATA1A2] ----- least liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             2,812,320   78.75%   21.25%   15.26%     6.00%
+[DATA1A2] 2025-11  train                             2,721,600   64.80%   35.20%   26.43%     8.77%
+[DATA1A2] ----- no tier (3 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A2] 2025-11  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A2] ===== A2 (G8 or the downloaded ctxs): BY MONTH, ALL COINS =====
+[DATA1A2] ----- all coins  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             7,931,689   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] 2025-11  train                             7,837,301   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] ===== A2 (G8 or the downloaded ctxs): BY LIQUIDITY TIER AND MONTH =====
+[DATA1A2] ----- most liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             2,443,331   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] 2025-11  train                             2,480,501   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] ----- middle third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             2,676,038   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] 2025-11  train                             2,635,200   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] ----- least liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                             2,812,320   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] 2025-11  train                             2,721,600   99.99%    0.01%    0.00%     0.01%
+[DATA1A2] ----- no tier (3 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[DATA1A2] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[DATA1A2] 2025-10  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A2] 2025-11  train                                     0     n/a      n/a      n/a       n/a 
+[DATA1A2] check: vault_loader not imported; the vault label file was not opened
