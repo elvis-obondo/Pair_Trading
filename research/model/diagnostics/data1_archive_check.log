@@ -1,0 +1,51 @@
+[DATA1B] script sha256 00647be04307
+[DATA1B] days with no G8 slim file in 2025-05-25 .. 2026-07-11: 15 = 2025-10-17, 2025-10-18, 2025-10-19, 2025-10-20, 2025-10-21, 2025-10-22, 2025-11-18, 2025-11-19, 2025-11-20, 2025-11-21, 2025-11-22, 2025-11-23, 2025-11-24, 2025-11-25, 2026-07-08
+[DATA1B] 2025-10: hours with missing share >= 50% on days that have a G8 file: 14 of 600 hours, on days 10-16
+[DATA1B] sampled hours 2025-10 (10 evenly spaced in time among the hours with missing share >= 50%): 10-16 10h 98.3% of 10,680 coin-min; 10-16 11h 100.0% of 10,680 coin-min; 10-16 13h 100.0% of 10,680 coin-min; 10-16 14h 100.0% of 10,680 coin-min; 10-16 16h 100.0% of 10,680 coin-min; 10-16 17h 100.0% of 10,680 coin-min; 10-16 19h 100.0% of 10,680 coin-min; 10-16 20h 100.0% of 10,680 coin-min; 10-16 22h 100.0% of 10,680 coin-min; 10-16 23h 100.0% of 10,680 coin-min
+[DATA1B] 2025-11: hours with missing share >= 50% on days that have a G8 file: 15 of 528 hours, on days 11-14, 11-15, 11-16, 11-17
+[DATA1B] sampled hours 2025-11 (10 evenly spaced in time among the hours with missing share >= 50%): 11-14 22h 58.1% of 10,920 coin-min; 11-16 07h 60.1% of 10,920 coin-min; 11-17 12h 54.0% of 10,920 coin-min; 11-17 14h 100.0% of 10,920 coin-min; 11-17 15h 100.0% of 10,920 coin-min; 11-17 17h 100.0% of 10,920 coin-min; 11-17 18h 100.0% of 10,920 coin-min; 11-17 20h 100.0% of 10,920 coin-min; 11-17 21h 100.0% of 10,920 coin-min; 11-17 23h 100.0% of 10,920 coin-min
+[DATA1B] node fills: read from the saved listing hyperliquid/logs/build2_listing.txt (sha256 3dfaeb558052, first line dated 2025-06-26, last line dated 2026-10-14); no S3 request made for it
+[DATA1B] ===== 1. l2Book archive (s3://hyperliquid-archive/market_data/) for the 15 days with no G8 slim file =====
+[DATA1B]   2025-10-17: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (734 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-10-18: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (369 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-10-19: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (431 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-10-20: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (518 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-10-21: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (667 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-10-22: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (609 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-18: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (691 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-19: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (653 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-20: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (702 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-21: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (924 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-22: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (492 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-23: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (505 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-24: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (703 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2025-11-25: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (646 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B]   2026-07-08: l2Book: no l2Book files; node_fills_by_block: 24 of 24 hours (874 MB lz4; missing []); node_fills: 0 of 24 hours
+[DATA1B] ===== 2. l2Book archive for the 20 sampled hours =====
+[DATA1B]   2025-10-16 10h (missing real mids 98.3% of 10,680 in-scope coin-minutes): l2Book files 217 (0.8 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 11h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 13h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 14h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 16h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 17h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 19h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 20h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 22h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-10-16 23h (missing real mids 100.0% of 10,680 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 178; node fills file for the hour: yes
+[DATA1B]   2025-11-14 22h (missing real mids 58.1% of 10,920 in-scope coin-minutes): l2Book files 186 (30.1 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-16 07h (missing real mids 60.1% of 10,920 in-scope coin-minutes): l2Book files 186 (25.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 12h (missing real mids 54.0% of 10,920 in-scope coin-minutes): l2Book files 186 (27.7 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 14h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 15h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 17h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 18h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 20h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 21h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B]   2025-11-17 23h (missing real mids 100.0% of 10,920 in-scope coin-minutes): l2Book files 0 (0.0 MB), coins in scope 182; node fills file for the hour: yes
+[DATA1B] ===== 3. ctxs sample days before 2025-12-20 (our bucket, s3://pair-trading-hl-289869684922/ctxs/) =====
+[DATA1B]   20250615: ctxs/20250615.parquet (12.5 MB); rows 286,560; coins 199; exact-minute rows with mid_px > 0 246,240 = 85.93% of coins x 1,440; rows with mid_px missing or <= 0 40,320
+[DATA1B]   20250915: ctxs/20250915.parquet (13.3 MB); rows 296,640; coins 206; exact-minute rows with mid_px > 0 249,120 = 83.98% of coins x 1,440; rows with mid_px missing or <= 0 47,520
+[DATA1B]   20251110: ctxs/20251110.parquet (14.1 MB); rows 316,800; coins 220; exact-minute rows with mid_px > 0 263,520 = 83.18% of coins x 1,440; rows with mid_px missing or <= 0 53,280
+[DATA1B] ===== REQUESTS =====
+[DATA1B] list requests (pages) to hyperliquid-archive 35 (requester pays); requests to our bucket 6 (3 listings + 3 downloads, 39.8 MB); no archive file was downloaded
+[DATA1B] check: vault_loader not imported; the vault label file was not opened
