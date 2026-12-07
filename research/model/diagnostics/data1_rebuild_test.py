@@ -57,6 +57,7 @@ C1 = os.path.join(MODEL, "logs", "costs1") + os.sep
 RAW = os.path.join(MODEL, "logs", "data1") + os.sep
 LISTING = os.path.join(os.path.dirname(MODEL), "hyperliquid", "logs", "build2_listing.txt")
 BUCKET, REGION = "hl-mainnet-node-data", "ap-northeast-1"
+FMT = {"old": "node_fills/hourly", "block": "node_fills_by_block/hourly"}
 D0, D1 = pd.Timestamp("2025-05-25", tz="UTC"), pd.Timestamp("2026-07-11", tz="UTC")
 MAX_ABOVE = 0.01
 LOOKBACKS = (1, 5)
@@ -70,17 +71,22 @@ def emin(day):
     return int(pd.Timestamp(day, tz="UTC").value // 60_000_000_000)
 
 
-def listing_sizes():
-    """(day, hour) -> bytes for node_fills_by_block, from the saved listing (no S3 request)."""
+def listing_files():
+    """(fmt, day, hour) -> bytes for every hourly node-fills file in the saved listing (no S3 request); fmt "block" = node_fills_by_block/hourly, "old" = node_fills/hourly."""
     out = {}
     for l in open(LISTING):
         p = l.split()
         if len(p) < 4:
             continue
         k = p[3].split("/")
-        if k[0] == "node_fills_by_block":
-            out[(k[2], int(k[3].split(".")[0]))] = int(p[2])
+        if k[0] in ("node_fills_by_block", "node_fills"):
+            out[("block" if k[0] == "node_fills_by_block" else "old", k[2], int(k[3].split(".")[0]))] = int(p[2])
     return out
+
+
+def listing_sizes():
+    """(day, hour) -> bytes for node_fills_by_block, from the saved listing (no S3 request)."""
+    return {(d, h): n for (f, d, h), n in listing_files().items() if f == "block"}
 
 
 def load_scope():
@@ -144,21 +150,27 @@ def day_files(day):
     return [(day, h) for h in range(24)] + [(nxt, 0)]
 
 
-def pull_day(day):
-    """Stream the day's files and reduce to taker on-book fills with exactly one taker per tid."""
-    d0ms = int(pd.Timestamp(day, tz="UTC").value // 10**6)
-    d1ms = d0ms + 24 * HOUR_MS
-    parts, seq, wid = [], 0, {}
-    stats = {"fills_read": 0, "perp_kept_in_day": 0, "bad_tids": 0, "max_early_ms": 0, "max_late_ms": 0, "dup_tid_wallet": 0}
-    t0 = time.time()
-    for dd, h in day_files(day):
-        fh = int((pd.Timestamp(dd, tz="UTC") + pd.Timedelta(hours=h)).value // 10**6)
-        cmd = f"aws s3 cp s3://{BUCKET}/node_fills_by_block/hourly/{dd}/{h}.lz4 - --request-payer requester --region {REGION} --only-show-errors | lz4 -dc"
+def reduce_hour(dd, h, t_lo, t_hi, wid, seq, stats, fmts=("block",), keep_dir=None):
+    """Stream one hour of node fills and reduce it to its taker on-book fills with exactly one taker per tid and time in [t_lo, t_hi) ms; returns (frame, seq). Shared by Part C and HL-FILL1.
+    fmts: the source formats to read for this (day, hour): "block" = node_fills_by_block (one block per line), "old" = node_fills (one [wallet, fill] per line), as build2_fills. With both, one fill is kept per
+    (tid, wallet), the by-block copy first, as build2_fills does; the number of copies removed is added to stats["dup_tid_wallet"].
+    keep_dir (HL-FILL1): if given, the raw .lz4 file is kept at keep_dir/{fmt}/{day}/{hour}.lz4 (downloaded once, then read locally), so a later run needs no S3 request for it. Data, never committed."""
+    fh = int((pd.Timestamp(dd, tz="UTC") + pd.Timedelta(hours=h)).value // 10**6)
+    tid, cr, co, px, sz, sd, tm, dr, wl, sq, fb = [], [], [], [], [], [], [], [], [], [], []
+    for fmt in fmts:
+        if keep_dir:
+            path = os.path.join(keep_dir, fmt, dd, f"{h}.lz4")
+            if not os.path.exists(path):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                subprocess.run(["aws", "s3", "cp", f"s3://{BUCKET}/{FMT[fmt]}/{dd}/{h}.lz4", path + ".part", "--request-payer", "requester", "--region", REGION, "--only-show-errors"], check=True)
+                os.replace(path + ".part", path)
+            cmd = f"lz4 -dc '{path}'"
+        else:
+            cmd = f"aws s3 cp s3://{BUCKET}/{FMT[fmt]}/{dd}/{h}.lz4 - --request-payer requester --region {REGION} --only-show-errors | lz4 -dc"
         p = subprocess.Popen(["bash", "-o", "pipefail", "-c", cmd], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        tid, cr, co, px, sz, sd, tm, dr, wl, sq = [], [], [], [], [], [], [], [], [], []
         for line in p.stdout:
             o = loads(line)
-            for w, f in o["events"]:
+            for w, f in (o["events"] if fmt == "block" else (o,)):
                 stats["fills_read"] += 1
                 t = f["time"]
                 off = t - fh
@@ -167,26 +179,47 @@ def pull_day(day):
                 elif off >= HOUR_MS:
                     stats["max_late_ms"] = max(stats["max_late_ms"], off - HOUR_MS + 1)
                 if not (-HOUR_MS <= off < HOUR_MS):
-                    raise SystemExit(f"[ABORT] fill time {t} outside [hour-1h, hour+1h) of {dd}/{h}")
-                if t < d0ms or t >= d1ms:
+                    raise SystemExit(f"[ABORT] fill time {t} outside [hour-1h, hour+1h) of {fmt}/{dd}/{h}")
+                if t < t_lo or t >= t_hi:
                     continue
                 c = f["coin"]
                 if category(c) != "perp":
                     continue
                 tid.append(f["tid"]); cr.append(bool(f["crossed"])); co.append(c); px.append(float(f["px"])); sz.append(float(f["sz"]))
-                sd.append(f["side"] == "B"); tm.append(t); dr.append(f["dir"]); wl.append(wid.setdefault(w, len(wid))); sq.append(seq); seq += 1
+                sd.append(f["side"] == "B"); tm.append(t); dr.append(f["dir"]); wl.append(wid.setdefault(w, len(wid))); sq.append(seq); fb.append(fmt == "block"); seq += 1
         rc = p.wait()
         if rc != 0:
-            raise SystemExit(f"[ABORT] read of {dd}/{h} failed rc={rc} {p.stderr.read()[:300]}")
-        F = pd.DataFrame({"tid": np.asarray(tid, np.int64), "crossed": np.asarray(cr, bool), "coin": co, "px": np.asarray(px), "sz": np.asarray(sz),
-                          "buy": np.asarray(sd, bool), "time": np.asarray(tm, np.int64), "dir": dr, "wallet": np.asarray(wl, np.int64), "seq": np.asarray(sq, np.int64)})
-        stats["perp_kept_in_day"] += len(F)
-        stats["dup_tid_wallet"] += int(F.duplicated(["tid", "wallet"]).sum())
-        tk = F.groupby("tid").crossed.sum()
-        bad = tk.index[tk != 1]
-        stats["bad_tids"] += len(bad)
-        K = F[F.crossed & ~F.tid.isin(bad) & F.dir.isin(ONBOOK)][["coin", "time", "px", "sz", "buy", "seq"]]
-        K = K.assign(coin=K.coin.astype("category"))
+            raise SystemExit(f"[ABORT] read of {fmt}/{dd}/{h} failed rc={rc} {p.stderr.read()[:300]}")
+    F = pd.DataFrame({"tid": np.asarray(tid, np.int64), "crossed": np.asarray(cr, bool), "coin": co, "px": np.asarray(px), "sz": np.asarray(sz),
+                      "buy": np.asarray(sd, bool), "time": np.asarray(tm, np.int64), "dir": dr, "wallet": np.asarray(wl, np.int64), "seq": np.asarray(sq, np.int64), "fmt_block": np.asarray(fb, bool)})
+    if len(fmts) > 1:
+        F = F.sort_values("fmt_block", ascending=False, kind="stable")
+    dup = F.duplicated(["tid", "wallet"], keep="first")
+    stats["dup_tid_wallet"] += int(dup.sum())
+    if len(fmts) > 1:
+        F = F[~dup]
+    stats["perp_kept_in_day"] += len(F)
+    tk = F.groupby("tid").crossed.sum()
+    bad = tk.index[tk != 1]
+    stats["bad_tids"] += len(bad)
+    K = F[F.crossed & ~F.tid.isin(bad) & F.dir.isin(ONBOOK)][["coin", "time", "px", "sz", "buy", "seq"]]
+    K = K.assign(coin=K.coin.astype("category"))
+    return K, seq
+
+
+def new_stats():
+    return {"fills_read": 0, "perp_kept_in_day": 0, "bad_tids": 0, "max_early_ms": 0, "max_late_ms": 0, "dup_tid_wallet": 0}
+
+
+def pull_day(day):
+    """Stream the day's files and reduce to taker on-book fills with exactly one taker per tid."""
+    d0ms = int(pd.Timestamp(day, tz="UTC").value // 10**6)
+    d1ms = d0ms + 24 * HOUR_MS
+    parts, seq, wid = [], 0, {}
+    stats = new_stats()
+    t0 = time.time()
+    for dd, h in day_files(day):
+        K, seq = reduce_hour(dd, h, d0ms, d1ms, wid, seq, stats)
         parts.append(K)
     R = pd.concat(parts, ignore_index=True)
     R["coin"] = R["coin"].astype(str)
@@ -197,10 +230,12 @@ def pull_day(day):
     return R, stats
 
 
-def receipt_r1(day, R, coins):
-    """Rebuilt 1-minute open / close / volume against the build2 1-minute cache (bar volume > 0)."""
+def receipt_r1(day, R, coins, hours_ok=None, tag="DATA1C", detail=False):
+    """Rebuilt 1-minute open / close / volume against the build2 1-minute cache (bar volume > 0). hours_ok (HL-FILL1): only the hours of the day in this set are compared, on both sides."""
     base = emin(day)
     R = R[R.coin.isin(set(coins))].assign(minute=lambda x: x.time // 60_000 - base)
+    if hours_ok is not None:
+        R = R[(R.minute // 60).isin(hours_ok)]
     R = R.sort_values(["coin", "time", "seq"], kind="stable")
     g = R.groupby(["coin", "minute"])
     mine = pd.DataFrame({"open": g.px.first(), "close": g.px.last(), "volume": g.sz.sum()}).reset_index()
@@ -209,6 +244,8 @@ def receipt_r1(day, R, coins):
         d = pd.read_feather(T + f"build2_1m_cache/{c}-1m.feather", columns=["date", "open", "close", "volume"])
         m = d["date"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy().astype("datetime64[m]").astype(np.int64) - base
         s = (m >= 0) & (m < 1440) & (d["volume"].to_numpy(float) > 0)
+        if hours_ok is not None:
+            s &= np.isin(m // 60, list(hours_ok))
         cache.append(pd.DataFrame({"coin": c, "minute": m[s], "c_open": d["open"].to_numpy(float)[s], "c_close": d["close"].to_numpy(float)[s], "c_volume": d["volume"].to_numpy(float)[s]}))
     cache = pd.concat(cache, ignore_index=True)
     mm = mine.merge(cache, on=["coin", "minute"], how="outer", indicator=True)
@@ -219,9 +256,30 @@ def receipt_r1(day, R, coins):
     ok_v = float((np.abs(both.volume / both.c_volume - 1) <= 1e-6).mean())
     share_both_mine = len(both) / max(len(mine), 1)
     share_both_cache = len(both) / max(len(cache), 1)
-    log(f"[DATA1C] R1 {day}: rebuilt coin-minutes {len(mine):,}, cache bars with volume > 0 {len(cache):,}, in both {len(both):,} ({share_both_mine:.4%} of rebuilt, {share_both_cache:.4%} of cache); "
+    log(f"[{tag}] R1 {day}: rebuilt coin-minutes {len(mine):,}, cache bars with volume > 0 {len(cache):,}, in both {len(both):,} ({share_both_mine:.4%} of rebuilt, {share_both_cache:.4%} of cache); "
         f"only rebuilt {only_mine:,}, only cache {only_cache:,}; in both: open equal {ok_o:.4%}, close equal {ok_c:.4%}, volume equal {ok_v:.4%}")
+    if detail:
+        return {"open": ok_o, "close": ok_c, "volume": ok_v, "share_mine": share_both_mine, "share_cache": share_both_cache}
     return min(ok_o, ok_c, ok_v, share_both_mine, share_both_cache)
+
+
+def last_fill_price(t_, p_, s_ms, L):
+    """Price of the last fill with time in [s - L min, s) for each stamp s (ms); NaN when there is none. t_ sorted ascending (time, seq). Shared by Part C and HL-FILL1."""
+    arr = np.full(len(s_ms), np.nan)
+    if len(t_):
+        k = np.searchsorted(t_, s_ms, side="left") - 1
+        okk = (k >= 0) & (t_[np.maximum(k, 0)] >= s_ms - L * 60_000)
+        arr[okk] = p_[k[okk]]
+    return arr
+
+
+def ask_bid_hat(g, s_ms, L):
+    """ask_hat / bid_hat per stamp from one coin's taker on-book fills g (sorted by time, seq; None = no fills): the last buy-initiated (side B) and the last sell-initiated fill in [s - L min, s).
+    The synthetic mid is (ask_hat + bid_hat) / 2 where both exist. Shared by Part C and HL-FILL1."""
+    if g is None:
+        return np.full(len(s_ms), np.nan), np.full(len(s_ms), np.nan)
+    b, s = g[g.buy], g[~g.buy]
+    return last_fill_price(b.time.to_numpy(), b.px.to_numpy(), s_ms, L), last_fill_price(s.time.to_numpy(), s.px.to_numpy(), s_ms, L)
 
 
 def synth_day(day, window, R, coins, lo, hi, tier_of):
@@ -240,17 +298,8 @@ def synth_day(day, window, R, coins, lo, hi, tier_of):
         if not pop.any():
             continue
         g = by.get(c)
-        bt = bp = st = sp_ = np.zeros(0)
-        if g is not None:
-            b, s = g[g.buy], g[~g.buy]
-            bt, bp, st, sp_ = b.time.to_numpy(), b.px.to_numpy(), s.time.to_numpy(), s.px.to_numpy()
         for L in LOOKBACKS:
-            ask = np.full(len(stamps), np.nan); bid = np.full(len(stamps), np.nan)
-            for t_, p_, arr in ((bt, bp, ask), (st, sp_, bid)):
-                if len(t_):
-                    k = np.searchsorted(t_, s_ms, side="left") - 1
-                    okk = (k >= 0) & (t_[np.maximum(k, 0)] >= s_ms - L * 60_000)
-                    arr[okk] = p_[k[okk]]
+            ask, bid = ask_bid_hat(g, s_ms, L)
             valid = np.isfinite(ask) & np.isfinite(bid)
             mh = (ask + bid) / 2
             floored = valid & (ask < bid)

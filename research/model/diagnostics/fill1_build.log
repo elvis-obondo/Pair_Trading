@@ -1,0 +1,210 @@
+[FILL1] script sha256 5f4d9fe565c1; mode step 1 + step 2 (node-fills pull)
+[FILL1] scope: 195 coins (build2 1-minute cache), window 2025-05-25 .. 2026-07-11 (413 days); in-scope coin-minutes 105,043,660; first test block start 2025-12-21 00:00:00+00:00
+[FILL1] ctxs day files 2025-05-25 .. 2025-12-19 from our bucket: 209 files, 2,815.7 MB in logs/data1/ctxs/; download_file calls 0 (209 already local)
+[FILL1] ctxs: 412 day files read, no ctxs file for 1 days (20260708); cells set (src 1) 104,712,397; repeated rows for one cell inside a file 0; rows skipped because the cell was already set 0
+[FILL1] G8 slim: no file for 15 days (20251017, 20251018, 20251019, 20251020, 20251021, 20251022, 20251118, 20251119, 20251120, 20251121, 20251122, 20251123, 20251124, 20251125, 20260708); cells filled where no ctxs value existed (src 2) 184,303
+[FILL1] ===== STEP 1: real mids (ctxs first, else good G8), BY MONTH, ALL COINS =====
+[FILL1] ----- all coins  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[FILL1] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[FILL1] 2025-05  train                             1,459,221  100.00%    0.00%    0.00%     0.00%
+[FILL1] 2025-06  train                             6,905,059   99.86%    0.14%    0.00%     0.13%
+[FILL1] 2025-07  train                             7,218,508   99.89%    0.11%    0.01%     0.10%
+[FILL1] 2025-08  train                             7,310,744   99.96%    0.04%    0.00%     0.04%
+[FILL1] 2025-09  train                             7,304,387   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-10  train                             7,931,689   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-11  train                             7,837,301   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-12  mixed (test from 12-21)           8,201,782   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-01  test                              8,299,488   99.98%    0.02%    0.00%     0.02%
+[FILL1] 2026-02  test                              7,595,990   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-03  test                              8,392,320   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-04  test                              8,134,409   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-05  test                              8,091,889   99.92%    0.08%    0.05%     0.03%
+[FILL1] 2026-06  test                              7,605,565   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-07  test                              2,755,308   90.89%    9.11%    7.56%     1.54%
+[FILL1] all                                      105,043,660   99.73%    0.27%    0.20%     0.07%
+[FILL1] ===== STEP 1: BY LIQUIDITY TIER AND MONTH =====
+[FILL1] ----- most liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[FILL1] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[FILL1] 2025-05  train                               451,044  100.00%    0.00%    0.00%     0.00%
+[FILL1] 2025-06  train                             2,116,800   99.86%    0.14%    0.00%     0.14%
+[FILL1] 2025-07  train                             2,218,828   99.89%    0.11%    0.01%     0.11%
+[FILL1] 2025-08  train                             2,258,173   99.96%    0.04%    0.00%     0.04%
+[FILL1] 2025-09  train                             2,263,049   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-10  train                             2,443,331   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-11  train                             2,480,501   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-12  mixed (test from 12-21)           2,636,338   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-01  test                              2,722,287   99.98%    0.02%    0.00%     0.02%
+[FILL1] 2026-02  test                              2,499,840   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-03  test                              2,767,680   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-04  test                              2,691,209   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-05  test                              2,812,320   99.91%    0.09%    0.06%     0.02%
+[FILL1] 2026-06  test                              2,696,867   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-07  test                                980,074   90.88%    9.12%    8.48%     0.64%
+[FILL1] all                                       34,038,341   99.70%    0.30%    0.25%     0.05%
+[FILL1] ----- middle third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[FILL1] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[FILL1] 2025-05  train                               451,035  100.00%    0.00%    0.00%     0.00%
+[FILL1] 2025-06  train                             2,153,059   99.86%    0.14%    0.00%     0.13%
+[FILL1] 2025-07  train                             2,276,640   99.89%    0.11%    0.01%     0.10%
+[FILL1] 2025-08  train                             2,276,640   99.96%    0.04%    0.00%     0.04%
+[FILL1] 2025-09  train                             2,319,738   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-10  train                             2,676,038   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-11  train                             2,635,200   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-12  mixed (test from 12-21)           2,723,040   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-01  test                              2,720,241   99.98%    0.02%    0.00%     0.02%
+[FILL1] 2026-02  test                              2,515,670   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-03  test                              2,767,680   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-04  test                              2,678,400   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-05  test                              2,729,360   99.91%    0.09%    0.06%     0.03%
+[FILL1] 2026-06  test                              2,635,200   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-07  test                                966,240   90.90%    9.10%    7.34%     1.77%
+[FILL1] all                                       34,524,181   99.71%    0.29%    0.21%     0.08%
+[FILL1] ----- least liquid third (64 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[FILL1] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[FILL1] 2025-05  train                               557,142  100.00%    0.00%    0.00%     0.00%
+[FILL1] 2025-06  train                             2,635,200   99.86%    0.14%    0.00%     0.14%
+[FILL1] 2025-07  train                             2,723,040   99.89%    0.11%    0.00%     0.10%
+[FILL1] 2025-08  train                             2,775,931   99.96%    0.04%    0.00%     0.04%
+[FILL1] 2025-09  train                             2,721,600   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-10  train                             2,812,320   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-11  train                             2,721,600   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2025-12  mixed (test from 12-21)           2,842,404   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-01  test                              2,856,960   99.98%    0.02%    0.00%     0.02%
+[FILL1] 2026-02  test                              2,580,480   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-03  test                              2,856,960   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-04  test                              2,764,800   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-05  test                              2,550,209   99.95%    0.05%    0.02%     0.03%
+[FILL1] 2026-06  test                              2,273,498   99.99%    0.01%    0.00%     0.01%
+[FILL1] 2026-07  test                                807,840   90.90%    9.10%    6.74%     2.36%
+[FILL1] all                                       36,479,984   99.77%    0.23%    0.15%     0.08%
+[FILL1] ----- no tier (3 coins)  (shares of in-scope coin-minutes; missing = fillable + not fillable)
+[FILL1] month    marked                    in-scope coin-min real mid  missing fillable not fill.
+[FILL1] 2025-05  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-06  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-07  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-08  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-09  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-10  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-11  train                                     0     n/a      n/a      n/a       n/a 
+[FILL1] 2025-12  mixed (test from 12-21)                   0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-01  test                                      0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-02  test                                      0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-03  test                                      0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-04  test                                      0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-05  test                                      0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-06  test                                      0     n/a      n/a      n/a       n/a 
+[FILL1] 2026-07  test                                  1,154   99.83%    0.17%    0.09%     0.09%
+[FILL1] all                                            1,154   99.83%    0.17%    0.09%     0.09%
+[FILL1] 20260708: dropped from the dataset by the user's ruling "drop 8 july" (2026-11-26, via the planner); no ctxs file and no G8 file exist for it; no table file is written; in-scope coin-minutes 250,560, with a real mid 0; the 2026-07 table rows above still count these minutes as missing
+[FILL1] RECEIPT vs Part A2 (data1_holes_a2.log, section A2): 10 table rows (2025-10 and 2025-11, all coins and each tier); step 1 rows 10; identical: True
+[FILL1] STEP 2 PLAN: in-scope coin-minutes missing a real mid before the first test block (2025-05-25 .. 2025-12-20): 23,045 on 46 days; hourly node-fills files needed (distinct, folder hours h0..h1+1 of every stamp): 110 hours = 111 files (block format 81, old format 30; 1 hours exist in both and are read together with the (tid, wallet) dedupe), in neither format 0; size 2,297 MB lz4 = 2.30 GB; transfer cost at an assumed 0.090-0.114 USD/GB (typed in the script, not looked up) = 0.21-0.26 USD
+[FILL1] R1 20250528: rebuilt coin-minutes 7,260, cache bars with volume > 0 7,260, in both 7,260 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250528: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250601: rebuilt coin-minutes 6,387, cache bars with volume > 0 6,387, in both 6,387 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250601: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250608: rebuilt coin-minutes 22,761, cache bars with volume > 0 22,761, in both 22,761 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 99.6222%, volume equal 100.0000%
+[FILL1] R1 day 20250608: close match 99.6222% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250610: rebuilt coin-minutes 7,290, cache bars with volume > 0 7,290, in both 7,290 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250610: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250614: rebuilt coin-minutes 12,951, cache bars with volume > 0 12,951, in both 12,951 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250614: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250621: rebuilt coin-minutes 5,290, cache bars with volume > 0 5,290, in both 5,290 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250621: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250628: rebuilt coin-minutes 5,988, cache bars with volume > 0 5,988, in both 5,988 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250628: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250705: rebuilt coin-minutes 7,241, cache bars with volume > 0 7,241, in both 7,241 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250705: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250708: rebuilt coin-minutes 6,685, cache bars with volume > 0 6,685, in both 6,685 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250708: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250710: rebuilt coin-minutes 7,640, cache bars with volume > 0 7,640, in both 7,640 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250710: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250712: rebuilt coin-minutes 6,490, cache bars with volume > 0 6,490, in both 6,490 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250712: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250719: rebuilt coin-minutes 11,983, cache bars with volume > 0 11,983, in both 11,983 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 98.3143%, volume equal 100.0000%
+[FILL1] R1 day 20250719: close match 98.3143% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250727: rebuilt coin-minutes 31,820, cache bars with volume > 0 31,820, in both 31,820 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 99.4500%, volume equal 100.0000%
+[FILL1] R1 day 20250727: close match 99.4500% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250802: rebuilt coin-minutes 6,606, cache bars with volume > 0 6,606, in both 6,606 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 98.3500%, volume equal 100.0000%
+[FILL1] R1 day 20250802: close match 98.3500% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250806: rebuilt coin-minutes 7,415, cache bars with volume > 0 7,415, in both 7,415 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250806: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250809: rebuilt coin-minutes 7,348, cache bars with volume > 0 7,348, in both 7,348 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 99.5509%, volume equal 100.0000%
+[FILL1] R1 day 20250809: close match 99.5509% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250816: rebuilt coin-minutes 7,111, cache bars with volume > 0 7,111, in both 7,111 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 98.6640%, volume equal 100.0000%
+[FILL1] R1 day 20250816: close match 98.6640% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250821: rebuilt coin-minutes 7,543, cache bars with volume > 0 7,543, in both 7,543 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250821: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250822: rebuilt coin-minutes 7,696, cache bars with volume > 0 7,696, in both 7,696 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250822: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250823: rebuilt coin-minutes 22,526, cache bars with volume > 0 22,526, in both 22,526 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 99.6759%, volume equal 100.0000%
+[FILL1] R1 day 20250823: close match 99.6759% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250830: rebuilt coin-minutes 7,171, cache bars with volume > 0 7,171, in both 7,171 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 99.1494%, volume equal 100.0000%
+[FILL1] R1 day 20250830: close match 99.1494% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250901: rebuilt coin-minutes 8,125, cache bars with volume > 0 8,125, in both 8,125 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250901: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250906: rebuilt coin-minutes 7,351, cache bars with volume > 0 7,351, in both 7,351 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 98.4220%, volume equal 100.0000%
+[FILL1] R1 day 20250906: close match 98.4220% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250913: rebuilt coin-minutes 8,101, cache bars with volume > 0 8,101, in both 8,101 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 98.3212%, volume equal 100.0000%
+[FILL1] R1 day 20250913: close match 98.3212% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250919: rebuilt coin-minutes 8,362, cache bars with volume > 0 8,362, in both 8,362 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250919: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250921: rebuilt coin-minutes 8,103, cache bars with volume > 0 8,103, in both 8,103 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 98.7289%, volume equal 100.0000%
+[FILL1] R1 day 20250921: close match 98.7289% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20250922: rebuilt coin-minutes 17,452, cache bars with volume > 0 17,452, in both 17,452 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20250922: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20250927: rebuilt coin-minutes 16,808, cache bars with volume > 0 16,808, in both 16,808 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 99.2980%, volume equal 100.0000%
+[FILL1] R1 day 20250927: close match 99.2980% (printed, does not stop the run); the close does not reproduce on this day, so synthetic values on it carry an unmeasured extra error
+[FILL1] R1 20251002: rebuilt coin-minutes 8,801, cache bars with volume > 0 8,801, in both 8,801 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251002: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251008: rebuilt coin-minutes 8,933, cache bars with volume > 0 8,933, in both 8,933 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251008: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251010: rebuilt coin-minutes 8,829, cache bars with volume > 0 8,829, in both 8,829 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251010: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251012: rebuilt coin-minutes 15,853, cache bars with volume > 0 15,853, in both 15,853 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251012: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251013: rebuilt coin-minutes 16,832, cache bars with volume > 0 16,832, in both 16,832 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251013: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251018: rebuilt coin-minutes 8,196, cache bars with volume > 0 8,196, in both 8,196 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251018: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251022: rebuilt coin-minutes 8,711, cache bars with volume > 0 8,711, in both 8,711 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251022: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251025: rebuilt coin-minutes 17,218, cache bars with volume > 0 17,218, in both 17,218 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251025: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251031: rebuilt coin-minutes 17,948, cache bars with volume > 0 17,948, in both 17,948 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251031: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251101: rebuilt coin-minutes 8,648, cache bars with volume > 0 8,648, in both 8,648 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251101: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251108: rebuilt coin-minutes 8,481, cache bars with volume > 0 8,481, in both 8,481 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251108: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251111: rebuilt coin-minutes 9,220, cache bars with volume > 0 9,220, in both 9,220 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251111: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251115: rebuilt coin-minutes 8,615, cache bars with volume > 0 8,615, in both 8,615 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251115: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251122: rebuilt coin-minutes 8,059, cache bars with volume > 0 8,059, in both 8,059 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251122: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251129: rebuilt coin-minutes 8,287, cache bars with volume > 0 8,287, in both 8,287 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251129: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251206: rebuilt coin-minutes 8,187, cache bars with volume > 0 8,187, in both 8,187 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251206: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251211: rebuilt coin-minutes 8,312, cache bars with volume > 0 8,312, in both 8,312 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251211: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 20251220: rebuilt coin-minutes 8,491, cache bars with volume > 0 8,491, in both 8,491 (100.0000% of rebuilt, 100.0000% of cache); only rebuilt 0, only cache 0; in both: open equal 100.0000%, close equal 100.0000%, volume equal 100.0000%
+[FILL1] R1 day 20251220: close match 100.0000% (printed, does not stop the run)
+[FILL1] R1 receipt lines printed 46 for 46 processed days; every day passed its gate (minutes with trades, open and volume at 100.0000%; the close is not gated)
+[FILL1] close match: min 98.3143%; days below 100.0000%: 12 of 46, first 20250608, last 20250927 (20250608, 20250719, 20250727, 20250802, 20250809, 20250816, 20250823, 20250830, 20250906, 20250913, 20250921, 20250927); the close (last fill of a minute) does not reproduce the build2 cache on these days; synthetic values on them carry an unmeasured extra error; src stays 3, no extra flag
+[FILL1] raw node-fills files kept in research/model/logs/data1/node_fills/{fmt}/{day}/{hour}.lz4: 111 files, 2.30 GB (data, never committed; written as .part then renamed)
+[FILL1] step 2 pull: 110 hourly files read in 1,810 s; fills read 28,209,688; bad tids (not exactly one taker) 3; duplicate (tid, wallet) 0; max early / late offset vs the folder hour 558 / 0 ms
+[FILL1] ===== STEP 2: SYNTHETIC MIDS (L = 5 min), TRAINING MONTHS =====
+[FILL1] note: the row marked mixed (2025-12) also holds 12-21..12-31, test days that get no synthetic value by design, so its 'still empty' includes those minutes
+[FILL1] month    marked                    in-scope coin-min  real (src 1+2)  synthetic    share still empty  fillable not fill.
+[FILL1] 2025-05  train                             1,459,221       1,459,220          0    0.00%           1         1         0
+[FILL1] 2025-06  train                             6,905,059       6,895,582      1,645    0.02%       7,832         9     7,823
+[FILL1] 2025-07  train                             7,218,508       7,210,614      2,847    0.04%       5,047        49     4,998
+[FILL1] 2025-08  train                             7,310,744       7,308,111      1,122    0.02%       1,511         5     1,506
+[FILL1] 2025-09  train                             7,304,387       7,303,706        557    0.01%         124         4       120
+[FILL1] 2025-10  train                             7,931,689       7,930,970        609    0.01%         110         6       104
+[FILL1] 2025-11  train                             7,837,301       7,836,212        930    0.01%         159         1       158
+[FILL1] 2025-12  mixed (test from 12-21)           8,201,782       8,201,230        441    0.01%         111         2       109
+[FILL1] synthetic cells written (src 3): 8,151; all with t before 2025-12-21 00:00:00+00:00
+[FILL1] day files written: 412 files, 104,904,851 rows (src 1 104,712,397, src 2 184,303, src 3 8,151), in research/model/logs/fill1/mids/ (data, never committed)
+[FILL1] check: vault_loader not imported; the vault label file was not opened
