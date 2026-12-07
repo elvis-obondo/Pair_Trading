@@ -1,4 +1,4 @@
-# Planner handoff: research partner (updated 2026-11-20, HL-TARGET2 step A)
+# Planner handoff: research partner (updated 2026-12-07, dataset rebuild on mids)
 
 You are the user's research partner and planner. Read this first, then
 `docs/HYPERLIQUID_HANDOFF.md` (the master plan and decisions log), `CLAUDE.md`, and the
@@ -53,46 +53,74 @@ handoff covers the research history and the reasons behind each decision.
 - **Thought exercises stay thought exercises.** When the user says so, answer; don't turn the
   ideas into plan items or a backlog (2026-10-27).
 
-## 3. Where things stand (updated 2026-11-20, for a fresh planner session)
+## 3. Where things stand (rewritten 2026-12-07, for a fresh planner session)
 
-Full history: decisions log in docs/HYPERLIQUID_HANDOFF.md ("What is closed" holds the COSTS1 entry). Numbers:
-research/dislocation_model/NUMBERS.md and the section files named below. Sessions: Planner, Code Builder, Code
-Checker; names change, find them with ListAgents.
+Full history: decisions log in docs/HYPERLIQUID_HANDOFF.md. Numbers: research/dislocation_model/NUMBERS.md and the logs
+named below (research/model/diagnostics/). Sessions: Planner, Code Builder, Code Checker; find them with ListAgents.
+Every number below is copied from the named log, which a script printed; quote the log, not this file.
 
-### ACTIVE (2026-11-24): MAKER1 ran 2026-11-23 22:57 (maker1_run.log), checker PASS 2026-11-24 (committed locally); headline: top 1% STRICT W5 +17.78 bp [-4.97,+43.60] vs retained taker +35.83; 0/3 pass; missed trades best (+87.02 taker), one-leg 47.8%. Push: cron could not reach keychain -> launchd job com.pairtrading.push (user yes 2026-11-24, tested OK). User discussion: use the edge beyond futures, simple extraction. Ideas given: cross-venue same coin, funding carry hedged with spot, be the liquidity (HLP deposit). User chose to brief HL-POOL1 (docs/prompts/HL_POOL1_HLP_DEPOSIT.md): HLP return + daily link to dislocations; outside plan order at the user's request. POOL1 Part C added (HLP positions at our events, user 'lets run it'). Cross-venue is NEXT after POOL1 (user 2026-11-24); explained to the user, no brief yet. t0-bar line: top 1% +37.32 [+11.46,+64.28], z>=5 [+8.40,+62.64]; headline stays t0+1; second-level fill test offered, not commissioned.
+### The story so far
+- **OKX era (to 2026-09):** paper trading on OKX perps. Direction unpredictable, volatility predictable, stop fills
+  overshoot on a two-leg spread. Retired; code in git history.
+- **HL-MASTER1 v1 (frozen 2026-10-26):** every Hyperliquid pair-dislocation event, 2,377 inputs (price, book,
+  funding, OI, wallet flow). Trigger and inputs built from 1-minute LAST-TRADE closes. 2-day mu/sigma, adaptive
+  99th-percentile |z| trigger.
+- **HL-MODEL1 S1:** L1 logistic, P(spread reaches mu within 10 h). Ranking is real (top-1% lift ~2x, holds at mids),
+  pre-set gate FAIL, overconfident (isotonic fixes it). Picks lean to noisy, jumpy spreads.
+- **HL-PROFIT1 / VAULT1:** at close prices and zero cost, 18-19 of 24 test runs profitable, 12 of 24 in the vault.
+- **HL-COSTS1 (2026-11-18):** every costed run loses. Close prices sit favourably against the book mid in thin coins.
+- **HL-TARGET2:** label y_taker = net bp at book mids after taker costs (4.5 bp per fill, half-spread in and out,
+  funding; exit at mu or minute 600). Step B: all events mean -12.5 bp. Step C (L1 regression on y_taker): top 1%
+  +29.06 bp, 7-day interval [-0.64, +61.71], 5/7 folds; no better than the fixed |z0_mid| >= 5 rule (+34.13).
+- **Follow-ups 2026-11-23/24 (all checker PASS):**
+  - SIZE1: dislocations are big (mean prize 171 bp vs taker cost 17.6 bp; prize above cost in 99.53% of events, size1_dislocation.log); the problem is non-reversion (about 2/3 time out
+    and lose).
+  - MIDPICKS1: step C picks whose trigger also fires on mids +39.33 bp; close-only picks -38.24. The close-built
+    trigger adds bad picks.
+  - FUND1: funding filter adds ~1 bp. MAKER1: limit orders worse than taker (+17.78 vs +35.83; the missed fills
+    were the best trades).
+  - CUT1: a cutoff known in advance (trailing 7-day p99 of step C): +17.96 bp [-7.65, +50.26]. Answer given to the
+    user: no proven tradable edge after taker costs yet.
+  - POOL1 dropped by the user. XVENUE1 halted (step 1 code written, not run; OKX 1m copy survives in our S3 attic).
+- **User decisions 2026-11-25:**
+  1. Build a chance-of-profit model, HL-PROB1: S1's logistic with target y_win = (y_taker > 0). The user had thought
+     step C was this. "Top 1%" means by PROBABILITY. No uncertainty intervals from now on.
+  2. "Dataset first": rebuild the trigger and inputs from MIDS, fill the holes (real first, synthetic only where
+     needed), "full data both real and synthetic".
 
-### ACTIVE (2026-11-23, later): edge plan docs/prompts/HL_EDGE_PLAN_2026-11-23.md (user in builder chat: "yes go with that list"). Order: 1 HL-FUND1 funding filter (brief HL_FUND1_FUNDING_FILTER.md, commissioned), 2 MAKER1 revised on step C top 1%, 3 model (two-part score from saved predictions first; trees/propagator = user call, AWS), 4 timeouts/path, 5 sizing; new edges after. One at a time. Vault once at the end. FUND1 DONE, checker PASS (diagnostics/fund1_filter.log): f_hat predicts funding (step C top 1% Pearson +0.1766, Spearman +0.5799) but the headline -10 bp filter lifts the kept mean only +1.03 bp (+30.09, 7-day [-0.32,+64.23], 5/7); 0 bp cell +34.80 [+3.53,+68.54] keeps 49.2%, 1 of 8 cells, not a finding. MAKER1 brief revised (event set step C top 1%/5% + |z0_mid|>=5; rulings written); user said yes to the event set (builder chat 2026-11-23); rules final with rulings A-I (checker two passes); builder coding, local. User yes (planner chat and builder chat) to clearing the 90% stop at top 1% 89.98% / z>=5 89.77% (ruling L); MAKER1 rerun running (maker1_run.py 89d43f8fbb7a). User also asked (builder chat) the case for stopping MAKER1 to rebuild the dataset on mids; builder argued MAKER1 first; user said carry on. OPEN after MAKER1: full mid rebuild decision (user + planner). MIDPICKS1 overlap for the user: step C top 1% matched 79.19% + near 5.81%, close-only 8.42% (mids present) + 6.10% (mid hole), outside 0.47%.
+### Current work: the dataset rebuild
+- **HL-DATA1 (done, checker PASS; commits e61e238, c078366, 5af57e8):** holes were whole days: 2025-10 21.30%,
+  2025-11 35.10%, 2026-07 9.11% (data1_holes.log). Our bucket's older ctxs files fill Oct/Nov to 99.99% real
+  (data1_holes_a2.log). Synthetic mid from trades at a 5-minute look-back: 85.28% coverage, median error 4.86 bp,
+  p90 18.54 (data1_rebuild_test.log).
+- **HL-FILL1 (in progress; brief docs/prompts/HL_FILL1_REAL_AND_SYNTHETIC_MIDS.md, with rulings 1-2):**
+  - Step 1 done, checker PASS: real mid on 99.73% of in-scope coin-minutes; 412 day tables in
+    research/model/logs/fill1/mids/ (data, never committed). 2026-07-08 dropped (user: "drop 8 july").
+  - Step 2 (synthetic mids, training months only: 23,045 coin-minutes on 46 days) stopped twice on its receipt:
+    the close (last fill of a minute) matched the build2 cache at 98.31-99.62% on 06-08, 07-19, 07-27 and 08-02;
+    trades, opens and volume matched 100%. Cause not diagnosed. User chose "Loosen for all days": trades, open and
+    volume gated at 100%, close printed only. Raw fills kept locally this time.
+  - STALLED since 2026-11-27: fill1_build.py was changed for ruling 2 at 15:54 that day and NEVER RUN. Whether the
+    checker passed that change is not on record. Next: checker confirms the code, then the user's own yes in the
+    builder chat (111 files, ~2.30 GB, ~$0.21-0.26), run, checker on the log, commit.
+  - Uncommitted (builder's, needs checker OK on the staged list): fill1_build.py and .log, the data1_holes.py and
+    data1_rebuild_test.py diffs (nan-fix and refactor).
+- **Weak spots that remain after FILL1:** minutes filled from ctxs have no top-of-book spread (half-spread falls back
+  to the label rule: G8 own minute, else +-1 min, else coin-month median); ~0.07% of minutes have no trade and no
+  real mid and stay empty; synthetic minutes on the four close-mismatch days carry an unmeasured extra error.
 
-### ACTIVE (2026-11-23): HL-SIZE1 (brief docs/prompts/HL_SIZE1_DISLOCATION_SIZE.md). User asked first: how big is a dislocation, in sigma, bp and $ (descriptive, local). DONE 2026-11-23, checker PASS (diagnostics/size1_dislocation.log): test months n 3,042,993; mean |z0_mid| 2.538 sigma; prize 171.062 bp vs captured 6.081 bp, taker cost 17.626, maker 3.000; capture ratio 0.0355; prize > taker cost 99.53%. $1,000 trade: prize $17.11, captured $0.61, taker cost $1.76. Checker side check (not in a log): exit_reason 1 events capture ~the full prize, exit_reason 2 (about 2/3 of events) lose on average. So size is not the problem; non-reversion is. Next-step choice (MAKER1 / MIDTRIG1 refit / stop) and the cron push fix back with the user. Follow-up HL-SIZE1 top 1% (user asked the builder directly 2026-11-23: S1 step B top 1% and step C top 1% side by side; diagnostics/size1_top1.log; receipts reproduce n 30,652 / -19.975 and n 30,434 / +29.060): checker PASS. S1 top 1%: prize 57.661 bp, captured 3.673, taker cost 23.450, 64.14% exit at mu, 57.8% below 2 sigma. Step C top 1%: prize 338.149, captured 59.216, taker cost 22.893, 26.83% exit at mu (captured 282.120), timeouts -22.526; 19.6% at 5+ sigma. Overlap 271 (checker). Then user (in builder chat): "rebuild the signal from mids and compare the picks" -> planner scoped HL-MIDPICKS1 (brief docs/prompts/HL_MIDPICKS1_MID_SIGNAL_PICKS.md): join both top-1% sets to midtrig1_class.parquet, descriptive, local. Full mid rebuild + refit NOT commissioned (no clean mids 2025-10/11, AWS): user's call. MIDPICKS1 DONE, checker PASS (diagnostics/midpicks1.log): step C top 1% mid-kept (matched+near) n 25,870 +39.33 bp 7-day [+12.00,+71.70] 5/7 folds; close-only n 4,420 -38.24 [-81.20,+32.95]; of which mid hole n 1,856 -95.22. S1 top 1% kept -20.34 (0/7), close-only -18.77 (0/7). Class is future info: not a tradable number; a tradable test needs a mid-built signal scored by a model (full rebuild, user's call).
-
-### ACTIVE: HL-TARGET2 (brief docs/prompts/HL_TARGET2_NET_BP.md), step A in progress
-- Why: S1 ranks real reversion but its dollar edge does not survive costs (COSTS1 below). HL-TARGET2 retrains on a money target.
-- User decisions (2026-11-20): target = net bp per trade at book-midpoint prices; cost = taker (4.5 bp/fill + book
-  half-spread + funding); exit = mid spread reaches mu, else minute 600. Same events and signal as S1 (trigger from closes).
-  The user rules the data fresh for the new target (test months and vault); discipline: design choices justified from
-  test-month evidence and written down before the vault is scored once at the end.
-- Step A COMMITTED (2281687) but NOT checker-passed (checker 2026-11-20: no PASS given; 3 blocking text/receipt fixes with the builder: hard stop on per-leg flag in section 7 too, store exit-mid source, availability stage computes trigger and exit minute only). Rules research/model/s2_target_rules.md, sizing diagnostics/s2_target_sizing.log.
-  Rulings: mid forward-fill per leg up to 5 min; exit price = first real mid at/after trigger; per-leg gap flag (union =
-  sensitivity); stops before labels if >10% of test-month events flagged or >1% dropped by the 60-min exit-mid cap.
-  2025-06..2025-12-19 events (42% of search) are G8-only; sample suggests ~40% flagged there: a step C question.
-- Label build DONE 2026-11-20 09:04 (build b16c086404f5, rules d32c79ebfb21, commit 98ed5cb); checker post-run PASS. Test months 3,097,060 events, 3,042,993 labelled; no_spread 36,685 (1.2%, 12 coin-months, step B must name them). Training gaps: 2025-10/11 no_entry_mid 25%/38% from absent G8 days; Nov also 28% gap-flagged from ordinary G8 minute holes (step C). Vault file written, unread. Step B DONE 2026-11-20 (checker PASS; diagnostics/s2_target_stepb.log): taker 0/18 groups pass, ALL mean -12.5 bp, 0/7 folds; S1 deciles do not help (top decile worst). Maker scenario 2/18 pass: |z0_mid| 4-5 and 5+ (adjacent buckets; fill at mid assumed). 76% of events are below 3 sigma at mids. Step C not commissioned. User 2026-11-20: "do the limit order study on the 4+ sigma trades" -> HL-MAKER1 brief written, then PARKED by the user ("lets discuss"). Planner error corrected: trigger is adaptive (median thr 2.12), 75.1% of events are below 3 sigma at closes too, so "76% below 3 at mids" was not bounce evidence. User chose a mid-price trigger rebuild (option B), first a cheap count: HL-MIDTRIG1 (mid_trigger_check.log, checker PASS): test months 73.1% of events match at the same bar, 9.6% at +-1 bar, 17.4% close-only (12.5 pts trigger differs, 4.9 pts mid holes); 12.0% of mid events are new; differs 15.4% least liquid vs 6.7% most liquid. Rebuild vs step C on saved events: user to decide.
-- Step C DONE 2026-11-21 (user's 'step C'; checker PASS on gate, run, readout and NUMBERS.md; diagnostics/s2c_readout.log; spot $3.45 folds 1-7). L1/elastic-net on y_taker. Refit hit the 20,000-sweep cap in folds 1,2,3,4,7 (planner ruling: banner + per-fold table, no rerun). Taker 0/3 pass: top 1% +29.06 bp n 30,434 7-day [-0.64,+61.71] 5/7 folds (folds 3, 6 about -28/-46); top 5% -2.36; top 10% -7.00. No better than the fixed |z0_mid|>=5 rule (+34.13). Maker scenario passes top 1% (+48.96) and top 5% (+14.24), fill at mid assumed. Planner recommends resuming HL-MAKER1 on the top picks; next step is the user's call. MIDTRIG1 sensitivity refit held (needs go + user's yes).
-  Step B (after the planner's go): ceiling check on TEST MONTHS only (how much y > 0 exists; visible before entry?).
-  Step C: refit on the new target, only if B shows something, and only on the user's yes.
-
-### S1 results that shaped this (all checker PASS, committed)
-- HL-MODEL1 S1: penalised logistic, reach-mu label from closes. Pre-vault model: 192 non-zero weights of 2,377
-  (research/model/logs/s1/vault_pull2/, S3 s1_vault/). Weights (0e305c1): events group 36% of |w| (threshold -0.355,
-  vol_48 +0.275, sigma -0.187); flow groups G6/G7/G8 ~6%; coin one-hots 0. It mostly finds noisy, jumpy spreads.
-- HL-PROFIT1 / HL-VAULT1 (zero slippage, close prices): test months 18-19/24 runs above $1,000, vault 12/24; top-1%
-  lift vault 0.0621 vs 0.0841. Reports ~/Downloads/HL-PROFIT1_backtest_24_runs.docx, HL-VAULT1_vault_report.docx.
-- HL-COSTS1 (0d2fb83..9a36aa1; report ~/Downloads/HL-COSTS1_costs_report.docx): verdict (c), every costed run loses
-  (vault maker -$703/-$1,645, taker -$874/-$1,569). Cause: last-close prices sit favourably vs book mid in thin coins.
-  No-bounce: mid/close gross 53.8% vault, ~20% test; test least-liquid third 16-18%, most liquid 56-81%; ranking holds
-  at mids (top-1% lift ~2.1x). Leg split: no one-coin story; mover label is hero and culprit alike (4f7e59a).
-- Open, user's call, not commissioned: full raw order-book pull (planner: no); entry-delay run (engine change + Tokyo
-  G8 pull + skip rule); limit-order placement study; fee levers (HYPE staking tiers, volume tiers).
-- Trade sizes: median win ~$1.5, loss ~$3.5, average trade +$0.07 to +$0.28 (5-12 bp) at zero cost.
+### The plan from here (decided order; one item at a time)
+1. Finish HL-FILL1 step 2.
+2. REBUILD brief (not written): trigger, labels (y_taker) and the 2,377 inputs from the filled mid table. Drop events
+   whose entry or exit needs 2026-07-08. Biggest step; likely AWS; the builder sizes it first. Surface the weak spots
+   above to the user before briefing.
+3. HL-PROB1 TRAIN ONLY (brief written; it points at step C's saved rows and must be re-pointed to the rebuilt
+   events before it runs).
+4. PROB1 tests (brief not written): a cutoff on probability that can be computed live (user's last choice: trailing
+   1-day window), after taker costs, test months only.
+5. Vault scored once.
+6. Paper trading: nothing is built. Needs a live mid/book feed, a live version of every input the model keeps, the
+   model, and a paper ledger. Which inputs can be computed live has not been checked.
 
 ### How to work (lessons this round)
 - Token-limited: short replies, one message per finished step, no acknowledgements, no polling crons.
