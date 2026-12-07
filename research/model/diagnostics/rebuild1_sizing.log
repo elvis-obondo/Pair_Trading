@@ -1,0 +1,107 @@
+[RB1] script sha256 eaaacf40ef12; read-only; S3 reads: bucket listing, MANIFEST.json, column reads of v1 events (pair: ticker_a ticker_b entry_time; coin: ticker_a entry_time)
+[RB1] bucket listing 41853 objects, 205.710 GB
+[RB1] ===== 1 PIPELINE MAP (v1 stages; text scan of each script) =====
+[RB1] close tokens: ['-1m.feather', '1m.feather', 'bar_file(', '1m close', 'closes', 'ev_market', 'S1m', 'lc[']; event-set tokens: ['events.parquet', 'labels.parquet']; all matched tokens are printed with counts
+[RB1] A events (trigger): research/dataset/master_events.py (197 lines); closes directly yes; reads event set yes; tokens {'bar_file(': 1, 'events.parquet': 2}
+[RB1]   runner: run_chain_events (master_chain_events.log); recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] G0 labels: research/dataset/master_labels.py (210 lines); closes directly yes; reads event set yes; tokens {'-1m.feather': 1, '1m.feather': 1, '1m close': 1, 'closes': 1, 'events.parquet': 2, 'labels.parquet': 2}
+[RB1]   runner: master_chain_labels; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] G2 hedge quality: research/dataset/master_g2.py (251 lines); closes directly yes; reads event set yes; tokens {'bar_file(': 2, 'closes': 4, 'events.parquet': 2}
+[RB1] G2 hedge quality: research/dataset/master_g2b.py (134 lines); closes directly no; reads event set yes; tokens {'events.parquet': 1}
+[RB1]   runner: master_chain_all*; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] G3 history: research/dataset/master_g3.py (164 lines); closes directly yes; reads event set yes; tokens {'1m close': 1, 'events.parquet': 1, 'labels.parquet': 1}
+[RB1]   runner: run_chain14.sh; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] G4 coin and time: research/dataset/master_g4.py (297 lines); closes directly yes; reads event set yes; tokens {'bar_file(': 1, '1m close': 1, 'lc[': 8, 'events.parquet': 1, 'asset_ctxs': 6, 'ctxs': 7, 'flowfeat': 1}
+[RB1]   runner: master_chain_g4; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] G5 flow: research/dataset/master_g5.py (267 lines); closes directly yes; reads event set no; tokens {'1m close': 1, 'closes': 2, 'wallet': 10, 'flowfeat': 1}
+[RB1] G5 flow: research/dataset/master_g5_run.py (163 lines); closes directly yes; reads event set yes; tokens {'S1m': 1, 'lc[': 5, 'events.parquet': 1, 'wallet': 1, 'flowfeat': 1}
+[RB1]   runner: run_chain5/6/8.sh; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] G6 wallets: research/dataset/master_g6.py (217 lines); closes directly no; reads event set no; tokens {'wallet': 18, 'l2': 1}
+[RB1] G6 wallets: research/dataset/master_g6_run.py (125 lines); closes directly no; reads event set yes; tokens {'events.parquet': 3, 'wallet': 2}
+[RB1]   runner: run_chain10/11/12.sh; recompute on mids: yes (event times change); reads closes: direct no, through the event set yes
+[RB1] G7 derivatives: research/dataset/master_g7.py (308 lines); closes directly no; reads event set yes; tokens {'events.parquet': 1, 'wallet': 9, 'asset_ctxs': 5, 'ctxs': 6, 'fundinghist': 1, 'funding': 14, 'flowfeat': 1}
+[RB1] G7 derivatives: research/dataset/master_oi.py (281 lines); closes directly no; reads event set no; tokens {'asset_ctxs': 5, 'ctxs': 7, 'flowfeat': 2, 'build7': 3}
+[RB1]   runner: run_chain5.sh; recompute on mids: yes (event times change); reads closes: direct no, through the event set yes
+[RB1] G8 order book: research/dataset/master_g8.py (82 lines); closes directly no; reads event set no; tokens {'build8': 1, 'l2': 1, 'flowfeat': 2}
+[RB1] G8 order book: research/dataset/master_g8_run.py (78 lines); closes directly no; reads event set no; tokens {'build8': 2, 'l2': 5, 'flowfeat': 1}
+[RB1]   runner: run_chain18.sh; recompute on mids: yes (event times change); reads closes: direct no, through the event set no
+[RB1] G9a market regime: research/dataset/master_g9a.py (259 lines); closes directly yes; reads event set yes; tokens {'1m close': 1, 'closes': 2, 'ev_market': 2, 'S1m': 5, 'lc[': 4, 'events.parquet': 1, 'funding': 1, 'flowfeat': 4}
+[RB1]   runner: run_chain5.sh; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] release checks and freeze: research/dataset/master_release_checks.py (162 lines); closes directly yes; reads event set yes; tokens {'-1m.feather': 1, '1m.feather': 1, 'events.parquet': 4, 'labels.parquet': 3, 'funding': 4}
+[RB1] release checks and freeze: research/dataset/master_manifest.py (116 lines); closes directly no; reads event set no; tokens {'wallet': 2, 'funding': 3, 'build8': 1, 'l2': 1, 'flowfeat': 1, 'build7': 1}
+[RB1]   runner: run_chain18.sh; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] y_taker target: research/model/diagnostics/s2_target_build.py (544 lines); closes directly yes; reads event set yes; tokens {'closes': 1, 'events.parquet': 1, 'labels.parquet': 1, 'ctxs': 12, 'fundinghist': 3, 'funding': 34}
+[RB1] y_taker target: research/model/diagnostics/s2_target_lib.py (149 lines); closes directly no; reads event set no; tokens {'funding': 2}
+[RB1]   runner: python s2_target_build.py; recompute on mids: yes (event times change); reads closes: direct yes, through the event set yes
+[RB1] ===== 2 COINS =====
+[RB1] panel tickers (30m bar files) 206; mid-table coins (build2 1m cache) 195; lost 11: ['AI16Z', 'BTC', 'ETH', 'LAUNCHCOIN', 'MKR', 'NEIROETH', 'OGN', 'OMNI', 'REQ', 'STG', 'kDOGS']; in mids but not in panel files 0: []
+[RB1] v1 events (all rows): pair 6,697,756, coin 74,607; rows at or after 2026-07-12 (gap day and vault, counted by entry_time only, nothing else read): pair 1,291,254, coin 14,578
+[RB1] search period (entry_time before 2026-07-12): pair events 5,406,502, coin events 60,029; pair tickers 201, coin-unit tickers 201
+[RB1] pair events touching a lost coin: 98,512 of 5,406,502 = 1.8221%; pairs touched 1,541 of 19,845
+[RB1] coin events on a lost coin: 635 of 60,029 = 1.0578%
+[RB1]   AI16Z: pair events 18,354, coin events 99
+[RB1]   BTC: pair events 0, coin events 0
+[RB1]   ETH: pair events 0, coin events 0
+[RB1]   LAUNCHCOIN: pair events 16,500, coin events 106
+[RB1]   MKR: pair events 11,301, coin events 70
+[RB1]   NEIROETH: pair events 14,199, coin events 92
+[RB1]   OGN: pair events 6,539, coin events 48
+[RB1]   OMNI: pair events 14,367, coin events 102
+[RB1]   REQ: pair events 6,692, coin events 47
+[RB1]   STG: pair events 6,205, coin events 35
+[RB1]   kDOGS: pair events 6,168, coin events 36
+[RB1] note: the coin unit also uses the equal-weight index of all live coins (ev_market); dropping coins changes the index (not measured here)
+[RB1] ===== 3 VAULT: what a mid table for days after 2026-07-11 would need (listing only) =====
+[RB1] ctxs/: 1253 objects, 12.703 GB; day-stamped files 1252, first 20230520 last 20261023; days from 20260712: 104 (0.961 GB)
+[RB1] build8/ daily l2 tables: 2070 objects, 11.288 GB; day-stamped files 517, first 20250525 last 20261023; days from 20260712: 104 (2.196 GB)
+[RB1] build5/full2 wallet tables: 3046 objects, 10.155 GB; day-stamped files 507, first 20250525 last 20261013; days from 20260712: 94 (2.324 GB)
+[RB1] build7 oi: 2592 objects, 5.359 GB; day-stamped files 507, first 20250525 last 20261013; days from 20260712: 94 (1.095 GB)
+[RB1] profit1_cleaned_vault price (1m closes, vault days): 177 objects, 1.096 GB; per-coin files, dates not in the key names: coverage after 2026-07-11 unknown from the listing
+[RB1] fundinghist/: 235 objects, 0.058 GB; per-coin files, dates not in the key names: coverage after 2026-07-11 unknown from the listing
+[RB1] a vault mid table needs the same three sources as FILL1: ctxs day files (real mid), G8/l2 rows (real mid), node-fills hours for the synthetic fill; the hole map, the node-fills hour list and their cost need a listing of hl-mainnet-node-data (requester-pays) and a read of the ctxs files: not done here
+[RB1] ===== 4 SIZING PER STAGE =====
+[RB1] v1 MANIFEST.json inputs recorded for: wallet5/* 1521 files 10.153 GB, oi/* 1014 files 5.274 GB, l2/* 2050 files 11.264 GB
+[RB1] build2/ sub-prefixes (the flow tables live in one of these; which one the v1 flow reader used is NOT resolved by this script): build2/code/build2_assemble.py 1 objects 0.0 GB; build2/code/build2_fills.py 1 objects 0.0 GB; build2/code/listing.txt 1 objects 0.0 GB; build2/code_d1_tid/build2_assemble.py 1 objects 0.0 GB; build2/code_d1_tid/build2_fills.py 1 objects 0.0 GB; build2/d1/asm 3895 objects 16.4 GB; build2/d1/asm_plain 3895 objects 16.4 GB; build2/d1/day 2539 objects 10.5 GB; build2/d1/ec2.log 1 objects 0.0 GB; build2/d1/ec2_resume.log 1 objects 0.0 GB; build2/d2/asm 3895 objects 16.4 GB; build2/d2/day 2536 objects 10.5 GB; build2/d2/ec2_resume.log 1 objects 0.0 GB; build2/d2/part1 979 objects 3.7 GB; build2/d2/part2 919 objects 3.9 GB; build2/d2/part3 649 objects 2.9 GB; build2/d3/asm 3895 objects 20.3 GB; build2/d3/day 2536 objects 12.6 GB; build2/d3/ec2_resume.log 1 objects 0.0 GB; build2/d3/part1 979 objects 4.5 GB; build2/d3/part2 919 objects 4.6 GB; build2/d3/part3 649 objects 3.5 GB; build2/diag/20261013.parquet 1 objects 0.0 GB; build2/diag/20261013.stdout 1 objects 0.0 GB; build2/diag/20261013.time 1 objects 0.0 GB; build2/diag/20261013_blocks.npz 1 objects 0.0 GB; build2/diag/20261013_meta.json 1 objects 0.0 GB; build2/diag/ec2.log 1 objects 0.0 GB; build2/diag/end.txt 1 objects 0.0 GB; build2/diag/start.txt 1 objects 0.0 GB; build2/pilot/20250601.parquet 1 objects 0.0 GB; build2/pilot/20250601.stdout 1 objects 0.0 GB; build2/pilot/20250601.time 1 objects 0.0 GB; build2/pilot/20250601_blocks.npz 1 objects 0.0 GB; build2/pilot/20250601_meta.json 1 objects 0.0 GB; build2/pilot/20250727.parquet 1 objects 0.0 GB; build2/pilot/20250727.stdout 1 objects 0.0 GB; build2/pilot/20250727.time 1 objects 0.0 GB; build2/pilot/20250727_blocks.npz 1 objects 0.0 GB; build2/pilot/20250727_meta.json 1 objects 0.0 GB; build2/pilot/20251010.parquet 1 objects 0.0 GB; build2/pilot/20251010.stdout 1 objects 0.0 GB; build2/pilot/20251010.time 1 objects 0.0 GB; build2/pilot/20251010_blocks.npz 1 objects 0.0 GB; build2/pilot/20251010_meta.json 1 objects 0.0 GB; build2/pilot/20260708.parquet 1 objects 0.0 GB; build2/pilot/20260708.stdout 1 objects 0.0 GB; build2/pilot/20260708.time 1 objects 0.0 GB; build2/pilot/20260708_blocks.npz 1 objects 0.0 GB; build2/pilot/20260708_meta.json 1 objects 0.0 GB; build2/pilot/ec2.log 1 objects 0.0 GB; build2/pilot/end.txt 1 objects 0.0 GB; build2/pilot/start.txt 1 objects 0.0 GB
+[RB1] A events (trigger): v1 output files pair/events rows 6,697,756 cols 22 0.57 GB mem<= 1.2 GB; coin/events rows 74,607 cols 17 0.01 GB mem<= 0.0 GB; pair/events_y 0.52 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 344 s; inputs ['bars30']: sized 206 objects, 0.189 GB (bars30 0.189 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0001 USD
+[RB1] G0 labels: v1 output files pair/labels rows 6,697,756 cols 35 1.11 GB mem<= 1.9 GB; coin/labels rows 74,607 cols 35 0.01 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 941 s; inputs ['bars30', 'cache1m']: sized 401 objects, 4.289 GB (bars30 0.189 GB, cache1m 4.101 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0002 USD
+[RB1] G2 hedge quality: v1 output files pair/g2 rows 6,697,756 cols 25 0.61 GB mem<= 1.3 GB; coin/g2 rows 74,607 cols 25 0.01 GB mem<= 0.0 GB; pair/g2b rows 6,697,756 cols 6 0.25 GB mem<= 0.3 GB; coin/g2b rows 74,607 cols 6 0.00 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 319 s; inputs ['bars30', 'cache1m']: sized 401 objects, 4.289 GB (bars30 0.189 GB, cache1m 4.101 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0002 USD
+[RB1] G3 history: v1 output files pair/g3 rows 6,697,756 cols 22 0.24 GB mem<= 1.2 GB; coin/g3 rows 74,607 cols 15 0.00 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 26 s; inputs []: sized 0 objects, 0.000 GB (); not sized here: none; GET cost of the sized part at assumed rate 0.0000 USD
+[RB1] G4 coin and time: v1 output files pair/g4 rows 6,697,756 cols 68 0.74 GB mem<= 3.6 GB; coin/g4 rows 74,607 cols 33 0.00 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 317 s; inputs ['flow', 'cache1m', 'ctxs']: sized 1448 objects, 16.803 GB (cache1m 4.101 GB, ctxs 12.703 GB); not sized here: ['flow']; GET cost of the sized part at assumed rate 0.0006 USD
+[RB1] G5 flow: v1 output files pair/g5_a rows 6,697,756 cols 140 1.80 GB mem<= 7.5 GB; coin/g5_a rows 74,607 cols 140 0.03 GB mem<= 0.1 GB; pair/g5_b rows 6,697,756 cols 140 2.28 GB mem<= 7.5 GB; pair/g5_net rows 6,697,756 cols 140 2.34 GB mem<= 7.5 GB; coin/g5_net rows 74,607 cols 140 0.03 GB mem<= 0.1 GB; pair/g5_shape rows 6,697,756 cols 10 0.23 GB mem<= 0.5 GB; coin/g5_shape rows 74,607 cols 10 0.00 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 812 s; inputs ['flow', 'wallet5/*', 'cache1m']: sized 1716 objects, 14.254 GB (wallet5/* 10.153 GB, cache1m 4.101 GB); not sized here: ['flow']; GET cost of the sized part at assumed rate 0.0007 USD
+[RB1] G6 wallets: v1 output files pair/g6_a rows 6,697,756 cols 109 1.92 GB mem<= 5.8 GB; coin/g6_a rows 74,607 cols 109 0.04 GB mem<= 0.1 GB; pair/g6_b rows 6,697,756 cols 109 2.42 GB mem<= 5.8 GB; pair/g6_net rows 6,697,756 cols 93 2.19 GB mem<= 5.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 5814 s; inputs ['wallet5/*']: sized 1521 objects, 10.153 GB (wallet5/* 10.153 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0006 USD
+[RB1] G7 derivatives: v1 output files pair/g7 rows 6,697,756 cols 111 1.90 GB mem<= 5.9 GB; coin/g7 rows 74,607 cols 38 0.01 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 1775 s; inputs ['oi/*', 'fundinghist', 'ctxs']: sized 2502 objects, 18.035 GB (oi/* 5.274 GB, fundinghist 0.058 GB, ctxs 12.703 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0010 USD
+[RB1] G8 order book: v1 output files pair/g8 rows 6,697,756 cols 115 2.56 GB mem<= 6.2 GB; coin/g8 rows 74,607 cols 42 0.01 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 186 s; inputs ['l2/*']: sized 2050 objects, 11.264 GB (l2/* 11.264 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0008 USD
+[RB1] G9a market regime: v1 output files pair/g9a rows 6,697,756 cols 50 0.61 GB mem<= 2.7 GB; coin/g9a rows 74,607 cols 50 0.01 GB mem<= 0.0 GB
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 99 s; inputs ['cache1m', 'flow']: sized 195 objects, 4.101 GB (cache1m 4.101 GB); not sized here: ['flow']; GET cost of the sized part at assumed rate 0.0001 USD
+[RB1] release checks and freeze: v1 output files 
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): 275 s; inputs []: sized 0 objects, 0.000 GB (); not sized here: none; GET cost of the sized part at assumed rate 0.0000 USD
+[RB1] y_taker target: v1 output files 
+[RB1]   v1 time (last [Ns] tag in the stage log(s)): not recorded in the v1 logs; inputs ['fill1', 'ctxs', 'fundinghist']: sized 1900 objects, 13.376 GB (fill1 0.615 GB, ctxs 12.703 GB, fundinghist 0.058 GB); not sized here: none; GET cost of the sized part at assumed rate 0.0008 USD
+[RB1] largest pair-unit group file in memory (rows x cols x 8 B, assumed): pair/g5_net 7.5 GB; recorded v1 stage time summed 10908 s = 3.03 h (stages with no tag count 0, so this is a floor)
+[RB1]   assumed instance r6i.4xlarge (16 vCPU, 128 GiB) at 1.34 USD/h: 4.06 USD for the recorded time (floor); S3 transfer to an instance in the same region assumed 0 USD
+[RB1]   assumed instance r6i.8xlarge (32 vCPU, 256 GiB) at 2.68 USD/h: 8.12 USD for the recorded time (floor); S3 transfer to an instance in the same region assumed 0 USD
+[RB1] NPROC values in research/dataset/run_chain*.sh (read from the files): NPROC=6 in 3 files (run_chain5.sh, run_chain6.sh, run_chain8.sh); NPROC=7 in 10 files (run_chain10.sh, run_chain11.sh, run_chain12.sh, run_chain13.sh, run_chain14.sh, run_chain15.sh, run_chain16.sh, run_chain18.sh, run_chain21.sh, run_chain24.sh); NPROC=8 in 7 files (run_chain10.sh, run_chain11.sh, run_chain5.sh, run_chain6.sh, run_chain7.sh, run_chain8.sh, run_chain9.sh)
+[RB1] run_chain5.sh runs these scripts in order in one shell script (read from the file): master_g9a.py, master_tests_g9a.py, master_oi.py, master_funding_check.py, master_g7.py, master_tests_g7.py, master_g5_run.py, master_tests_g5.py; the same chaining works on one instance
+[RB1] ===== 5 RECEIPTS AND TESTS PER STAGE =====
+[RB1] A events (trigger): research/dataset/master_tests.py (275 lines); reads closes directly yes; reads event set yes; tokens {'bar_file(': 1, '1m close': 1, 'closes': 3, 'events.parquet': 1}
+[RB1] G2 hedge quality: research/dataset/master_tests.py (275 lines); reads closes directly yes; reads event set yes; tokens {'bar_file(': 1, '1m close': 1, 'closes': 3, 'events.parquet': 1}
+[RB1] G2 hedge quality: research/dataset/master_tests_g2b.py (154 lines); reads closes directly no; reads event set yes; tokens {'events.parquet': 1}
+[RB1] G3 history: research/dataset/master_tests_g3.py (129 lines); reads closes directly no; reads event set no; tokens {}
+[RB1] G4 coin and time: research/dataset/master_tests_g4.py (203 lines); reads closes directly yes; reads event set yes; tokens {'bar_file(': 1, '1m close': 1, 'closes': 1, 'lc[': 1, 'events.parquet': 4}
+[RB1] G5 flow: research/dataset/master_tests_g5.py (289 lines); reads closes directly no; reads event set no; tokens {'wallet': 4, 'flowfeat': 1}
+[RB1] G6 wallets: research/dataset/master_tests_g6.py (243 lines); reads closes directly no; reads event set no; tokens {'wallet': 13, 'l2': 2}
+[RB1] G7 derivatives: research/dataset/master_tests_g7.py (307 lines); reads closes directly yes; reads event set yes; tokens {'1m close': 1, 'closes': 1, 'lc[': 1, 'events.parquet': 1, 'funding': 13, 'flowfeat': 1}
+[RB1] G8 order book: research/dataset/master_tests_g8.py (210 lines); reads closes directly no; reads event set no; tokens {'l2': 4, 'flowfeat': 1}
+[RB1] G9a market regime: research/dataset/master_tests_g9a.py (226 lines); reads closes directly yes; reads event set no; tokens {'S1m': 2, 'lc[': 4, 'flowfeat': 1}
+[RB1] y_taker target: research/model/diagnostics/s2_target_tests.py (231 lines); reads closes directly no; reads event set no; tokens {'funding': 6}
+[RB1] v1 test and receipt logs on disk: 18: ['master_known.log', 'master_release_checks.log', 'master_tests_g2.log', 'master_tests_g2b.log', 'master_tests_g3.log', 'master_tests_g4.log', 'master_tests_g5.log', 'master_tests_g6.log', 'master_tests_g6_indep2000.log', 'master_tests_g6_indep_1839.log', 'master_tests_g6_part1.log', 'master_tests_g6_poison.log', 'master_tests_g6_poison_400.log', 'master_tests_g7.log', 'master_tests_g7_fund.log', 'master_tests_g8.log', 'master_tests_g8_poison1000.log', 'master_tests_g9a.log']
+[RB1] check: vault_loader not imported; no vault label or outcome was read
