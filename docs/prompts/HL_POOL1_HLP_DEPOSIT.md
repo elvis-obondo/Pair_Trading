@@ -1,8 +1,15 @@
-# HL-POOL1: what would a deposit in the exchange's pool (HLP) have earned, and do dislocations help or hurt it?
+# [DROPPED 2026-11-24 by the user, before any code] HL-POOL1: what would a deposit in the exchange's pool (HLP) have earned, and do dislocations help or hurt it?
 
 Owner: planner. Created 2026-11-24. User's go: "yes please" (to briefing the pool estimate). This is a step outside the
 edge plan's order, at the user's request; the plan items wait. Local plus public API reads, no AWS, no spend, no trading,
 no deposit.
+
+## Why dropped
+The builder's API probe found two problems. First, HLP history over the test months exists only at about 2-week resolution
+(allTime series, 15 points), so Part B cannot run daily. Second, the build7 VAULTS list holds HLP's 4 liquidator children
+but not its 3 market-making children (0x010461c1.., 0x31ca8395.., 0x469f6902..), so Part C cannot see market making.
+The user chose to drop the study and go to cross-venue. The probe responses stay in research/model/logs/pool1/ (data,
+not committed).
 
 ## Questions
 A. RETURN: what did a deposit in HLP earn per month, with what worst drawdown and how bumpy?
