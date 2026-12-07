@@ -3,7 +3,7 @@ set -uo pipefail
 exec > >(tee /var/log/rebuild1-run.log > /dev/console) 2>&1
 
 # HL-REBUILD1 Part B instance user-data. NOT LAUNCHED -- for the Code Checker, then the user's own yes in the builder's chat (AWS spend + S3 writes).
-# Pattern of the proven runs (aws_s2c_userdata.sh): IMDSv2, venv with pinned packages, payload tarball checked by sha256, log sync every 60 s, outer hard stop, stop (not terminate) at the end so the volume
+# Pattern of the proven runs (aws_s2c_userdata.sh): IMDSv2, pinned packages (now in a uv Python 3.12 venv, see below), payload tarball checked by sha256, log sync every 60 s, outer hard stop, stop (not terminate) at the end so the volume
 # survives a failure for diagnosis; the builder terminates the instance only after reading the result (user's yes).
 # Placeholder substituted before launch: __PAYLOAD_SHA__ (sha256 of the code payload tarball, built from the committed tree by `git archive`).
 EXPECTED_SHA="__PAYLOAD_SHA__"
@@ -38,12 +38,23 @@ shutdown -h +840 &      # outer hard stop, 14 h (estimate 6 to 8 h), independent
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -qq -y python3-venv python3-pip curl git
-python3 -m venv /opt/v
-/opt/v/bin/pip install -q numpy==2.4.6 pandas==2.3.3 pyarrow==24.0.0 scipy==1.17.1 scikit-learn==1.9.1 statsmodels==0.14.6 matplotlib==3.10.9 joblib==1.6.0 threadpoolctl==3.6.0 awscli
-AWS_BIN=/opt/v/bin/aws
-export PATH=/opt/v/bin:$PATH
-echo "[RB1-AWS] python $(python --version) numpy $(python -c 'import numpy;print(numpy.__version__)') pandas $(python -c 'import pandas;print(pandas.__version__)') pyarrow $(python -c 'import pyarrow;print(pyarrow.__version__)')"
+# Two environments. /opt/awsv: the AMI's own Python 3.10 with awscli only, so logs sync and S3 pulls work even if the science environment fails.
+# /opt/v: Python 3.12 (the laptop's version) from uv, with the pinned packages of requirements-research.txt; numpy 2.4.6 needs Python 3.11 or newer, and the AMI has 3.10.12
+# (first launch 2026-12-07 22:37 UTC died here: "No matching distribution found for numpy==2.4.6").
+python3 -m venv /opt/awsv
+/opt/awsv/bin/pip install -q awscli uv
+AWS_BIN=/opt/awsv/bin/aws
+test -x "$AWS_BIN" || { echo "[RB1-AWS] awscli install failed"; exit 1; }
 ( trap - EXIT; while true; do sleep 60; sync_logs; done ) &
+export HOME=/root UV_PYTHON_INSTALL_DIR=/opt/uvpython UV_CACHE_DIR=/opt/uvcache      # cloud-init may run with HOME unset; keep uv's interpreter and cache in known places
+/opt/awsv/bin/uv venv /opt/v --python 3.12 || { echo "[RB1-AWS] uv could not make a Python 3.12 environment"; exit 1; }
+/opt/v/bin/python -c 'import sys; print("[RB1-AWS] venv python:", sys.executable, sys.version.replace(chr(10), " "))' || { echo "[RB1-AWS] the new venv python does not run"; exit 1; }
+/opt/awsv/bin/uv pip install -q --python /opt/v/bin/python numpy==2.4.6 pandas==2.3.3 pyarrow==24.0.0 scipy==1.17.1 scikit-learn==1.9.1 statsmodels==0.14.6 matplotlib==3.10.9 joblib==1.6.0 threadpoolctl==3.6.0 \
+  || { echo "[RB1-AWS] pinned package install failed"; exit 1; }
+export PATH=/opt/v/bin:/opt/awsv/bin:$PATH
+PYV=$(python -c 'import sys,numpy,pandas,pyarrow;print(sys.version.split()[0],numpy.__version__,pandas.__version__,pyarrow.__version__)') || { echo "[RB1-AWS] imports failed"; exit 1; }
+echo "[RB1-AWS] python/numpy/pandas/pyarrow: $PYV"
+[ "$PYV" = "$(echo "$PYV" | awk '{print $1}') 2.4.6 2.3.3 24.0.0" ] || { echo "[RB1-AWS] package versions are not the pins"; exit 1; }
 
 mkdir -p /root/Pair_Trading /data/rebuild1
 "$AWS_BIN" s3 cp "s3://$BUCKET/rebuild1/payload/${EXPECTED_SHA}.tar.gz" /tmp/payload.tar.gz --region $REGION --only-show-errors || { echo "[RB1-AWS] payload download failed"; exit 1; }
