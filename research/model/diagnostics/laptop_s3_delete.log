@@ -1,0 +1,14 @@
+[DEL] script sha256 d7ccc091f2ab; switches ['--delete-flagged', '--delete-numbers', '--delete-verified']; uses laptop_s3_upload sha256 abddaa4d0081
+[DEL] group A verified rows 3771 (22.555 GB); group B flagged rows 225 (0.111 GB); group C 1 file
+[DEL] A 500 of 3771, 150 s
+[DEL] A 1000 of 3771, 286 s
+[DEL] A 1500 of 3771, 434 s
+[DEL] A 2000 of 3771, 578 s
+[DEL] A 2500 of 3771, 716 s
+[DEL] A 3000 of 3771, 860 s
+[DEL] A 3500 of 3771, 994 s
+[DEL] A removed (each re-checked against S3 first) 3771 files 22.555 GB; kept 0; absent locally 0
+[DEL] B removed 225 files 0.111 GB; kept 0; absent 0
+[DEL] C removed 1 file 527196 bytes (research/.gcp_pull/NUMBERS.md); absent or tracked: 0
+[DEL] TOTAL by part (files, GB): A removed 3771 22.555, B removed 225 0.111, C removed 1 0.000527; kept A 0 B 0; 1068 s
+[DEL] check: vault_loader not imported
