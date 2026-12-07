@@ -51,30 +51,90 @@ def epoch_min(ts):
     return (ts.dt.tz_convert("UTC").dt.tz_localize(None).to_numpy().astype("datetime64[m]").astype(np.int64))
 
 
-def main():
-    import json
-    log(f"[DATA1A] script sha256 {sha(__file__)}")
+pc = lambda x, d: f"{100 * x / d:6.2f}%" if d else "   n/a "  # noqa: E731
+HDR = f"{'month':<8} {'marked':<24} {'in-scope coin-min':>18} {'real mid':>8} {'missing':>8} {'fillable':>8} {'not fill.':>9}"
+TIERS = ["most liquid third", "middle third", "least liquid third", "no tier"]
+
+
+def load_bars():
+    """coins, files, scope [coin, N] (in scope: the coin's first..last bar in the build2 1-minute cache) and trade [coin, N] (bar volume > 0), over the window."""
     files = sorted(f for f in os.listdir(T + "build2_1m_cache") if f.endswith("-1m.feather"))
     coins = [f[:-len("-1m.feather")] for f in files]
-    cid = {c: i for i, c in enumerate(coins)}
     nc = len(coins)
-    tc = json.load(open(C1 + "costs_analysis_conservative.json"))["tier_coins"]["test"]
-    tier_of = {c: t for t, cs in tc.items() for c in cs}
-    tiers = ["most liquid third", "middle third", "least liquid third", "no tier"]
-    coin_tier = np.array([tier_of.get(c, "no tier") for c in coins])
-    # ---- bars: in scope and fillable
     scope = np.zeros((nc, N), bool)
     trade = np.zeros((nc, N), bool)
-    for c, f in zip(coins, files):
+    for i, f in enumerate(files):
         d = pd.read_feather(T + "build2_1m_cache/" + f, columns=["date", "volume"])
         m = epoch_min(d["date"])
         lo_c, hi_c = int(m.min()), int(m.max())
         a, b = max(lo_c, BASE) - BASE, min(hi_c, BASE + N - 1) - BASE
         if b >= a:
-            scope[cid[c], a:b + 1] = True
+            scope[i, a:b + 1] = True
         q = m - BASE
         ok = (q >= 0) & (q < N) & (d["volume"].to_numpy(float) > 0)
-        trade[cid[c], q[ok]] = True
+        trade[i, q[ok]] = True
+    return coins, files, scope, trade
+
+
+def load_tiers(coins):
+    import json
+    tc = json.load(open(C1 + "costs_analysis_conservative.json"))["tier_coins"]["test"]
+    tier_of = {c: t for t, cs in tc.items() for c in cs}
+    return np.array([tier_of.get(c, "no tier") for c in coins])
+
+
+def month_axis():
+    mins = pd.to_datetime((BASE + np.arange(N)) * 60, unit="s")
+    mon = ((mins.year - D0.year) * 12 + mins.month - D0.month).to_numpy()
+    nm = int(mon.max()) + 1
+    labels = [(D0 + pd.DateOffset(months=i)).strftime("%Y-%m") for i in range(nm)]
+    tmark = []
+    for i in range(nm):
+        sel = np.flatnonzero(mon == i)
+        share = float(((BASE + sel) >= TEST_START).mean())
+        tmark.append("train" if share == 0 else ("test" if share == 1 else f"mixed (test from {H.TEST_BLOCK_STARTS[1].strftime('%m-%d')})"))
+    return mon, nm, labels, tmark
+
+
+def counts(rl, scope, trade, mon, nm):
+    """per coin x month counts of in-scope coin-minutes: with a real mid (rl), missing and fillable (traded), missing and not fillable."""
+    nc = scope.shape[0]
+    R_ = np.zeros((nc, nm), np.int64)
+    MF_ = np.zeros((nc, nm), np.int64)
+    MN_ = np.zeros((nc, nm), np.int64)
+    for i in range(nc):
+        s = scope[i]
+        R_[i] = np.bincount(mon[s & rl[i]], minlength=nm)
+        MF_[i] = np.bincount(mon[s & ~rl[i] & trade[i]], minlength=nm)
+        MN_[i] = np.bincount(mon[s & ~rl[i] & ~trade[i]], minlength=nm)
+    return R_, MF_, MN_
+
+
+def table(sel, title, cnt, labels, tmark, months=None, tag="DATA1A", emit=True):
+    """Part A's table rows for the coins in sel; returns the printed lines (without the tag)."""
+    R_, MF_, MN_ = cnt
+    out = [f"----- {title}  (shares of in-scope coin-minutes; missing = fillable + not fillable)", HDR]
+    for i in (range(len(labels)) if months is None else months):
+        r, mf, mn = int(R_[sel, i].sum()), int(MF_[sel, i].sum()), int(MN_[sel, i].sum())
+        d = r + mf + mn
+        out.append(f"{labels[i]:<8} {tmark[i]:<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
+    if months is None:
+        r, mf, mn = int(R_[sel].sum()), int(MF_[sel].sum()), int(MN_[sel].sum())
+        d = r + mf + mn
+        out.append(f"{'all':<8} {'':<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
+    if emit:
+        for l in out:
+            log(f"[{tag}] {l}")
+    return out
+
+
+def main():
+    log(f"[DATA1A] script sha256 {sha(__file__)}")
+    coins, files, scope, trade = load_bars()
+    cid = {c: i for i, c in enumerate(coins)}
+    nc = len(coins)
+    tiers = TIERS
+    coin_tier = load_tiers(coins)
     # ---- real mids: ctxs (exact minute, mid_px > 0) and G8 (mid > 0, not crossed)
     real = np.zeros((nc, N), bool)
     n_ctx = n_g8 = 0
@@ -108,42 +168,11 @@ def main():
         f"ctxs day files used {sum(1 for f in cdays if f[:8] <= D1.strftime('%Y%m%d'))} (first {cdays[0][:8]}), good ctxs rows {n_ctx:,}; G8 slim day files used {len(g8)}, good G8 rows {n_g8:,}; coins without a tier {int((coin_tier == 'no tier').sum())}")
     log("[DATA1A] rule note: a real mid here is a G8 row with mid > 0 and NOT crossed (the brief); the label build (s2_target_build.load_matrices) counted any G8 mid > 0, crossed rows included, so this map can show more missing minutes than the label build saw.")
     # ---- counts by coin x month
-    mins = pd.to_datetime((BASE + np.arange(N)) * 60, unit="s")
-    mon = ((mins.year - D0.year) * 12 + mins.month - D0.month).to_numpy()
-    nm = int(mon.max()) + 1
-    labels = [(D0 + pd.DateOffset(months=i)).strftime("%Y-%m") for i in range(nm)]
-    tmark = []
-    for i in range(nm):
-        sel = np.flatnonzero(mon == i)
-        share = float(((BASE + sel) >= TEST_START).mean())
-        tmark.append("train" if share == 0 else ("test" if share == 1 else f"mixed (test from {H.TEST_BLOCK_STARTS[1].strftime('%m-%d')})"))
-    def counts(rl):
-        R_ = np.zeros((nc, nm), np.int64)
-        MF_ = np.zeros((nc, nm), np.int64)
-        MN_ = np.zeros((nc, nm), np.int64)
-        for i in range(nc):
-            s = scope[i]
-            R_[i] = np.bincount(mon[s & rl[i]], minlength=nm)
-            MF_[i] = np.bincount(mon[s & ~rl[i] & trade[i]], minlength=nm)
-            MN_[i] = np.bincount(mon[s & ~rl[i] & ~trade[i]], minlength=nm)
-        return R_, MF_, MN_
+    mon, nm, labels, tmark = month_axis()
+    R, MF, MN = counts(real, scope, trade, mon, nm)
 
-    R, MF, MN = counts(real)
-    pc = lambda x, d: f"{100 * x / d:6.2f}%" if d else "   n/a "  # noqa: E731
-    hdr = f"{'month':<8} {'marked':<24} {'in-scope coin-min':>18} {'real mid':>8} {'missing':>8} {'fillable':>8} {'not fill.':>9}"
-
-    def table(sel, title, cnt=None, months=None, tag="DATA1A"):
-        R_, MF_, MN_ = cnt if cnt is not None else (R, MF, MN)
-        log(f"[{tag}] ----- {title}  (shares of in-scope coin-minutes; missing = fillable + not fillable)")
-        log(f"[{tag}] " + hdr)
-        for i in (range(nm) if months is None else months):
-            r, mf, mn = int(R_[sel, i].sum()), int(MF_[sel, i].sum()), int(MN_[sel, i].sum())
-            d = r + mf + mn
-            log(f"[{tag}] {labels[i]:<8} {tmark[i]:<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
-        if months is None:
-            r, mf, mn = int(R_[sel].sum()), int(MF_[sel].sum()), int(MN_[sel].sum())
-            d = r + mf + mn
-            log(f"[{tag}] {'all':<8} {'':<24} {d:>18,} {pc(r, d):>8} {pc(mf + mn, d):>8} {pc(mf, d):>8} {pc(mn, d):>9}")
+    def tab(sel, title, cnt=None, months=None, tag="DATA1A"):
+        return table(sel, title, cnt if cnt is not None else (R, MF, MN), labels, tmark, months, tag)
 
     if A2:
         # ---- PART A2: download the 2025-10-01 .. 2025-11-30 ctxs day files from OUR bucket, add them as a real-mid source, tabulate 2025-10 and 2025-11 beside the G8-only rows
@@ -164,27 +193,27 @@ def main():
             n_bytes += os.path.getsize(pth)
             n_a2 += add_ctxs(pth, real2)
         log(f"[DATA1A2] ctxs day files 2025-10-01 .. 2025-11-30: {len(days)} files, {n_bytes / 1e6:,.1f} MB; download_file calls to our bucket {n_calls} ({n_have} already local); good exact-minute rows with mid_px > 0 in them {n_a2:,}")
-        R2, MF2, MN2 = counts(real2)
+        R2, MF2, MN2 = counts(real2, scope, trade, mon, nm)
         mo = [labels.index("2025-10"), labels.index("2025-11")]
         for name, cnt in (("A  (G8 only: no ctxs before 2025-12-20 is local)", (R, MF, MN)), ("A2 (G8 or the downloaded ctxs)", (R2, MF2, MN2))):
             log(f"[DATA1A2] ===== {name}: BY MONTH, ALL COINS =====")
-            table(np.ones(nc, bool), "all coins", cnt, mo, "DATA1A2")
+            tab(np.ones(nc, bool), "all coins", cnt, mo, "DATA1A2")
             log(f"[DATA1A2] ===== {name}: BY LIQUIDITY TIER AND MONTH =====")
             for t in tiers:
                 sel = coin_tier == t
                 if sel.any():
-                    table(sel, f"{t} ({int(sel.sum())} coins)", cnt, mo, "DATA1A2")
+                    tab(sel, f"{t} ({int(sel.sum())} coins)", cnt, mo, "DATA1A2")
         assert "vault_loader" not in sys.modules
         log("[DATA1A2] check: vault_loader not imported; the vault label file was not opened")
         return
 
     log("[DATA1A] ===== 1. BY MONTH, ALL COINS =====")
-    table(np.ones(nc, bool), "all coins")
+    tab(np.ones(nc, bool), "all coins")
     log("[DATA1A] ===== 2. BY LIQUIDITY TIER AND MONTH =====")
     for t in tiers:
         sel = coin_tier == t
         if sel.any():
-            table(sel, f"{t} ({int(sel.sum())} coins)")
+            tab(sel, f"{t} ({int(sel.sum())} coins)")
     log("[DATA1A] ===== 3. THE 20 COINS WITH THE MOST MISSING MINUTES (whole window) =====")
     miss = (MF + MN).sum(1)
     tot = (R + MF + MN).sum(1)
