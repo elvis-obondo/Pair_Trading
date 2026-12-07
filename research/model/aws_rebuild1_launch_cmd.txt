@@ -1,0 +1,22 @@
+# HL-REBUILD1 Part B: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat (AWS spend, S3 writes, S3 reads).
+# Before the launch (each needs the user's yes, stated with size and cost):
+#   1. Commit the checked code, then build the payload from the committed tree:  git archive --format=tar.gz HEAD research docs user_data/strategies | ... (no data files are tracked), sha256 it, upload it to
+#      s3://pair-trading-hl-289869684922/rebuild1/payload/<sha>.tar.gz   (S3 write, a few MB)
+#   2. Substitute __PAYLOAD_SHA__ in aws_rebuild1_userdata.sh into aws_rebuild1_userdata_run.sh
+# One machine: r6i.4xlarge (16 vCPU, 128 GiB), ON-DEMAND, Tokyo, same AMI / profile / network as the S1 and S2 runs; 300 GB gp3 root volume. Behaviour at shutdown: STOP (the volume survives for diagnosis).
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r6i.4xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-initiated-shutdown-behavior stop \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":300,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=rebuild1-partb},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-REBUILD1-events-on-mids}]' \
+  --user-data file://research/model/aws_rebuild1_userdata_run.sh \
+  --count 1
+# Cost (rates ASSUMED, typed, not looked up): r6i.4xlarge 1.34 USD/h on-demand x 6 to 8 h = 8 to 11 USD; hard stop 14 h = at most about 19 USD. The volume is plain gp3 (3,000 IOPS and 125 MB/s are included,
+# nothing provisioned above them): 300 GB x an assumed 0.096 USD per GB-month = about 29 USD a month = about 1 USD a day while the volume exists (it is KEPT after the stop until the builder terminates the instance with the user's yes);
+# the instance is TERMINATED by the builder after the result is read (user's yes), which ends the volume cost. S3: reads same region (transfer 0), writes about 25 GB new under master/versions/v2,
+# v2_vault and rebuild1/ at 0.025 USD/GB-month = about 0.6 USD/month. A watcher (research/model/aws_rebuild1_watcher.sh, run in the builder's session) wakes the builder when the instance stops.

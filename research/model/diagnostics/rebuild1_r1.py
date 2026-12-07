@@ -1,0 +1,63 @@
+"""HL-REBUILD1 Part B, receipt R1 (path proof). Runs in a SECOND tree whose bar directory holds v1's last-trade CLOSE bars (the d3 30-minute files of the 197 panel coins).
+
+    cd /root/pt_r1 && python -u research/model/diagnostics/rebuild1_r1.py > $REBUILD1_WORK/rebuild1_r1.log
+
+master_events.pair_events (the v1 trigger, unchanged, imported as a module exactly as the stage runs it) is run on the close panel of this tree for a seeded sample of 150 pairs of the 197-column pair list. The
+events must equal v1's saved events of those pairs (s3://.../master/versions/v1/pair/events.parquet, pulled to $REBUILD1_WORK/v1_events.parquet): the same set of (pair, entry_time), and ticker, z, threshold, beta,
+alpha, mu, sigma, r2 within 1e-9. A pair list whose pair is not in v1's list, or a v1 pair of the sample with a different event set, fails. This proves only that the price input is what changed: the same
+code on the same close bars gives v1's events, with a 197-coin panel instead of v1's 206. Printed: the bar directory seen, the sample size, the events compared, the max differences.
+No vault label or outcome is read (only event geometry columns of the v1 events file); vault_loader is not imported (asserted).
+"""
+import glob, hashlib, os, sys, time
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path[:0] = [os.path.join(ROOT, "research"), os.path.join(ROOT, "research", "dislocation_model"), os.path.join(ROOT, "research", "dataset")]
+W = os.environ.get("REBUILD1_WORK", "/data/rebuild1")
+SEED, NS = 20261207, 150
+COLS = ["z", "threshold", "beta", "alpha", "mu", "sigma", "r2"]
+
+
+def log(m):
+    print(m, flush=True)
+
+
+def main():
+    t0 = time.time()
+    log(f"[R1] script sha256 {hashlib.sha256(open(__file__, 'rb').read()).hexdigest()[:12]}; tree {ROOT}")
+    import master_events as M
+    from adapters.hyperliquid_futures import HL_FUTURES_DIR
+    nb = len(glob.glob(str(HL_FUTURES_DIR) + "/*-30m.feather"))
+    log(f"[R1] bar dir seen {HL_FUTURES_DIR}: {nb} 30m files (v1 close bars); panel {M.n} bars x {len(M.cols)} columns; {len(M.pairs):,} pairs")
+    assert nb == len(M.cols) == 197 and ROOT != "/root/Pair_Trading", "R1 must run in the second tree"
+    M.load_mst()
+    rng = np.random.default_rng(SEED)
+    samp = np.sort(rng.choice(len(M.pairs), size=NS, replace=False))
+    rows = []
+    for k in samp:
+        _, r, nw = M.pair_events(int(k))
+        assert nw == 0
+        for x in r or []:
+            rows.append((M.pairs[k][0], M.pairs[k][1], M.idx[x[1]], x[2], x[3], x[4], x[5], x[6], x[7], x[8]))
+    N = pd.DataFrame(rows, columns=["ticker_a", "ticker_b", "entry_time"] + COLS)
+    V = pd.read_parquet(os.path.join(W, "v1_events.parquet"), columns=["ticker_a", "ticker_b", "entry_time"] + COLS)
+    day = V["entry_time"].dt.floor("D")
+    gap = day[(day >= "2026-07-08") & (day < "2026-07-19")].value_counts().reindex(pd.date_range("2026-07-08", "2026-07-18"), fill_value=0)
+    log("[R1] v1 pair events by entry day, 2026-07-08 .. 2026-07-18 (entry_time only, no label read; scale of the 07-08 hole):\n" + "\n".join(f"  {d.date()} {int(c):,}" for d, c in gap.items()))
+    pr = {(a, b) for a, b in (M.pairs[k] for k in samp)}
+    V = V[[(a, b) in pr for a, b in zip(V.ticker_a, V.ticker_b)]]
+    log(f"[R1] sample {len(samp)} pairs (seed {SEED}); events here {len(N):,}; v1 events of the same pairs {len(V):,}")
+    m = N.merge(V, on=["ticker_a", "ticker_b", "entry_time"], how="outer", suffixes=("", "_v1"), indicator=True)
+    only = m[m._merge != "both"]
+    assert len(only) == 0, f"{len(only)} events differ in the (pair, entry_time) set: {only.head().to_string()}"
+    worst = {c: float(np.abs(m[c].to_numpy(float) - m[c + "_v1"].to_numpy(float)).max()) for c in COLS}
+    log("[R1] max abs difference by column: " + ", ".join(f"{c} {v:.2e}" for c, v in worst.items()))
+    assert max(worst.values()) < 1e-9
+    log(f"[R1] RECEIPT R1 passed: pair_events on the close bars reproduces all {len(m):,} v1 events of {len(samp)} seeded pairs exactly (same pair and entry time, geometry within 1e-9)  [{time.time() - t0:.0f}s]")
+    assert "vault_loader" not in sys.modules
+
+
+if __name__ == "__main__":
+    main()
