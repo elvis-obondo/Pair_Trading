@@ -109,6 +109,8 @@ Every number below is copied from the named log, which a script printed; quote t
   to the label rule: G8 own minute, else +-1 min, else coin-month median); ~0.07% of minutes have no trade and no
   real mid and stay empty; synthetic minutes on the four close-mismatch days carry an unmeasured extra error.
 
+USER 2026-12-07: judge models on the TOP 1% by probability only; the S1 top-10% gate "was a test only the planner agreed on". Do not use top-10% gates.
+
 ### The plan from here (decided order; one item at a time)
 1. Finish HL-FILL1 step 2.
 2. REBUILD brief (not written): trigger, labels (y_taker) and the 2,377 inputs from the filled mid table. Drop events
@@ -121,6 +123,15 @@ Every number below is copied from the named log, which a script printed; quote t
 5. Vault scored once.
 6. Paper trading: nothing is built. Needs a live mid/book feed, a live version of every input the model keeps, the
    model, and a paper ledger. Which inputs can be computed live has not been checked.
+
+### Open items from the 2026-12-07 catch-up (not commissioned)
+- Per-pair gap table: gap in percent (size-free) and dollars at the user's trade size. Offered; the user has not said
+  go and has not given a trade size. Ask the trade size first; it also decides whether book depth must be measured
+  before paper trading (costs assume fills at the best bid/ask).
+- Minimum gap size rule (skip trades whose gap is below their cost): the user said "not yet". Real sigma, test months
+  (size1_dislocation.log): min 0.07%, median 1.22%, max 38% (log units of the spread); mean |z0| 2.538.
+- The user was walked through the trade mechanics with an example (beta, alpha, mu, sigma, z, leg split
+  wa = 1/(1+|beta|)). They asked plain questions; keep explaining with worked examples.
 
 ### How to work (lessons this round)
 - Token-limited: short replies, one message per finished step, no acknowledgements, no polling crons.
