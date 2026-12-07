@@ -1,0 +1,9 @@
+[UP] script sha256 abddaa4d0081; mode --verify; bucket s3://pair-trading-hl-289869684922; manifest /Users/elvisobondo/Pair_Trading/research/model/logs/laptop_to_s3/manifest.tsv
+[UP] verified 500 of 3771, 135 s
+[UP] verified 1000 of 3771, 267 s
+[UP] verified 1500 of 3771, 401 s
+[UP] verified 2000 of 3771, 536 s
+[UP] verified 2500 of 3771, 664 s
+[UP] verified 3000 of 3771, 798 s
+[UP] verified 3500 of 3771, 932 s
+[UP] RECEIPT: 3771 of 3771 match (size and content hash); to_upload rows 1853, in_s3 rows 1918; bytes 22.555 GB; 1006 s

@@ -1,0 +1,21 @@
+[UP] script sha256 abddaa4d0081; mode --upload; bucket s3://pair-trading-hl-289869684922; manifest /Users/elvisobondo/Pair_Trading/research/model/logs/laptop_to_s3/manifest.tsv
+[UP] to upload: 1853 files, 5.780 GB; flagged rows skipped: 225
+[UP] 100 of 1853 uploaded, 277 s, failures 0
+[UP] 200 of 1853 uploaded, 542 s, failures 0
+[UP] 300 of 1853 uploaded, 635 s, failures 0
+[UP] 400 of 1853 uploaded, 724 s, failures 0
+[UP] 500 of 1853 uploaded, 815 s, failures 0
+[UP] 600 of 1853 uploaded, 887 s, failures 0
+[UP] 700 of 1853 uploaded, 917 s, failures 0
+[UP] 800 of 1853 uploaded, 1027 s, failures 0
+[UP] 900 of 1853 uploaded, 1234 s, failures 0
+[UP] 1000 of 1853 uploaded, 1299 s, failures 0
+[UP] 1100 of 1853 uploaded, 1330 s, failures 0
+[UP] 1200 of 1853 uploaded, 1426 s, failures 0
+[UP] 1300 of 1853 uploaded, 1555 s, failures 0
+[UP] 1400 of 1853 uploaded, 1684 s, failures 0
+[UP] 1500 of 1853 uploaded, 1815 s, failures 0
+[UP] 1600 of 1853 uploaded, 1933 s, failures 0
+[UP] 1700 of 1853 uploaded, 2053 s, failures 0
+[UP] 1800 of 1853 uploaded, 2095 s, failures 0
+[UP] upload finished: 1853 ok, 0 failed, 2120 s

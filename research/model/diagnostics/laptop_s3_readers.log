@@ -1,0 +1,138 @@
+[READERS] script sha256 5d6a97d7dc10
+[READERS] research/model/logs/profit1: 11 scripts
+[READERS]    research/model/diagnostics/cost_breakdown.py
+[READERS]    research/model/diagnostics/fallback_by_date.py
+[READERS]    research/model/diagnostics/identity_check_run4_vs_run5.py
+[READERS]    research/model/diagnostics/manifest_profit1_outputs.py
+[READERS]    research/model/diagnostics/verify_30m_derivation.py
+[READERS]    research/model/logs/profit1/diagnostics/cost_breakdown.py
+[READERS]    research/model/logs/profit1/diagnostics/fallback_by_date.py
+[READERS]    research/model/logs/profit1/diagnostics/identity_check_run4_vs_run5.py
+[READERS]    research/model/logs/profit1/diagnostics/verify_30m_derivation.py
+[READERS]    research/model/s1_profit1.py
+[READERS]    research/model/s1_profit1_numbers_gen.py
+[READERS] research/model/logs/data1: 4 scripts
+[READERS]    research/model/diagnostics/data1_archive_check.py
+[READERS]    research/model/diagnostics/data1_holes.py
+[READERS]    research/model/diagnostics/data1_rebuild_test.py
+[READERS]    research/model/diagnostics/fill1_build.py
+[READERS] research/model/logs/s2c: 5 scripts
+[READERS]    research/model/aws_s2c_userdata.sh
+[READERS]    research/model/aws_s2c_userdata_run.sh
+[READERS]    research/model/diagnostics/s2c_numbers_gen.py
+[READERS]    research/model/diagnostics/s2c_readout.py
+[READERS]    research/model/diagnostics/s2c_refit.py
+[READERS] research/model/logs/s2: 10 scripts
+[READERS]    research/model/aws_s2c_userdata.sh
+[READERS]    research/model/aws_s2c_userdata_run.sh
+[READERS]    research/model/diagnostics/midpicks1.py
+[READERS]    research/model/diagnostics/s2_g8_slim.py
+[READERS]    research/model/diagnostics/s2_target_stepb.py
+[READERS]    research/model/diagnostics/s2c_numbers_gen.py
+[READERS]    research/model/diagnostics/s2c_readout.py
+[READERS]    research/model/diagnostics/s2c_refit.py
+[READERS]    research/model/diagnostics/size1_dislocation.py
+[READERS]    research/model/s2_tree_timing.py
+[READERS] research/model/logs/fill1: 1 scripts
+[READERS]    research/model/diagnostics/fill1_build.py
+[READERS] research/model/logs/costs1: 5 scripts
+[READERS]    research/hyperliquid/build9_l2_books.py
+[READERS]    research/model/diagnostics/costs_delay_writeup.py
+[READERS]    research/model/diagnostics/costs_g8_extract.py
+[READERS]    research/model/diagnostics/costs_l2_targets.py
+[READERS]    research/model/diagnostics/costs_report_md.py
+[READERS] research/model/logs/s1: 33 scripts
+[READERS]    research/model/aws_s1_run_userdata_A.sh
+[READERS]    research/model/aws_s1_run_userdata_B.sh
+[READERS]    research/model/aws_s1_run_userdata_template.sh
+[READERS]    research/model/aws_vault_score_userdata.sh
+[READERS]    research/model/aws_vault_userdata.sh
+[READERS]    research/model/diagnostics/costs_analysis.py
+[READERS]    research/model/diagnostics/costs_delay_writeup.py
+[READERS]    research/model/diagnostics/s2_target_stepb.py
+[READERS]    research/model/s1_gram_timing.py
+[READERS]    research/model/s1_hazard_threaded_proof.py
+[READERS]    research/model/s1_newton_proof.py
+[READERS]    research/model/s1_preprocess_proof.py
+[READERS]    research/model/s1_profit1.py
+[READERS]    research/model/s1_profit1_docx_data.py
+[READERS]    research/model/s1_profit1_horizons.py
+[READERS]    research/model/s1_profit1_numbers_gen.py
+[READERS]    research/model/s1_profit1_taskb_zq_grid.py
+[READERS]    research/model/s1_report.py
+[READERS]    research/model/s1_vault_coverage_check.py
+[READERS]    research/model/s1_vault_docx_data.py
+[READERS]    research/model/s1_vault_docx_partb.py
+[READERS]    research/model/s1_vault_docx_partc.py
+[READERS]    research/model/s1_vault_iso_2h5h.py
+[READERS]    research/model/s1_vault_picks.py
+[READERS]    research/model/s1_vault_prevault_refit.py
+[READERS]    research/model/s1_vault_score.py
+[READERS]    research/model/s1d_top1pct.py
+[READERS]    research/model/s1f_followups.py
+[READERS]    research/model/s1g_distance_patch.py
+[READERS]    research/model/s1g_top1_deep.py
+[READERS]    research/model/s1h_numbers_gen.py
+[READERS]    research/model/s1h_recalibration.py
+[READERS]    research/model/vault_preflight.py
+[READERS] research/model/logs/build2_1m_cache: 0 scripts
+[READERS] research/datasets: 36 scripts
+[READERS]    research/dataset/master_coin.py
+[READERS]    research/dataset/master_colreport.py
+[READERS]    research/dataset/master_ctx_ingest.py
+[READERS]    research/dataset/master_events.py
+[READERS]    research/dataset/master_g2.py
+[READERS]    research/dataset/master_g2b.py
+[READERS]    research/dataset/master_g3.py
+[READERS]    research/dataset/master_g4.py
+[READERS]    research/dataset/master_g5.py
+[READERS]    research/dataset/master_g7.py
+[READERS]    research/dataset/master_g9a.py
+[READERS]    research/dataset/master_labels.py
+[READERS]    research/dataset/master_manifest.py
+[READERS]    research/dataset/master_oi.py
+[READERS]    research/dataset/master_seams.py
+[READERS]    research/dataset/run_chain12.sh
+[READERS]    research/dataset/run_chain18.sh
+[READERS]    research/dataset/run_chain5.sh
+[READERS]    research/dataset/run_oi_gate.sh
+[READERS]    research/dislocation_model/envfeat.py
+[READERS]    research/dislocation_model/flowfeat.py
+[READERS]    research/model/aws_s1_probe_userdata.sh
+[READERS]    research/model/aws_s1_run_userdata_A.sh
+[READERS]    research/model/aws_s1_run_userdata_B.sh
+[READERS]    research/model/aws_s1_run_userdata_template.sh
+[READERS]    research/model/aws_s2_step1_userdata.sh
+[READERS]    research/model/aws_s2c_userdata.sh
+[READERS]    research/model/aws_s2c_userdata_run.sh
+[READERS]    research/model/aws_vault_score_userdata.sh
+[READERS]    research/model/aws_vault_userdata.sh
+[READERS]    research/model/build_cache_v1_pair.py
+[READERS]    research/model/build_inputs_v1_pair.py
+[READERS]    research/model/harness.py
+[READERS]    research/model/s1_aws_thread_timing.py
+[READERS]    scripts/cleanup_inventory.py
+[READERS]    scripts/gcp_run.sh
+[READERS] research/hyperliquid/logs: 6 scripts
+[READERS]    research/hyperliquid/build2_d2_order_diag.py
+[READERS]    research/hyperliquid/build9_selftest.py
+[READERS]    research/model/diagnostics/data1_archive_check.py
+[READERS]    scripts/cleanup_inventory.py
+[READERS]    scripts/gcp_run.sh
+[READERS]    scripts/step2_okx_trading_scope.py
+[READERS] user_data/data: 12 scripts
+[READERS]    research/dataset/master_labels.py
+[READERS]    research/hyperliquid/build1_bars.py
+[READERS]    research/hyperliquid/build3_swap.sh
+[READERS]    research/model/diagnostics/verify_30m_derivation.py
+[READERS]    research/model/diagnostics/verify_30m_sha256_match.py
+[READERS]    research/model/logs/profit1/diagnostics/verify_30m_derivation.py
+[READERS]    research/model/logs/profit1/diagnostics/verify_30m_sha256_match.py
+[READERS]    research/model/s1_profit1.py
+[READERS]    research/pair_analysis.py
+[READERS]    scripts/cleanup_inventory.py
+[READERS]    scripts/gcp_run.sh
+[READERS]    scripts/step2_okx_trading_scope.py
+[READERS] research/exit_study: 1 scripts
+[READERS]    scripts/cleanup_inventory.py
+[READERS] distinct scripts 96 of 251 tracked .py/.sh

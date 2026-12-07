@@ -1,0 +1,37 @@
+[INV] script sha256 f49d0ad7ac47; repo /Users/elvisobondo/Pair_Trading; bucket s3://pair-trading-hl-289869684922 (ap-northeast-1); only S3 call: list-objects-v2; read-only
+[INV] untracked files after skips: 4024; DATA 3996; other untracked small 28
+[INV] other untracked small by extension: {'env': 1, 'err': 1, 'html': 1, 'lock': 2, 'log': 12, 'md': 1, 'push_to_vm': 1, 'py': 8, 'xml': 1}; total 0.88 MB; not uploaded here
+[INV] FLAGGED paths (name or folder contains a flag word): 225 files, 0.111 GB
+[INV]   flagged research/model/logs/profit1: 216 files, 107.3 MB, words ['trade']
+[INV]   flagged research/exit_study/w35_live_s05.csv: 1 files, 0.8 MB, words ['live']
+[INV]   flagged research/exit_study/w35_live_cd72_h24.csv: 1 files, 0.5 MB, words ['live']
+[INV]   flagged research/exit_study/w35_live_s10.csv: 1 files, 0.4 MB, words ['live']
+[INV]   flagged research/exit_study/w35_live_cd72_h40.csv: 1 files, 0.4 MB, words ['live']
+[INV]   flagged research/live_archive/scanner_trades_ols7d_20260913_20260929.csv: 1 files, 0.4 MB, words ['live', 'trade']
+[INV]   flagged research/exit_study/w35_live_cd72_h56.csv: 1 files, 0.4 MB, words ['live']
+[INV]   flagged research/exit_study/w35_live_s10_cd72.csv: 1 files, 0.4 MB, words ['live']
+[INV]   flagged research/exit_study/w35_live_s10_cd24.csv: 1 files, 0.4 MB, words ['live']
+[INV]   flagged research/live_archive/open_positions_at_reset_20260929.json: 1 files, 0.0 MB, words ['live', 'position']
+[INV] bucket listing: 40000 objects, 199.930 GB
+[INV] manifest: research/model/logs/laptop_to_s3/manifest.tsv (3996 rows; data, never committed)
+[INV] ===== TOTALS =====
+[INV] in_s3              files    1918      16.774 GB
+[INV] to_upload          files    1853       5.780 GB
+[INV] flagged_in_s3      files       0       0.000 GB
+[INV] flagged_to_upload  files     225       0.111 GB
+[INV] DATA total        files    3996      22.666 GB
+[INV] to upload 5.780 GB; assumed storage 0.025 USD/GB-month (typed, not looked up) = 0.14 USD/month; whole bucket after upload 205.710 GB = 5.14 USD/month
+[INV] ===== BY TOP FOLDER (depth 4) =====
+[INV]   research/model/logs/profit1                                    11.408 GB  flagged_to_upload=216  in_s3=1428  to_upload=555
+[INV]   research/model/logs/data1                                       5.389 GB  in_s3=212  to_upload=117
+[INV]   research/datasets/master/work                                   2.432 GB  in_s3=3
+[INV]   research/model/logs/s2                                          1.841 GB  to_upload=501
+[INV]   research/model/logs/fill1                                       0.615 GB  to_upload=412
+[INV]   research/model/logs/costs1                                      0.361 GB  in_s3=12  to_upload=16
+[INV]   user_data/data/hyperliquid/futures                              0.189 GB  in_s3=206
+[INV]   research/model/logs/s1                                          0.128 GB  in_s3=3  to_upload=1
+[INV]   research/model/logs/s2c                                         0.099 GB  in_s3=32
+[INV]   research/hyperliquid/logs/build5_pilot                          0.093 GB  in_s3=12
+[INV]   research/hyperliquid/logs/build7_oipilot                        0.042 GB  in_s3=8
+[INV] to_upload bytes by extension: parquet 3.417 GB, lz4 2.297 GB, feather 0.052 GB, csv 0.012 GB, json 0.002 GB
+[INV] check: nothing was uploaded, deleted or modified; vault_loader not imported
