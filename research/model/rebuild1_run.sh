@@ -27,6 +27,27 @@ stage() {   # stage NAME LOGFILE CMD...   (v1 stages write their own log under $
   "$@" >> $lg 2>&1 || { stamp "FAILED $n (exit $?); last lines of $lg:"; tail -n 25 $lg; exit 1; }
   touch $DONE/$n; stamp "done $n: $(tail -n 1 $lg | cut -c1-200)"
 }
+tstatus() {  # tstatus NAME EXIT_CODE LOGFILE: one line per input-group test in $W/test_status.json, written after the test has run (rebuild1_finish.py refuses to upload without all five)
+  python - $W/test_status.json "$1" "$2" "$3" <<'PY'
+import json, os, sys, time
+p, n, rc, lg = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+st = json.load(open(p)) if os.path.exists(p) else {}
+st[n] = {"status": "CLEARED" if rc == 0 else "NOT CLEARED", "exit_code": rc, "time": time.strftime("%FT%TZ", time.gmtime()), "last_lines": open(lg).read().splitlines()[-25:]}
+json.dump(st, open(p, "w"), indent=1)
+print(f"[RB1-RUN] test status {n}: {st[n]['status']} (exit {rc})")
+PY
+}
+tstage() {  # as stage, for the five INPUT-GROUP tests only (user ruling 2026-12-08): a failing test is logged with its last lines, the group is NOT CLEARED (no done marker) and the chain goes on
+  local n=$1 lg=$2; shift 2
+  if [ -e $DONE/$n ]; then stamp "skip $n (done marker)"; tstatus $n 0 $lg; return 0; fi
+  stamp "start $n"
+  PYTHONPATH=research python research/model/diagnostics/rebuild1_seen.py > $lg 2>&1
+  if "$@" >> $lg 2>&1; then
+    touch $DONE/$n; stamp "done $n: $(tail -n 1 $lg | cut -c1-200)"; tstatus $n 0 $lg
+  else
+    local rc=$?; stamp "TEST FAILED $n (exit $rc): group NOT CLEARED, the run continues; last lines of $lg:"; tail -n 25 $lg; tstatus $n $rc $lg
+  fi
+}
 
 # ---------------------------------------------------------------- 1. inputs from S3 (same region; reads only)
 if [ ! -e $DONE/pull ]; then
@@ -100,11 +121,11 @@ stage t_g2     $L/master_tests_g2.log   python -u research/dataset/master_tests.
 stage t_g2b    $L/master_tests_g2b.log  python -u research/dataset/master_tests_g2b.py
 stage t_g3     $L/master_tests_g3.log   python -u research/dataset/master_tests_g3.py
 stage t_g4     $L/master_tests_g4.log   python -u research/dataset/master_tests_g4.py
-stage t_g5     $L/master_tests_g5.log   env NPROC=10 python -u research/dataset/master_tests_g5.py
-stage t_g6     $L/master_tests_g6.log   env NPROC=$NP python -u research/dataset/master_tests_g6.py
-stage t_g7     $L/master_tests_g7.log   python -u research/dataset/master_tests_g7.py
-stage t_g8     $L/master_tests_g8.log   env NPROC=$NP python -u research/dataset/master_tests_g8.py
-stage t_g9a    $L/master_tests_g9a.log  python -u research/dataset/master_tests_g9a.py
+tstage t_g5     $L/master_tests_g5.log   env NPROC=10 python -u research/dataset/master_tests_g5.py
+tstage t_g6     $L/master_tests_g6.log   env NPROC=$NP python -u research/dataset/master_tests_g6.py
+tstage t_g7     $L/master_tests_g7.log   python -u research/dataset/master_tests_g7.py
+tstage t_g8     $L/master_tests_g8.log   env NPROC=$NP python -u research/dataset/master_tests_g8.py
+tstage t_g9a    $L/master_tests_g9a.log  python -u research/dataset/master_tests_g9a.py
 stage r_release $L/master_release_checks.log python -u research/dataset/master_release_checks.py
 
 # ---------------------------------------------------------------- 6. counts, the 2026-07-08 drop, the search / vault split, upload (S3 writes only under master/versions/v2, v2_vault and rebuild1/)

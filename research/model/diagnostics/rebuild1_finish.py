@@ -218,6 +218,18 @@ def main():
         assert not (set(E.ticker_a) | set(E.ticker_b)) & {"AI16Z", "LAUNCHCOIN", "MKR", "NEIROETH", "OGN", "OMNI", "REQ", "STG", "kDOGS"}
         if unit == "pair":
             assert not (set(E.ticker_a) | set(E.ticker_b)) & {"BTC", "ETH"}, "BTC or ETH formed a pair"
+    # gates before any write (user rulings 2026-12-08): (1) vault discipline: vault_loader was never imported; (2) the input-group tests t_g5 .. t_g9a have all run and each has a status line (CLEARED or NOT CLEARED);
+    # a NOT CLEARED group does not stop the upload, but is written beside both output prefixes as TEST_STATUS.json
+    assert "vault_loader" not in sys.modules, "vault_loader was imported: nothing is uploaded"
+    stp = os.path.join(W, "test_status.json")
+    assert os.path.exists(stp), "test_status.json is missing: nothing is uploaded"
+    tst = json.load(open(stp))
+    assert set(tst) == {"t_g5", "t_g6", "t_g7", "t_g8", "t_g9a"} and all(v["status"] in ("CLEARED", "NOT CLEARED") for v in tst.values()), f"test_status.json does not list the five groups: {sorted(tst)}"
+    for k in sorted(tst):
+        log(f"[FINISH] input-group test {k}: {tst[k]['status']} (exit {tst[k]['exit_code']})")
+    for side_name in PFX:
+        os.makedirs(os.path.join(OUT, side_name), exist_ok=True)
+        json.dump(tst, open(os.path.join(OUT, side_name, "TEST_STATUS.json"), "w"), indent=1)
     # manifests and upload
     code = sorted(glob.glob(os.path.join(ROOT, "research", "dataset", "master_*.py")) + glob.glob(os.path.join(ROOT, "research", "dislocation_model", "*.py"))
                   + glob.glob(os.path.join(HERE, "rebuild1_*.py")) + [os.path.join(ROOT, "research", "model", "rebuild1_instance.patch"), os.path.join(ROOT, "research", "model", "rebuild1_run.sh"), os.path.join(ROOT, "research", "model", "rebuild1_rules.md")])
@@ -226,7 +238,8 @@ def main():
         ls = sh(["aws", "s3api", "list-objects-v2", "--bucket", BUCKET, "--prefix", pfx + "/", "--max-items", "1", "--region", REGION, "--query", "Contents[0].Key", "--output", "text"])
         assert ls.stdout.strip() in ("None", ""), f"s3://{BUCKET}/{pfx}/ already holds objects ({ls.stdout.strip()}): refusing to write"
         man = {"version": "v2" if side_name == "search" else "v2_vault", "built": time.strftime("%FT%TZ", time.gmtime()), "files": {}, "code": {os.path.relpath(c, ROOT): sha(c) for c in code},
-               "logs": {os.path.basename(c): sha(c) for c in logs}, "bars_sha256_of_all_files": hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest()}
+               "logs": {os.path.basename(c): sha(c) for c in logs}, "bars_sha256_of_all_files": hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
+               "input_group_tests": {k: {"status": v["status"], "exit_code": v["exit_code"]} for k, v in sorted(tst.items())}}
         for unit in ("pair", "coin"):
             for f in sorted(glob.glob(os.path.join(OUT, side_name, unit, "*"))):
                 man["files"][f"{unit}/{os.path.basename(f)}"] = {"sha256": sha(f), "bytes": os.path.getsize(f)}
@@ -235,7 +248,7 @@ def main():
         log(f"[FINISH] uploaded {len(man['files'])} files + MANIFEST.json to s3://{BUCKET}/{pfx}/ ({sum(v['bytes'] for v in man['files'].values()) / 1e9:.2f} GB)")
     sh(["aws", "s3", "cp", os.path.join(ROOT, "research", "dataset", "logs") + "/", f"s3://{BUCKET}/rebuild1/logs/dataset/", "--recursive", "--exclude", "*", "--include", "master_*.log", "--region", REGION, "--only-show-errors"])
     sh(["aws", "s3", "cp", W + "/", f"s3://{BUCKET}/rebuild1/logs/work/", "--recursive", "--exclude", "*", "--include", "*.log", "--include", "*.json", "--region", REGION, "--only-show-errors"])
-    assert "vault_loader" not in sys.modules
+    assert "vault_loader" not in sys.modules      # the gate above ran before any write; checked again here at the end
     log("[FINISH] check: vault_loader not imported; vault files written by position, no vault outcome read or printed")
     log(f"[FINISH] done  [{time.time() - t0:.0f}s]")
 

@@ -154,14 +154,15 @@ def ref_leg(raw, o, s):
         out["max_abs_imb_5m"], out["max_abs_imb_5m_bin"] = imb5[kk], float(kk)
     else:
         out["max_abs_imb_5m"] = out["max_abs_imb_5m_bin"] = np.nan
-    pf = (raw["liq_forced_short_usd"] if pos else raw["liq_forced_long_usd"])[o - 1440:o]
+    # o < 1440: no full 24 h before the cutoff, so both searches are NaN (as master_g5's ok mask); an all-NaN day gives that without touching the loops
+    pf = (raw["liq_forced_short_usd"] if pos else raw["liq_forced_long_usd"])[o - 1440:o] if o >= 1440 else np.full(1440, np.nan)
     last = None
     for m in range(1439, -1, -1):
         if np.isfinite(pf[m]) and pf[m] > 0:
             last = 1439 - m
             break
     out["mins_since_forced_any"] = float(last) if last is not None else np.nan
-    allp = (raw["liq_forced_short_usd"] if pos else raw["liq_forced_long_usd"])[o - 10080:o]
+    allp = (raw["liq_forced_short_usd"] if pos else raw["liq_forced_long_usd"])[max(0, o - 10080):o]    # clipped at the grid start: master_g5's rolling median uses the partial window (min 20 positive minutes)
     posv = allp[np.isfinite(allp) & (allp > 0)]
     thr = np.median(posv) if len(posv) >= 20 else np.nan
     sp = None
