@@ -4,7 +4,7 @@
 
 master_events.pair_events (the v1 trigger, unchanged, imported as a module exactly as the stage runs it) is run on the close panel of this tree for a seeded sample of 150 pairs of the 197-column pair list. The
 events must equal v1's saved events of those pairs (s3://.../master/versions/v1/pair/events.parquet, pulled to $REBUILD1_WORK/v1_events.parquet): the same set of (pair, entry_time), and ticker, z, threshold, beta,
-alpha, mu, sigma, r2 within 1e-9. A pair list whose pair is not in v1's list, or a v1 pair of the sample with a different event set, fails. This proves only that the price input is what changed: the same
+alpha, mu, sigma, r2 each within 1e-9 x max(1, |v1 value|) (size-scaled; ruled by the user 2026-12-08). A pair list whose pair is not in v1's list, or a v1 pair of the sample with a different event set, fails. This proves only that the price input is what changed: the same
 code on the same close bars gives v1's events, with a 197-coin panel instead of v1's 206. Printed: the bar directory seen, the sample size, the events compared, the max differences.
 No vault label or outcome is read (only event geometry columns of the v1 events file); vault_loader is not imported (asserted).
 """
@@ -52,10 +52,15 @@ def main():
     m = N.merge(V, on=["ticker_a", "ticker_b", "entry_time"], how="outer", suffixes=("", "_v1"), indicator=True)
     only = m[m._merge != "both"]
     assert len(only) == 0, f"{len(only)} events differ in the (pair, entry_time) set: {only.head().to_string()}"
-    worst = {c: float(np.abs(m[c].to_numpy(float) - m[c + "_v1"].to_numpy(float)).max()) for c in COLS}
+    # Rule (user, 2026-12-08, after launch 5 failed the old absolute 1e-9 on alpha at 1.41e-9 with every other column under it): for every geometry column, |new - v1| <= 1e-9 * max(1, |v1|).
+    diff = {c: np.abs(m[c].to_numpy(float) - m[c + "_v1"].to_numpy(float)) for c in COLS}
+    scaled = {c: diff[c] / np.maximum(1.0, np.abs(m[c + "_v1"].to_numpy(float))) for c in COLS}
+    worst = {c: float(diff[c].max()) for c in COLS}
+    worst_s = {c: float(scaled[c].max()) for c in COLS}
     log("[R1] max abs difference by column: " + ", ".join(f"{c} {v:.2e}" for c, v in worst.items()))
-    assert max(worst.values()) < 1e-9
-    log(f"[R1] RECEIPT R1 passed: pair_events on the close bars reproduces all {len(m):,} v1 events of {len(samp)} seeded pairs exactly (same pair and entry time, geometry within 1e-9)  [{time.time() - t0:.0f}s]")
+    log("[R1] max scaled difference |new - v1| / max(1, |v1|) by column: " + ", ".join(f"{c} {v:.2e}" for c, v in worst_s.items()))
+    assert all(v <= 1e-9 for v in worst_s.values()), f"R1 scaled difference above 1e-9: {worst_s}"
+    log(f"[R1] RECEIPT R1 passed: pair_events on the close bars reproduces all {len(m):,} v1 events of {len(samp)} seeded pairs exactly (same pair and entry time, every geometry column within 1e-9 x max(1, |v1|))  [{time.time() - t0:.0f}s]")
     assert "vault_loader" not in sys.modules
 
 
