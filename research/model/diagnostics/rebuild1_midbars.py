@@ -225,7 +225,8 @@ def load_mid_arrays(coins):
     assert not (seen_fill1 - f195), f"FILL1 tables hold coins outside the list: {sorted(seen_fill1 - f195)}"
     NO_FILL1[:] = sorted(f195 - seen_fill1)       # first launch 2026-12-07: PONS and USELESS have no FILL1 row (listed after 2026-07-11); build_bars checks that their v1 bars start on or after 2026-07-12
     for c in seen_fill1:
-        assert (src[c][: int((D_FILL1_END - D0).days * 1440)] > 0).any(), f"{c}: no src 1/2/3 mid before 2026-07-12"
+        # launch 4 (2026-12-08): the slice stopped at the START of 2026-07-11 and left that day out; CASHCAT's first FILL1 mid is 2026-07-11 minute 287. Through the END of 07-11 (D_FILL1_END is the last FILL1 day).
+        assert (src[c][: int(((D_FILL1_END - D0).days + 1) * 1440)] > 0).any(), f"{c}: no src 1/2/3 mid through 2026-07-11"
     log(f"[MIDBARS] FILL1 tables read {nf['fill1'][0]}, absent {nf['fill1'][1]} days; ext tables read {nf['ext'][0]}, absent {nf['ext'][1]} days; the FILL1 tables hold {len(seen_fill1)} of the {len(f195)} listed coins, none outside the list; coins with no FILL1 row: {NO_FILL1} (their v1 bars must start on or after 2026-07-12: asserted in build_bars)")
     log(f"[MIDBARS] mid arrays: {len(coins)} coins; cells loaded src 1 {n_in[1]:,}, src 2 {n_in[2]:,}, src 3 {n_in[3]:,} (a cell present in both a FILL1 table and an ext table keeps the FILL1 one)")
     return mid, src
