@@ -24,7 +24,7 @@ R7 (independent anchor, seeded sample of 20,000 (coin, 1m row) and 20,000 (coin,
 arrays); the 30m close at date T equals the last table mid at or before T + 30 min within FILL_MAX, scalar; and on the v1 close files for the same coin and rows: close_30m[T] = close_1m[T + 29 min] (NaN equal). Any difference stops the run.
 No vault label, outcome or score is read: this script reads prices only. vault_loader is not imported (asserted).
 """
-import hashlib, os, subprocess, sys, time
+import collections, hashlib, os, subprocess, sys, time
 import numpy as np
 import pandas as pd
 
@@ -190,6 +190,9 @@ def build_ext(coins195):
     log(f"[MIDBARS] B1: {len(stats)} ext day tables written to s3://{BUCKET}/{EXT_KEY} ({sum(s[1] for s in stats):,} rows: src 1 {sum(s[2] for s in stats):,}, src 2 {sum(s[3] for s in stats):,}); ctxs rows used for BTC {got_factor['BTC']:,}, ETH {got_factor['ETH']:,}; days without any file: {NDAY - len(stats)}")
 
 
+NO_FILL1 = []
+
+
 def load_mid_arrays(coins):
     """Dense stamp-indexed arrays per coin from the FILL1 tables (src 1/2/3) and the B1 tables. Returns mid, src (uint8) per coin."""
     mid = {c: np.full(N + PAD, np.nan) for c in coins}
@@ -219,10 +222,11 @@ def load_mid_arrays(coins):
                 for s in (1, 2, 3):
                     n_in[s] += int((g["src"].to_numpy()[free] == s).sum())
     f195 = set(coins) - set(FACTOR)
-    assert seen_fill1 == f195, f"FILL1 tables hold {len(seen_fill1)} coins, expected the {len(f195)}: only in FILL1 {sorted(seen_fill1 - f195)}, only in list {sorted(f195 - seen_fill1)}"
-    for c in f195:
+    assert not (seen_fill1 - f195), f"FILL1 tables hold coins outside the list: {sorted(seen_fill1 - f195)}"
+    NO_FILL1[:] = sorted(f195 - seen_fill1)       # first launch 2026-12-07: PONS and USELESS have no FILL1 row (listed after 2026-07-11); build_bars checks that their v1 bars start on or after 2026-07-12
+    for c in seen_fill1:
         assert (src[c][: int((D_FILL1_END - D0).days * 1440)] > 0).any(), f"{c}: no src 1/2/3 mid before 2026-07-12"
-    log(f"[MIDBARS] FILL1 tables read {nf['fill1'][0]}, absent {nf['fill1'][1]} days; ext tables read {nf['ext'][0]}, absent {nf['ext'][1]} days; the coins of the FILL1 tables equal the 195-coin list")
+    log(f"[MIDBARS] FILL1 tables read {nf['fill1'][0]}, absent {nf['fill1'][1]} days; ext tables read {nf['ext'][0]}, absent {nf['ext'][1]} days; the FILL1 tables hold {len(seen_fill1)} of the {len(f195)} listed coins, none outside the list; coins with no FILL1 row: {NO_FILL1} (their v1 bars must start on or after 2026-07-12: asserted in build_bars)")
     log(f"[MIDBARS] mid arrays: {len(coins)} coins; cells loaded src 1 {n_in[1]:,}, src 2 {n_in[2]:,}, src 3 {n_in[3]:,} (a cell present in both a FILL1 table and an ext table keeps the FILL1 one)")
     return mid, src
 
@@ -238,8 +242,8 @@ def build_bars(coins):
     tc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "logs", "costs1", "costs_analysis_conservative.json")))["tier_coins"]["test"]
     tier_of = {c: t for t, cs in tc.items() for c in cs}
     tier_cov = {}   # (tier, month) -> [src1, src2, src3, no_mid]
-    tot = {k: pd.Series(dtype=np.int64) for k in ("m1_ok", "m1_nomid", "v1nan", "out")}
-    dist = pd.DataFrame(); old = pd.Series(dtype=np.int64)
+    tot = {k: collections.Counter() for k in ("m1_ok", "m1_nomid", "v1nan", "out")}      # keys (month, src) or month
+    dist = collections.Counter(); old = collections.Counter()
     os.makedirs(f"{WORK}/mid_bars", exist_ok=True)
     cols_logged = False
     for c in coins:
@@ -253,6 +257,10 @@ def build_bars(coins):
                 log(f"[MIDBARS] {tf} columns found: " + ", ".join(f"{k} ({v[k].dtype})" for k in v.columns) + "; rule: open/high/low/close replaced by mids as above; volume, notional, mins_since_trade, gap_in_bar copied")
                 cols_logged = tf == "30m"
             lab = epoch_min(v["date"]) - BASE
+            if c in NO_FILL1:
+                assert v["date"].min() >= pd.Timestamp("2026-07-12", tz="UTC"), f"{c} has no FILL1 row but its v1 {tf} bars start {v['date'].min()}"
+                if tf == "1m":
+                    log(f"[MIDBARS] {c}: no FILL1 row; v1 1m bars start {v['date'].min()} (vault period only), mids from the B1 tables")
             assert lab.min() >= 0 and lab.max() + 31 <= N + PAD, f"{c}-{tf}: bar labels outside the window [0, {N}): min {lab.min()}, max {lab.max()}"
             if tf == "1m":
                 o, h, l, cl = bars_1m(mid[c], lab)
@@ -270,23 +278,31 @@ def build_bars(coins):
                 tc_df = pd.DataFrame({"m": mo.to_numpy(), "s": np.where(ok, st, 0)})
                 for (mm, ss), nn in tc_df.groupby(["m", "s"]).size().items():
                     tier_cov.setdefault((tr, mm), [0, 0, 0, 0])[int(ss) - 1 if ss > 0 else 3] += int(nn)
-                tot["m1_ok"] = tot["m1_ok"].add(pd.Series(1, index=pd.MultiIndex.from_arrays([mo[ok].to_numpy(), st[ok]])).groupby(level=[0, 1]).sum(), fill_value=0)
-                tot["m1_nomid"] = tot["m1_nomid"].add(pd.Series(1, index=mo[~ok].to_numpy()).groupby(level=0).sum(), fill_value=0)
-                tot["v1nan"] = tot["v1nan"].add(pd.Series(1, index=mo[v["close"].isna().to_numpy()].to_numpy()).groupby(level=0).sum(), fill_value=0)
+                for (mm, ss), nn in pd.DataFrame({"m": mo[ok].to_numpy(), "s": st[ok]}).groupby(["m", "s"]).size().items():
+                    tot["m1_ok"][(mm, int(ss))] += int(nn)
+                for mm, nn in mo[~ok].value_counts().items():
+                    tot["m1_nomid"][mm] += int(nn)
+                for mm, nn in mo[v["close"].isna().to_numpy()].value_counts().items():
+                    tot["v1nan"][mm] += int(nn)
                 # table mids whose stamp falls outside the v1 grid: stamps not in {L, L + 1}
                 have = np.isfinite(mid[c])
                 inside = np.zeros(N + PAD, bool); inside[lab] = True; inside[lab + 1] = True
                 outq = np.flatnonzero(have & ~inside)
                 if len(outq):
-                    tot["out"] = tot["out"].add(pd.Series(1, index=pd.MultiIndex.from_arrays([month(outq), src[c][outq]])).groupby(level=[0, 1]).sum(), fill_value=0)
+                    for (mm, ss), nn in pd.DataFrame({"m": np.asarray(month(outq)), "s": src[c][outq]}).groupby(["m", "s"]).size().items():
+                        tot["out"][(mm, int(ss))] += int(nn)
             else:
                 mo = pd.Series(month(lab))
                 b = np.select([n == 0, n < 15, n < 30], ["0", "1-14", "15-29"], "30")
-                dist = dist.add(pd.crosstab(mo.to_numpy(), b), fill_value=0)
-                old = old.add(pd.Series(1, index=mo[(age > 0)].to_numpy()).groupby(level=0).sum(), fill_value=0)
+                for (mm, bb), nn in pd.DataFrame({"m": mo.to_numpy(), "b": b}).groupby(["m", "b"]).size().items():
+                    dist[(mm, bb)] += int(nn)
+                for mm, nn in mo[(age > 0)].value_counts().items():
+                    old[mm] += int(nn)
         log(f"[MIDBARS] {c}: mid bar files written")
     log("[MIDBARS] ===== COVERAGE (1m closes on v1's grid), all coins, by month and src of the closing stamp =====")
-    log(tot["m1_ok"].unstack(fill_value=0).rename(columns={1: "src1", 2: "src2", 3: "src3"}).assign(no_mid=tot["m1_nomid"]).fillna(0).astype(int).to_string())
+    months = sorted({m for m, _ in tot["m1_ok"]} | set(tot["m1_nomid"]))
+    log(pd.DataFrame({"src1": [tot["m1_ok"][(m, 1)] for m in months], "src2": [tot["m1_ok"][(m, 2)] for m in months], "src3": [tot["m1_ok"][(m, 3)] for m in months],
+                      "no_mid": [tot["m1_nomid"][m] for m in months]}, index=months).to_string())
     log("[MIDBARS] ===== COVERAGE BY MONTH AND TIER (1m closes on v1's grid; real = src 1+2, synthetic = src 3; tier = the costs1 test-period mapping, NOT point-in-time; BTC and ETH have no tier) =====")
     for tr in ("most liquid third", "middle third", "least liquid third", "no tier"):
         rows_ = sorted((m, v) for (t, m), v in tier_cov.items() if t == tr)
@@ -295,10 +311,11 @@ def build_bars(coins):
         for m, v in rows_:
             g = sum(v)
             log(f"[MIDBARS] {m}  {g:>12,}  {100*(v[0]+v[1])/g:6.2f}%  {100*v[2]/g:6.2f}%  {100*v[3]/g:6.2f}%")
-    log("[MIDBARS] v1 rows whose close is NaN, by month: " + tot["v1nan"].astype(int).to_dict().__repr__())
-    log("[MIDBARS] table mids outside v1's grid (not written), by month and src: " + (tot["out"].astype(int).to_dict().__repr__() if len(tot["out"]) else "none"))
-    log("[MIDBARS] 30m bars by number of mids stamped T+1..T+30, by month:\n" + dist.astype(int).to_string())
-    log("[MIDBARS] 30m closes taken from a mid older than the stamp T + 30 (age 1..5), by month: " + old.astype(int).to_dict().__repr__())
+    log("[MIDBARS] v1 rows whose close is NaN, by month: " + repr(dict(sorted(tot["v1nan"].items()))))
+    log("[MIDBARS] table mids outside v1's grid (not written), by month and src: " + (repr(dict(sorted(tot["out"].items()))) if len(tot["out"]) else "none"))
+    bm = sorted({m for m, _ in dist})
+    log("[MIDBARS] 30m bars by number of mids stamped T+1..T+30, by month:\n" + pd.DataFrame({b: [dist[(m, b)] for m in bm] for b in ("0", "1-14", "15-29", "30")}, index=bm).to_string())
+    log("[MIDBARS] 30m closes taken from a mid older than the stamp T + 30 (age 1..5), by month: " + repr(dict(sorted(old.items()))))
     return mid, src
 
 
