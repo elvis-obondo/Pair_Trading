@@ -1,0 +1,51 @@
+[CORNER7] script corner7_breakoff.py sha256 95f2e25d2e78
+[CORNER7] summary s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet  local sha256 20660258d244
+[CORNER7] geometry s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet  local size 423,002,506 bytes sha256 1651f71c63bb
+[CORNER7] mids: FILL1 1-minute mid day tables s3://pair-trading-hl-289869684922/laptop/research/model/logs/fill1/mids/YYYYMMDD.parquet, local directory /private/tmp/claude-501/s/424268604529/scratchpad/corner7_in/mids
+
+[CORNER7] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%)
+[CORNER7] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00 (equals the view 2 midpoint, asserted)
+[CORNER7] mid day files read: 203 (20250601 .. 20251220); rows on the 30-minute grid kept 1,658,886
+
+[CORNER7] MISSING MIDS (exact stamps; an event with any of the four mids missing is not grouped)
+  missing at t0 (either coin): 0; missing at t0 - 4 h (either coin): 304; both: 0; any of the four: 304 of 2,420,421
+  src of the mids used at t0 (events with both mids present, counted per mid): src 1: 4,840,600, src 2: 242, src 3: 0
+  src of the mids used at t0 - 4 h (events with both mids present, counted per mid): src 1: 4,839,608, src 2: 626, src 3: 0
+  check, z recomputed from the t0 mids against the stored z, events with all four mids (2,420,117): within 1e-9: 2,420,117; larger: 0; largest difference 7.283e-13
+  fA undefined (|cA| + |cB| = 0, all four mids present): 1; NOT GROUPED in total (missing mid or undefined): 305
+  grouped events 2,420,116: ONE COIN MOVED 1,677,083 (mover A 822,564, mover B 854,519); BOTH MOVED 743,033
+  fA over the grouped events: min 0.0000, median 0.4896, max 1.0000
+
+[CORNER7] all train months
+                                   |            all |z|            |           |z| < 2.5          
+                                   |    events  reached   share |    events  reached   share
+        BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                    ONE COIN MOVED | 1,677,083  503,307  30.01% |   822,878  292,901  35.59%
+               mover's own move UP | 1,027,634  306,335  29.81% |   467,261  166,725  35.68%
+             mover's own move DOWN |   649,449  196,972  30.33% |   355,617  126,176  35.48%
+                        BOTH MOVED |   743,033  257,869  34.70% |   439,896  170,479  38.75%
+NOT GROUPED (missing mid / undefined) |       305       79  25.90% |       206       68  33.01%
+
+[CORNER7] half 1
+                                   |            all |z|            |           |z| < 2.5          
+                                   |    events  reached   share |    events  reached   share
+        BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                    ONE COIN MOVED |   727,973  219,961  30.22% |   354,254  128,065  36.15%
+               mover's own move UP |   453,655  136,644  30.12% |   206,287   74,753  36.24%
+             mover's own move DOWN |   274,318   83,317  30.37% |   147,967   53,312  36.03%
+                        BOTH MOVED |   319,772  110,854  34.67% |   192,757   76,309  39.59%
+NOT GROUPED (missing mid / undefined) |       304       79  25.99% |       206       68  33.01%
+
+[CORNER7] half 2
+                                   |            all |z|            |           |z| < 2.5          
+                                   |    events  reached   share |    events  reached   share
+        BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                    ONE COIN MOVED |   949,110  283,346  29.85% |   468,624  164,836  35.17%
+               mover's own move UP |   573,979  169,691  29.56% |   260,974   91,972  35.24%
+             mover's own move DOWN |   375,131  113,655  30.30% |   207,650   72,864  35.09%
+                        BOTH MOVED |   423,261  147,015  34.73% |   247,139   94,170  38.10%
+NOT GROUPED (missing mid / undefined) |         1        0   0.00% |         0        0      n/a
+
+[CORNER7] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner7/breakoff_groups.csv  (18 rows; data file, not committed)
+
+[CORNER7] vault_loader not imported (asserted). DONE
