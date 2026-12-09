@@ -12638,10 +12638,11 @@ Script: research/model/diagnostics/corner5_zsplit.py (sha256 6c789e4c0ec0). Log:
 
 ## [CORNER example] One real FTT-MAVIA event in dollars (explanation only, no statistics)
 
-Script: research/model/diagnostics/corner_example_ftt_mavia.py (sha256 cdb12428a457). Log: research/model/diagnostics/corner_example_ftt_mavia.log. Inputs: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet, .../v2/pair/events.parquet (423,002,506 bytes), .../laptop/research/model/logs/fill1/mids/20250810.parquet. Everything below is the log, verbatim.
+Script: research/model/diagnostics/corner_example_ftt_mavia.py (sha256 1476de9d221c). Log: research/model/diagnostics/corner_example_ftt_mavia.log. Inputs: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet, .../v2/pair/events.parquet (423,002,506 bytes), .../laptop/research/model/logs/fill1/mids/20250810.parquet. Everything below is the log, verbatim.
+Add-on (planner, user asked 2026-12-08): the 4-hour table before entry was added at sha 1476de9d221c. Lines before the add-on are unchanged except the script sha line (first commit of this section: sha cdb12428a457, commit 6c16d40).
 
 ```
-[EXAMPLE] script corner_example_ftt_mavia.py sha256 cdb12428a457
+[EXAMPLE] script corner_example_ftt_mavia.py sha256 1476de9d221c
 [EXAMPLE] summary s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet  local sha256 20660258d244
 [EXAMPLE] geometry s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet  local size 423,002,506 bytes sha256 1651f71c63bb
 
@@ -12691,6 +12692,21 @@ Script: research/model/diagnostics/corner_example_ftt_mavia.py (sha256 cdb12428a
   fees total $0.2637
   gross $+4.3509 - fees $0.2637 = $+4.0872 after fees (+136.24 bp of the $300)
   NOT included: half-spread costs (the gap between mid and the price a market order actually pays) and funding. The mids above are mid prices, not fill prices.
+
+[EXAMPLE] ADD-ON: THE 4 HOURS BEFORE ENTRY, every 30 min (UTC, day file 20250810; mid stamped S = 1-minute close labelled S - 1). Frozen at entry: alpha +0.811900, beta +0.506615, mu +0.000343, sigma 0.010893. z at earlier stamps uses this entry-time fit, not the z live at that stamp
+  spread = ln A - beta ln B - alpha, shown as % (x100) and as z = (spread - mu) / sigma; % change is from the first stamp; src 1 ctxs / 2 G8 / 3 synthetic
+  stamp (UTC)              FTT mid    MAVIA mid   FTT chg% MAVIA chg%   spread %        z  src FTT/MAVIA
+  2025-08-10 00:00      0.942220     0.177870    +0.0000   +0.0000    +0.3356  +0.2766  1/1
+  2025-08-10 00:30      0.944200     0.177900    +0.2101   +0.0169    +0.5369  +0.4615  1/1
+  2025-08-10 01:00      0.953370     0.178570    +1.1834   +0.3935    +1.3130  +1.1739  1/1
+  2025-08-10 01:30      0.954130     0.178280    +1.2640   +0.2305    +1.4750  +1.3227  1/1
+  2025-08-10 02:00      0.952830     0.178070    +1.1261   +0.1124    +1.3984  +1.2523  1/1
+  2025-08-10 02:30      0.956140     0.177120    +1.4774   -0.4217    +2.0162  +1.8195  1/1
+  2025-08-10 03:00      0.955040     0.177110    +1.3606   -0.4273    +1.9039  +1.7164  1/1
+  2025-08-10 03:30      0.953360     0.177410    +1.1823   -0.2586    +1.6421  +1.4761  1/1
+  2025-08-10 04:00      0.959700     0.177730    +1.8552   -0.0787    +2.2136  +2.0007  1/1
+  full 4 h (00:00 to 04:00): FTT +1.8552 %, MAVIA -0.0787 %
+  last row checks: mids equal the entry mids; z +2.000739 equals the stored z +2.000739 (asserted)
 
 [EXAMPLE] vault_loader not imported (asserted). DONE
 ```

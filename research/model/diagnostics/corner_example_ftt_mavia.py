@@ -14,6 +14,10 @@ TRADE   a $300 WHOLE trade (user decision: $300 is both legs). Leg convention of
 EXIT    the reach minute m* = minutes_to_mu (if reached; both mids stamped t0 + m*), else minute 600 (mids stamped t0 + 600). Leg return r = mid_exit / mid_entry - 1; leg P&L = leg dollars x dir x r.
         Gross P&L per leg and total, in dollars.
 FEES    taker 4.5 bp per fill (s2_target_rules.md section 5) on the four fills: entry at each leg's entry dollars, exit at each leg's exit value = leg dollars x (1 + r). HALF-SPREAD COSTS ARE NOT INCLUDED; neither is funding.
+ADD-ON (planner, user asked 2026-12-08, same event, no new S3 read): the 4 hours BEFORE the entry stamp. Stamps S = t0 - 240, t0 - 210, ... t0 (nine stamps; t0 = 04:00 UTC, so 00:00, 00:30, ... 04:00 on 2025-08-10), from the
+        same day file 20250810 (asserted: t0 - 240 min falls on the same UTC day). For each stamp: both mids (the mid stamped S, as above); each coin's % change from the first stamp, mid_S / mid_first - 1; the spread
+        ln A - beta ln B - alpha with the event's FROZEN alpha and beta, in % (x100) and as z = (spread - mu) / sigma with the frozen mu and sigma. Then each coin's % change over the full 4 h (last stamp vs first stamp).
+        Asserted: all nine stamps exist for both coins; the last stamp's mids equal the entry mids and its z equals the stored z to 1e-9. Descriptive only; no rule, no selection.
 Every number is printed by this script from the three inputs. vault_loader is not imported (asserted); no path may contain "v2_vault".
 """
 import hashlib
@@ -84,8 +88,8 @@ def main():
         assert os.path.exists(pth), f"missing mid day file {dday}.parquet (S3 key {S3_MID.format(day=dday)})"
         log(f"[EXAMPLE] mid day file {dday}.parquet: {S3_MID.format(day=dday)}  size {os.path.getsize(pth):,} bytes sha256 {sha(pth)}")
         frames.append(pd.read_parquet(pth))
-    mids = pd.concat(frames)
-    mids = mids[mids.coin.isin([A, B]) & (mids.minute >= t0m) & (mids.minute <= t0m + 600)]
+    allm = pd.concat(frames)
+    mids = allm[allm.coin.isin([A, B]) & (allm.minute >= t0m) & (allm.minute <= t0m + 600)]
     ma = mids[mids.coin == A].set_index("minute")
     mb = mids[mids.coin == B].set_index("minute")
     assert ma.index.is_unique and mb.index.is_unique
@@ -167,6 +171,28 @@ def main():
     log(f"  fees total ${ft:.4f}")
     log(f"  gross ${gross:+.4f} - fees ${ft:.4f} = ${gross - ft:+.4f} after fees ({(gross - ft) / NOTIONAL * 1e4:+.2f} bp of the ${NOTIONAL:.0f})")
     log("  NOT included: half-spread costs (the gap between mid and the price a market order actually pays) and funding. The mids above are mid prices, not fill prices.")
+
+    # ---- add-on: the 4 hours before entry, every 30 min, frozen geometry
+    stamps = [t0m - 240 + 30 * i for i in range(9)]
+    assert stamps[-1] == t0m
+    assert (t0 - pd.Timedelta(minutes=240)).strftime("%Y%m%d") == t0.strftime("%Y%m%d"), "the 4 h window leaves the loaded day file"
+    w = allm[allm.coin.isin([A, B]) & allm.minute.isin(stamps)]
+    wa_, wb_ = w[w.coin == A].set_index("minute"), w[w.coin == B].set_index("minute")
+    assert wa_.index.is_unique and wb_.index.is_unique and set(wa_.index) == set(stamps) and set(wb_.index) == set(stamps), "a stamp is missing for a coin"
+    xa_, xb_ = wa_.loc[stamps, "mid"].to_numpy(float), wb_.loc[stamps, "mid"].to_numpy(float)
+    assert xa_[-1] == ea and xb_[-1] == eb, "last stamp mids differ from the entry mids"
+    sp = np.log(xa_) - beta * np.log(xb_) - alpha
+    zz = (sp - mu) / sig
+    assert abs(zz[-1] - zst) < 1e-9, "z at the last stamp differs from the stored z"
+    log("")
+    log(f"[EXAMPLE] ADD-ON: THE 4 HOURS BEFORE ENTRY, every 30 min (UTC, day file 20250810; mid stamped S = 1-minute close labelled S - 1). Frozen at entry: alpha {alpha:+.6f}, beta {beta:+.6f}, mu {mu:+.6f}, sigma {sig:.6f}. z at earlier stamps uses this entry-time fit, not the z live at that stamp")
+    log("  spread = ln A - beta ln B - alpha, shown as % (x100) and as z = (spread - mu) / sigma; % change is from the first stamp; src 1 ctxs / 2 G8 / 3 synthetic")
+    log(f"  stamp (UTC)         {A + ' mid':>12} {B + ' mid':>12}  {A + ' chg%':>9} {B + ' chg%':>9}  {'spread %':>9} {'z':>8}  src {A}/{B}")
+    for i, sm in enumerate(stamps):
+        ts = pd.Timestamp(sm * 60, unit="s")
+        log(f"  {ts:%Y-%m-%d %H:%M}  {xa_[i]:12.6f} {xb_[i]:12.6f}  {(xa_[i] / xa_[0] - 1) * 100:+9.4f} {(xb_[i] / xb_[0] - 1) * 100:+9.4f}  {sp[i] * 100:+9.4f} {zz[i]:+8.4f}  {int(wa_.loc[sm, 'src'])}/{int(wb_.loc[sm, 'src'])}")
+    log(f"  full 4 h ({pd.Timestamp(stamps[0] * 60, unit='s'):%H:%M} to {pd.Timestamp(stamps[-1] * 60, unit='s'):%H:%M}): {A} {(xa_[-1] / xa_[0] - 1) * 100:+.4f} %, {B} {(xb_[-1] / xb_[0] - 1) * 100:+.4f} %")
+    log(f"  last row checks: mids equal the entry mids; z {zz[-1]:+.6f} equals the stored z {zst:+.6f} (asserted)")
     assert "research.model.vault_loader" not in sys.modules and "vault_loader" not in sys.modules
     log("")
     log("[EXAMPLE] vault_loader not imported (asserted). DONE")
