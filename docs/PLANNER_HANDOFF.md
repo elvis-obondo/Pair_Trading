@@ -1,4 +1,4 @@
-# Planner handoff: research partner (updated 2026-12-07, dataset rebuild on mids)
+# Planner handoff: research partner (updated 2026-12-09, rebuild on mids done; corner work next)
 
 You are the user's research partner and planner. Read this first, then
 `docs/HYPERLIQUID_HANDOFF.md` (the master plan and decisions log), `CLAUDE.md`, and the
@@ -11,13 +11,12 @@ handoff covers the research history and the reasons behind each decision.
   the code. A checker session reviews it. You only do quick lookups yourself: read a log,
   check a machine, grep the code. Saved in memory as `role-is-prompt-writer`.
 - **Sessions** (names change; check `ListAgents`):
-  - Planner (this role): "Research Partner" (pair-trading-58; earlier pair-trading-f6).
-  - Builder: "Code Builder" (cleared and restarted 2026-10-27; earlier pair-trading-ea / 5c).
-  - Code Checker: "Code Checker" (cleared and restarted 2026-10-27; earlier pair-trading-49 / 78). CLAUDE.md is the user's file;
+  - Planner (this role): "Research Planner" (2026-12-09).
+  - Builder: "Code Builder". Code Checker: "Code Checker". Sessions restart often; always ListAgents. CLAUDE.md is the user's file;
     edit it only when the user asks (they did on 2026-10-27, for the checker name and the
     memory rule).
-- **Briefs live in `docs/prompts/`.** The parent brief is `HL_MODEL1_REVERTER_MODEL.md`; the active
-  step is `HL_MODEL1_B5_SPEED_MEMORY.md`. Role files: `BUILDER_HANDOFF.md`, `CODE_CHECKER_ROLE.md`
+- **Briefs live in `docs/prompts/`.** Last brief: `HL_REBUILD1_PARTB_BUILD.md` (done). The corner work has NO brief.
+  Role files: `BUILDER_HANDOFF.md`, `CODE_CHECKER_ROLE.md`
   (the planner keeps them current). Record
   every user decision in the brief AND in the master handoff's decisions log, dated.
 - **The planner is the only writer of project memory, the decisions log and the handoffs**
@@ -53,7 +52,7 @@ handoff covers the research history and the reasons behind each decision.
 - **Thought exercises stay thought exercises.** When the user says so, answer; don't turn the
   ideas into plan items or a backlog (2026-10-27).
 
-## 3. Where things stand (rewritten 2026-12-07, for a fresh planner session)
+## 3. Where things stand (rewritten 2026-12-09, for a fresh planner session)
 
 Full history: decisions log in docs/HYPERLIQUID_HANDOFF.md. Numbers: research/dislocation_model/NUMBERS.md and the logs
 named below (research/model/diagnostics/). Sessions: Planner, Code Builder, Code Checker; find them with ListAgents.
@@ -88,97 +87,53 @@ Every number below is copied from the named log, which a script printed; quote t
   2. "Dataset first": rebuild the trigger and inputs from MIDS, fill the holes (real first, synthetic only where
      needed), "full data both real and synthetic".
 
-### Current work: the dataset rebuild
-- **HL-DATA1 (done, checker PASS; commits e61e238, c078366, 5af57e8):** holes were whole days: 2025-10 21.30%,
-  2025-11 35.10%, 2026-07 9.11% (data1_holes.log). Our bucket's older ctxs files fill Oct/Nov to 99.99% real
-  (data1_holes_a2.log). Synthetic mid from trades at a 5-minute look-back: 85.28% coverage, median error 4.86 bp,
-  p90 18.54 (data1_rebuild_test.log).
-- **HL-FILL1 DONE 2026-12-07, checker PASS no findings, commit 71fb078 (local; launchd pushes 23:00).** Laptop run,
-  111 files 2.30 GB. Table: 412 day files, 104,904,851 rows (src 1 104,712,397; src 2 184,303; src 3 8,151, all before
-  2025-12-21) in research/model/logs/fill1/mids/ (NOT in S3; copying is a separate user yes; the rebuild on AWS needs
-  it). Close below 100% on 12 of 46 days (2025-06-08..09-27, min 98.3143%); synthetic on them carries unmeasured
-  error. Training-month cells still empty are mostly not fillable (no two-sided fills in 5 min). Raw .lz4 kept in
-  research/model/logs/data1/node_fills/. History below.
-- **HL-FILL1 history (brief docs/prompts/HL_FILL1_REAL_AND_SYNTHETIC_MIDS.md, with rulings 1-2):**
-  - Step 1 done, checker PASS: real mid on 99.73% of in-scope coin-minutes; 412 day tables in
-    research/model/logs/fill1/mids/ (data, never committed). 2026-07-08 dropped (user: "drop 8 july").
-  - Step 2 (synthetic mids, training months only: 23,045 coin-minutes on 46 days) stopped twice on its receipt:
-    the close (last fill of a minute) matched the build2 cache at 98.31-99.62% on 06-08, 07-19, 07-27 and 08-02;
-    trades, opens and volume matched 100%. Cause not diagnosed. User chose "Loosen for all days": trades, open and
-    volume gated at 100%, close printed only. Raw fills kept locally this time.
-  - STALLED 2026-11-27 to 2026-12-07: fill1_build.py was changed for ruling 2 at 15:54 that day and never run.
-    2026-12-07: the checker's 2026-11-27 pass is confirmed at shas fill1_build.py 5f4d9fe565c1, data1_rebuild_test.py
-    ab0325fa0cc1, data1_holes.py 5476ec812b05 (BUILDER_HANDOFF; planner re-checked the shas; both checker sessions
-    agreed). Checker session from 2026-12-07: "Code Checker [6a7d13]" (formerly pair-trading-23). Next: the user's own
-    yes in the builder chat (111 files, ~2.30 GB, ~$0.21-0.26; 10 GiB free), run, checker on the log, commit.
-  - Uncommitted (builder's, needs checker OK on the staged list): fill1_build.py and .log, the data1_holes.py and
-    data1_rebuild_test.py diffs (nan-fix and refactor).
-- **Weak spots that remain after FILL1:** minutes filled from ctxs have no top-of-book spread (half-spread falls back
-  to the label rule: G8 own minute, else +-1 min, else coin-month median); ~0.07% of minutes have no trade and no
-  real mid and stay empty; synthetic minutes on the four close-mismatch days carry an unmeasured extra error.
+### Current state (2026-12-09): the rebuild on mids is DONE; next is the corner work with the user
+- **HL-DATA1 / HL-FILL1 (done, checker PASS; 71fb078):** one filled 1-minute mid table (src 1 ctxs, 2 G8 book,
+  3 synthetic from fills, training months only). 2026-07-08 dropped (no data that day).
+- **Data move (done 2026-12-07):** laptop data lives only in s3://pair-trading-hl-289869684922/laptop/<repo path>
+  (manifest research/model/logs/laptop_to_s3/manifest.tsv). Any rerun reads S3 or runs on AWS.
+- **HL-REBUILD1 (DONE 2026-12-09, checker PASS; commits fd9c4ca run code, eaead33 logs + NUMBERS section, 572e593
+  planner docs).** Briefs docs/prompts/HL_REBUILD1_EVENTS_ON_MIDS.md (Part A) and HL_REBUILD1_PARTB_BUILD.md; rules
+  research/model/rebuild1_rules.md. Trigger, G0 labels and G2..G9a inputs rebuilt on mids; v1 untouched.
+  - Outputs: s3://.../master/versions/v2 (search, 16.39 GB) and v2_vault (3.71 GB), each with MANIFEST.json.
+  - Counts (NUMBERS.md section by rebuild1_numbers_gen.py; quote that, not this file): pair events 6,600,986 kept
+    (train 2,474,872 / test 2,900,109 / vault 1,226,005); coin events 74,250 kept (29,058 / 31,147 / 14,045).
+  - 11 coins have no mids; the 9 traded ones (AI16Z, LAUNCHCOIN, MKR, NEIROETH, OGN, OMNI, REQ, STG, kDOGS) were
+    dropped (user). BTC/ETH added on real mids for G9a only. Vault on real mids only.
+  - Tests: t_g2..t_g4, t_g6..t_g9a CLEARED; release checks ALL PASS (label re-walk 0 mismatches).
+    **t_g5 NOT CLEARED:** its independent check passes after the fix (0 of 278,000), but the poison (look-ahead)
+    test crashes on an int64 overflow in master_g5.ccum (builder's unconfirmed reading: poison adds 1..100 to the
+    0..1 column top3_taker_share). G5 columns have NO look-ahead proof. USER RULING: fix before PROB1 trains.
+  - Six launches; all on the user's own yes; all instances terminated; nothing running on AWS. Decisions behind
+    each fix are dated in the decisions log (2026-12-07/08).
+- **y_taker was split out of the rebuild.** Its brief is owed (rulings needed: loader, tier source, mid source).
+  The corner work needs only G0 reach-mu; PROB1 needs y_taker.
 
-USER 2026-12-07: judge models on the TOP 1% by probability only; the S1 top-10% gate "was a test only the planner agreed on". Do not use top-10% gates.
+USER 2026-12-07: judge models on the TOP 1% by probability only. Do not use top-10% gates.
 
 ### The plan from here (decided order; one item at a time)
-1. Finish HL-FILL1 step 2 (on the laptop, user 2026-12-07). Then STOP and report to the user.
-   (USER 2026-12-07: no separate data-clean step; no analysis until the rebuild. Laptop disk 10 GiB free before
-   FILL1; the rebuild goes to AWS.)
-2. REBUILD: brief docs/prompts/HL_REBUILD1_EVENTS_ON_MIDS.md, Part A (inventory and sizing) written 2026-12-07,
-   queued after the data move. PART A DONE 2026-12-07, checker PASS (rebuild1_sizing.log): 11 coins with no mids
-   (AI16Z, BTC, ETH, LAUNCHCOIN, MKR, NEIROETH, OGN, OMNI, REQ, STG, kDOGS); the 9 traded ones touch 98,512 of
-   5,406,502 search pair events (1.8221%) and 635 of 60,029 coin events; BTC/ETH are in no event but G9a reads them
-   as benchmarks. Vault sources in our bucket: ctxs and l2 to 2026-10-23, wallets and OI to 2026-10-13; node-fills
-   hours need a requester-pays listing (a yes). Largest table ~7.5 GB in memory; recorded v1 time >= 3.03 h (floor);
-   flow inputs unsized. User 2026-12-07: drop the 9, add BTC/ETH real mids, vault on mids (real only). PART B brief
-   docs/prompts/HL_REBUILD1_PARTB_BUILD.md written and sent; builder on its Flow step 1. y_taker split OUT to its
-   own brief (planner owes it; not written) after v2 passes; corner work needs only G0 reach-mu.
-   LAUNCHED 2026-12-07 22:37 UTC on the user's yes: i-0a5bfd4d5ed7f7876 r6i.4xlarge Tokyo, commit abc4ec2, 6-8 h,
-   $8-11 assumed, hard stop 14 h; stops (not terminates), volume ~$1/day until terminated with the user's yes.
-   Outputs master/versions/v2 and v2_vault. 07-08: built with no fill (user told; no answer to fill vs accept yet).
-   Launches 1-3 all died on start-up (each on the user's yes): 1 Python 3.10 vs numpy pin; 2 l2 file-count check;
-   3 PONS/USELESS have no FILL1 rows (vault-only coins). About $3 total (assumed). Fix 41f5930, checker PASS.
-   Launch 4: i-0f298dc661daca8ca, 2026-12-08 03:08 UTC, user's yes; launch-3 instance terminated. No full toy run
-   (v1 stages need full inputs); only syntax, patch-apply and selftest checks. Later-stage stops still possible.
-   Launch 4 STOPPED 03:34 UTC (~$0.6): mids_ext written (506 days), then load_mid_arrays failed on CASHCAT (first
-   mid on 07-11; the check cut off the start of 07-11). Planner asked: check all 197 coins locally in one pass, and
-   resume the stopped instance rather than relaunch. Fix 726bd7f (8-coin local run, checker PASS). User chose the
-   all-197-coin local run (4.3 GB read to the laptop, ~$0.4). Resume rejected: boot script runs once, no login/SSM;
-   saves only the ~4-min pull. 197-coin local run checker PASS (XPL first 2 minutes NaN, harmless).
-   LAUNCH 5: i-0fa9df43665feebc4, 2026-12-08 17:02 UTC, user's yes, payload from 726bd7f; launch-4 instance
-   terminated; 8.9 GB local test data deleted. Stages after midbars untested on real data.
-   Launch 5 STOPPED 17:36 UTC at R1 (alpha 1.41e-9 > flat 1e-9; float noise). User 2026-12-08: size-scaled
-   tolerance on every column; alpha bound from its source (commits bc16317, 7e0e7a4, checker PASS).
-   LAUNCH 6: i-0aab2114688967c06, 2026-12-08 18:42 UTC, user's yes; launch-5 instance terminated. LAUNCH 6 STOPPED 21:59 UTC at t_g5 (test_indep: 1 of 278,000 comparisons, NEAR leg a row 39961 mins_since_forced_spike, ref NaN vs stored 1090); all build stages + t_g2..t_g4 passed; t_g6..t_g9a, release, finish not run; instance stopped, not deleted. Checker: bug in v1 test master_tests_g5.py (unguarded raw[o-10080:o] empty for legs <7 days after grid start), not master_g5. USER RULINGS 2026-12-08: resume launch-6 instance from t_g5 (package commit fd9c4ca, payload 087cb170652a, checker PASS; RESUME STARTED 22:25 UTC on user yes; ALL DONE 00:22 UTC 2026-12-09, stopped 00:24; t_g5 NOT CLEARED (poison-test int64 overflow, INDEP 0 mismatches), t_g6..t_g9a CLEARED, release ALL PASS, finish uploaded v2 + v2_vault; CHECKER PASS on run + receipts (2 small NUMBERS-section fixes with builder); G5 has no look-ahead proof until poison test fixed (user ruling: fix before PROB1); instance stopped, terminate needs user yes); fix in git (clip slice start at 0), if builder confirms entry < 2025-06-01 14:32 UTC. Part B (the build) briefed after the user answers the coin (206 v1 tickers vs 195
-   with mids) and vault (mid table ends 2026-07-11) questions. Old note: trigger, labels (y_taker) and the 2,377 inputs from the filled mid table. Drop events
-   whose entry or exit needs 2026-07-08. Biggest step; likely AWS; the builder sizes it first. Surface the weak spots
-   above to the user before briefing.
-2b. CORNER (user 2026-12-07): NO BRIEF. Worked out together with the user, back and forth on the rebuilt data
-   ("a collaborative process of using our data and inspecting it"). Do not pre-write it. Scope: on the rebuilt events, find the pairs (then periods) that revert
-   and win after taker costs; output is a filter (trade-these-pairs list); "find everything then start cutting
-   down"; trade size $300 for the whole trade. PROB1 then trains on the corner. Held-out rule (user 2026-12-07):
-   rolling monthly re-pick from earlier months only, vault untouched. Good pair = reaches mu within 10 h.
-   The rebuild must save per-event pair id, entry time and reached-mu flag so this can run straight after.
-1c. DATA MOVE DONE 2026-12-07, checker PASS: 3,771 files (22.555 GB) live ONLY in
-   s3://pair-trading-hl-289869684922/laptop/<repo path>, verified by size and content hash; laptop copies deleted;
-   the 225 flagged files (2 real live trade records among them) and the old .gcp_pull/NUMBERS.md deleted for good
-   (user's yes). Laptop 27 GiB free. 96 of 251 tracked scripts name a moved path (more build paths in code), so any
-   rerun reads from S3 or runs on AWS.
-3. HL-PROB1 TRAIN ONLY (brief written; it points at step C's saved rows and must be re-pointed to the rebuilt
-   events before it runs).
-4. PROB1 tests (brief not written): a cutoff on probability that can be computed live (user's last choice: trailing
-   1-day window), after taker costs, test months only.
-5. Vault scored once.
-6. Paper trading: nothing is built. Needs a live mid/book feed, a live version of every input the model keeps, the
-   model, and a paper ledger. Which inputs can be computed live has not been checked.
+1. **CORNER (next).** NO BRIEF (user 2026-12-07: "a collaborative process of using our data and inspecting it. its
+   a back and forth"). Bring the user one small view at a time, agreed first; the builder runs it, the checker
+   reviews it. Decided: specific pairs first, then periods; "find everything then start cutting down"; output is
+   a filter (trade-these-pairs list), not a model input; $300 is the whole trade; good pair = reaches mu within
+   10 h (mids); rolling monthly re-pick from earlier months only; vault never read.
+   Planner's proposed first view, NOT yet agreed by the user: per pair, training months only, event count and
+   share reaching mu within 10 h. Ask the user first.
+2. **y_taker** on its own brief (after or alongside the corner, user's call).
+3. **G5 poison-test fix** (before PROB1).
+4. **HL-PROB1 train only:** S1 logistic on y_win = (y_taker > 0), trained on the corner. Its brief points at step C's
+   saved rows and must be re-pointed to v2 before it runs.
+5. **PROB1 tests:** a probability cutoff computable live (trailing 1-day window), taker costs, test months only, no
+   uncertainty intervals.
+6. **Vault scored once.**
+7. **Paper trading:** nothing built. Needs live mid/book feeds, a live version of each kept input, the model and a
+   paper ledger. Which inputs can be computed live is unchecked.
 
-### Open items from the 2026-12-07 catch-up (not commissioned)
-- Per-pair gap table: gap in percent (size-free) and dollars at the user's trade size. Offered; the user has not said
-  go and has not given a trade size. Ask the trade size first; it also decides whether book depth must be measured
-  before paper trading (costs assume fills at the best bid/ask).
-- Minimum gap size rule (skip trades whose gap is below their cost): the user said "not yet". Real sigma, test months
-  (size1_dislocation.log): min 0.07%, median 1.22%, max 38% (log units of the spread); mean |z0| 2.538.
-- The user was walked through the trade mechanics with an example (beta, alpha, mu, sigma, z, leg split
-  wa = 1/(1+|beta|)). They asked plain questions; keep explaining with worked examples.
+### Open items (not commissioned)
+- 2026-07-08 gap: no fill; the user never answered fill vs accept the ~1-week event loss (07-08 to ~07-15).
+- Minimum gap size rule (skip trades whose gap is below cost): user said "not yet".
+- Book depth at $300 per trade is unmeasured (costs assume fills at best bid/ask).
+- The user learns well from worked examples (beta, alpha, mu, sigma, z with made-up coin prices).
 
 ### How to work (lessons this round)
 - Token-limited: short replies, one message per finished step, no acknowledgements, no polling crons.
