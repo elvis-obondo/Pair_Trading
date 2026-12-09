@@ -1,0 +1,58 @@
+[RB1-SEEN] pid 5740 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+   pair a_backstop_ratio_30: max 4.233, share above 1: 0.0119%
+   pair a_adl_ratio_30: max 4.511, share above 1: 0.0113%
+   pair a_backstop_ratio_60: max 3.746, share above 1: 0.0096%
+   pair a_adl_ratio_60: max 3.991, share above 1: 0.0094%
+   pair a_backstop_ratio_360: max 2.615, share above 1: 0.0037%
+   pair a_adl_ratio_360: max 2.786, share above 1: 0.0032%
+   pair a_backstop_ratio_1440: max 2.215, share above 1: 0.0019%
+   pair a_adl_ratio_1440: max 2.263, share above 1: 0.0015%
+   coin a_backstop_ratio_30: max 4.233, share above 1: 0.0156%
+   coin a_adl_ratio_30: max 4.511, share above 1: 0.0142%
+   coin a_backstop_ratio_60: max 3.746, share above 1: 0.0127%
+   coin a_adl_ratio_60: max 3.991, share above 1: 0.0113%
+   coin a_backstop_ratio_360: max 2.615, share above 1: 0.0043%
+   coin a_adl_ratio_360: max 2.786, share above 1: 0.0028%
+   coin a_backstop_ratio_1440: max 2.215, share above 1: 0.0029%
+   coin a_adl_ratio_1440: max 2.263, share above 1: 0.0014%
+[G5 INVARIANTS] PASS (shares in [0,1], imb in [-1,1], net weights in [0,1], the twelve 5-minute bins add up to the 60-minute window)
+[G5 SWAP] PASS on the building blocks (d held fixed): net(x_A, x_B, wA) = net(x_B, x_A, 1 - wA) and equals the stored net columns on 100,000 events; the leg block is a function of (coin, cutoff, push sign) only
+[G5 INDEP] 2000 legs: 278,000 comparisons; mismatches 0; worst error / tolerance 0.001 [102s]
+[G5 INDEP] PASS
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/uvpython/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/opt/uvpython/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 45, in poison_job
+    Ap = G5.build_A(P)
+         ^^^^^^^^^^^^^
+  File "/root/Pair_Trading/research/dataset/master_g5.py", line 74, in build_A
+    A["top3n"], _ = ccum(top3n)
+                    ^^^^^^^^^^^
+  File "/root/Pair_Trading/research/dataset/master_g5.py", line 53, in ccum
+    assert np.abs(cs).max() < 9e18, "cumulative sum overflows int64 at this scale"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: cumulative sum overflows int64 at this scale
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 290, in <module>
+    main()
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 285, in main
+    test_poison(ev, 1000, 300)
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 66, in test_poison
+    res = pool.map(poison_job, sorted(jobs.items()), chunksize=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/uvpython/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/uvpython/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+AssertionError: cumulative sum overflows int64 at this scale

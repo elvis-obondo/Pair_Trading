@@ -1,0 +1,7 @@
+[RB1-SEEN] pid 3463 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[PREP] script sha256 7db2dd532ed8
+[PREP] d3 flow files 206; bar coins 197; flow coins without a mid bar file (the dropped set): ['AI16Z', 'LAUNCHCOIN', 'MKR', 'NEIROETH', 'OGN', 'OMNI', 'REQ', 'STG', 'kDOGS']
+[PREP] equal-weight market index members (every flow file, evmarket.py:50): old 206, new 197 (BTC and ETH included in both)
+[PREP] pairs: v1 list on 206 columns 20,706; pairs touching a dropped coin 1,791; list on 197 columns 18,915
+[PREP] asserted: the new pair list equals v1's list minus every pair that touches one of the 9 dropped coins (order included)
+[PREP] bar directory /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, sha256 of each written to /data/rebuild1/bars_sha.json (combined a807808b72f7)  [52s]
