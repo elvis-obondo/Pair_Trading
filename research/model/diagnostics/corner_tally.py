@@ -7,9 +7,16 @@ MONTHS  the SCORED months of view 6: calendar months of t0 (UTC) from the second
 TOP 10  view 6's rule, unchanged: for each scored month m, a coin's earlier events are its coin events (pair events containing the coin, once per coin) with t0 + 10 h (600 min, every event) <= the first instant of
         month m; earlier share = reached / events; rank by earlier share DESC, ties -> more earlier events, then coin name; the top 10 coins are that month's picks (no minimum-event limit). An event "has a picked
         coin" when ticker_a or ticker_b is in its month's picks.
+PAIRS   (planner update 2026-12-08: view 1 applied live) the same rule on PAIRS, pair = (ticker_a, ticker_b) as stored, as in views 1 and 2. For each scored month m: a pair's earlier events = its pair events with
+        t0 + 10 h (600 min, every event) <= the first instant of month m; earlier share = reached / events; NO minimum-event limit; rank by earlier share DESC, ties -> more earlier events, then ticker_a, then
+        ticker_b ascending; P = number of pairs with at least one earlier event; k = ceil(0.01 x P); the month's top pairs = the first k ranked pairs. P and k are printed per month.
 TABLE   STACKED over the scored months pooled (events and reached summed), each row measured INSIDE the rows above it:
-        row 0 all events of the scored months;  row 1 = row 0 restricted to |z| < 2.5 (strict);  row 2 = row 1 restricted to events with at least one coin in that month's top 10.
-        Columns: events, reached, share, points added vs the row above (share - share of the row above, in percentage points), points vs row 0. n/a where there is no row above.
+        row 0 all events of the scored months;  row 1 = row 0 restricted to |z| < 2.5 (strict);  row 2 = row 1 restricted to events with at least one coin in that month's top 10;
+        row 3 = row 2 restricted to events whose pair is in that month's top 1% of pairs.
+        SIDE LINE (not a row of the stack): row 1 restricted to events whose pair is in that month's top 1% of pairs, WITHOUT the coin pick (the pair cut on its own, inside row 1 only).
+        Columns: events, reached, share, points added vs the row above (share - share of the row above, in percentage points), points vs row 0. n/a where there is no row above. The side line's "row above" is row 1.
+        Per month, for row 3 and the side line: events, reached, share (and the month's row 1 / row 2 events for scale).
+NOTES   printed in the log, no new rows: the live version of view 3 (coins) is the view 6 rule = row 2; the live version of view 5 (small |z| in the best coins) is rows 1 + 2.
 RECEIPT the pooled counts of row 0, row 1 and row 2 must equal view 6's TOTAL line (baseline, small baseline, (b) >= 1 picked coin small), read from research/model/logs/corner6/repick_months.csv (the 'total' row)
         (asserted); the picks per month are recomputed here, not read.
 CUTS    "cuts tested that add little out of sample": a list of entries, each with the source log and the lines read from it by this script (nothing typed). Entry 1: PAIRS (view 2), from
@@ -18,6 +25,7 @@ CUTS    "cuts tested that add little out of sample": a list of entries, each wit
 Every number is printed by this script from the input files. vault_loader is not imported (asserted).
 """
 import hashlib
+import math
 import os
 import sys
 
@@ -76,6 +84,10 @@ def main():
     long = pd.DataFrame({"coin": np.concatenate([ca, cb]), "r": np.concatenate([r, r]), "t0": pd.concat([t0, t0], ignore_index=True)})
     scored = np.zeros(N, bool)
     picked = np.zeros(N, bool)
+    pairsel = np.zeros(N, bool)
+    pkey = pd.Series(ca).str.cat(pd.Series(cb), sep="|").to_numpy()
+    plong = pd.DataFrame({"a": ca, "b": cb, "r": r, "t0": t0})
+    month_pair = []
     for m in months[1:]:
         start = pd.Timestamp(m + "-01")
         before = ((long.t0 + pd.Timedelta(minutes=600)) <= start).to_numpy()
@@ -88,8 +100,20 @@ def main():
         scored |= s
         picked |= s & (np.isin(ca, pk) | np.isin(cb, pk))
         log(f"[TALLY] picks {m}: {', '.join(pk)}")
-    rows = [("0  all events", scored), (f"1  + |z| < {SMALL}", scored & small), ("2  + >= 1 coin in that month's top 10", scored & small & picked)]
-    assert (rows[2][1] & ~rows[1][1]).sum() == 0 and (rows[1][1] & ~rows[0][1]).sum() == 0
+        pb = ((plong.t0 + pd.Timedelta(minutes=600)) <= start).to_numpy()
+        pe = plong[pb].groupby(["a", "b"]).agg(n_e=("r", "size"), k_e=("r", "sum")).reset_index()
+        pe["s_e"] = pe.k_e / pe.n_e
+        pe = pe.sort_values(["s_e", "n_e", "a", "b"], ascending=[False, False, True, True]).reset_index(drop=True)
+        kk = int(math.ceil(0.01 * len(pe)))
+        tp = pe.head(kk)
+        assert len(tp) == kk and kk >= 1
+        pairsel |= s & np.isin(pkey, (tp.a + "|" + tp.b).to_numpy())
+        month_pair.append((m, len(pe), kk, int(tp.n_e.iloc[0]), float(tp.s_e.iloc[0]), int(tp.n_e.iloc[-1]), float(tp.s_e.iloc[-1])))
+        log(f"[TALLY] pairs {m}: pairs with an earlier event P = {len(pe):,}; top 1% k = ceil(0.01 x P) = {kk:,}; first pair {tp.a.iloc[0]}-{tp.b.iloc[0]} ({int(tp.n_e.iloc[0]):,} earlier events, share {tp.s_e.iloc[0]:.2%}); last pair {tp.a.iloc[-1]}-{tp.b.iloc[-1]} ({int(tp.n_e.iloc[-1]):,} earlier events, share {tp.s_e.iloc[-1]:.2%})")
+    rows = [("0  all events", scored), (f"1  + |z| < {SMALL}", scored & small), ("2  + >= 1 coin in that month's top 10", scored & small & picked),
+            ("3  + pair in that month's top 1% of pairs", scored & small & picked & pairsel)]
+    side = ("side: row 1 + pair in top 1% (no coin pick)", scored & small & pairsel)
+    assert (rows[3][1] & ~rows[2][1]).sum() == 0 and (rows[2][1] & ~rows[1][1]).sum() == 0 and (rows[1][1] & ~rows[0][1]).sum() == 0 and (side[1] & ~rows[1][1]).sum() == 0
     log("")
     log(f"[TALLY] STACKED TABLE over the scored months {months[1]} .. {months[-1]}, each row inside the rows above it; points = percentage points of share")
     log(f"{'row':>40} | {'events':>9} {'reached':>8} {'share':>7} | {'vs row above':>12} {'vs row 0':>9}")
@@ -97,6 +121,7 @@ def main():
     prev = base = None
     for lab, sel in rows:
         n, k = int(sel.sum()), int(r[sel].sum())
+        assert n > 0, f"row '{lab}' has no events"
         sh = k / n
         base = sh if base is None else base
         add = "         n/a" if prev is None else f"{(sh - prev) * 100:>+12.2f}"
@@ -104,6 +129,24 @@ def main():
         log(f"{lab:>40} | {n:>9,} {k:>8,} {sh:>7.2%} | {add} {v0}")
         out.append((lab, n, k, sh))
         prev = sh
+    n, k = int(side[1].sum()), int(r[side[1]].sum())
+    assert n > 0
+    sh = k / n
+    log(f"{side[0]:>40} | {n:>9,} {k:>8,} {sh:>7.2%} | {(sh - out[1][3]) * 100:>+12.2f} {(sh - out[0][3]) * 100:>+9.2f}   (vs row 1 / vs row 0)")
+    log("")
+    log("[TALLY] PER MONTH: row 3 (inside row 2) and the side line (inside row 1); events, reached, share")
+    log(f"{'month':>8} | {'row 1 events':>12} {'row 2 events':>12} | {'row 3: events':>13} {'reached':>8} {'share':>7} | {'side: events':>12} {'reached':>8} {'share':>7}")
+
+    def cellm(sel):
+        n, k = int(sel.sum()), int(r[sel].sum())
+        return n, k, ("     n/a" if n == 0 else f"{k / n:>7.2%}")
+
+    for m in months[1:]:
+        sm = ym == m
+        c3, cs = cellm(sm & rows[3][1]), cellm(sm & side[1])
+        log(f"{m:>8} | {int((sm & rows[1][1]).sum()):>12,} {int((sm & rows[2][1]).sum()):>12,} | {c3[0]:>13,} {c3[1]:>8,} {c3[2]} | {cs[0]:>12,} {cs[1]:>8,} {cs[2]}")
+    log("")
+    log("[TALLY] NOTES (no new rows): the live version of view 3 (coins) is the view 6 rule = row 2. The live version of view 5 (small |z| in the best coins) is rows 1 + 2.")
     v = pd.read_csv(VIEW6_CSV)
     tr = v[v.month == "total"].iloc[0]
     assert (out[0][1], out[0][2]) == (int(tr.base_events), int(tr.base_reached)), "row 0 differs from view 6 total baseline"
