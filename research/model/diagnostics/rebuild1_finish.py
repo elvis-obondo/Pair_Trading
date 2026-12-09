@@ -212,7 +212,7 @@ def main():
     sz = open(os.path.join(HERE, "rebuild1_sizing.log")).read()
     for pat, nm in ((r"pair events touching a lost coin: ([0-9,]+) of ([0-9,]+) = ([0-9.]+)%", "pair"), (r"coin events on a lost coin: ([0-9,]+) of ([0-9,]+) = ([0-9.]+)%", "coin")):
         m = re.search(pat, sz)
-        log(f"[FINISH] v1 search-period {nm} events that involved the 9 dropped coins (Part A log): {m.group(1)} of {m.group(2)} = {m.group(3)}%; they cannot appear in v2 (the coins are not in the panel)")
+        log(f"[FINISH] v1 search-period {nm} events that involved the 11 lost coins (the 9 with no mids, plus BTC and ETH; Part A log): {m.group(1)} of {m.group(2)} = {m.group(3)}%; they cannot appear in v2 (the coins are not in the panel)")
     for unit in ("pair", "coin"):
         E, _, split, keep = summ[unit]
         assert not (set(E.ticker_a) | set(E.ticker_b)) & {"AI16Z", "LAUNCHCOIN", "MKR", "NEIROETH", "OGN", "OMNI", "REQ", "STG", "kDOGS"}

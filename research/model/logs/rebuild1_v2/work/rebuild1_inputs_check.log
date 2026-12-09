@@ -1,0 +1,9 @@
+[RB1-SEEN] pid 3383 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 0 files, names+sizes sha256 e3b0c44298fc
+[INPUTS] window 2025-05-25 .. 2026-10-13 = 507 days; v1 MANIFEST input kinds: ['l2/*', 'oi/*', 'wallet5/*']
+[INPUTS] oi: pulled 1,014, v1 1,014
+[INPUTS] l2: pulled 1,013 (496 l2 day tables + 517 index files); v1 lists 2,050 (its whole sync incl. .stdout/.time/log files, not pulled: master_g8_run reads only the two parquet kinds); window days without an l2 table: ['20251017', '20251018', '20251019', '20251020', '20251021', '20251022', '20251118', '20251119', '20251120', '20251121', '20251122', '20251123', '20251124', '20251125', '20260708', '20260712', '20260713', '20260714', '20260715', '20260716', '20260717']
+[INPUTS] wallet5: pulled bin 507 + day 507 = 1,014 (2 x 507 = 1,014); v1 lists 1,521; not pulled on purpose: 507 files that master_g6 never opens (it reads only the bin and day files)
+[INPUTS] flow (d3 copy): 206 files (expected 206)
+[INPUTS] ctxs: 1252 day files, first 20230520, last 20261023; days of the window missing: ['20260708']
+[INPUTS] fundinghist: 235 files
+[INPUTS] all counts asserted

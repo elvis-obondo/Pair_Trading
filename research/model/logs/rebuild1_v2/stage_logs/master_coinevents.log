@@ -1,0 +1,19 @@
+[RB1-SEEN] pid 14566 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[INFO] panel 24305 bars x 197 coins; 195 non-factor coins; SEG_MIN 287
+  coin 30/195  events so far 11,300  [9s]
+  coin 60/195  events so far 22,177  [14s]
+  coin 90/195  events so far 33,833  [21s]
+  coin 120/195  events so far 45,634  [27s]
+  coin 150/195  events so far 56,989  [33s]
+  coin 180/195  events so far 68,437  [39s]
+
+EVENTS: 74,298 (every trigger, no cap) over 195 coins; with a 10h outcome window 74,111; segments used 652
+  per coin: min 27, median 412, max 464; coins with none: 0
+  long (z > 0) 59.5%  short 40.5%
+  |z| < 2: 24.2%   2-3: 52.4%   >= 3: 23.5%
+  per month: 2025-05 31  2025-06 4,116  2025-07 3,822  2025-08 4,295  2025-09 4,496  2025-10 4,593  2025-11 4,707  2025-12 4,808  2026-01 5,096  2026-02 4,570  2026-03 5,126  2026-04 4,851  2026-05 4,649  2026-06 4,036  2026-07 3,867  2026-08 4,721  2026-09 4,556  2026-10 1,958
+  CONTROLS set 1 (matched, far from triggers): 369,311 links; events with 0 controls 231 (0.31%); controls per event: mean 4.97, median 5, share with 5: 99.1%; candidate bars 925,750
+  CONTROLS set 2 (near-miss): 153,157 links; events with 0 controls 22,895 (30.82%); controls per event: mean 2.06, median 2, share with 5: 19.7%; candidate bars 34,156
+  events with an unknown volatility decile (control match impossible): 98
+  events whose C24 flow window or 30m prices over it are not finite: 1,700 (2.29%); near-miss candidates removed by the +/- 24 h exclusion: 231,654 of 265,810
+[WROTE] datasets/ev_events.parquet, datasets/ev_pairs.parquet  [43s]
