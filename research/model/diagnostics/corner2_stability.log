@@ -1,0 +1,57 @@
+[CORNER2] script corner2_stability.py sha256 90021ff1da2f
+[CORNER2] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[CORNER2] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+
+[CORNER2] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421
+[CORNER2] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00  (half 1: t0 < midpoint; half 2: t0 >= midpoint)
+[CORNER2] half 1: events 1,048,049, reached mu 330,894, baseline share 31.5724%
+[CORNER2] half 2: events 1,372,372, reached mu 430,361, baseline share 31.3589%
+[CORNER2] per-pair CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner2/pairs_halves.csv  (16,739 rows; data file, not committed)
+
+[CORNER2] pairs with at least one used train event: 16,739
+[CORNER2] pairs with >= 30 events in BOTH halves (comparison set): 13,056
+[CORNER2] pairs with >= 30 events in exactly ONE half: 3,229  (half 1 only 0, half 2 only 3,229)
+
+[CORNER2] FIFTHS of the comparison set by first-half share (lowest fifth first); second-half baseline (all pairs, all half-2 events) = 31.3589%
+ fifth  pairs  first-half share  second-half share  half-2 baseline
+     1  2,612            21.92%             30.76%           31.36%
+     2  2,611            27.64%             30.82%           31.36%
+     3  2,611            31.38%             31.37%           31.36%
+     4  2,611            35.08%             31.71%           31.36%
+     5  2,611            41.49%             32.16%           31.36%
+   all 13,056            31.56%             31.37%           31.36%   (whole comparison set pooled)
+
+[CORNER2] comparison-set pairs with first-half share > 50%: 83
+[CORNER2]   pooled first-half share 52.91% (3,440 / 6,501); pooled second-half share 33.65% (2,440 / 7,251)
+[CORNER2]   still > 50% in the second half: 2 of 83
+
+[CORNER2] comparison-set pairs with first-half share > 40%: 1,456
+[CORNER2]   pooled first-half share 43.74% (50,818 / 116,174); pooled second-half share 32.36% (41,371 / 127,851)
+[CORNER2]   still > 40% in the second half: 196 of 1,456
+
+[CORNER2] Spearman rank correlation, first-half vs second-half share, comparison set (13,056 pairs): 0.0765
+
+[CORNER2] TOP 20 comparison-set pairs by first-half share
+  ticker_a   ticker_b |    n1 reach1  share1 |    n2 reach2  share2
+     BRETT        FET |    67     41  61.19% |    85     26  30.59%
+       FTT        IMX |    76     45  59.21% |    86     35  40.70%
+       FTT        YGG |    80     46  57.50% |    90     35  38.89%
+    PROMPT       SOPH |    72     41  56.94% |    79     26  32.91%
+        IO       PURR |    82     46  56.10% |    89     22  24.72%
+       NIL        TON |    75     42  56.00% |    93     37  39.78%
+       ARK        DYM |    84     47  55.95% |    84     33  39.29%
+      ALGO          W |    77     43  55.84% |    80     27  33.75%
+      BLUR        DYM |    77     43  55.84% |    88     24  27.27%
+       FTT       STRK |    79     44  55.70% |    91     33  36.26%
+    PROMPT       SAND |    85     47  55.29% |    80     21  26.25%
+    POPCAT        SUI |    80     44  55.00% |    87     33  37.93%
+    PROMPT        TAO |    80     44  55.00% |    81     26  32.10%
+   BIGTIME      MAVIA |    71     39  54.93% |    81     28  34.57%
+       APE        BNB |    82     45  54.88% |    96     22  22.92%
+      GALA       PYTH |    95     52  54.74% |    83     29  34.94%
+       FTT         ME |    86     47  54.65% |    88     30  34.09%
+   BIGTIME    MOODENG |    66     36  54.55% |    89     33  37.08%
+     PROVE       PUMP |    33     18  54.55% |   100     23  23.00%
+       FTT       GOAT |    79     43  54.43% |    93     31  33.33%
+
+[CORNER2] vault_loader not imported (asserted). DONE
