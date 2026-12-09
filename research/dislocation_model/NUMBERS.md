@@ -12873,3 +12873,39 @@ Script: research/model/diagnostics/corner6_repick.py (sha256 1c26dc7bd58a). Log:
 
 [CORNER6] vault_loader not imported (asserted). DONE
 ```
+
+## [CORNER tally] Running tally of the increments (rerun after each view; this section is replaced in place)
+
+Script: research/model/diagnostics/corner_tally.py (sha256 033543d93cc2). Log: research/model/diagnostics/corner_tally.log. Input: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (local copy sha256 20660258d244). Rows 0-2 are checked against the 'total' row of research/model/logs/corner6/repick_months.csv (view 6). The picks use view 6's rule (t0 + 10 h <= month start, no minimum-event limits). Everything below is the log, verbatim.
+
+```
+[TALLY] script corner_tally.py sha256 033543d93cc2
+[TALLY] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[TALLY] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+
+[TALLY] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%); midpoint 2025-09-10 19:15:00 (= view 2, asserted)
+[TALLY] scored months (view 6): 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, 2025-12; first scored t0 2025-07-01 00:00:00, last t0 2025-12-20 23:30:00
+[TALLY] picks 2025-07: FTT, BLAST, GAS, COMP, MOODENG, PAXG, ARK, STRK, DYM, SAND
+[TALLY] picks 2025-08: FTT, BLAST, ADA, MOODENG, ONDO, MERL, IOTA, ZRO, COMP, ZETA
+[TALLY] picks 2025-09: FTT, BLAST, PROMPT, PAXG, COMP, PROVE, MOODENG, GOAT, MERL, FET
+[TALLY] picks 2025-10: ASTER, FTT, AVNT, SKY, NIL, PAXG, BLAST, PROMPT, YZY, MAVIA
+[TALLY] picks 2025-11: YZY, SKY, FTT, BLAST, APEX, PROMPT, USTC, PAXG, ZEC, MAVIA
+[TALLY] picks 2025-12: YZY, CC, BLAST, SKY, FTT, USTC, MAVIA, HMSTR, OM, COMP
+
+[TALLY] STACKED TABLE over the scored months 2025-07 .. 2025-12, each row inside the rows above it; points = percentage points of share
+                                     row |    events  reached   share | vs row above  vs row 0
+                           0  all events | 2,098,894  654,212  31.17% |          n/a       n/a
+                          1  + |z| < 2.5 | 1,090,460  395,948  36.31% |        +5.14     +5.14
+   2  + >= 1 coin in that month's top 10 |   123,788   47,581  38.44% |        +2.13     +7.27
+[TALLY] receipt: rows 0, 1, 2 equal the 'total' row of /Users/elvisobondo/Pair_Trading/research/model/logs/corner6/repick_months.csv (sha256 7faa35f26d89) (baseline, small baseline, (b) >= 1 picked coin small): events and reached (asserted)
+
+[TALLY] CUTS TESTED THAT ADD LITTLE OUT OF SAMPLE (source log, lines read from it)
+  PAIRS (view 2): research/model/diagnostics/corner2_stability.log (sha256 fab5ef93e59c)
+    [CORNER2] Spearman rank correlation, first-half vs second-half share, comparison set (13,056 pairs): 0.0765
+    [CORNER2] half 2: events 1,372,372, reached mu 430,361, baseline share 31.3589%
+    [CORNER2] FIFTHS of the comparison set by first-half share (lowest fifth first); second-half baseline (all pairs, all half-2 events) = 31.3589%
+     fifth  pairs  first-half share  second-half share  half-2 baseline
+         5  2,611            41.49%             32.16%           31.36%
+
+[TALLY] vault_loader not imported (asserted). DONE
+```
