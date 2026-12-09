@@ -12479,3 +12479,159 @@ Script: research/model/diagnostics/corner4_size.py (sha256 c413f193beef). Log: r
 
 [CORNER4] vault_loader not imported (asserted). DONE
 ```
+
+## [CORNER view 5] |z| at entry for events that reached mu vs failed, in the best pairs (share > 50%) and best coins (share > 35%)
+
+Script: research/model/diagnostics/corner5_zsplit.py (sha256 6c789e4c0ec0). Log: research/model/diagnostics/corner5_zsplit.log. Input: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (split == train, label_gap == 1 dropped; same file as views 1 to 4). No minimum-event limits (user rule 2026-12-08). CSVs (data, not committed): research/model/logs/corner5/. Everything below is the log, verbatim.
+
+```
+[CORNER5] script corner5_zsplit.py sha256 6c789e4c0ec0
+[CORNER5] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[CORNER5] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+
+[CORNER5] no minimum-event limits anywhere (user rule 2026-12-08); counts shown, nothing cut. All train months, no halves. Size column: abs_z = |z| at entry.
+[CORNER5] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421; reached 761,255; baseline share 31.4513%
+[CORNER5] band edges of |z|: [0,2.5), [2.5,3), [3,4), [4,5), [5,inf)
+[CORNER5] pairs in the data: 16,739; pairs with all-months share > 50% (no event minimum): 96
+[CORNER5] coins in the data: 184; coins with all-months share > 35% (no event minimum; coin events = pair events containing the coin, each once per coin): 11: YZY, CC, BLAST, MEGA, FTT, COMP, MAVIA, USTC, SKY, OM, UMA
+
+[CORNER5] PER PAIR: all 96 pairs with all-months share > 50%, sorted by share (highest first)
+                  |                      | REACHED: median |z| : count per band                              | FAILED: median |z| : count per band
+                  | events reached  share |          [0,2.5) [2.5,3)  [3,4)  [4,5) [5,inf) |          [0,2.5) [2.5,3)  [3,4)  [4,5) [5,inf)
+     EIGEN-STABLE |      2      2 100.00% |  2.300 :      1      1      0      0      0 |    n/a :      0      0      0      0      0
+         FOGO-SEI |      2      2 100.00% |  1.216 :      2      0      0      0      0 |    n/a :      0      0      0      0      0
+       FOGO-HMSTR |      1      1 100.00% |  1.193 :      1      0      0      0      0 |    n/a :      0      0      0      0      0
+         FOGO-TRX |      1      1 100.00% |  4.460 :      0      0      0      1      0 |    n/a :      0      0      0      0      0
+         FOGO-YZY |      1      1 100.00% |  1.496 :      1      0      0      0      0 |    n/a :      0      0      0      0      0
+      PYTH-STABLE |      1      1 100.00% |  2.219 :      1      0      0      0      0 |    n/a :      0      0      0      0      0
+         STABLE-W |      5      4 80.00% |  2.858 :      2      0      2      0      0 |  3.627 :      0      0      1      0      0
+     STABLE-TRUMP |      4      3 75.00% |  3.642 :      1      0      2      0      0 |  2.395 :      1      0      0      0      0
+       STABLE-WLD |      4      3 75.00% |  3.483 :      0      0      2      1      0 |  1.784 :      1      0      0      0      0
+       ICP-MORPHO |     30     21 70.00% |  1.912 :     17      3      1      0      0 |  2.704 :      4      2      1      2      0
+      AAVE-STABLE |      3      2 66.67% |  2.783 :      0      2      0      0      0 |  2.566 :      0      1      0      0      0
+        AR-STABLE |      3      2 66.67% |  3.063 :      0      1      1      0      0 |  3.696 :      0      0      1      0      0
+      AVNT-STABLE |      3      2 66.67% |  3.306 :      0      1      0      1      0 |  2.910 :      0      1      0      0      0
+        DOOD-FOGO |      3      2 66.67% |  1.930 :      2      0      0      0      0 |  2.370 :      1      0      0      0      0
+      DOOD-STABLE |      3      2 66.67% |  1.772 :      2      0      0      0      0 |  2.870 :      0      1      0      0      0
+        IO-STABLE |      3      2 66.67% |  1.697 :      2      0      0      0      0 |  2.329 :      1      0      0      0      0
+       KAS-STABLE |      3      2 66.67% |  2.465 :      1      0      1      0      0 |  3.684 :      0      0      1      0      0
+       MET-STABLE |      3      2 66.67% |  2.162 :      2      0      0      0      0 |  1.862 :      1      0      0      0      0
+       STABLE-ZEN |      3      2 66.67% |  3.220 :      0      1      1      0      0 |  2.735 :      0      1      0      0      0
+         MEGA-YZY |     50     32 64.00% |  2.762 :     13      9      7      2      1 |  2.170 :     11      2      4      1      0
+     MEGA-VIRTUAL |     52     33 63.46% |  1.946 :     24      5      3      1      0 |  2.990 :      6      4      6      3      0
+          AERO-CC |     24     15 62.50% |  2.639 :      5      8      2      0      0 |  2.790 :      4      1      4      0      0
+     STABLE-TURBO |      8      5 62.50% |  3.470 :      0      2      2      1      0 |  2.605 :      1      1      1      0      0
+       STABLE-XPL |      8      5 62.50% |  3.018 :      0      1      4      0      0 |  2.073 :      3      0      0      0      0
+          ALGO-CC |     45     28 62.22% |  2.214 :     19      4      4      1      0 |  2.317 :     10      3      4      0      0
+         ICP-USTC |     26     16 61.54% |  2.710 :      7      5      3      0      1 |  2.552 :      4      3      1      2      0
+           ADA-CC |     33     20 60.61% |  2.205 :     11      3      5      1      0 |  2.377 :      8      3      2      0      0
+        AERO-HYPE |     22     13 59.09% |  2.021 :     11      2      0      0      0 |  2.734 :      4      2      1      2      0
+          ICP-YZY |     36     21 58.33% |  2.426 :     11      4      4      2      0 |  2.541 :      7      6      1      1      0
+        AERO-USTC |     26     15 57.69% |  2.539 :      7      5      2      1      0 |  2.460 :      7      2      2      0      0
+          CC-WLFI |     33     19 57.58% |  2.547 :      9      7      2      0      1 |  2.458 :      7      4      1      1      1
+          CC-COMP |     40     23 57.50% |  2.052 :     18      3      1      0      1 |  2.491 :      9      4      2      2      0
+         CC-ETHFI |     40     23 57.50% |  2.015 :     17      4      2      0      0 |  3.351 :      7      1      6      2      1
+          YZY-ZRO |     96     55 57.29% |  2.121 :     36     14      3      0      2 |  2.753 :     14     11     10      4      2
+     CHILLGUY-ICP |     28     16 57.14% |  2.122 :     11      2      3      0      0 |  2.822 :      5      1      6      0      0
+       STABLE-ZRO |      7      4 57.14% |  2.252 :      2      2      0      0      0 |  2.754 :      1      1      1      0      0
+        HEMI-PAXG |     71     40 56.34% |  2.212 :     24     10      4      1      1 |  2.548 :     14      7      7      2      1
+         ACE-MEGA |     43     24 55.81% |  2.058 :     19      3      2      0      0 |  2.384 :     10      3      1      1      4
+          SKY-YZY |     70     39 55.71% |  2.440 :     22      8      7      2      0 |  2.480 :     16     10      5      0      0
+       STABLE-WCT |      9      5 55.56% |  2.470 :      3      2      0      0      0 |  1.873 :      3      0      0      1      0
+         MERL-MET |     56     31 55.36% |  2.226 :     22      4      5      0      0 |  2.974 :      7      6      9      3      0
+          CC-MINA |     38     21 55.26% |  2.275 :     18      1      1      1      0 |  2.669 :      4      7      5      1      0
+         CC-SUSHI |     40     22 55.00% |  2.367 :     15      4      2      1      0 |  2.378 :     10      1      5      2      0
+           2Z-BSV |     55     30 54.55% |  2.133 :     17      6      6      0      1 |  2.736 :      9      7      7      0      2
+          CC-NEAR |     33     18 54.55% |  2.049 :     12      4      2      0      0 |  2.017 :     10      1      4      0      0
+           BSV-CC |     35     19 54.29% |  2.470 :     10      4      4      1      0 |  2.398 :     11      1      2      2      0
+      ICP-ZEREBRO |     24     13 54.17% |  2.571 :      6      6      0      1      0 |  2.847 :      4      3      3      1      0
+         CC-HMSTR |     39     21 53.85% |  1.986 :     18      1      2      0      0 |  2.529 :      9      4      1      3      1
+          ICP-SCR |     28     15 53.57% |  2.732 :      6      6      3      0      0 |  2.169 :      7      4      2      0      0
+           ME-YZY |    103     55 53.40% |  2.268 :     39     11      4      1      0 |  2.776 :     19     11      9      4      5
+            AR-CC |     45     24 53.33% |  2.471 :     13      4      5      2      0 |  2.375 :     12      6      3      0      0
+          CC-MERL |     45     24 53.33% |  2.020 :     18      3      3      0      0 |  2.532 :      9      5      5      1      1
+        GOAT-MEGA |     47     25 53.19% |  2.291 :     17      4      3      1      0 |  2.523 :     10      7      3      1      1
+         MEGA-UMA |     47     25 53.19% |  2.020 :     17      2      5      1      0 |  2.903 :      7      6      7      2      0
+          ICP-TRX |     32     17 53.12% |  2.584 :      8      6      3      0      0 |  2.501 :      7      5      3      0      0
+            CC-OM |     49     26 53.06% |  2.637 :     10     11      4      1      0 |  2.700 :      9      5      7      2      0
+        INIT-MEGA |     49     26 53.06% |  2.400 :     15      8      3      0      0 |  2.347 :     13      4      5      1      0
+         MEGA-TRB |     49     26 53.06% |  2.423 :     14      4      8      0      0 |  2.543 :     11      7      1      4      0
+       AERO-KAITO |     34     18 52.94% |  2.261 :     12      5      1      0      0 |  2.664 :      6      5      5      0      0
+       APEX-HMSTR |     70     37 52.86% |  2.245 :     24      8      2      1      2 |  2.796 :     14      9      7      1      2
+           2Z-SPX |     72     38 52.78% |  1.986 :     29      5      3      1      0 |  2.513 :     16      5     11      2      0
+        MAVIA-SKY |     74     39 52.70% |  2.125 :     27      6      5      1      0 |  2.676 :     15      4      7      5      4
+          KAS-YZY |     93     49 52.69% |  2.321 :     28      9     10      0      2 |  2.479 :     22      8      8      3      3
+          CAKE-CC |     38     20 52.63% |  2.197 :     14      0      5      1      0 |  2.329 :     10      3      4      1      0
+           CC-MET |     40     21 52.50% |  2.174 :     11      7      3      0      0 |  2.412 :     11      4      4      0      0
+        CELO-MEGA |     40     21 52.50% |  2.469 :     11      8      2      0      0 |  2.639 :      7      5      5      1      1
+        IOTA-MEGA |     44     23 52.27% |  2.477 :     12      7      3      1      0 |  2.577 :     10     10      1      0      0
+        BLAST-ENS |    157     82 52.23% |  2.396 :     49     21      9      3      0 |  2.615 :     28     18     18      8      3
+         MEGA-NEO |     48     25 52.08% |  1.918 :     16      1      7      1      0 |  2.935 :      7      6      9      1      0
+         AERO-TON |     25     13 52.00% |  2.395 :      8      3      2      0      0 |  2.842 :      4      4      4      0      0
+          NIL-YZY |    106     55 51.89% |  2.402 :     32      7     13      3      0 |  2.694 :     22     13     10      3      3
+      MEGA-PEOPLE |     54     28 51.85% |  2.317 :     15      6      6      1      0 |  2.760 :     11      7      6      2      0
+        BLAST-YGG |    172     89 51.74% |  2.261 :     53     19     14      3      0 |  2.536 :     40     17     16      3      7
+          ICP-MON |     29     15 51.72% |  2.174 :     13      0      2      0      0 |  2.474 :      7      2      3      1      1
+         AERO-FTT |     31     16 51.61% |  2.302 :     10      4      2      0      0 |  2.513 :      7      3      4      1      0
+          APE-ICP |     31     16 51.61% |  2.159 :     10      4      1      1      0 |  3.161 :      4      3      6      2      0
+          ICP-IMX |     31     16 51.61% |  2.812 :      5      7      4      0      0 |  2.807 :      7      2      4      2      0
+        FTT-MAVIA |    171     88 51.46% |  2.165 :     60      9     11      8      0 |  2.901 :     29     15     21     14      4
+          MET-YZY |     70     36 51.43% |  2.284 :     25      9      2      0      0 |  2.888 :     12     14      6      1      1
+            2Z-CC |     35     18 51.43% |  2.611 :      8      8      0      2      0 |  2.554 :      8      5      3      0      1
+           CC-TON |     39     20 51.28% |  2.042 :     14      4      2      0      0 |  2.756 :      5      7      7      0      0
+         MEGA-XLM |     41     21 51.22% |  2.414 :     12      4      4      1      0 |  2.876 :      8      3      6      3      0
+         CC-EIGEN |     43     22 51.16% |  2.242 :     17      3      1      1      0 |  2.370 :     13      3      4      1      0
+         MEGA-STX |     45     23 51.11% |  2.093 :     13      3      6      1      0 |  2.802 :      8      6      5      3      0
+         AIXBT-CC |     47     24 51.06% |  2.657 :     10      5      7      1      1 |  2.405 :     14      4      5      0      0
+          MEGA-ZK |     47     24 51.06% |  2.582 :     11      6      7      0      0 |  2.632 :      8      8      4      2      1
+          MAVIA-W |    190     97 51.05% |  2.286 :     62     14     14      3      4 |  2.667 :     42     21     23      3      4
+         MEGA-TIA |     51     26 50.98% |  2.357 :     14      2      8      2      0 |  2.067 :     14      4      6      1      0
+      BLAST-SUSHI |    155     79 50.97% |  2.515 :     38     21     17      1      2 |  2.591 :     35     16     14      8      3
+         SAGA-YZY |    114     58 50.88% |  2.171 :     38     10      8      1      1 |  2.665 :     21     18     12      1      4
+          MNT-YZY |    116     59 50.86% |  2.265 :     38     15      3      1      2 |  2.617 :     26     15     13      3      0
+         APEX-LDO |     69     35 50.72% |  2.448 :     18      9      7      0      1 |  2.360 :     23      3      7      1      0
+         IOTA-SKY |     75     38 50.67% |  2.328 :     20     12      4      2      0 |  2.440 :     21     11      3      0      2
+           OP-SKY |     81     41 50.62% |  2.364 :     23     12      5      1      0 |  2.425 :     21      6      8      2      3
+           IO-YZY |     95     48 50.53% |  2.365 :     29     12      5      1      1 |  2.737 :     19     14      9      2      3
+      MAVIA-TURBO |    173     87 50.29% |  2.375 :     53     18     11      4      1 |  2.750 :     35     17     23      7      4
+
+[CORNER5] PER COIN: all 11 coins with all-months share > 35%, sorted by share (highest first); a pair event counts once for each of its two coins
+                  |                      | REACHED: median |z| : count per band                              | FAILED: median |z| : count per band
+                  | events reached  share |          [0,2.5) [2.5,3)  [3,4)  [4,5) [5,inf) |          [0,2.5) [2.5,3)  [3,4)  [4,5) [5,inf)
+              YZY | 17,458  7,097 40.65% |  2.328 :  4,246  1,487  1,010    251    103 |  2.532 :  4,991  2,451  1,912    467    540
+               CC |  7,145  2,770 38.77% |  2.258 :  1,763    573    368     55     11 |  2.461 :  2,285  1,005    881    166     38
+            BLAST | 27,327 10,356 37.90% |  2.320 :  6,214  2,039  1,634    352    117 |  2.602 :  7,532  4,057  3,969  1,045    368
+             MEGA |  8,237  3,073 37.31% |  2.397 :  1,694    685    586     82     26 |  2.577 :  2,349  1,324  1,104    276    111
+              FTT | 28,754 10,417 36.23% |  2.296 :  6,346  2,042  1,464    409    156 |  2.568 :  8,513  4,113  3,758  1,104    849
+             COMP | 28,512 10,303 36.14% |  2.320 :  6,205  2,009  1,356    353    380 |  2.515 :  8,973  4,358  3,421    869    588
+            MAVIA | 29,174 10,506 36.01% |  2.320 :  6,289  2,109  1,535    411    162 |  2.596 :  8,430  4,156  4,193  1,266    623
+             USTC | 29,061 10,442 35.93% |  2.401 :  5,757  2,023  1,808    518    336 |  2.616 :  8,276  3,858  4,178  1,570    737
+              SKY | 13,904  4,986 35.86% |  2.272 :  3,077    951    717    168     73 |  2.470 :  4,616  1,959  1,622    459    262
+               OM | 27,338  9,725 35.57% |  2.314 :  5,864  1,833  1,468    356    204 |  2.530 :  8,505  4,304  3,470    833    501
+              UMA | 28,478  9,968 35.00% |  2.328 :  5,860  1,873  1,491    506    238 |  2.531 :  8,945  4,161  3,843  1,059    502
+
+[CORNER5] POOLED, the 96 pairs together (4,505 pair events)
+      band |    events  reached   share | all-events share (all-events n)
+   [0,2.5) |     2,399    1,461  60.90% |           36.69% (   1,262,980)
+   [2.5,3) |       987      504  51.06% |           27.69% (     564,308)
+     [3,4) |       810      349  43.09% |           24.25% (     453,598)
+     [4,5) |       211       72  34.12% |           22.32% (      97,843)
+   [5,inf) |        98       25  25.51% |           23.31% (      41,692)
+ all bands |     4,505    2,411  53.52% |           31.45% (   2,420,421)
+[CORNER5]   median |z|: reached 2.3012, failed 2.5878   (all used events: reached 2.3093, failed 2.5314)
+
+[CORNER5] POOLED COINS rule: a pair event is counted ONCE if either coin is in the set of 11 coins (239,640 pair events; 5,748 of them have both coins in the set)
+
+[CORNER5] POOLED, the 11 coins together
+      band |    events  reached   share | all-events share (all-events n)
+   [0,2.5) |   123,813   51,957  41.96% |           36.69% (   1,262,980)
+   [2.5,3) |    52,166   17,157  32.89% |           27.69% (     564,308)
+     [3,4) |    44,678   13,045  29.20% |           24.25% (     453,598)
+     [4,5) |    12,254    3,367  27.48% |           22.32% (      97,843)
+   [5,inf) |     6,729    1,751  26.02% |           23.31% (      41,692)
+ all bands |   239,640   87,277  36.42% |           31.45% (   2,420,421)
+[CORNER5]   median |z|: reached 2.3234, failed 2.5536   (all used events: reached 2.3093, failed 2.5314)
+[CORNER5] CSVs written under /Users/elvisobondo/Pair_Trading/research/model/logs/corner5/ (per_pair.csv, per_coin.csv, pooled.csv; data files, not committed)
+
+[CORNER5] vault_loader not imported (asserted). DONE
+```
