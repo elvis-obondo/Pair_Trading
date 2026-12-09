@@ -1,0 +1,23 @@
+diff --git a/research/rolling_spread.py b/research/rolling_spread.py
+index f3fe682..520c2cd 100644
+--- a/research/rolling_spread.py
++++ b/research/rolling_spread.py
+@@ -171,6 +171,9 @@ def min_bars_required(bar_hours: float) -> int:
+ # docstring and are NOT alternate trading paths.
+ HEDGE_ESTIMATOR = "ratio"
+ 
++# HL-BETAWIN1 instance patch (b14d): the beta/alpha window in bars; mu and sigma stay on `window` (96). Instance tree only, never in git.
++BETAWIN_BARS = 672
++
+ 
+ def rolling_beta_alpha(a: np.ndarray, b: np.ndarray, window: int):
+     """Rolling SYMMETRIC hedge ratio of a against b, vectorised.
+@@ -301,7 +304,7 @@ def rolling_spread_stats(price_a: np.ndarray,
+     if not (np.isfinite(a).all() and np.isfinite(b).all()):
+         return blank
+ 
+-    beta, alpha = rolling_beta_alpha(a, b, window)
++    beta, alpha = rolling_beta_alpha(a, b, BETAWIN_BARS)
+     spread = a - beta * b - alpha
+     s = pd.Series(spread)
+     mu = s.rolling(window).mean().to_numpy()
