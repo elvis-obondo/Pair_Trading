@@ -12058,3 +12058,80 @@ Note on the two 'v1 search-period ... involved the 9 dropped coins' lines above:
 | master/versions/v2_vault | 32 | 3.71 | 2026-12-09T00:21:56Z | t_g5 NOT CLEARED, t_g6 CLEARED, t_g7 CLEARED, t_g8 CLEARED, t_g9a CLEARED |
 
 Vault: written by position, never read for a value; no vault outcome was printed (finish log last check line above).
+
+## [CORNER view 1] Per-pair train events and share that reached mu within 10 h
+
+Script: research/model/diagnostics/corner1_pairs.py (sha256 bafd19f4c1d1). Log: research/model/diagnostics/corner1_pairs.log. Input: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (split == train, label_gap == 1 dropped). Per-pair CSV (data, not committed): research/model/logs/corner1/pairs_train.csv. Everything below is the log, verbatim.
+
+```
+[CORNER1] script corner1_pairs.py sha256 bafd19f4c1d1
+[CORNER1] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[CORNER1] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+[CORNER1] rows in file 5,374,981; split counts: test 2,900,109, train 2,474,872
+
+[CORNER1] train events in file: 2,474,872
+[CORNER1] label_gap == 1 events dropped: 54,451
+[CORNER1] train events used: 2,420,421   reached mu within 10 h: 761,255
+[CORNER1] overall share (baseline) = 761,255 / 2,420,421 = 31.4513%
+[CORNER1] per-pair CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner1/pairs_train.csv  (16,739 rows; data file, not committed)
+
+[CORNER1] pairs with at least one used train event: 16,739
+[CORNER1] pairs with >= 10 events: 16,477
+[CORNER1] pairs with >= 30 events: 16,285
+[CORNER1] pairs with >= 100 events: 13,535
+
+[CORNER1] pairs with share over X (strictly greater):   all pairs (16,739)  |  pairs with >= 30 events (16,285)
+[CORNER1]   share > 50%:      96  |       65
+[CORNER1]   share > 60%:      27  |        5
+[CORNER1]   share > 70%:       9  |        0
+
+[CORNER1] share among pairs with >= 30 events: median 31.2849%, 10th percentile 24.2604%, 90th percentile 38.7500%
+
+[CORNER1] TOP 20 pairs by share (>= 30 events; display cut only)
+    ticker_a     ticker_b  n_events  n_reach    share
+         ICP       MORPHO        30       21   70.00%
+        MEGA          YZY        50       32   64.00%
+        MEGA      VIRTUAL        52       33   63.46%
+        ALGO           CC        45       28   62.22%
+         ADA           CC        33       20   60.61%
+         ICP          YZY        36       21   58.33%
+          CC         WLFI        33       19   57.58%
+          CC         COMP        40       23   57.50%
+          CC        ETHFI        40       23   57.50%
+         YZY          ZRO        96       55   57.29%
+        HEMI         PAXG        71       40   56.34%
+         ACE         MEGA        43       24   55.81%
+         SKY          YZY        70       39   55.71%
+        MERL          MET        56       31   55.36%
+          CC         MINA        38       21   55.26%
+          CC        SUSHI        40       22   55.00%
+          2Z          BSV        55       30   54.55%
+          CC         NEAR        33       18   54.55%
+         BSV           CC        35       19   54.29%
+          CC        HMSTR        39       21   53.85%
+
+[CORNER1] BOTTOM 20 pairs by share (>= 30 events; display cut only)
+    ticker_a     ticker_b  n_events  n_reach    share
+        AERO         ZETA        35        2    5.71%
+         MET          TAO        57        5    8.77%
+        LINK          ZEC        66        6    9.09%
+        DOOD          ICP        33        3    9.09%
+        AERO        USUAL        32        3    9.38%
+        AERO          YGG        32        3    9.38%
+       ASTER          INJ        80        8   10.00%
+         JTO          ZEC        60        6   10.00%
+         BNB        LINEA       109       12   11.01%
+         MET         ORDI        63        7   11.11%
+         MET          POL        54        6   11.11%
+        APEX          ZEC        60        7   11.67%
+     VIRTUAL          ZEC        60        7   11.67%
+         MET        SYRUP        50        6   12.00%
+       ASTER        PENGU        82       10   12.20%
+          0G     FARTCOIN        72        9   12.50%
+        AERO          GMT        32        4   12.50%
+         BNB          MET        55        7   12.73%
+        AERO        PROVE        31        4   12.90%
+         GMT         PUMP       131       17   12.98%
+
+[CORNER1] vault_loader not imported (asserted). DONE
+```
