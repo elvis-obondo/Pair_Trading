@@ -390,6 +390,56 @@ control across hypotheses.
 
 ## Decisions waiting on the user
 
+- User decisions 2026-12-07: (1) Judge models on the TOP 1% by probability only; no top-10% gates. (2) HL-FILL1
+  step 2 runs on the LAPTOP, not AWS ("okay lets go laptop"); the user's own yes still goes in the builder chat.
+  (3) After FILL1, STOP and report: "I'd like to inspect the dataset and clean it more before we train it". The
+  rebuild brief waits until the user has inspected and cleaned the dataset.
+  SUPERSEDED same day: "there's no analysis until the rebuild, so no data clean lets use everything after the
+  rebuild then start finding our corner to train the model on". (4) CORNER search, after the rebuild and before
+  PROB1 training: start with specific PAIRS, then the rest; "find everything then start cutting down"; use a FILTER
+  (trade-these-pairs list), not a model input; assume trade size $300. Asked whether a corner picked on training
+  months is judged once on test months and dropped if it fails: "Not at all". Open: how to keep a clean held-out
+  check (planner proposed rolling re-pick plus an untouched vault, 2026-12-07; awaiting the user).
+  ANSWERED same day: (5) rolling re-pick is fine (each month's pair list chosen from earlier months only; vault
+  untouched to the end). (6) $300 is the WHOLE trade (both legs). (7) a "good" pair = reaches mu within 10 h ("easier
+  to implement"); no cost term in the pick (SIZE1: prize above taker cost in 99.53% of events). (8) Move the
+  project's data off the laptop into our S3 bucket; the laptop need not keep it. Inventory checker PASS: 1,853 files
+  5.780 GB to upload, 1,918 files 16.774 GB already in the bucket (hash match). (9) Flagged files (216 simulated
+  profit1 trades_*.parquet, 8 exit_study/w35_live_*.csv, 2 live records in research/live_archive): DELETE, not
+  upload ("I dont think we need these in the future, why not delete them"); deleted under the second yes. (10)
+  Commit the 12 profit1 diagnostics files (6 scripts + 6 logs): yes. research/.gcp_pull/NUMBERS.md (older, shorter
+  copy of research/dislocation_model/NUMBERS.md): DELETE, not committed (user). .env stays local.
+  (11) The rebuild keeps ALL 195 coins; no thin-coin cut up front. Known weak spots accepted ("use everything").
+  (12) After REBUILD1 Part A (rebuild1_sizing.log, checker PASS): DROP the 9 traded coins with no mids (AI16Z,
+  LAUNCHCOIN, MKR, NEIROETH, OGN, OMNI, REQ, STG, kDOGS; 1.82% of search pair events): yes. ADD BTC and ETH real mids
+  from ctxs for the G9a market benchmarks: yes. REBUILD THE VAULT ON MIDS: yes. The user also said yes to a
+  requester-pays node-fills listing for vault synthetic fill, but under the FILL1 rule held-out months get real mids
+  only (no synthetic), so the vault is real-only and no listing is needed (planner, told to the user 2026-12-07).
+- User decision 2026-12-08: REBUILD1 receipt R1 tolerance is size-scaled on every geometry column,
+  |new − v1| ≤ 1e-9 × max(1, |v1|) ("yes go with the size-scaled cutoff for every value"). Launch 5 stopped at R1:
+  event sets identical (52,335 on 150 pairs); alpha off by 1.41e-9 absolute, which is beta's float noise times log price.
+  Refined same day (user: "option 2, alpha cutoff based on its source"): alpha's bound = 1e-9 × max(1, |alpha_v1|,
+  max(1, |beta_v1|) × L_B), L_B = max |log close| of coin B over the fit window; other 6 columns unchanged.
+  Checker refinement (accepted by planner): sum not max, 1e-9 × (max(1,|alpha_v1|) + max(1,|beta_v1|) × L_B), with
+  L_B over alpha's own 96-bar window (i−95..i) from M.V.
+- User decision 2026-12-08: launch 6 stopped at t_g5 (1 of 278,000 test_indep comparisons; NEAR leg a row 39961,
+  mins_since_forced_spike: reference NaN, stored 1090). Checker: bug in v1's test master_tests_g5.py, whose
+  raw[o−10080:o] is empty for legs less than 7 days after the flow grid start; master_g5's partial window is correct.
+  User chose "Fix it in git": clip the slice start at 0 in master_tests_g5.py, committed with checker PASS. Applies only
+  if the builder confirms the leg's entry is before 2025-06-01 14:32 UTC. No change to master_g5 outputs.
+  Revised same day: entry time unreadable (only on the stopped instance). The builder's NEAR check (6,000 cutoffs, 156
+  mismatches, all o < 10080) accepted as proof; user chose "Yes, fix both lines" (o-10080 and o-1440 clipped at 0).
+  Checker correction (planner accepted, within the ruling): line 157 (o-1440) gets a NaN guard for o < 1440 to match
+  master_g5's ok mask, not a clip (a clip raises IndexError and shifts values); line 164 clipped at max(0, o-10080).
+  User decision 2026-12-08 ("lets go with resuming"): relaunch by RESUMING launch 6's stopped instance from t_g5
+  (~45 min, ~$1 assumed; untested run-on-boot user data), not a fresh full rerun. Fallback to a fresh launch needs a new yes.
+  User decision 2026-12-08 (chose "Run, don't block"): on the resume, t_g5..t_g9a run but a failure only marks that
+  input group NOT CLEARED (status file uploaded with outputs); release + finish still run and upload. Vault discipline
+  check still blocks. Corner work starts on events + labels; failed input groups are fixed before PROB1 trains.
+  Blocking list (checker, planner adopted): only t_g5..t_g9a non-blocking; r_release (whole script, incl. event_id
+  alignment, label re-walk, G5-G7 physical ranges) and finish (receipts, counts, splits, vault asserts) BLOCK. Status file
+  lines written only after a test runs; finish refuses to upload v2 unless all five groups are listed.
+
 - User decisions 2026-10-26: (1) MOVE `pt-research` to AWS before the GCP trial ends
   ~2026-11-08 (not upgrade GCP). Includes the OI collector and live paper book. Deactivate
   the AWS key of IAM user `pt-gcp-reader` once pt-research is gone. Brief to follow; do not
