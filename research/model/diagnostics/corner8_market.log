@@ -1,0 +1,85 @@
+[CORNER8] script corner8_market.py sha256 be843e7854f4
+[CORNER8] summary s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet  local sha256 20660258d244
+[CORNER8] geometry s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet  local size 423,002,506 bytes sha256 1651f71c63bb
+[CORNER8] BTC mids (rebuild step B1: ctxs, gaps filled from the G8 book (src 2), both real): s3://pair-trading-hl-289869684922/rebuild1/mids_ext/YYYYMMDD.parquet, local directory /private/tmp/claude-501/s/424268604529/scratchpad/corner8_in/btc
+[CORNER8] coin mids (cross table; the FILL1 tables of view 7): s3://pair-trading-hl-289869684922/laptop/research/model/logs/fill1/mids/YYYYMMDD.parquet, local directory /private/tmp/claude-501/s/424268604529/scratchpad/corner7_in/mids
+[CORNER8] view 7 group counts: /Users/elvisobondo/Pair_Trading/research/model/logs/corner7/breakoff_groups.csv  sha256 43d65aa801e5
+
+[CORNER8] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%)
+[CORNER8] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00 (equals the view 2 midpoint, asserted)
+
+[CORNER8] BTC mid day files read: 203 (20250601 .. 20251220); BTC rows on the 30-minute grid kept 9,741; src of those rows: src 1: 9,739, src 2: 2, src 3: 0
+[CORNER8] src of the BTC mid used at t0 (events with both BTC mids, counted per event): src 1: 2,419,996, src 2: 121, src 3: 0
+[CORNER8] src of the BTC mid used at t0 - 4 h (events with both BTC mids, counted per event): src 1: 2,419,804, src 2: 313, src 3: 0
+[CORNER8] BTC mid missing at t0: 0; at t0 - 4 h: 304; either: 304 of 2,420,421 events (counted, not grouped)
+
+[CORNER8] |m| over the 2,420,117 events with both BTC mids, in % (|m| x 100): min 0.0000, 10th percentile 0.0733, median 0.4512, 90th percentile 1.7240, 99th percentile 3.8264, max 7.4635
+[CORNER8] events at distinct t0 stamps: 9,582; BTC up (m > 0): 1,216,549, down (m < 0): 1,202,928, zero: 640
+[CORNER8] FIFTH cut points (|m| in %; 20th, 40th, 60th, 80th percentile): 0.1460, 0.3319, 0.6005, 1.1495  (the same cut points in the half tables)
+
+[CORNER8] FIFTHS of |m| (BTC move over the 4 h before entry), all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                    fifth 1 (lowest |m|) |   484,011  155,085  32.04% |   271,847  100,141  36.84%
+                                 fifth 2 |   484,031  156,638  32.36% |   268,372  100,154  37.32%
+                                 fifth 3 |   484,021  155,534  32.13% |   259,860   96,633  37.19%
+                                 fifth 4 |   483,788  150,153  31.04% |   255,140   92,775  36.36%
+                       fifth 5 (top |m|) |   484,266  143,766  29.69% |   207,555   73,677  35.50%
+                no BTC mid (not grouped) |       304       79  25.99% |       206       68  33.01%
+
+[CORNER8] BTC UP vs DOWN within the top fifth (all train months)
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+                          top fifth, all |   484,266  143,766  29.69% |   207,555   73,677  35.50%
+               top fifth, BTC UP (m > 0) |   210,636   61,375  29.14% |    95,127   33,358  35.07%
+             top fifth, BTC DOWN (m < 0) |   273,630   82,391  30.11% |   112,428   40,319  35.86%
+
+[CORNER8] FIFTHS of |m| (BTC move over the 4 h before entry), half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                    fifth 1 (lowest |m|) |   222,908   74,815  33.56% |   126,082   48,564  38.52%
+                                 fifth 2 |   229,826   74,601  32.46% |   126,599   47,651  37.64%
+                                 fifth 3 |   233,015   73,042  31.35% |   121,589   45,046  37.05%
+                                 fifth 4 |   213,048   68,125  31.98% |   110,565   41,165  37.23%
+                       fifth 5 (top |m|) |   148,948   40,232  27.01% |    62,176   21,948  35.30%
+                no BTC mid (not grouped) |       304       79  25.99% |       206       68  33.01%
+
+[CORNER8] FIFTHS of |m| (BTC move over the 4 h before entry), half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                    fifth 1 (lowest |m|) |   261,103   80,270  30.74% |   145,765   51,577  35.38%
+                                 fifth 2 |   254,205   82,037  32.27% |   141,773   52,503  37.03%
+                                 fifth 3 |   251,006   82,492  32.86% |   138,271   51,587  37.31%
+                                 fifth 4 |   270,740   82,028  30.30% |   144,575   51,610  35.70%
+                       fifth 5 (top |m|) |   335,318  103,534  30.88% |   145,379   51,729  35.58%
+                no BTC mid (not grouped) |         0        0      n/a |         0        0      n/a
+
+[CORNER8] view 7's groups recomputed here with view 7's rule, compared with the view 7 CSV (all train months; events and reached, all |z| and |z| < 2.5):
+  ONE COIN MOVED: 1,677,083 / 503,307 (all |z|), 822,878 / 292,901 (|z| < 2.5): equal to view 7 (asserted)
+  BOTH MOVED: 743,033 / 257,869 (all |z|), 439,896 / 170,479 (|z| < 2.5): equal to view 7 (asserted)
+  NOT GROUPED: 305 / 79 (all |z|), 206 / 68 (|z| < 2.5): equal to view 7 (asserted)
+
+[CORNER8] CROSS: fifth of |m| x view 7 group (all train months; events with no BTC mid are not in the fifths; not-grouped events are not in ONE or BOTH)
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+                 ONE COIN MOVED, fifth 1 |   364,905  113,387  31.07% |   193,957   70,099  36.14%
+                 ONE COIN MOVED, fifth 2 |   359,879  113,734  31.60% |   188,413   69,357  36.81%
+                 ONE COIN MOVED, fifth 3 |   352,175  109,857  31.19% |   176,296   64,308  36.48%
+                 ONE COIN MOVED, fifth 4 |   330,477   96,906  29.32% |   159,687   55,485  34.75%
+                 ONE COIN MOVED, fifth 5 |   269,647   69,423  25.75% |   104,525   33,652  32.20%
+              ONE COIN MOVED, no BTC mid |         0        0      n/a |         0        0      n/a
+                     ONE COIN MOVED, all | 1,677,083  503,307  30.01% |   822,878  292,901  35.59%
+                     BOTH MOVED, fifth 1 |   119,106   41,698  35.01% |    77,890   30,042  38.57%
+                     BOTH MOVED, fifth 2 |   124,152   42,904  34.56% |    79,959   30,797  38.52%
+                     BOTH MOVED, fifth 3 |   131,845   45,677  34.64% |    83,564   32,325  38.68%
+                     BOTH MOVED, fifth 4 |   153,311   53,247  34.73% |    95,453   37,290  39.07%
+                     BOTH MOVED, fifth 5 |   214,619   74,343  34.64% |   103,030   40,025  38.85%
+                  BOTH MOVED, no BTC mid |         0        0      n/a |         0        0      n/a
+                         BOTH MOVED, all |   743,033  257,869  34.70% |   439,896  170,479  38.75%
+
+[CORNER8] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner8/market_fifths.csv  (36 rows; data file, not committed)
+
+[CORNER8] vault_loader not imported (asserted). DONE
