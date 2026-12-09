@@ -1,0 +1,353 @@
+[RB1-SEEN] pid 3393 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 0 files, names+sizes sha256 e3b0c44298fc
+[MIDBARS] script sha256 3c1434d53586; work dir /data/rebuild1; mode ['--run']
+[MIDBARS] selftest passed: 1m close = mid stamped L + 1; 30m close backward within FILL_MAX = 5; stamp T + 30 + 1 never read; high/low windows T+1..T+30
+[MIDBARS] v1 d3 1m files 206; minus the 11 coins without mids (Part A) = 195 coins; BTC and ETH added = 197 panel columns
+[MIDBARS] B1 files read / missing per month (ctxs day files, G8 slim day files; a day with no table file at all is dropped day 20260708 or an archive hole):
+        read         missing        
+        ctxs g8_slim    ctxs g8_slim
+2025-05    7       7       0       0
+2025-06   30      30       0       0
+2025-07   31      31       0       0
+2025-08   31      31       0       0
+2025-09   30      30       0       0
+2025-10   31      25       0       6
+2025-11   30      22       0       8
+2025-12   31      31       0       0
+2026-01   31      31       0       0
+2026-02   28      28       0       0
+2026-03   31      31       0       0
+2026-04   30      30       0       0
+2026-05   31      31       0       0
+2026-06   30      30       0       0
+2026-07   30      24       0       6
+2026-08   31      31       0       0
+2026-09   30      30       0       0
+2026-10   13      13       0       0
+[MIDBARS] B1 rows stamped outside their file's UTC day (FILL1 order rule check, expected 0): ctxs 0, G8 slim 0
+[MIDBARS] B1: 506 ext day tables written to s3://pair-trading-hl-289869684922/rebuild1/mids_ext/ (25,158,845 rows: src 1 20,309,225, src 2 4,849,620); ctxs rows used for BTC 699,957, ETH 699,957; days without any file: 1
+[MIDBARS] FILL1 tables read 412, absent 0 days; ext tables read 506, absent 0 days; the FILL1 tables hold 193 of the 195 listed coins, none outside the list; coins with no FILL1 row: ['PONS', 'USELESS'] (their v1 bars must start on or after 2026-07-12: asserted in build_bars)
+[MIDBARS] mid arrays: 197 coins; cells loaded src 1 125,021,622, src 2 5,033,923, src 3 8,151 (a cell present in both a FILL1 table and an ext table keeps the FILL1 one)
+[MIDBARS] 1m columns found: date (datetime64[ms, UTC]), open (float64), high (float64), low (float64), close (float64), volume (float64), notional (float64), mins_since_trade (float64), gap_in_bar (bool); rule: open/high/low/close replaced by mids as above; volume, notional, mins_since_trade, gap_in_bar copied
+[MIDBARS] 30m columns found: date (datetime64[ms, UTC]), open (float64), high (float64), low (float64), close (float64), volume (float64), notional (float64), mins_since_trade (float64), gap_in_bar (bool); rule: open/high/low/close replaced by mids as above; volume, notional, mins_since_trade, gap_in_bar copied
+[MIDBARS] 0G: mid bar files written
+[MIDBARS] 2Z: mid bar files written
+[MIDBARS] AAVE: mid bar files written
+[MIDBARS] ACE: mid bar files written
+[MIDBARS] ADA: mid bar files written
+[MIDBARS] AERO: mid bar files written
+[MIDBARS] AIXBT: mid bar files written
+[MIDBARS] ALGO: mid bar files written
+[MIDBARS] ALT: mid bar files written
+[MIDBARS] ANIME: mid bar files written
+[MIDBARS] APE: mid bar files written
+[MIDBARS] APEX: mid bar files written
+[MIDBARS] APT: mid bar files written
+[MIDBARS] AR: mid bar files written
+[MIDBARS] ARB: mid bar files written
+[MIDBARS] ARK: mid bar files written
+[MIDBARS] ASTER: mid bar files written
+[MIDBARS] ATOM: mid bar files written
+[MIDBARS] AVAX: mid bar files written
+[MIDBARS] AVNT: mid bar files written
+[MIDBARS] AXS: mid bar files written
+[MIDBARS] AZTEC: mid bar files written
+[MIDBARS] BABY: mid bar files written
+[MIDBARS] BANANA: mid bar files written
+[MIDBARS] BCH: mid bar files written
+[MIDBARS] BERA: mid bar files written
+[MIDBARS] BIGTIME: mid bar files written
+[MIDBARS] BIO: mid bar files written
+[MIDBARS] BLAST: mid bar files written
+[MIDBARS] BLUR: mid bar files written
+[MIDBARS] BNB: mid bar files written
+[MIDBARS] BOME: mid bar files written
+[MIDBARS] BRETT: mid bar files written
+[MIDBARS] BSV: mid bar files written
+[MIDBARS] CAKE: mid bar files written
+[MIDBARS] CASHCAT: mid bar files written
+[MIDBARS] CC: mid bar files written
+[MIDBARS] CELO: mid bar files written
+[MIDBARS] CFX: mid bar files written
+[MIDBARS] CHILLGUY: mid bar files written
+[MIDBARS] CHIP: mid bar files written
+[MIDBARS] COMP: mid bar files written
+[MIDBARS] CRV: mid bar files written
+[MIDBARS] DASH: mid bar files written
+[MIDBARS] DOGE: mid bar files written
+[MIDBARS] DOOD: mid bar files written
+[MIDBARS] DOT: mid bar files written
+[MIDBARS] DYDX: mid bar files written
+[MIDBARS] DYM: mid bar files written
+[MIDBARS] EIGEN: mid bar files written
+[MIDBARS] ENA: mid bar files written
+[MIDBARS] ENS: mid bar files written
+[MIDBARS] ETC: mid bar files written
+[MIDBARS] ETHFI: mid bar files written
+[MIDBARS] FARTCOIN: mid bar files written
+[MIDBARS] FET: mid bar files written
+[MIDBARS] FIL: mid bar files written
+[MIDBARS] FOGO: mid bar files written
+[MIDBARS] FTT: mid bar files written
+[MIDBARS] FXS: mid bar files written
+[MIDBARS] GALA: mid bar files written
+[MIDBARS] GAS: mid bar files written
+[MIDBARS] GMT: mid bar files written
+[MIDBARS] GMX: mid bar files written
+[MIDBARS] GOAT: mid bar files written
+[MIDBARS] GRAM: mid bar files written
+[MIDBARS] GRASS: mid bar files written
+[MIDBARS] GRIFFAIN: mid bar files written
+[MIDBARS] HBAR: mid bar files written
+[MIDBARS] HEMI: mid bar files written
+[MIDBARS] HMSTR: mid bar files written
+[MIDBARS] HYPE: mid bar files written
+[MIDBARS] HYPER: mid bar files written
+[MIDBARS] ICP: mid bar files written
+[MIDBARS] IMX: mid bar files written
+[MIDBARS] INIT: mid bar files written
+[MIDBARS] INJ: mid bar files written
+[MIDBARS] IO: mid bar files written
+[MIDBARS] IOTA: mid bar files written
+[MIDBARS] IP: mid bar files written
+[MIDBARS] JTO: mid bar files written
+[MIDBARS] JUP: mid bar files written
+[MIDBARS] KAITO: mid bar files written
+[MIDBARS] KAS: mid bar files written
+[MIDBARS] LAYER: mid bar files written
+[MIDBARS] LDO: mid bar files written
+[MIDBARS] LINEA: mid bar files written
+[MIDBARS] LINK: mid bar files written
+[MIDBARS] LIT: mid bar files written
+[MIDBARS] LTC: mid bar files written
+[MIDBARS] MANTA: mid bar files written
+[MIDBARS] MAV: mid bar files written
+[MIDBARS] MAVIA: mid bar files written
+[MIDBARS] ME: mid bar files written
+[MIDBARS] MEGA: mid bar files written
+[MIDBARS] MELANIA: mid bar files written
+[MIDBARS] MEME: mid bar files written
+[MIDBARS] MERL: mid bar files written
+[MIDBARS] MET: mid bar files written
+[MIDBARS] MEW: mid bar files written
+[MIDBARS] MINA: mid bar files written
+[MIDBARS] MNT: mid bar files written
+[MIDBARS] MON: mid bar files written
+[MIDBARS] MOODENG: mid bar files written
+[MIDBARS] MORPHO: mid bar files written
+[MIDBARS] MOVE: mid bar files written
+[MIDBARS] NEAR: mid bar files written
+[MIDBARS] NEO: mid bar files written
+[MIDBARS] NIL: mid bar files written
+[MIDBARS] NOT: mid bar files written
+[MIDBARS] NXPC: mid bar files written
+[MIDBARS] OM: mid bar files written
+[MIDBARS] ONDO: mid bar files written
+[MIDBARS] OP: mid bar files written
+[MIDBARS] ORDI: mid bar files written
+[MIDBARS] PAXG: mid bar files written
+[MIDBARS] PENDLE: mid bar files written
+[MIDBARS] PENGU: mid bar files written
+[MIDBARS] PEOPLE: mid bar files written
+[MIDBARS] PNUT: mid bar files written
+[MIDBARS] POL: mid bar files written
+[MIDBARS] POLYX: mid bar files written
+[MIDBARS] PONS: no FILL1 row; v1 1m bars start 2026-08-31 03:50:00+00:00 (vault period only), mids from the B1 tables
+[MIDBARS] PONS: mid bar files written
+[MIDBARS] POPCAT: mid bar files written
+[MIDBARS] PROMPT: mid bar files written
+[MIDBARS] PROVE: mid bar files written
+[MIDBARS] PUMP: mid bar files written
+[MIDBARS] PURR: mid bar files written
+[MIDBARS] PYTH: mid bar files written
+[MIDBARS] RENDER: mid bar files written
+[MIDBARS] RESOLV: mid bar files written
+[MIDBARS] REZ: mid bar files written
+[MIDBARS] RSR: mid bar files written
+[MIDBARS] RUNE: mid bar files written
+[MIDBARS] S: mid bar files written
+[MIDBARS] SAGA: mid bar files written
+[MIDBARS] SAND: mid bar files written
+[MIDBARS] SCR: mid bar files written
+[MIDBARS] SEI: mid bar files written
+[MIDBARS] SKR: mid bar files written
+[MIDBARS] SKY: mid bar files written
+[MIDBARS] SNX: mid bar files written
+[MIDBARS] SOL: mid bar files written
+[MIDBARS] SOPH: mid bar files written
+[MIDBARS] SPX: mid bar files written
+[MIDBARS] STABLE: mid bar files written
+[MIDBARS] STBL: mid bar files written
+[MIDBARS] STRK: mid bar files written
+[MIDBARS] STX: mid bar files written
+[MIDBARS] SUI: mid bar files written
+[MIDBARS] SUPER: mid bar files written
+[MIDBARS] SUSHI: mid bar files written
+[MIDBARS] SYRUP: mid bar files written
+[MIDBARS] TAO: mid bar files written
+[MIDBARS] TIA: mid bar files written
+[MIDBARS] TNSR: mid bar files written
+[MIDBARS] TON: mid bar files written
+[MIDBARS] TRB: mid bar files written
+[MIDBARS] TRUMP: mid bar files written
+[MIDBARS] TRX: mid bar files written
+[MIDBARS] TST: mid bar files written
+[MIDBARS] TURBO: mid bar files written
+[MIDBARS] UMA: mid bar files written
+[MIDBARS] UNI: mid bar files written
+[MIDBARS] USELESS: no FILL1 row; v1 1m bars start 2026-09-08 16:02:00+00:00 (vault period only), mids from the B1 tables
+[MIDBARS] USELESS: mid bar files written
+[MIDBARS] USTC: mid bar files written
+[MIDBARS] USUAL: mid bar files written
+[MIDBARS] VINE: mid bar files written
+[MIDBARS] VIRTUAL: mid bar files written
+[MIDBARS] VVV: mid bar files written
+[MIDBARS] W: mid bar files written
+[MIDBARS] WCT: mid bar files written
+[MIDBARS] WIF: mid bar files written
+[MIDBARS] WLD: mid bar files written
+[MIDBARS] WLFI: mid bar files written
+[MIDBARS] XAI: mid bar files written
+[MIDBARS] XLM: mid bar files written
+[MIDBARS] XMR: mid bar files written
+[MIDBARS] XPL: mid bar files written
+[MIDBARS] XRP: mid bar files written
+[MIDBARS] YGG: mid bar files written
+[MIDBARS] YZY: mid bar files written
+[MIDBARS] ZEC: mid bar files written
+[MIDBARS] ZEN: mid bar files written
+[MIDBARS] ZEREBRO: mid bar files written
+[MIDBARS] ZETA: mid bar files written
+[MIDBARS] ZK: mid bar files written
+[MIDBARS] ZORA: mid bar files written
+[MIDBARS] ZRO: mid bar files written
+[MIDBARS] kBONK: mid bar files written
+[MIDBARS] kFLOKI: mid bar files written
+[MIDBARS] kLUNC: mid bar files written
+[MIDBARS] kNEIRO: mid bar files written
+[MIDBARS] kPEPE: mid bar files written
+[MIDBARS] kSHIB: mid bar files written
+[MIDBARS] BTC: mid bar files written
+[MIDBARS] ETH: mid bar files written
+[MIDBARS] ===== COVERAGE (1m closes on v1's grid), all coins, by month and src of the closing stamp =====
+            src1     src2  src3  no_mid
+2025-05  1477473        0     0       0
+2025-06  6978711     3146  1645    7955
+2025-07  7294836     4916  2847    5188
+2025-08  7396862      497  1122    1539
+2025-09  7390094        0   557     128
+2025-10  8020062      180   609     112
+2025-11  7922599        0   930     170
+2025-12  8290503        0   441     115
+2026-01  8387446        0     0    1319
+2026-02  7676058        0     0     572
+2026-03  8481030        0     0     570
+2026-04  8219666      189     0     953
+2026-05  7997501   177439     0    6241
+2026-06  7691255        0     0     714
+2026-07  7630439        0     0  254147
+2026-08  7390846   499728     0    3910
+2026-09  5491472  2173914     0   13171
+2026-10  1145608  2173760     0   12787
+[MIDBARS] ===== COVERAGE BY MONTH AND TIER (1m closes on v1's grid; real = src 1+2, synthetic = src 3; tier = the costs1 test-period mapping, NOT point-in-time; BTC and ETH have no tier) =====
+[MIDBARS] ----- most liquid third (64 coins)  month  grid coin-min  real  synthetic  no mid
+[MIDBARS] 2025-05       450,995  100.00%    0.00%    0.00%
+[MIDBARS] 2025-06     2,116,800   99.86%    0.03%    0.11%
+[MIDBARS] 2025-07     2,218,827   99.89%    0.05%    0.06%
+[MIDBARS] 2025-08     2,258,171   99.96%    0.02%    0.02%
+[MIDBARS] 2025-09     2,263,048   99.99%    0.01%    0.00%
+[MIDBARS] 2025-10     2,443,328   99.99%    0.01%    0.00%
+[MIDBARS] 2025-11     2,480,499   99.99%    0.01%    0.00%
+[MIDBARS] 2025-12     2,636,336   99.99%    0.01%    0.00%
+[MIDBARS] 2026-01     2,722,285   99.98%    0.00%    0.02%
+[MIDBARS] 2026-02     2,499,840   99.99%    0.00%    0.01%
+[MIDBARS] 2026-03     2,767,680   99.99%    0.00%    0.01%
+[MIDBARS] 2026-04     2,691,208   99.99%    0.00%    0.01%
+[MIDBARS] 2026-05     2,812,320   99.91%    0.00%    0.09%
+[MIDBARS] 2026-06     2,696,869   99.99%    0.00%    0.01%
+[MIDBARS] 2026-07     2,765,673   96.76%    0.00%    3.24%
+[MIDBARS] 2026-08     2,767,680   99.99%    0.00%    0.01%
+[MIDBARS] 2026-09     2,678,400   99.99%    0.00%    0.01%
+[MIDBARS] 2026-10     1,160,697   99.98%    0.00%    0.02%
+[MIDBARS] ----- middle third (64 coins)  month  grid coin-min  real  synthetic  no mid
+[MIDBARS] 2025-05       450,986  100.00%    0.00%    0.00%
+[MIDBARS] 2025-06     2,153,057   99.86%    0.02%    0.11%
+[MIDBARS] 2025-07     2,276,640   99.89%    0.04%    0.07%
+[MIDBARS] 2025-08     2,276,640   99.96%    0.01%    0.02%
+[MIDBARS] 2025-09     2,319,731   99.99%    0.01%    0.00%
+[MIDBARS] 2025-10     2,676,035   99.99%    0.01%    0.00%
+[MIDBARS] 2025-11     2,635,200   99.99%    0.01%    0.00%
+[MIDBARS] 2025-12     2,723,040   99.99%    0.00%    0.00%
+[MIDBARS] 2026-01     2,720,240   99.98%    0.00%    0.02%
+[MIDBARS] 2026-02     2,515,670   99.99%    0.00%    0.01%
+[MIDBARS] 2026-03     2,767,680   99.99%    0.00%    0.01%
+[MIDBARS] 2026-04     2,678,400   99.99%    0.00%    0.01%
+[MIDBARS] 2026-05     2,729,361   99.91%    0.00%    0.09%
+[MIDBARS] 2026-06     2,635,200   99.99%    0.00%    0.01%
+[MIDBARS] 2026-07     2,723,040   96.77%    0.00%    3.23%
+[MIDBARS] 2026-08     2,723,040   99.99%    0.00%    0.01%
+[MIDBARS] 2026-09     2,635,200   99.99%    0.00%    0.01%
+[MIDBARS] 2026-10     1,141,949   99.98%    0.00%    0.02%
+[MIDBARS] ----- least liquid third (64 coins)  month  grid coin-min  real  synthetic  no mid
+[MIDBARS] 2025-05       557,081  100.00%    0.00%    0.00%
+[MIDBARS] 2025-06     2,635,200   99.86%    0.02%    0.12%
+[MIDBARS] 2025-07     2,723,040   99.89%    0.03%    0.08%
+[MIDBARS] 2025-08     2,775,929   99.96%    0.01%    0.02%
+[MIDBARS] 2025-09     2,721,600   99.99%    0.01%    0.00%
+[MIDBARS] 2025-10     2,812,320   99.99%    0.01%    0.00%
+[MIDBARS] 2025-11     2,721,600   99.99%    0.01%    0.00%
+[MIDBARS] 2025-12     2,842,403   99.99%    0.00%    0.00%
+[MIDBARS] 2026-01     2,856,960   99.98%    0.00%    0.02%
+[MIDBARS] 2026-02     2,580,480   99.99%    0.00%    0.01%
+[MIDBARS] 2026-03     2,856,960   99.99%    0.00%    0.01%
+[MIDBARS] 2026-04     2,764,800   99.99%    0.00%    0.01%
+[MIDBARS] 2026-05     2,550,220   99.95%    0.00%    0.05%
+[MIDBARS] 2026-06     2,273,500   99.99%    0.00%    0.01%
+[MIDBARS] 2026-07     2,276,640   96.77%    0.00%    3.23%
+[MIDBARS] 2026-08     2,268,635   99.99%    0.00%    0.01%
+[MIDBARS] 2026-09     2,160,000   99.99%    0.00%    0.01%
+[MIDBARS] 2026-10       935,904   99.99%    0.00%    0.01%
+[MIDBARS] ----- no tier (5 coins)  month  grid coin-min  real  synthetic  no mid
+[MIDBARS] 2025-05        18,411  100.00%    0.00%    0.00%
+[MIDBARS] 2025-06        86,400   99.86%    0.00%    0.14%
+[MIDBARS] 2025-07        89,280   99.84%    0.00%    0.16%
+[MIDBARS] 2025-08        89,280   99.96%    0.00%    0.04%
+[MIDBARS] 2025-09        86,400   99.99%    0.00%    0.01%
+[MIDBARS] 2025-10        89,280   99.99%    0.00%    0.01%
+[MIDBARS] 2025-11        86,400   99.99%    0.00%    0.01%
+[MIDBARS] 2025-12        89,280   99.99%    0.00%    0.01%
+[MIDBARS] 2026-01        89,280   99.98%    0.00%    0.02%
+[MIDBARS] 2026-02        80,640   99.99%    0.00%    0.01%
+[MIDBARS] 2026-03        89,280   99.99%    0.00%    0.01%
+[MIDBARS] 2026-04        86,400   99.99%    0.00%    0.01%
+[MIDBARS] 2026-05        89,280   99.95%    0.00%    0.05%
+[MIDBARS] 2026-06        86,400   99.99%    0.00%    0.01%
+[MIDBARS] 2026-07       119,233   97.58%    0.00%    2.42%
+[MIDBARS] 2026-08       135,129   97.88%    0.00%    2.12%
+[MIDBARS] 2026-09       204,957   94.00%    0.00%    6.00%
+[MIDBARS] 2026-10        93,605   86.86%    0.00%   13.14%
+[MIDBARS] v1 rows whose close is NaN, by month: {'2025-05': 3, '2025-06': 7977, '2025-07': 6849, '2025-08': 5894, '2025-09': 2726}
+[MIDBARS] table mids outside v1's grid (not written), by month and src: {('2025-05', 1): 138612, ('2026-01', 1): 1, ('2026-05', 1): 369, ('2026-06', 1): 5, ('2026-08', 1): 2, ('2026-10', 2): 154}
+[MIDBARS] 30m bars by number of mids stamped T+1..T+30, by month:
+            0  1-14  15-29      30
+2025-05     0     0      0   49122
+2025-06     0   161    658  232229
+2025-07     0     0   1144  242448
+2025-08     0     0    354  246311
+2025-09     0     0    128  246228
+2025-10     0     0    112  267251
+2025-11     0     0    151  263971
+2025-12     0     0     86  276281
+2026-01     0     0    754  278870
+2026-02     0     0    572  255315
+2026-03     0     0    570  282150
+2026-04     0     0    762  273264
+2026-05    66     2   1267  271366
+2026-06     0     0    712  255684
+2026-07  8272   176    883  253488
+2026-08    88     8    884  262169
+2026-09   392    17    717  254825
+2026-10   393    17    510  110120
+[MIDBARS] 30m closes taken from a mid older than the stamp T + 30 (age 1..5), by month: {'2025-06': 161, '2025-07': 219, '2026-05': 2, '2026-07': 176, '2026-09': 2, '2026-10': 150}
+[MIDBARS] R7 passed: 1m closes tested 19,897, 30m closes tested 19,897 (scalar lookups in the day tables, exact equality incl. NaN); v1 close files close_30m[T] = close_1m[T + 29] tested 3,940
+[MIDBARS] mid bar files uploaded to s3://pair-trading-hl-289869684922/rebuild1/mid_bars/ (394 files)
+[MIDBARS] check: vault_loader not imported; prices only, no vault label or outcome read

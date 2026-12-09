@@ -1,0 +1,87 @@
+[RB1-RESUME] start Tue Dec  8 22:25:21 UTC 2026
+[RB1-RESUME] instance id: i-0aab2114688967c06
+Shutdown scheduled for Wed 2026-12-09 02:25:21 UTC, use 'shutdown -c' to cancel.
+[RB1-RESUME] files that differ between launch 6's payload and the new one (research/):
+research/dataset/master_tests_g5.py
+research/model/aws_rebuild1_resume_cmd.txt (new)
+research/model/aws_rebuild1_resume_userdata.sh (new)
+research/model/diagnostics/rebuild1_finish.py
+research/model/rebuild1_run.sh
+[RB1-RESUME] replaced research/dataset/master_tests_g5.py: sha256 561844284c4b1e1f129652757ce091be2a88fedeb0bcfc374d775f9d742ad6bf
+[RB1-RESUME] replaced research/model/rebuild1_run.sh: sha256 a98dc00e4f49c15368884fe0cffcdc5e72a9f0221407131a0a4907ab354d4504
+[RB1-RESUME] replaced research/model/diagnostics/rebuild1_finish.py: sha256 d23ffb5ee40ca472bd9bbbea039a6e5baef5cbaca66501e555fa9a32dfa50095
+[RB1-RESUME] done markers kept: inputs_check midbars patch place prep pull r1 s_coin s_coinevents s_eventflow s_events s_evmarket s_funding_check s_g2 s_g2b_coin s_g2b_pair s_g3 s_g4 s_g5 s_g6 s_g7 s_g8 s_g9a s_labels s_oi_level t_g2 t_g2b t_g3 t_g4 
+[RB1-RESUME] stages that will run: t_g5 (rerun in full with the fixed test), t_g6, t_g7, t_g8, t_g9a, r_release, finish
+[RB1-RUN] 2026-12-08T22:25:29Z inputs: ctxs 1252, wallet5 1014, oi 1014, l2 1013, fundinghist 235, flow_all 206
+[RB1-RUN] 2026-12-08T22:25:29Z skip inputs_check (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip midbars (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip prep (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_evmarket (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_coinevents (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_events (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_labels (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_eventflow (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_coin (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g2 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g2b_pair (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g2b_coin (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g3 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g4 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g9a (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_oi_level (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_funding_check (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g7 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g5 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g6 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip s_g8 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip t_g2 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip t_g2b (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip t_g3 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z skip t_g4 (done marker)
+[RB1-RUN] 2026-12-08T22:25:29Z start t_g5
+[RB1-RUN] 2026-12-08T22:31:11Z TEST FAILED t_g5 (exit 1): group NOT CLEARED, the run continues; last lines of research/dataset/logs/master_tests_g5.log:
+  File "/root/Pair_Trading/research/dataset/master_g5.py", line 74, in build_A
+    A["top3n"], _ = ccum(top3n)
+                    ^^^^^^^^^^^
+  File "/root/Pair_Trading/research/dataset/master_g5.py", line 53, in ccum
+    assert np.abs(cs).max() < 9e18, "cumulative sum overflows int64 at this scale"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: cumulative sum overflows int64 at this scale
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 290, in <module>
+    main()
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 285, in main
+    test_poison(ev, 1000, 300)
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 66, in test_poison
+    res = pool.map(poison_job, sorted(jobs.items()), chunksize=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/uvpython/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/uvpython/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+AssertionError: cumulative sum overflows int64 at this scale
+[RB1-RUN] test status t_g5: NOT CLEARED (exit 1)
+[RB1-RUN] 2026-12-08T22:31:11Z start t_g6
+[RB1-RUN] 2026-12-08T23:10:22Z done t_g6: [TESTS G6] ALL PASS [2350s]
+[RB1-RUN] test status t_g6: CLEARED (exit 0)
+[RB1-RUN] 2026-12-08T23:10:22Z start t_g7
+[RB1-RUN] 2026-12-08T23:35:06Z done t_g7: [TESTS G7] ALL PASS [1483s]
+[RB1-RUN] test status t_g7: CLEARED (exit 0)
+[RB1-RUN] 2026-12-08T23:35:06Z start t_g8
+[RB1-RUN] 2026-12-09T00:06:47Z done t_g8: [TESTS G8] ALL PASS [1899s]
+[RB1-RUN] test status t_g8: CLEARED (exit 0)
+[RB1-RUN] 2026-12-09T00:06:47Z start t_g9a
+[RB1-RUN] 2026-12-09T00:09:37Z done t_g9a: [TESTS G9a] ALL PASS [170s]
+[RB1-RUN] test status t_g9a: CLEARED (exit 0)
+[RB1-RUN] 2026-12-09T00:09:37Z start r_release
+[RB1-RUN] 2026-12-09T00:12:43Z done r_release: [RELEASE CHECKS] ALL PASS [185s]
+[RB1-RUN] 2026-12-09T00:12:43Z start finish
+[RB1-RUN] 2026-12-09T00:22:14Z done finish: [FINISH] done  [570s]
+[RB1-RUN] 2026-12-09T00:22:14Z ALL DONE
+[RB1-RESUME] rebuild1_run.sh exit 0  Wed Dec  9 00:22:14 UTC 2026
+[RB1-RESUME] finalize: exit_code=0 Wed Dec  9 00:22:14 UTC 2026

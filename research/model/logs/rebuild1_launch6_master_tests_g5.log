@@ -1,0 +1,30 @@
+[RB1-SEEN] pid 16810 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+   pair a_backstop_ratio_30: max 4.233, share above 1: 0.0084%
+   pair a_adl_ratio_30: max 4.511, share above 1: 0.0086%
+   pair a_backstop_ratio_60: max 3.746, share above 1: 0.0097%
+   pair a_adl_ratio_60: max 3.991, share above 1: 0.0098%
+   pair a_backstop_ratio_360: max 2.615, share above 1: 0.0041%
+   pair a_adl_ratio_360: max 2.786, share above 1: 0.0037%
+   pair a_backstop_ratio_1440: max 2.215, share above 1: 0.0025%
+   pair a_adl_ratio_1440: max 2.263, share above 1: 0.0022%
+   coin a_backstop_ratio_30: max 4.233, share above 1: 0.0108%
+   coin a_adl_ratio_30: max 4.511, share above 1: 0.0108%
+   coin a_backstop_ratio_60: max 3.746, share above 1: 0.0095%
+   coin a_adl_ratio_60: max 3.991, share above 1: 0.0081%
+   coin a_backstop_ratio_360: max 2.615, share above 1: 0.0041%
+   coin a_adl_ratio_360: max 2.786, share above 1: 0.0027%
+   coin a_backstop_ratio_1440: max 2.215, share above 1: 0.0028%
+   coin a_adl_ratio_1440: max 2.263, share above 1: 0.0014%
+[G5 INVARIANTS] PASS (shares in [0,1], imb in [-1,1], net weights in [0,1], the twelve 5-minute bins add up to the 60-minute window)
+[G5 SWAP] PASS on the building blocks (d held fixed): net(x_A, x_B, wA) = net(x_B, x_A, 1 - wA) and equals the stored net columns on 100,000 events; the leg block is a function of (coin, cutoff, push sign) only
+[G5 INDEP] 2000 legs: 278,000 comparisons; mismatches 1; worst error / tolerance 0.001 [98s]
+  MISMATCH ('NEAR', 'coin', 'a', 39961, 'mins_since_forced_spike', nan, 1090.0)
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 289, in <module>
+    main()
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 283, in main
+    test_indep(ev, 2000)
+  File "/root/Pair_Trading/research/dataset/master_tests_g5.py", line 225, in test_indep
+    assert not bad
+           ^^^^^^^
+AssertionError

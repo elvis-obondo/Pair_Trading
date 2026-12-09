@@ -1,0 +1,20 @@
+[RB1-SEEN] pid 14534 bar dir /root/pt_r1/user_data/data/hyperliquid/futures: 197 files, names+sizes sha256 76516e647aa0
+[R1] script sha256 56c2cb0234a4; tree /root/pt_r1
+[R1] bar dir seen /root/pt_r1/user_data/data/hyperliquid/futures: 197 30m files (v1 close bars); panel 24305 bars x 197 columns; 18,915 pairs
+[R1] v1 pair events by entry day, 2026-07-08 .. 2026-07-18 (entry_time only, no label read; scale of the 07-08 hole):
+  2026-07-08 12,183
+  2026-07-09 10,507
+  2026-07-10 15,693
+  2026-07-11 16,056
+  2026-07-12 11,367
+  2026-07-13 14,937
+  2026-07-14 13,795
+  2026-07-15 11,456
+  2026-07-16 13,697
+  2026-07-17 14,812
+  2026-07-18 11,463
+[R1] sample 150 pairs (seed 20261207); events here 52,335; v1 events of the same pairs 52,335
+[R1] max abs difference by column: z 8.63e-11, threshold 6.86e-11, beta 6.92e-10, alpha 1.41e-09, mu 3.98e-13, sigma 5.37e-13, r2 2.34e-10
+[R1] max scaled difference |new - v1| / cutoff base by column (alpha base = max(1, |alpha_v1|) + max(1, |beta_v1|) x L_B; the others max(1, |v1|)): z 3.52e-11, threshold 2.96e-11, beta 5.46e-11, alpha 2.58e-11, mu 3.98e-13, sigma 5.37e-13, r2 2.34e-10
+[R1] alpha row with the largest scaled difference: IOTA/MEGA entry 2026-04-07 19:30:00: alpha_v1 -28.742521, beta_v1 -12.683601, L_B 2.044770, base 54.677564, abs difference 1.412e-09, scaled 2.583e-11
+[R1] RECEIPT R1 passed: pair_events on the close bars reproduces all 52,335 v1 events of 150 seeded pairs exactly (same pair and entry time; z, threshold, beta, mu, sigma, r2 within 1e-9 x max(1, |v1|); alpha within 1e-9 x (max(1, |alpha_v1|) + max(1, |beta_v1|) x L_B))  [14s]

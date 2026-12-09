@@ -1,0 +1,94 @@
+[RB1-SEEN] pid 15046 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G9a] raw loaded: 197 coins  [32s]
+/opt/v/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+[G9a] bar table 24,307 cutoffs x 47 columns  [35s]; breadth recomputed vs ev_market.npz breadth_j: max |diff| 0.00e+00
+  ret_btc_1h                 NaN   0.25%  median +2.442e-05  p5 -0.006448  p95 +0.006326
+  ret_btc_6h                 NaN   0.33%  median +0.0001093  p5 -0.01717  p95 +0.01602
+  ret_btc_24h                NaN   0.63%  median +0.0003928  p5 -0.03342  p95 +0.03342
+  ret_btc_7d                 NaN   1.81%  median -0.0004612  p5 -0.1047  p95 +0.0813
+  rv_btc_1h                  NaN   0.23%  median +0.0004135  p5 +0.0001559  p95 +0.00109
+  rv_btc_24h                 NaN   0.47%  median +0.0005048  p5 +0.0002254  p95 +0.0009369
+  rv_btc_7d                  NaN   1.38%  median +0.0005158  p5 +0.0003392  p95 +0.0009115
+  volratio_btc               NaN   1.66%  median +0.9795  p5 +0.4637  p95 +1.44
+  ret_eth_1h                 NaN   0.25%  median +5.219e-05  p5 -0.009474  p95 +0.009251
+  ret_eth_6h                 NaN   0.33%  median +0.0003108  p5 -0.02597  p95 +0.02438
+  ret_eth_24h                NaN   0.63%  median +0.0007255  p5 -0.05183  p95 +0.05485
+  ret_eth_7d                 NaN   1.81%  median +0.00192  p5 -0.1397  p95 +0.1517
+  rv_eth_1h                  NaN   0.23%  median +0.000612  p5 +0.0002367  p95 +0.001568
+  rv_eth_24h                 NaN   0.47%  median +0.000746  p5 +0.0003458  p95 +0.001331
+  rv_eth_7d                  NaN   1.38%  median +0.0007861  p5 +0.0005173  p95 +0.001279
+  volratio_eth               NaN   1.66%  median +0.9633  p5 +0.5103  p95 +1.429
+  ret_idx_1h                 NaN   0.61%  median +8.7e-05  p5 -0.01153  p95 +0.01076
+  ret_idx_6h                 NaN   2.52%  median +0.0003615  p5 -0.03127  p95 +0.02615
+  ret_idx_24h                NaN   9.22%  median -0.0006413  p5 -0.06412  p95 +0.05442
+  ret_idx_7d                 NaN  58.53%  median -0.0336  p5 -0.192  p95 +0.1375
+  rv_idx_1h                  NaN   0.22%  median +0.0006684  p5 +0.0002909  p95 +0.001641
+  rv_idx_24h                 NaN   0.47%  median +0.0007968  p5 +0.0003772  p95 +0.001551
+  rv_idx_7d                  NaN   1.38%  median +0.0008357  p5 +0.0004574  p95 +0.001417
+  volratio_idx               NaN   1.66%  median +0.9581  p5 +0.5545  p95 +1.412
+  breadth_extreme_1h         NaN   0.85%  median +0.02151  p5 +0  p95 +0.2316
+  share_up_24h               NaN   0.63%  median +0.4474  p5 +0.03955  p95 +0.9549
+  xs_std_1h                  NaN   0.25%  median +0.007833  p5 +0.004979  p95 +0.01438
+  n_live_coins               NaN   0.00%  median +178  p5 +162  p95 +190
+  coherence_7d               NaN   0.59%  median +0.7179  p5 +0.5545  p95 +0.8393
+  mkt_liq_1h                 NaN   0.72%  median +1.012  p5 +0.0002066  p95 +104.5
+  mkt_liq_24h                NaN   3.39%  median +0.9024  p5 +0.09095  p95 +5.824
+  mkt_liq_ratio_7d_28d       NaN   5.53%  median +0.9076  p5 +0.374  p95 +2.09
+  adl_usd_24h                NaN   2.60%  median +0  p5 +0  p95 +0
+  mkt_backstop_usd_24h       NaN   2.60%  median +0  p5 +0  p95 +8.685e+05
+  mkt_taker_1h_rel           NaN   0.72%  median +0.9908  p5 +0.3456  p95 +3.695
+  ret_idx_1h_seg             NaN   0.23%  median +8.697e-05  p5 -0.01152  p95 +0.01076
+  ret_idx_6h_seg             NaN   0.35%  median +0.0003121  p5 -0.03111  p95 +0.02599
+  ret_idx_24h_seg            NaN   0.80%  median +3.633e-05  p5 -0.06329  p95 +0.05328
+  ret_idx_7d_seg             NaN   4.35%  median -0.01509  p5 -0.1769  p95 +0.1373
+  rv_idx_24h_seg             NaN   0.47%  median +0.00452  p5 +0.002064  p95 +0.008906
+  rv_idx_7d_seg              NaN   1.38%  median +0.004803  p5 +0.002747  p95 +0.007921
+  volratio_idx_seg           NaN   1.65%  median +0.937  p5 +0.5251  p95 +1.501
+  rank90_idx_rv_24h_seg      NaN  18.05%  median +0.4537  p5 +0.02775  p95 +0.95
+  rank90_idx_abs_ret_7d_seg  NaN  20.74%  median +0.4785  p5 +0.04639  p95 +0.9716
+  rank90_idx_rv_24h          NaN  18.05%  median +0.4338  p5 +0.02891  p95 +0.9623
+  rank90_idx_abs_ret_7d      NaN  79.17%  median +0.4511  p5 +0.03806  p95 +0.9571
+  rank90_mkt_liq_24h         NaN  18.91%  median +0.4458  p5 +0.03796  p95 +0.9481
+[G9a pair] 6,601,176 rows x 49 columns; NaN share by month of rank90_idx_rv_24h / coherence_7d / mkt_liq_24h:
+         rank90_idx_rv_24h  coherence_7d  mkt_liq_24h  ret_idx_7d
+m                                                                
+2025-06             1.0000           0.0       0.0371      0.5557
+2025-07             1.0000           0.0       0.0461      0.3743
+2025-08             0.7319           0.0       0.1256      0.2529
+2025-09             0.0000           0.0       0.1499      0.0000
+2025-10             0.0000           0.0       0.0000      0.0000
+2025-11             0.0000           0.0       0.0000      0.0000
+2025-12             0.0000           0.0       0.0000      0.0000
+2026-01             0.0000           0.0       0.0000      0.7105
+2026-02             0.0000           0.0       0.0000      0.8996
+2026-03             0.0000           0.0       0.0000      0.6583
+2026-04             0.0000           0.0       0.0000      0.8375
+2026-05             0.0000           0.0       0.0000      0.6776
+2026-06             0.0000           0.0       0.0000      1.0000
+2026-07             0.0000           0.0       0.0000      0.9995
+2026-08             0.0000           0.0       0.0000      0.9898
+2026-09             0.0000           0.0       0.0000      0.9696
+2026-10             0.0000           0.0       0.0000      0.9993
+[G9a coin] 74,298 rows x 49 columns; NaN share by month of rank90_idx_rv_24h / coherence_7d / mkt_liq_24h:
+         rank90_idx_rv_24h  coherence_7d  mkt_liq_24h  ret_idx_7d
+m                                                                
+2025-05             1.0000           0.0       0.0000      1.0000
+2025-06             1.0000           0.0       0.0500      0.5525
+2025-07             1.0000           0.0       0.0552      0.4372
+2025-08             0.7299           0.0       0.1446      0.2778
+2025-09             0.0000           0.0       0.1472      0.0000
+2025-10             0.0000           0.0       0.0000      0.0000
+2025-11             0.0000           0.0       0.0000      0.0000
+2025-12             0.0000           0.0       0.0000      0.0000
+2026-01             0.0000           0.0       0.0000      0.7194
+2026-02             0.0000           0.0       0.0000      0.9026
+2026-03             0.0000           0.0       0.0000      0.6553
+2026-04             0.0000           0.0       0.0000      0.8534
+2026-05             0.0000           0.0       0.0000      0.6888
+2026-06             0.0000           0.0       0.0000      1.0000
+2026-07             0.0000           0.0       0.0000      0.9997
+2026-08             0.0000           0.0       0.0000      0.9873
+2026-09             0.0000           0.0       0.0000      0.9664
+2026-10             0.0000           0.0       0.0000      0.9990
+  [65s]

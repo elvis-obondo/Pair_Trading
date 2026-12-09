@@ -1,0 +1,58 @@
+[RB1-SEEN] pid 14824 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[1m  ] loaded 195 instruments, 1030 MB of dense float64 minute grids (NaN where a minute did not trade)
+[G2] 6,601,176 events, 18,833 pairs; inputs loaded [16s]
+  2000 pairs  [30s]
+  4000 pairs  [42s]
+  6000 pairs  [56s]
+  8000 pairs  [67s]
+  10000 pairs  [80s]
+  12000 pairs  [93s]
+  14000 pairs  [106s]
+  16000 pairs  [119s]
+  18000 pairs  [131s]
+[DONE] 6,601,176 rows x 24 columns  [146s]
+  r2_2d          NaN   0.00%  p5 +0.007286  median +0.5393  p95 +0.9443
+  r2_7d          NaN   0.00%  p5 +0.007523  median +0.4933  p95 +0.9377
+  corr_30m_2d    NaN   0.00%  p5 +0.07552  median +0.5675  p95 +0.8883
+  corr_30m_7d    NaN   0.01%  p5 +0.0991  median +0.5203  p95 +0.8683
+  corr_1m_24h    NaN   0.00%  p5 +0.06698  median +0.4684  p95 +0.8294
+  n_1m_24h       NaN   0.00%  p5 +1438  median +1440  p95 +1440
+  both_traded_share_24h NaN   0.00%  p5 +0.1493  median +0.6708  p95 +0.9035
+  beta           NaN   0.00%  p5 -1.48  median +0.9303  p95 +2.849
+  abs_beta       NaN   0.00%  p5 +0.3475  median +1.037  p95 +3.362
+  sign_beta      NaN   0.00%  p5 -1  median +1  p95 +1
+  neutrality     NaN   0.00%  p5 +0.01726  median +0.1917  p95 +0.6221
+  beta_stab      NaN   1.87%  p5 +0.19  median +0.7648  p95 +8.785
+  beta_chg_24h   NaN   0.00%  p5 -1.987  median +0.06935  p95 +1.806
+  beta_chg_7d    NaN   1.89%  p5 -2.981  median +0.0386  p95 +3.006
+  vol_ratio_2d   NaN   0.00%  p5 +0.417  median +0.9811  p95 +2.35
+  vol_ratio_7d   NaN   0.01%  p5 +0.425  median +0.981  p95 +2.343
+  crossings_7d   NaN   0.00%  p5 +4  median +19  p95 +39
+  halflife_h     NaN   0.81%  p5 +4.519  median +14.81  p95 +66.54
+  phi_7d         NaN   0.00%  p5 +0.9264  median +0.9771  p95 +0.9952
+  vratio         NaN   0.00%  p5 +1.051  median +1.713  p95 +2.546
+  vol_slope      NaN   0.00%  p5 +0.5957  median +1.121  p95 +2.424
+  sandwich       NaN   0.00%  p5 +0.2857  median +0.6159  p95 +1.344
+  g2_nan_1m      NaN   0.00%  p5 +0  median +0  p95 +0
+  seg_bars       NaN   0.00%  p5 +618  median +4241  p95 +1.395e+04
+[INVARIANTS] r2 in [0,1], correlations in [-1,1], neutrality in [0,1], crossings in [0,335]: OK
+[MONTH] NaN share of corr_1m_24h and beta_chg_7d by month:
+         corr_1m_24h  beta_chg_7d  halflife_h  sandwich
+m                                                      
+2025-06          0.0       0.0772      0.0060       0.0
+2025-07          0.0       0.0349      0.0111       0.0
+2025-08          0.0       0.0506      0.0073       0.0
+2025-09          0.0       0.0057      0.0098       0.0
+2025-10          0.0       0.0059      0.0090       0.0
+2025-11          0.0       0.0017      0.0121       0.0
+2025-12          0.0       0.0017      0.0082       0.0
+2026-01          0.0       0.0030      0.0094       0.0
+2026-02          0.0       0.0006      0.0084       0.0
+2026-03          0.0       0.0000      0.0074       0.0
+2026-04          0.0       0.0009      0.0081       0.0
+2026-05          0.0       0.0000      0.0096       0.0
+2026-06          0.0       0.0971      0.0057       0.0
+2026-07          0.0       0.0932      0.0050       0.0
+2026-08          0.0       0.0007      0.0055       0.0
+2026-09          0.0       0.0027      0.0062       0.0
+2026-10          0.0       0.0000      0.0069       0.0

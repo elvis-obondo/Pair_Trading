@@ -1,0 +1,11 @@
+[RB1-SEEN] pid 1865 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G7 INVARIANTS] PASS (ages in range, observed age <= 120, vault share in [0,1], hourly funding within +-5%, pair differences equal a - b)
+[G7 INDEP] independent inputs read for 194 coins [314s]
+[G7 INDEP] 1500 legs: 28,500 comparisons (observed OI, age, changes, reconstructed level and changes, funding as-of and means); mismatches 0; worst error / tolerance 0.001 [398s]
+[G7 INDEP] PASS
+[G7 POISON] inputs loaded [713s]
+[G7 POISON] 600 pair legs + 200 coin legs, overwrite and truncation, 37 columns each: changed in 0 cases [904s]
+[G7 POISON] PASS
+[G7 FUNDING AS-OF] 500 events with t0 on an hour mark: rows stamped in [t0, t0 + 60 s) perturbed -> columns changed 0 (must be 0); the row stamped just before t0 perturbed -> fund_last / prem_last moved by exactly the perturbation in 500 of 500 (must be all) [163s]
+[G7 FUNDING AS-OF] PASS: the minute-floor convention is as-of correct
+[TESTS G7] ALL PASS [1483s]
