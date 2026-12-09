@@ -12635,3 +12635,62 @@ Script: research/model/diagnostics/corner5_zsplit.py (sha256 6c789e4c0ec0). Log:
 
 [CORNER5] vault_loader not imported (asserted). DONE
 ```
+
+## [CORNER example] One real FTT-MAVIA event in dollars (explanation only, no statistics)
+
+Script: research/model/diagnostics/corner_example_ftt_mavia.py (sha256 cdb12428a457). Log: research/model/diagnostics/corner_example_ftt_mavia.log. Inputs: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet, .../v2/pair/events.parquet (423,002,506 bytes), .../laptop/research/model/logs/fill1/mids/20250810.parquet. Everything below is the log, verbatim.
+
+```
+[EXAMPLE] script corner_example_ftt_mavia.py sha256 cdb12428a457
+[EXAMPLE] summary s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet  local sha256 20660258d244
+[EXAMPLE] geometry s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet  local size 423,002,506 bytes sha256 1651f71c63bb
+
+[EXAMPLE] FTT-MAVIA events (either order): 298; train with label_gap == 0: 171
+[EXAMPLE] rule: the event whose abs_z is closest to 2.0, tie -> earliest entry_time. The three closest:
+           event_id 2674176  entry_time 2025-08-10 03:30:00  abs_z 2.000739  distance from 2.0 0.000739
+           event_id 2674130  entry_time 2025-06-05 22:30:00  abs_z 2.005480  distance from 2.0 0.005480
+           event_id 2674167  entry_time 2025-08-03 11:30:00  abs_z 1.988786  distance from 2.0 0.011214
+[EXAMPLE] mid day file 20250810.parquet: s3://pair-trading-hl-289869684922/laptop/research/model/logs/fill1/mids/20250810.parquet  size 1,471,722 bytes sha256 edb510971f5f
+
+[EXAMPLE] THE EVENT
+  event_id 2674176 (build_event_id 3307760); coin A = FTT, coin B = MAVIA (stored order; spread = ln A - beta ln B - alpha)
+  entry_time (bar label T) 2025-08-10 03:30:00; entry stamp t0 = T + 30 min = 2025-08-10 04:00:00 UTC
+  abs_z 2.000739  (stored z +2.000739, so the spread is ABOVE its mean)
+  reach_10h 1  minutes_to_mu 594
+
+[EXAMPLE] ENTRY MIDS (dollars, stamped t0)
+  FTT: $0.959700  (ln -0.041135; source ctxs (real))
+  MAVIA: $0.177730  (ln -1.727490; source ctxs (real))
+
+[EXAMPLE] GEOMETRY (frozen at entry; log units, and x100 as %, since a log change of 0.01 is about 1%)
+  alpha  +0.811900  = +81.1900 %
+  beta   +0.506615  (hedge ratio, no unit)
+  mu     +0.000343  = +0.0343 %   (mean of the spread)
+  sigma  0.010893  = 1.0893 %   (sd of the spread)
+  spread at entry = ln A - beta ln B - alpha = +0.022136  = +2.2136 %
+  z = (spread - mu) / sigma = (+0.022136 - +0.000343) / 0.010893 = +2.000739   stored z +2.000739   difference 0.00e+00
+  gap |spread - mu| = 0.021794  = 2.1794 %   (= |z| x sigma = 2.1794 %)
+
+[EXAMPLE] THE $300 TRADE (whole trade, both legs). Leg weights: HL-TARGET2 y_taker convention (research/model/s2_target_rules.md section 4; s2_target_build.py geometry()):
+  wa = 1 / (1 + |beta|), wb = |beta| / (1 + |beta|); dir_a = -1 if z >= 0 else +1; dir_b = (+1 if z >= 0 else -1) x sign(beta); dir +1 = long
+  wa 0.663740, wb 0.336260
+  leg A FTT: $199.12  SHORT (sell)   (207.483524 units at $0.959700)
+  leg B MAVIA: $100.88  LONG (buy)   (567.591638 units at $0.177730)
+
+[EXAMPLE] EXIT: REACHED mu at minute 594 (the first minute with the spread back at its mean); stamp 2025-08-10 13:54:00 UTC
+  path check: P[594] = -0.050837 (sign(z) x P = -0.050837); P[593] = +0.304165
+  FTT: $0.915450 (source ctxs (real))  return -4.6108%  leg P&L $+9.1811
+  MAVIA: $0.169220 (source ctxs (real))  return -4.7882%  leg P&L $-4.8302
+  GROSS P&L total $+4.3509  (+145.03 bp of the $300)
+
+[EXAMPLE] TAKER FEES at 4.5 bp per fill, four fills (dollars):
+  entry A: $0.0896
+  entry B: $0.0454
+  exit A: $0.0855
+  exit B: $0.0432
+  fees total $0.2637
+  gross $+4.3509 - fees $0.2637 = $+4.0872 after fees (+136.24 bp of the $300)
+  NOT included: half-spread costs (the gap between mid and the price a market order actually pays) and funding. The mids above are mid prices, not fill prices.
+
+[EXAMPLE] vault_loader not imported (asserted). DONE
+```
