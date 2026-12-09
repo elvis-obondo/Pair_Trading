@@ -12986,3 +12986,280 @@ NOT GROUPED (missing mid / undefined) |         1        0   0.00% |         0  
 
 [CORNER7] vault_loader not imported (asserted). DONE
 ```
+
+## [CORNER view 8] Market state: BTC's move over the 4 hours before entry
+
+Script: research/model/diagnostics/corner8_market.py (sha256 be843e7854f4). Log: research/model/diagnostics/corner8_market.log. Inputs: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (local copy sha256 20660258d244); .../v2/pair/events.parquet (frozen beta for the cross table; sha256 1651f71c63bb); BTC mids = s3://pair-trading-hl-289869684922/rebuild1/mids_ext/{YYYYMMDD}.parquet (rebuild step B1: ctxs, gaps filled from the G8 book; both real), 203 files 20250601 .. 20251220 (4,662,150 bytes, downloaded with the user's yes 2026-12-08); coin mids for the cross table = the FILL1 day tables of view 7. Exact stamps at t0 and t0 - 4 h. Fifth cut points are cut on all train months: a description, not a live rule. CSV (data, not committed): research/model/logs/corner8/market_fifths.csv. Everything below is the log, verbatim.
+
+```
+[CORNER8] script corner8_market.py sha256 be843e7854f4
+[CORNER8] summary s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet  local sha256 20660258d244
+[CORNER8] geometry s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet  local size 423,002,506 bytes sha256 1651f71c63bb
+[CORNER8] BTC mids (rebuild step B1: ctxs, gaps filled from the G8 book (src 2), both real): s3://pair-trading-hl-289869684922/rebuild1/mids_ext/YYYYMMDD.parquet, local directory /private/tmp/claude-501/s/424268604529/scratchpad/corner8_in/btc
+[CORNER8] coin mids (cross table; the FILL1 tables of view 7): s3://pair-trading-hl-289869684922/laptop/research/model/logs/fill1/mids/YYYYMMDD.parquet, local directory /private/tmp/claude-501/s/424268604529/scratchpad/corner7_in/mids
+[CORNER8] view 7 group counts: /Users/elvisobondo/Pair_Trading/research/model/logs/corner7/breakoff_groups.csv  sha256 43d65aa801e5
+
+[CORNER8] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%)
+[CORNER8] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00 (equals the view 2 midpoint, asserted)
+
+[CORNER8] BTC mid day files read: 203 (20250601 .. 20251220); BTC rows on the 30-minute grid kept 9,741; src of those rows: src 1: 9,739, src 2: 2, src 3: 0
+[CORNER8] src of the BTC mid used at t0 (events with both BTC mids, counted per event): src 1: 2,419,996, src 2: 121, src 3: 0
+[CORNER8] src of the BTC mid used at t0 - 4 h (events with both BTC mids, counted per event): src 1: 2,419,804, src 2: 313, src 3: 0
+[CORNER8] BTC mid missing at t0: 0; at t0 - 4 h: 304; either: 304 of 2,420,421 events (counted, not grouped)
+
+[CORNER8] |m| over the 2,420,117 events with both BTC mids, in % (|m| x 100): min 0.0000, 10th percentile 0.0733, median 0.4512, 90th percentile 1.7240, 99th percentile 3.8264, max 7.4635
+[CORNER8] events at distinct t0 stamps: 9,582; BTC up (m > 0): 1,216,549, down (m < 0): 1,202,928, zero: 640
+[CORNER8] FIFTH cut points (|m| in %; 20th, 40th, 60th, 80th percentile): 0.1460, 0.3319, 0.6005, 1.1495  (the same cut points in the half tables)
+
+[CORNER8] FIFTHS of |m| (BTC move over the 4 h before entry), all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                    fifth 1 (lowest |m|) |   484,011  155,085  32.04% |   271,847  100,141  36.84%
+                                 fifth 2 |   484,031  156,638  32.36% |   268,372  100,154  37.32%
+                                 fifth 3 |   484,021  155,534  32.13% |   259,860   96,633  37.19%
+                                 fifth 4 |   483,788  150,153  31.04% |   255,140   92,775  36.36%
+                       fifth 5 (top |m|) |   484,266  143,766  29.69% |   207,555   73,677  35.50%
+                no BTC mid (not grouped) |       304       79  25.99% |       206       68  33.01%
+
+[CORNER8] BTC UP vs DOWN within the top fifth (all train months)
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+                          top fifth, all |   484,266  143,766  29.69% |   207,555   73,677  35.50%
+               top fifth, BTC UP (m > 0) |   210,636   61,375  29.14% |    95,127   33,358  35.07%
+             top fifth, BTC DOWN (m < 0) |   273,630   82,391  30.11% |   112,428   40,319  35.86%
+
+[CORNER8] FIFTHS of |m| (BTC move over the 4 h before entry), half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                    fifth 1 (lowest |m|) |   222,908   74,815  33.56% |   126,082   48,564  38.52%
+                                 fifth 2 |   229,826   74,601  32.46% |   126,599   47,651  37.64%
+                                 fifth 3 |   233,015   73,042  31.35% |   121,589   45,046  37.05%
+                                 fifth 4 |   213,048   68,125  31.98% |   110,565   41,165  37.23%
+                       fifth 5 (top |m|) |   148,948   40,232  27.01% |    62,176   21,948  35.30%
+                no BTC mid (not grouped) |       304       79  25.99% |       206       68  33.01%
+
+[CORNER8] FIFTHS of |m| (BTC move over the 4 h before entry), half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                    fifth 1 (lowest |m|) |   261,103   80,270  30.74% |   145,765   51,577  35.38%
+                                 fifth 2 |   254,205   82,037  32.27% |   141,773   52,503  37.03%
+                                 fifth 3 |   251,006   82,492  32.86% |   138,271   51,587  37.31%
+                                 fifth 4 |   270,740   82,028  30.30% |   144,575   51,610  35.70%
+                       fifth 5 (top |m|) |   335,318  103,534  30.88% |   145,379   51,729  35.58%
+                no BTC mid (not grouped) |         0        0      n/a |         0        0      n/a
+
+[CORNER8] view 7's groups recomputed here with view 7's rule, compared with the view 7 CSV (all train months; events and reached, all |z| and |z| < 2.5):
+  ONE COIN MOVED: 1,677,083 / 503,307 (all |z|), 822,878 / 292,901 (|z| < 2.5): equal to view 7 (asserted)
+  BOTH MOVED: 743,033 / 257,869 (all |z|), 439,896 / 170,479 (|z| < 2.5): equal to view 7 (asserted)
+  NOT GROUPED: 305 / 79 (all |z|), 206 / 68 (|z| < 2.5): equal to view 7 (asserted)
+
+[CORNER8] CROSS: fifth of |m| x view 7 group (all train months; events with no BTC mid are not in the fifths; not-grouped events are not in ONE or BOTH)
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+                 ONE COIN MOVED, fifth 1 |   364,905  113,387  31.07% |   193,957   70,099  36.14%
+                 ONE COIN MOVED, fifth 2 |   359,879  113,734  31.60% |   188,413   69,357  36.81%
+                 ONE COIN MOVED, fifth 3 |   352,175  109,857  31.19% |   176,296   64,308  36.48%
+                 ONE COIN MOVED, fifth 4 |   330,477   96,906  29.32% |   159,687   55,485  34.75%
+                 ONE COIN MOVED, fifth 5 |   269,647   69,423  25.75% |   104,525   33,652  32.20%
+              ONE COIN MOVED, no BTC mid |         0        0      n/a |         0        0      n/a
+                     ONE COIN MOVED, all | 1,677,083  503,307  30.01% |   822,878  292,901  35.59%
+                     BOTH MOVED, fifth 1 |   119,106   41,698  35.01% |    77,890   30,042  38.57%
+                     BOTH MOVED, fifth 2 |   124,152   42,904  34.56% |    79,959   30,797  38.52%
+                     BOTH MOVED, fifth 3 |   131,845   45,677  34.64% |    83,564   32,325  38.68%
+                     BOTH MOVED, fifth 4 |   153,311   53,247  34.73% |    95,453   37,290  39.07%
+                     BOTH MOVED, fifth 5 |   214,619   74,343  34.64% |   103,030   40,025  38.85%
+                  BOTH MOVED, no BTC mid |         0        0      n/a |         0        0      n/a
+                         BOTH MOVED, all |   743,033  257,869  34.70% |   439,896  170,479  38.75%
+
+[CORNER8] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner8/market_fifths.csv  (36 rows; data file, not committed)
+
+[CORNER8] vault_loader not imported (asserted). DONE
+```
+
+## [CORNER view 9] Pair fit quality (r2, sigma, |beta|) and first vs repeats
+
+Script: research/model/diagnostics/corner9_fit_repeats.py (sha256 fe4ad2e9da78). Log: research/model/diagnostics/corner9_fit_repeats.log. Inputs: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (local copy sha256 20660258d244); .../v2/pair/events.parquet (r2, sigma, beta, signed z; sha256 1651f71c63bb); view 6 CSV research/model/logs/corner6/repick_months.csv (receipt for the tally rows; sha256 7faa35f26d89). No new S3 read. Fifths are cut on all train months: a description, not a live rule. CSVs (data, not committed): research/model/logs/corner9/fit_fifths.csv, repeats.csv. Everything below is the log, verbatim.
+
+```
+[CORNER9] script corner9_fit_repeats.py sha256 fe4ad2e9da78
+[CORNER9] summary s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet  local sha256 20660258d244
+[CORNER9] geometry s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet  local size 423,002,506 bytes sha256 1651f71c63bb
+[CORNER9] view 6 CSV (receipt for the tally rows): /Users/elvisobondo/Pair_Trading/research/model/logs/corner6/repick_months.csv  sha256 7faa35f26d89
+
+[CORNER9] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%)
+[CORNER9] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00 (equals the view 2 midpoint, asserted)
+
+[CORNER9] PART A: PAIR FIT QUALITY. Values frozen at entry (96-bar fit). Fifths are cut on ALL TRAIN MONTHS: a description of the data, NOT a live rule (a live rule would cut on earlier months only).
+
+[CORNER9] r2 of the fit: events with a value 2,420,421 of 2,420,421 (missing 0); min 3.86826e-14, median 0.680898, max 0.998163
+[CORNER9] r2 FIFTH cut points (20th, 40th, 60th, 80th percentile): 0.250008, 0.568937, 0.768089, 0.891411  (the same cut points in the half tables)
+
+[CORNER9] FIFTHS of r2, all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                        fifth 1 (lowest) |   484,084  134,229  27.73% |   227,578   75,647  33.24%
+                                 fifth 2 |   484,084  140,712  29.07% |   249,383   86,012  34.49%
+                                 fifth 3 |   484,084  148,944  30.77% |   254,848   91,849  36.04%
+                                 fifth 4 |   484,084  159,642  32.98% |   260,429   98,886  37.97%
+                       fifth 5 (highest) |   484,085  177,728  36.71% |   270,742  111,054  41.02%
+
+[CORNER9] FIFTHS of r2, half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                        fifth 1 (lowest) |   182,970   51,206  27.99% |    86,814   29,220  33.66%
+                                 fifth 2 |   198,839   57,153  28.74% |   102,128   35,436  34.70%
+                                 fifth 3 |   212,747   64,892  30.50% |   110,961   40,615  36.60%
+                                 fifth 4 |   224,562   73,708  32.82% |   117,989   45,584  38.63%
+                       fifth 5 (highest) |   228,931   83,935  36.66% |   129,325   53,587  41.44%
+
+[CORNER9] FIFTHS of r2, half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                        fifth 1 (lowest) |   301,114   83,023  27.57% |   140,764   46,427  32.98%
+                                 fifth 2 |   285,245   83,559  29.29% |   147,255   50,576  34.35%
+                                 fifth 3 |   271,337   84,052  30.98% |   143,887   51,234  35.61%
+                                 fifth 4 |   259,522   85,934  33.11% |   142,440   53,302  37.42%
+                       fifth 5 (highest) |   255,154   93,793  36.76% |   141,417   57,467  40.64%
+
+[CORNER9] sigma in % (sd of the spread, x100): events with a value 2,420,421 of 2,420,421 (missing 0); min 0.0580359, median 1.1434, max 58.9987
+[CORNER9] sigma FIFTH cut points (20th, 40th, 60th, 80th percentile): 0.680118, 0.970367, 1.35521, 2.05066  (the same cut points in the half tables)
+
+[CORNER9] FIFTHS of sigma, all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                        fifth 1 (lowest) |   484,084  199,545  41.22% |   284,883  132,008  46.34%
+                                 fifth 2 |   484,084  165,759  34.24% |   264,752  103,610  39.13%
+                                 fifth 3 |   484,084  148,896  30.76% |   252,490   89,830  35.58%
+                                 fifth 4 |   484,084  133,839  27.65% |   239,324   76,857  32.11%
+                       fifth 5 (highest) |   484,085  113,216  23.39% |   221,531   61,143  27.60%
+
+[CORNER9] FIFTHS of sigma, half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                        fifth 1 (lowest) |   247,021  101,897  41.25% |   145,204   67,931  46.78%
+                                 fifth 2 |   227,532   76,570  33.65% |   123,448   48,239  39.08%
+                                 fifth 3 |   213,346   64,204  30.09% |   110,539   39,327  35.58%
+                                 fifth 4 |   194,777   51,506  26.44% |    94,968   29,829  31.41%
+                       fifth 5 (highest) |   165,373   36,717  22.20% |    73,058   19,116  26.17%
+
+[CORNER9] FIFTHS of sigma, half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                        fifth 1 (lowest) |   237,063   97,648  41.19% |   139,679   64,077  45.87%
+                                 fifth 2 |   256,552   89,189  34.76% |   141,304   55,371  39.19%
+                                 fifth 3 |   270,738   84,692  31.28% |   141,951   50,503  35.58%
+                                 fifth 4 |   289,307   82,333  28.46% |   144,356   47,028  32.58%
+                       fifth 5 (highest) |   318,712   76,499  24.00% |   148,473   42,027  28.31%
+
+[CORNER9] |beta| (absolute hedge ratio): events with a value 2,420,421 of 2,420,421 (missing 0); min 0.00125396, median 1.02593, max 379.625
+[CORNER9] |beta| FIFTH cut points (20th, 40th, 60th, 80th percentile): 0.660029, 0.903524, 1.16858, 1.63485  (the same cut points in the half tables)
+
+[CORNER9] FIFTHS of |beta|, all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                        fifth 1 (lowest) |   484,084  143,354  29.61% |   288,373   99,080  34.36%
+                                 fifth 2 |   484,084  149,432  30.87% |   271,830   97,434  35.84%
+                                 fifth 3 |   484,084  151,957  31.39% |   260,003   95,448  36.71%
+                                 fifth 4 |   484,084  155,357  32.09% |   240,288   91,343  38.01%
+                       fifth 5 (highest) |   484,085  161,155  33.29% |   202,486   80,143  39.58%
+
+[CORNER9] FIFTHS of |beta|, half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                        fifth 1 (lowest) |   213,702   63,855  29.88% |   126,789   44,367  34.99%
+                                 fifth 2 |   209,674   64,436  30.73% |   118,345   42,874  36.23%
+                                 fifth 3 |   207,168   65,284  31.51% |   111,742   41,782  37.39%
+                                 fifth 4 |   209,161   67,394  32.22% |   104,199   40,261  38.64%
+                       fifth 5 (highest) |   208,344   69,925  33.56% |    86,142   35,158  40.81%
+
+[CORNER9] FIFTHS of |beta|, half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                        fifth 1 (lowest) |   270,382   79,499  29.40% |   161,584   54,713  33.86%
+                                 fifth 2 |   274,410   84,996  30.97% |   153,485   54,560  35.55%
+                                 fifth 3 |   276,916   86,673  31.30% |   148,261   53,666  36.20%
+                                 fifth 4 |   274,923   87,963  32.00% |   136,089   51,082  37.54%
+                       fifth 5 (highest) |   275,741   91,230  33.09% |   116,344   44,985  38.67%
+
+[CORNER9] PART B: FIRST vs REPEATS at pair level. REPEAT = the same pair had an earlier event less than 600 min (10 h) before t0 (strict); SAME / OPPOSITE sign of z vs the immediately previous event of the pair.
+[CORNER9] pairs with at least one used event: 16,739; chains = FIRST events: 1,306,340; REPEAT events: 1,114,081; longest chain: 14 events
+
+[CORNER9] FIRST vs REPEATS, all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                                   FIRST | 1,306,340  424,343  32.48% |   737,410  272,713  36.98%
+                                  REPEAT | 1,114,081  336,912  30.24% |   525,570  190,735  36.29%
+        REPEAT same sign as the previous |   979,095  280,087  28.61% |   458,918  158,297  34.49%
+                    REPEAT opposite sign |   134,986   56,825  42.10% |    66,652   32,438  48.67%
+
+[CORNER9] RANK within a chain, all train months
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 2,420,421  761,255  31.45% | 1,262,980  463,448  36.69%
+                      rank 1st (= FIRST) | 1,306,340  424,343  32.48% |   737,410  272,713  36.98%
+                                rank 2nd |   626,389  192,639  30.75% |   320,123  116,826  36.49%
+                            rank 3rd-5th |   455,674  135,127  29.65% |   195,994   70,572  36.01%
+                      rank 6th and later |    32,018    9,146  28.57% |     9,453    3,337  35.30%
+
+[CORNER9] FIRST vs REPEATS, half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                                   FIRST |   564,768  184,089  32.60% |   319,974  120,259  37.58%
+                                  REPEAT |   483,281  146,805  30.38% |   227,243   84,183  37.05%
+        REPEAT same sign as the previous |   426,211  122,518  28.75% |   198,311   69,765  35.18%
+                    REPEAT opposite sign |    57,070   24,287  42.56% |    28,932   14,418  49.83%
+
+[CORNER9] RANK within a chain, half 1
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,048,049  330,894  31.57% |   547,217  204,442  37.36%
+                      rank 1st (= FIRST) |   564,768  184,089  32.60% |   319,974  120,259  37.58%
+                                rank 2nd |   272,069   84,008  30.88% |   138,490   51,589  37.25%
+                            rank 3rd-5th |   197,008   58,879  29.89% |    84,610   31,146  36.81%
+                      rank 6th and later |    14,204    3,918  27.58% |     4,143    1,448  34.95%
+
+[CORNER9] FIRST vs REPEATS, half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                                   FIRST |   741,572  240,254  32.40% |   417,436  152,454  36.52%
+                                  REPEAT |   630,800  190,107  30.14% |   298,327  106,552  35.72%
+        REPEAT same sign as the previous |   552,884  157,569  28.50% |   260,607   88,532  33.97%
+                    REPEAT opposite sign |    77,916   32,538  41.76% |    37,720   18,020  47.77%
+
+[CORNER9] RANK within a chain, half 2
+                                         |            all |z|            |           |z| < 2.5          
+                                         |    events  reached   share |    events  reached   share
+              BASELINE (all used events) | 1,372,372  430,361  31.36% |   715,763  259,006  36.19%
+                      rank 1st (= FIRST) |   741,572  240,254  32.40% |   417,436  152,454  36.52%
+                                rank 2nd |   354,320  108,631  30.66% |   181,633   65,237  35.92%
+                            rank 3rd-5th |   258,666   76,248  29.48% |   111,384   39,426  35.40%
+                      rank 6th and later |    17,814    5,228  29.35% |     5,310    1,889  35.57%
+
+[CORNER9] FIRST EVENTS INSIDE THE TALLY ROWS (scored months 2025-07 .. 2025-12); rows 1 and 2 equal view 6's total row (asserted). FIRST = a separate trade; REPEAT = an event while an earlier one of the pair is within 10 h.
+                                         |    events  reached   share
+tally row 1: + |z| < 2.5 | all events of the row | 1,090,460  395,948  36.31%
+tally row 1: + |z| < 2.5 | of which FIRST |   635,852  233,196  36.67%
+tally row 1: + |z| < 2.5 | of which REPEAT |   454,608  162,752  35.80%
+tally row 2: + >= 1 coin in the top 10 | all events of the row |   123,788   47,581  38.44%
+tally row 2: + >= 1 coin in the top 10 | of which FIRST |    70,572   27,421  38.86%
+tally row 2: + >= 1 coin in the top 10 | of which REPEAT |    53,216   20,160  37.88%
+
+[CORNER9] CSVs written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner9/fit_fifths.csv (54 rows), /Users/elvisobondo/Pair_Trading/research/model/logs/corner9/repeats.csv (33 rows); data files, not committed
+
+[CORNER9] vault_loader not imported (asserted). DONE
+```
