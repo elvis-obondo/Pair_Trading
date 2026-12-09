@@ -12710,3 +12710,166 @@ Add-on (planner, user asked 2026-12-08): the 4-hour table before entry was added
 
 [EXAMPLE] vault_loader not imported (asserted). DONE
 ```
+
+## [CORNER view 6] Monthly re-pick of the top 10 coins from earlier months, scored in the next month
+
+Script: research/model/diagnostics/corner6_repick.py (sha256 1c26dc7bd58a). Log: research/model/diagnostics/corner6_repick.log. Input: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (local copy sha256 20660258d244). CSVs (data, not committed): research/model/logs/corner6/repick_months.csv, repick_picks.csv. Rule note: a coin's earlier events count only if t0 + 10 h <= the first instant of the scored month (checker ruling, look-ahead; stricter than the brief's "t0 before the start of the month"). No minimum-event limits. Everything below is the log, verbatim.
+
+```
+[CORNER6] script corner6_repick.py sha256 1c26dc7bd58a
+[CORNER6] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[CORNER6] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+
+[CORNER6] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%)
+[CORNER6] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00 (equals the view 2 midpoint, asserted)
+[CORNER6] coin events: each pair event counts once for each of its two coins. No minimum-event limits. Small = |z| < 2.5. Pick = top 10 coins by earlier share (ties: more earlier events, then name).
+
+[CORNER6] MONTHS (calendar months of t0, UTC)
+   month |            first t0 |             last t0 |    events  reached   share | small events  reached   share
+ 2025-06 | 2025-06-01 15:00:00 | 2025-06-30 23:30:00 |   321,527  107,043  33.29% |      172,520   67,500  39.13%
+ 2025-07 | 2025-07-01 00:00:00 | 2025-07-31 23:30:00 |   268,194   81,231  30.29% |      136,480   49,267  36.10%
+ 2025-08 | 2025-08-01 00:00:00 | 2025-08-31 23:30:00 |   332,844  102,837  30.90% |      176,038   64,103  36.41%
+ 2025-09 | 2025-09-01 00:00:00 | 2025-09-30 23:30:00 |   376,080  114,224  30.37% |      195,123   70,371  36.06%
+ 2025-10 | 2025-10-01 00:00:00 | 2025-10-31 23:30:00 |   413,830  131,594  31.80% |      215,089   76,580  35.60%
+ 2025-11 | 2025-11-01 00:00:00 | 2025-11-30 23:30:00 |   429,317  137,947  32.13% |      228,723   84,870  37.11%
+ 2025-12 | 2025-12-01 00:00:00 | 2025-12-20 23:30:00 |   278,629   86,379  31.00% |      139,007   50,757  36.51%
+
+[CORNER6] MONTH 2025-07: coins ranked from events whose outcome is known by 2025-07-01, t0 + 10 h <= 2025-07-01 (coins with an earlier event: 160; earlier coin-event rows 633,768)
+                                   |    events  reached   share
+       month baseline (all events) |   268,194   81,231  30.29%
+              (a) >= 1 picked coin |    30,827    8,704  28.23%
+             (c) both coins picked |       848      259  30.54%
+  month small baseline (|z| < 2.5) |   136,480   49,267  36.10%
+       (b) >= 1 picked coin, small |    15,946    5,497  34.47%
+      (c) both coins picked, small |       452      169  37.39%
+  picks (top 10 by earlier share; earlier = coin events with t0 + 10 h <= 2025-07-01; month = coin events in 2025-07):
+  rank       coin | earlier events earlier share | month events month share
+     1        FTT |          4,354        44.97% |        2,624      39.41%
+     2      BLAST |          4,205        42.81% |        2,519      28.11%
+     3        GAS |          3,698        41.10% |        3,105      27.31%
+     4       COMP |          3,883        40.82% |        2,931      29.00%
+     5    MOODENG |          4,100        40.59% |        3,680      31.30%
+     6       PAXG |          4,274        40.01% |        3,863      23.48%
+     7        ARK |          4,271        39.64% |        3,292      20.38%
+     8       STRK |          3,867        39.59% |        3,225      29.74%
+     9        DYM |          3,994        39.26% |        3,297      30.18%
+    10       SAND |          4,012        39.13% |        3,139      26.73%
+
+[CORNER6] MONTH 2025-08: coins ranked from events whose outcome is known by 2025-08-01, t0 + 10 h <= 2025-08-01 (coins with an earlier event: 162; earlier coin-event rows 1,175,408)
+                                   |    events  reached   share
+       month baseline (all events) |   332,844  102,837  30.90%
+              (a) >= 1 picked coin |    40,132   13,176  32.83%
+             (c) both coins picked |     1,139      365  32.05%
+  month small baseline (|z| < 2.5) |   176,038   64,103  36.41%
+       (b) >= 1 picked coin, small |    20,915    8,031  38.40%
+      (c) both coins picked, small |       600      223  37.17%
+  picks (top 10 by earlier share; earlier = coin events with t0 + 10 h <= 2025-08-01; month = coin events in 2025-08):
+  rank       coin | earlier events earlier share | month events month share
+     1        FTT |          7,029        43.04% |        4,525      37.94%
+     2      BLAST |          6,794        37.37% |        3,870      35.45%
+     3        ADA |          7,838        36.82% |        4,219      29.08%
+     4    MOODENG |          7,828        36.22% |        3,923      32.83%
+     5       ONDO |          7,682        35.99% |        4,225      31.55%
+     6       MERL |          6,863        35.90% |        4,590      31.68%
+     7       IOTA |          7,717        35.88% |        4,139      30.76%
+     8        ZRO |          7,682        35.88% |        3,696      32.06%
+     9       COMP |          6,785        35.65% |        4,246      35.33%
+    10       ZETA |          7,283        35.60% |        3,838      31.06%
+
+[CORNER6] MONTH 2025-09: coins ranked from events whose outcome is known by 2025-09-01, t0 + 10 h <= 2025-09-01 (coins with an earlier event: 166; earlier coin-event rows 1,832,600)
+                                   |    events  reached   share
+       month baseline (all events) |   376,080  114,224  30.37%
+              (a) >= 1 picked coin |    43,578   14,190  32.56%
+             (c) both coins picked |     1,167      398  34.10%
+  month small baseline (|z| < 2.5) |   195,123   70,371  36.06%
+       (b) >= 1 picked coin, small |    22,687    8,807  38.82%
+      (c) both coins picked, small |       588      231  39.29%
+  picks (top 10 by earlier share; earlier = coin events with t0 + 10 h <= 2025-09-01; month = coin events in 2025-09):
+  rank       coin | earlier events earlier share | month events month share
+     1        FTT |         11,431        41.15% |        4,268      34.40%
+     2      BLAST |         10,571        36.61% |        4,573      36.96%
+     3     PROMPT |         10,269        35.57% |        4,894      38.41%
+     4       PAXG |         12,541        35.53% |        4,714      38.88%
+     5       COMP |         11,019        35.46% |        4,552      33.88%
+     6      PROVE |          2,369        35.33% |        4,230      25.79%
+     7    MOODENG |         11,730        35.10% |        4,260      28.69%
+     8       GOAT |         11,978        35.00% |        4,478      27.69%
+     9       MERL |         11,118        34.88% |        4,270      29.32%
+    10        FET |         11,030        34.74% |        4,506      30.40%
+
+[CORNER6] MONTH 2025-10: coins ranked from events whose outcome is known by 2025-10-01, t0 + 10 h <= 2025-10-01 (coins with an earlier event: 172; earlier coin-event rows 2,584,958)
+                                   |    events  reached   share
+       month baseline (all events) |   413,830  131,594  31.80%
+              (a) >= 1 picked coin |    47,652   15,735  33.02%
+             (c) both coins picked |     1,282      432  33.70%
+  month small baseline (|z| < 2.5) |   215,089   76,580  35.60%
+       (b) >= 1 picked coin, small |    24,548    9,373  38.18%
+      (c) both coins picked, small |       692      261  37.72%
+  picks (top 10 by earlier share; earlier = coin events with t0 + 10 h <= 2025-10-01; month = coin events in 2025-10):
+  rank       coin | earlier events earlier share | month events month share
+     1      ASTER |            844        45.97% |        5,066      23.63%
+     2        FTT |         15,775        39.16% |        5,363      36.29%
+     3       AVNT |            580        37.41% |        5,138      25.44%
+     4        SKY |            840        37.38% |        5,089      39.81%
+     5        NIL |         15,365        36.86% |        4,931      26.49%
+     6       PAXG |         17,372        36.80% |        4,817      30.70%
+     7      BLAST |         15,227        36.77% |        4,703      40.42%
+     8     PROMPT |         15,248        36.62% |        4,659      31.51%
+     9        YZY |          4,900        35.67% |        4,585      44.19%
+    10      MAVIA |         16,593        35.55% |        4,583      32.97%
+
+[CORNER6] MONTH 2025-11: coins ranked from events whose outcome is known by 2025-11-01, t0 + 10 h <= 2025-11-01 (coins with an earlier event: 179; earlier coin-event rows 3,416,602)
+                                   |    events  reached   share
+       month baseline (all events) |   429,317  137,947  32.13%
+              (a) >= 1 picked coin |    45,142   15,362  34.03%
+             (c) both coins picked |     1,150      407  35.39%
+  month small baseline (|z| < 2.5) |   228,723   84,870  37.11%
+       (b) >= 1 picked coin, small |    23,811    9,278  38.97%
+      (c) both coins picked, small |       578      220  38.06%
+  picks (top 10 by earlier share; earlier = coin events with t0 + 10 h <= 2025-11-01; month = coin events in 2025-11):
+  rank       coin | earlier events earlier share | month events month share
+     1        YZY |          9,564        40.12% |        4,691      39.65%
+     2        SKY |          6,045        39.09% |        4,808      35.25%
+     3        FTT |         21,183        38.50% |        4,311      29.09%
+     4      BLAST |         19,927        37.63% |        4,424      39.62%
+     5       APEX |          4,442        36.76% |        4,841      33.30%
+     6     PROMPT |         19,989        35.55% |        4,809      30.71%
+     7       USTC |         21,280        35.44% |        4,518      42.78%
+     8       PAXG |         22,138        35.34% |        4,213      27.23%
+     9        ZEC |          3,868        35.01% |        4,664      20.09%
+    10      MAVIA |         21,361        34.94% |        5,013      41.91%
+
+[CORNER6] MONTH 2025-12: coins ranked from events whose outcome is known by 2025-12-01, t0 + 10 h <= 2025-12-01 (coins with an earlier event: 182; earlier coin-event rows 4,264,626)
+                                   |    events  reached   share
+       month baseline (all events) |   278,629   86,379  31.00%
+              (a) >= 1 picked coin |    30,374   10,802  35.56%
+             (c) both coins picked |       785      308  39.24%
+  month small baseline (|z| < 2.5) |   139,007   50,757  36.51%
+       (b) >= 1 picked coin, small |    15,881    6,595  41.53%
+      (c) both coins picked, small |       405      176  43.46%
+  picks (top 10 by earlier share; earlier = coin events with t0 + 10 h <= 2025-12-01; month = coin events in 2025-12):
+  rank       coin | earlier events earlier share | month events month share
+     1        YZY |         14,045        40.43% |        3,176      43.83%
+     2         CC |          3,861        38.67% |        3,101      37.60%
+     3      BLAST |         24,262        37.90% |        2,963      37.16%
+     4        SKY |         10,796        37.25% |        3,049      30.44%
+     5        FTT |         25,410        36.94% |        3,258      30.91%
+     6       USTC |         25,994        36.24% |        2,991      32.03%
+     7      MAVIA |         26,247        36.20% |        2,795      33.56%
+     8      HMSTR |         24,964        35.39% |        3,557      31.01%
+     9         OM |         24,095        35.34% |        3,136      36.86%
+    10       COMP |         25,310        35.26% |        3,133      43.44%
+
+[CORNER6] TOTAL over the scored months 2025-07 .. 2025-12 (6 months), events and reached pooled
+                                   |    events  reached   share
+      pooled baseline (all events) | 2,098,894  654,212  31.17%
+              (a) >= 1 picked coin |   237,705   77,969  32.80%
+             (c) both coins picked |     6,371    2,169  34.04%
+ pooled small baseline (|z| < 2.5) | 1,090,460  395,948  36.31%
+       (b) >= 1 picked coin, small |   123,788   47,581  38.44%
+      (c) both coins picked, small |     3,315    1,280  38.61%
+
+[CORNER6] CSVs written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner6/repick_months.csv (7 rows), /Users/elvisobondo/Pair_Trading/research/model/logs/corner6/repick_picks.csv (60 rows); data files, not committed
+
+[CORNER6] vault_loader not imported (asserted). DONE
+```
