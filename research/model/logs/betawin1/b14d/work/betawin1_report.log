@@ -1,0 +1,78 @@
+[RB1-SEEN] pid 3085 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[BW1] set b14d: beta/alpha window BETAWIN_BARS = 672 bars (14 days); mu and sigma window stays 96 bars; trigger rule, segments, labels unchanged
+[BW1] r2 (events table column r2, G2 r2_2d): still 96 bars, but now measures how well the LONG-window beta fits the last 2 days of prices (in v2 the beta was fitted on those same 96 bars)
+[BW1] first bar index (inside a NaN-free segment, 0 = first bar) at which the quantity is finite, found by running rolling_spread_stats on a test series:
+[BW1]   v2 (beta 96): first finite beta 95, first finite z 190, so the first possible trigger (z finite + 96 bars of |z| history for the 99th-percentile threshold + 1 bar to cross) is index 287; events also need index >= 335 (master_events floor, unchanged) -> first trigger index 335
+[BW1]   b14d (beta 672): first finite beta 671, first finite z 766, so the first possible trigger (z finite + 96 bars of |z| history for the 99th-percentile threshold + 1 bar to cross) is index 863; events also need index >= 335 (master_events floor, unchanged) -> first trigger index 863
+[BW1] pair: events kept (after the 2026-07-08 drop) by month; b14d versus v2 (v2 from its finish log, counts only); lost = v2 - b14d
+         v2_total  b14d_total    lost  v2_train  b14d_train  v2_test  b14d_test  v2_vault  b14d_vault
+2025-06    335622      203137  132485    335622      203137        0          0         0           0
+2025-07    281643      249587   32056    281643      249587        0          0         0           0
+2025-08    342959      245177   97782    342959      245177        0          0         0           0
+2025-09    380572      361577   18995    380572      361577        0          0         0           0
+2025-10    417789      410424    7365    417789      410424        0          0         0           0
+2025-11    435902      416092   19810    435902      416092        0          0         0           0
+2025-12    448561      421655   26906    280385      260631   168176     161024         0           0
+2026-01    477631      445481   32150         0           0   477631     445481         0           0
+2026-02    438075      429020    9055         0           0   438075     429020         0           0
+2026-03    493171      468435   24736         0           0   493171     468435         0           0
+2026-04    473514      451765   21749         0           0   473514     451765         0           0
+2026-05    419990      399636   20354         0           0   419990     399636         0           0
+2026-06    342271      179281  162990         0           0   342271     179281         0           0
+2026-07    308162      144215  163947         0           0    87281      80212    220881       64003
+2026-08    422108      400580   21528         0           0        0          0    422108      400580
+2026-09    410775      382288   28487         0           0        0          0    410775      382288
+2026-10    172241      165641    6600         0           0        0          0    172241      165641
+ALL       6600986     5773991  826995   2474872     2146625  2900109    2614854   1226005     1012512
+[BW1] pair: events kept 5,773,991 (v2 6,600,986); train / test / vault = 2,146,625 / 2,614,854 / 1,012,512 (v2 2,474,872 / 2,900,109 / 1,226,005)
+[BW1] pair: NaN counts by split (the 'young' trigger cases: beta_stab needs 672 finite betas, the 7-day columns need a trigger older than 336 bars; no code change, NaN stays NaN):
+                        train     test    vault
+events                2146625  2614854  1012512
+events.beta_stab NaN    62717    44307    35935
+events.r2 NaN               0        0        0
+events.beta NaN             0        0        0
+events.mu NaN               0        0        0
+events.sigma NaN            0        0        0
+g2.r2_7d NaN                0        0        0
+g2.corr_30m_7d NaN          0        0        0
+g2.beta_chg_7d NaN      63316    44673    36013
+g2.vol_ratio_7d NaN         0        0        0
+g2.crossings_7d NaN         0        0        0
+g2.phi_7d NaN               0        0        0
+[BW1] coin: events kept (after the 2026-07-08 drop) by month; b14d versus v2 (v2 from its finish log, counts only); lost = v2 - b14d
+         v2_total  b14d_total  lost  v2_train  b14d_train  v2_test  b14d_test  v2_vault  b14d_vault
+2025-05        31           0    31        31           0        0          0         0           0
+2025-06      4116        2647  1469      4116        2647        0          0         0           0
+2025-07      3822        3667   155      3822        3667        0          0         0           0
+2025-08      4295        3512   783      4295        3512        0          0         0           0
+2025-09      4496        4355   141      4496        4355        0          0         0           0
+2025-10      4593        4746  -153      4593        4746        0          0         0           0
+2025-11      4707        4697    10      4707        4697        0          0         0           0
+2025-12      4808        4546   262      2998        2841     1810       1705         0           0
+2026-01      5096        4991   105         0           0     5096       4991         0           0
+2026-02      4570        4555    15         0           0     4570       4555         0           0
+2026-03      5126        5034    92         0           0     5126       5034         0           0
+2026-04      4851        4767    84         0           0     4851       4767         0           0
+2026-05      4649        4533   116         0           0     4649       4533         0           0
+2026-06      4036        2141  1895         0           0     4036       2141         0           0
+2026-07      3819        1627  2192         0           0     1009        913      2810         714
+2026-08      4721        4621   100         0           0        0          0      4721        4621
+2026-09      4556        4398   158         0           0        0          0      4556        4398
+2026-10      1958        1892    66         0           0        0          0      1958        1892
+ALL         74250       66729  7521     29058       26465    31147      28639     14045       11625
+[BW1] coin: events kept 66,729 (v2 74,250); train / test / vault = 26,465 / 28,639 / 11,625 (v2 29,058 / 31,147 / 14,045)
+[BW1] coin: NaN counts by split (the 'young' trigger cases: beta_stab needs 672 finite betas, the 7-day columns need a trigger older than 336 bars; no code change, NaN stays NaN):
+                     train   test  vault
+events               26465  28639  11625
+events.r2 NaN            0      0      0
+events.beta NaN          0      0      0
+events.mu NaN            0      0      0
+events.sigma NaN         0      0      0
+g2.r2_7d NaN             0      0      0
+g2.corr_30m_7d NaN       0      0      0
+g2.beta_chg_7d NaN     642    482    361
+g2.vol_ratio_7d NaN      0      0      0
+g2.crossings_7d NaN      0      0      0
+g2.phi_7d NaN            0      0      0
+g2.beta_stab NaN       636    476    359
+[BW1] done  [10s]

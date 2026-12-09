@@ -1,0 +1,19 @@
+[RB1-SEEN] pid 3817 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G2b pair] 5,774,253 events in 59,205 segments  [5s]
+  5000 segments  [12s]
+  10000 segments  [17s]
+  15000 segments  [23s]
+  20000 segments  [29s]
+  25000 segments  [34s]
+  30000 segments  [40s]
+  35000 segments  [46s]
+  40000 segments  [52s]
+  45000 segments  [58s]
+  50000 segments  [64s]
+  55000 segments  [70s]
+[DONE pair] 5,774,253 events  [77s]
+  NaN: sigma_sym 0.000%, z_sym 0.000%, z_ratio 0.000%, threshold_sym 0.000%, trig_sym 0.000%
+  share of current events with trig_sym = 1: 24.94% (trig_sym defined for 100.00%)
+  corr(z, z_sym) 0.8041; same sign 90.32%
+  z_ratio quantiles 1/5/25/50/75/95/99%: 0.030 / 0.146 / 0.593 / 0.869 / 1.050 / 1.395 / 1.780
+  |z_sym| > threshold_sym at the event bar for 31.26% of events
