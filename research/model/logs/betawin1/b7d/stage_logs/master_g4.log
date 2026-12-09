@@ -1,0 +1,147 @@
+[RB1-SEEN] pid 3922 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G4] context: 234 coins, daily taker notional for 197, listing dates; first trade earlier than the asset_ctxs date for 0 coins; left-censored 21  [23s]
+  coin arrays 40/195  [29s]
+  coin arrays 80/195  [35s]
+  coin arrays 120/195  [41s]
+  coin arrays 160/195  [47s]
+[G4 pair] 6,170,915 rows x 67 columns  [230s]
+  a_coin_code                NaN   0.00%  median +70  p5 +4  p95 +188
+  a_listing_src              NaN   0.00%  median +0  p5 +0  p95 +0
+  a_listing_left_censored    NaN   0.00%  median +0  p5 +0  p95 +1
+  a_log_price                NaN   0.00%  median -1.56  p5 -5.861  p95 +3.934
+  a_ret_7d                   NaN   0.01%  median -0.01565  p5 -0.2262  p95 +0.192
+  a_ret_30d                  NaN   4.44%  median -0.0697  p5 -0.5337  p95 +0.3341
+  a_rv_24h                   NaN   0.00%  median +0.001115  p5 +0.0005599  p95 +0.002327
+  a_rv_7d                    NaN   0.00%  median +0.001233  p5 +0.0006725  p95 +0.002609
+  a_rv_24h_rel90             NaN   4.41%  median +0.9351  p5 +0.5441  p95 +1.853
+  a_traded_share_24h         NaN   0.00%  median +0.8299  p5 +0.3993  p95 +0.9931
+  a_mins_since_trade         NaN   0.01%  median +0  p5 +0  p95 +2
+  a_listing_age_days         NaN   0.00%  median +651  p5 +107  p95 +1088
+  a_liq_7d                   NaN   0.00%  median +5.296e+05  p5 +7.882e+04  p95 +2.046e+07
+  a_liq_30d                  NaN   0.00%  median +6.15e+05  p5 +1.045e+05  p95 +2.295e+07
+  a_liq_rank_7d              NaN   0.00%  median +0.4751  p5 +0.05263  p95 +0.9268
+  a_liq_rank_30d             NaN   0.00%  median +0.483  p5 +0.05455  p95 +0.9293
+  a_sector                   categories: layer 1 1222291, decentralized finance 1085051, meme 986089, other 714522, layer 2 561700, artificial intelligence 541842, gaming 453615, real world assets 301945
+  a_cg_status                categories: ok 5973125, ambiguous 105076, unmapped 92714
+  a_max_leverage             NaN   0.00%  median +3  p5 +3  p95 +10
+  a_tier1_max_leverage       NaN  82.17%  median +10  p5 +10  p95 +10
+  a_size_decimals            NaN   0.00%  median +0  p5 +0  p95 +2
+  a_margin_table_id          NaN   0.00%  median +3  p5 +3  p95 +52
+  b_coin_code                NaN   0.00%  median +172  p5 +54  p95 +229
+  b_listing_src              NaN   0.00%  median +0  p5 +0  p95 +0
+  b_listing_left_censored    NaN   0.00%  median +0  p5 +0  p95 +1
+  b_log_price                NaN   0.00%  median -1.909  p5 -5.687  p95 +3.625
+  b_ret_7d                   NaN   0.01%  median -0.01472  p5 -0.2271  p95 +0.2074
+  b_ret_30d                  NaN   4.28%  median -0.06805  p5 -0.5195  p95 +0.3653
+  b_rv_24h                   NaN   0.00%  median +0.001129  p5 +0.0005549  p95 +0.002385
+  b_rv_7d                    NaN   0.00%  median +0.001255  p5 +0.0006692  p95 +0.002786
+  b_rv_24h_rel90             NaN   4.25%  median +0.9337  p5 +0.5449  p95 +1.886
+  b_traded_share_24h         NaN   0.00%  median +0.8333  p5 +0.3639  p95 +0.9979
+  b_mins_since_trade         NaN   0.01%  median +0  p5 +0  p95 +3
+  b_listing_age_days         NaN   0.00%  median +638.4  p5 +120  p95 +1070
+  b_liq_7d                   NaN   0.00%  median +6.148e+05  p5 +7.554e+04  p95 +3.699e+07
+  b_liq_30d                  NaN   0.00%  median +7e+05  p5 +9.647e+04  p95 +3.698e+07
+  b_liq_rank_7d              NaN   0.00%  median +0.5083  p5 +0.04848  p95 +0.9519
+  b_liq_rank_30d             NaN   0.00%  median +0.5105  p5 +0.04891  p95 +0.9515
+  b_sector                   categories: meme 1351994, layer 1 1060510, decentralized finance 889636, other 709765, layer 2 628711, artificial intelligence 515303, real world assets 445262, gaming 338769
+  b_cg_status                categories: ok 6019051, ambiguous 105699, unmapped 46165
+  b_max_leverage             NaN   0.00%  median +3  p5 +3  p95 +10
+  b_tier1_max_leverage       NaN  81.33%  median +10  p5 +10  p95 +20
+  b_size_decimals            NaN   0.00%  median +0  p5 +0  p95 +2
+  b_margin_table_id          NaN   0.00%  median +3  p5 +3  p95 +52
+  d_log_price                NaN   0.00%  median +0.3732  p5 -6.449  p95 +6.847
+  d_ret_7d                   NaN   0.01%  median -0.0009666  p5 -0.2134  p95 +0.2021
+  d_ret_30d                  NaN   5.17%  median -0.003368  p5 -0.4659  p95 +0.4263
+  d_rv_24h                   NaN   0.00%  median -1.723e-05  p5 -0.001096  p95 +0.001045
+  d_rv_7d                    NaN   0.00%  median -2.482e-05  p5 -0.00132  p95 +0.001195
+  d_rv_24h_rel90             NaN   5.17%  median +0.00249  p5 -0.7215  p95 +0.6848
+  d_traded_share_24h         NaN   0.00%  median -0.002083  p5 -0.4187  p95 +0.4486
+  d_listing_age_days         NaN   0.00%  median +11  p5 -680  p95 +668
+  d_liq_rank_7d              NaN   0.00%  median -0.02247  p5 -0.6895  p95 +0.6629
+  d_liq_rank_30d             NaN   0.00%  median -0.02198  p5 -0.6895  p95 +0.6631
+  liq_logratio_7d            NaN   0.00%  median -0.1142  p5 -4.509  p95 +4.034
+  liq_logratio_30d           NaN   0.00%  median -0.1047  p5 -4.373  p95 +3.915
+  same_sector                NaN   2.24%  median +0  p5 +0  p95 +1
+  utc_hour                   NaN   0.00%  median +12  p5 +1  p95 +22
+  hour_sin                   NaN   0.00%  median +0  p5 -0.9659  p95 +0.9659
+  hour_cos                   NaN   0.00%  median -1.837e-16  p5 -0.9659  p95 +0.9659
+  weekday                    NaN   0.00%  median +3  p5 +0  p95 +6
+  weekend                    NaN   0.00%  median +0  p5 +0  p95 +1
+  mins_since_top_hour        NaN   0.00%  median +30  p5 +0  p95 +30
+  sess_asia                  NaN   0.00%  median +0  p5 +0  p95 +1
+  sess_europe                NaN   0.00%  median +0  p5 +0  p95 +1
+  sess_us                    NaN   0.00%  median +0  p5 +0  p95 +1
+  near_seam                  NaN   0.00%  median +0  p5 +0  p95 +0
+  NaN share by month (a_ret_30d, a_rv_24h_rel90, a_liq_30d, a_rv_7d):
+         a_ret_30d  a_rv_24h_rel90  a_liq_30d  a_rv_7d
+m                                                     
+2025-06     0.7434          0.7726        0.0      0.0
+2025-07     0.0062          0.0055        0.0      0.0
+2025-08     0.0039          0.0033        0.0      0.0
+2025-09     0.0078          0.0081        0.0      0.0
+2025-10     0.0480          0.0488        0.0      0.0
+2025-11     0.0176          0.0185        0.0      0.0
+2025-12     0.0082          0.0089        0.0      0.0
+2026-01     0.0086          0.0091        0.0      0.0
+2026-02     0.0134          0.0140        0.0      0.0
+2026-03     0.0041          0.0042        0.0      0.0
+2026-04     0.0000          0.0000        0.0      0.0
+2026-05     0.0064          0.0065        0.0      0.0
+2026-06     0.0033          0.0000        0.0      0.0
+2026-07     0.0103          0.0103        0.0      0.0
+2026-08     0.0291          0.0030        0.0      0.0
+2026-09     0.0033          0.0035        0.0      0.0
+2026-10     0.0011          0.0011        0.0      0.0
+[G4 coin] 70,823 rows x 32 columns  [249s]
+  a_coin_code                NaN   0.00%  median +118  p5 +11  p95 +224
+  a_listing_src              NaN   0.00%  median +0  p5 +0  p95 +0
+  a_listing_left_censored    NaN   0.00%  median +0  p5 +0  p95 +1
+  a_log_price                NaN   0.01%  median -1.701  p5 -5.766  p95 +3.788
+  a_ret_7d                   NaN   0.02%  median -0.01583  p5 -0.2255  p95 +0.198
+  a_ret_30d                  NaN   4.70%  median -0.06517  p5 -0.5191  p95 +0.3591
+  a_rv_24h                   NaN   0.00%  median +0.001113  p5 +0.0005579  p95 +0.00233
+  a_rv_7d                    NaN   0.00%  median +0.001244  p5 +0.000668  p95 +0.002663
+  a_rv_24h_rel90             NaN   4.63%  median +0.9284  p5 +0.5435  p95 +1.835
+  a_traded_share_24h         NaN   0.00%  median +0.8306  p5 +0.3868  p95 +0.9965
+  a_mins_since_trade         NaN   0.00%  median +0  p5 +0  p95 +2
+  a_listing_age_days         NaN   0.00%  median +640.3  p5 +112.1  p95 +1081
+  a_liq_7d                   NaN   0.00%  median +5.757e+05  p5 +7.68e+04  p95 +2.869e+07
+  a_liq_30d                  NaN   0.00%  median +6.648e+05  p5 +1.004e+05  p95 +3.011e+07
+  a_liq_rank_7d              NaN   0.00%  median +0.4866  p5 +0.04891  p95 +0.9405
+  a_liq_rank_30d             NaN   0.00%  median +0.4946  p5 +0.05236  p95 +0.9421
+  a_sector                   categories: meme 13514, layer 1 13167, decentralized finance 11261, other 8174, layer 2 6686, artificial intelligence 5997, gaming 4624, real world assets 4360
+  a_cg_status                categories: ok 68748, ambiguous 1264, unmapped 811
+  a_max_leverage             NaN   0.00%  median +3  p5 +3  p95 +10
+  a_tier1_max_leverage       NaN  81.81%  median +10  p5 +10  p95 +20
+  a_size_decimals            NaN   0.00%  median +0  p5 +0  p95 +2
+  a_margin_table_id          NaN   0.00%  median +3  p5 +3  p95 +52
+  utc_hour                   NaN   0.00%  median +12  p5 +1  p95 +22
+  hour_sin                   NaN   0.00%  median +0  p5 -0.9659  p95 +0.9659
+  hour_cos                   NaN   0.00%  median -1.837e-16  p5 -0.9659  p95 +0.9659
+  weekday                    NaN   0.00%  median +3  p5 +0  p95 +6
+  weekend                    NaN   0.00%  median +0  p5 +0  p95 +1
+  mins_since_top_hour        NaN   0.00%  median +30  p5 +0  p95 +30
+  sess_asia                  NaN   0.00%  median +0  p5 +0  p95 +1
+  sess_europe                NaN   0.00%  median +0  p5 +0  p95 +1
+  sess_us                    NaN   0.00%  median +0  p5 +0  p95 +1
+  near_seam                  NaN   0.00%  median +0  p5 +0  p95 +0
+  NaN share by month (a_ret_30d, a_rv_24h_rel90, a_liq_30d, a_rv_7d):
+         a_ret_30d  a_rv_24h_rel90  a_liq_30d  a_rv_7d
+m                                                     
+2025-06     0.7413          0.7688        0.0      0.0
+2025-07     0.0102          0.0096        0.0      0.0
+2025-08     0.0043          0.0035        0.0      0.0
+2025-09     0.0194          0.0203        0.0      0.0
+2025-10     0.0375          0.0380        0.0      0.0
+2025-11     0.0117          0.0126        0.0      0.0
+2025-12     0.0070          0.0079        0.0      0.0
+2026-01     0.0078          0.0082        0.0      0.0
+2026-02     0.0110          0.0123        0.0      0.0
+2026-03     0.0024          0.0024        0.0      0.0
+2026-04     0.0000          0.0000        0.0      0.0
+2026-05     0.0051          0.0051        0.0      0.0
+2026-06     0.0028          0.0000        0.0      0.0
+2026-07     0.0096          0.0071        0.0      0.0
+2026-08     0.0339          0.0026        0.0      0.0
+2026-09     0.0070          0.0073        0.0      0.0
+2026-10     0.0046          0.0046        0.0      0.0

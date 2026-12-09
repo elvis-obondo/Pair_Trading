@@ -1,0 +1,46 @@
+[RB1-SEEN] pid 3903 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+/root/Pair_Trading/research/dataset/master_g3.py:100: RuntimeWarning: Mean of empty slice
+  out["last5_mean"] = np.where(np.isfinite(L5).any(1), np.nanmean(np.where(np.isfinite(L5), L5, np.nan), axis=1), np.nan)
+[G3 coin] 70,823 rows x 14 columns  [0s]
+  n_prev_triggers            NaN   0.00%  median +184  p95 +378
+  n_prev_resolved            NaN   0.00%  median +180  p95 +365
+  prev_reach_raw             NaN   0.49%  median +0.231  p95 +0.3478
+  prev_reach_shrunk          NaN   0.16%  median +0.2327  p95 +0.3234
+  global_reach_asof          NaN   0.16%  median +0.2357  p95 +0.2455
+  last1_reach                NaN   0.49%  median +0  p95 +1
+  last2_reach                NaN   0.81%  median +0  p95 +1
+  last3_reach                NaN   1.09%  median +0  p95 +1
+  last4_reach                NaN   1.37%  median +0  p95 +1
+  last5_reach                NaN   1.61%  median +0  p95 +1
+  last5_mean                 NaN   0.49%  median +0.2  p95 +0.8
+  days_since_last_trigger    NaN   0.28%  median +0.4792  p95 +3.771
+  triggers_last_7d           NaN   0.00%  median +6  p95 +10
+  prev_mean_minutes_to_mu    NaN   1.69%  median +293.9  p95 +358.8
+/root/Pair_Trading/research/dataset/master_g3.py:100: RuntimeWarning: Mean of empty slice
+  out["last5_mean"] = np.where(np.isfinite(L5).any(1), np.nanmean(np.where(np.isfinite(L5), L5, np.nan), axis=1), np.nan)
+/root/Pair_Trading/research/dataset/master_g3.py:100: RuntimeWarning: Mean of empty slice
+  out["last5_mean"] = np.where(np.isfinite(L5).any(1), np.nanmean(np.where(np.isfinite(L5), L5, np.nan), axis=1), np.nan)
+/root/Pair_Trading/research/dataset/master_g3.py:100: RuntimeWarning: Mean of empty slice
+  out["last5_mean"] = np.where(np.isfinite(L5).any(1), np.nanmean(np.where(np.isfinite(L5), L5, np.nan), axis=1), np.nan)
+[G3 pair] 6,170,915 rows x 21 columns  [22s]
+  n_prev_triggers            NaN   0.00%  median +170  p95 +367
+  n_prev_resolved            NaN   0.00%  median +165  p95 +355
+  prev_reach_raw             NaN   0.56%  median +0.235  p95 +0.3443
+  prev_reach_shrunk          NaN   0.15%  median +0.2355  p95 +0.317
+  global_reach_asof          NaN   0.15%  median +0.239  p95 +0.2409
+  last1_reach                NaN   0.56%  median +0  p95 +1
+  last2_reach                NaN   0.89%  median +0  p95 +1
+  last3_reach                NaN   1.20%  median +0  p95 +1
+  last4_reach                NaN   1.51%  median +0  p95 +1
+  last5_reach                NaN   1.82%  median +0  p95 +1
+  last5_mean                 NaN   0.56%  median +0.2  p95 +0.8
+  days_since_last_trigger    NaN   0.31%  median +0.4792  p95 +3.75
+  triggers_last_7d           NaN   0.00%  median +6  p95 +10
+  prev_mean_minutes_to_mu    NaN   2.03%  median +293  p95 +360.2
+  a_coin_n_resolved          NaN   0.00%  median +181  p95 +363
+  a_coin_reach_raw           NaN   0.41%  median +0.2273  p95 +0.3433
+  a_coin_reach_shrunk        NaN   0.15%  median +0.2291  p95 +0.322
+  b_coin_n_resolved          NaN   0.00%  median +189  p95 +367
+  b_coin_reach_raw           NaN   0.38%  median +0.2331  p95 +0.3421
+  b_coin_reach_shrunk        NaN   0.15%  median +0.2341  p95 +0.3216
+  coin_reach_shrunk_diff     NaN   0.15%  median -0.004232  p95 +0.1101

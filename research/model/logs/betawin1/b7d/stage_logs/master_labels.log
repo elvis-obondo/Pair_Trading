@@ -1,0 +1,21 @@
+[RB1-SEEN] pid 3594 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[1m  ] loaded 195 instruments, 1030 MB of dense float64 minute grids (NaN where a minute did not trade)
+[LABELS] 6,170,915 events, 309 chunks of 20,000, 195 coins; 1-minute series loaded [8s]
+  20/309 chunks  [34s]
+  40/309 chunks  [47s]
+  60/309 chunks  [68s]
+  80/309 chunks  [86s]
+  100/309 chunks  [103s]
+  120/309 chunks  [123s]
+  140/309 chunks  [137s]
+  160/309 chunks  [154s]
+  180/309 chunks  [174s]
+  200/309 chunks  [191s]
+  220/309 chunks  [211s]
+  240/309 chunks  [225s]
+  260/309 chunks  [242s]
+  280/309 chunks  [263s]
+  300/309 chunks  [277s]
+[CHECK] max |P[:,0] - z| 0.000e+00; max |1-minute path at the 30-minute marks - y00..y20| 7.603e-06
+[DONE] 6,170,915 events; label_gap 206,624 (3.35%); reach 2h/5h/10h 0.0426 / 0.1276 / 0.2386; mean chance 0.0726 / 0.1804 / 0.2998; adverse 0.2587  [297s]
+[REBUILD1] build 3 reproduction block skipped (build 3 is on last-trade closes)

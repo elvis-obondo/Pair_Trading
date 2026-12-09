@@ -1,0 +1,24 @@
+[RB1-SEEN] pid 3687 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+  coin 20/195  [21s]
+  coin 40/195  [38s]
+  coin 60/195  [56s]
+  coin 80/195  [74s]
+  coin 100/195  [91s]
+  coin 120/195  [110s]
+  coin 140/195  [127s]
+  coin 160/195  [144s]
+  coin 180/195  [161s]
+[EVENTFLOW] events 70,823, links 486,026; 1-minute path reproduces the z at the entry and the 30-minute marks, max abs error 3.88e-13  [188s]
+[TARGET] 1-minute window finite for 68,415 of 70,638 events with an outcome window (lost to holes 2,223); reach 0.2357; mean chance 0.2931
+  NaN share, events, imb      C24: 2.18%
+  NaN share, events, forced   C24: 2.18%
+  NaN share, events, open     C24: 2.18%
+  NaN share, events, close    C24: 2.18%
+  NaN share, events, ratio    C24: 2.23%
+  NaN share, events, top3     C24: 2.18%
+  NaN share, events, wallets  C24: 2.18%
+  NaN share, events, volume   C24: 2.18%
+  NaN share, events, twap     C24: 11.40%
+  NaN share, events, resid    C24: 0.00%
+  NaN share, events, mk_idx   C24: 0.00%
+  NaN share, events, mk_liq   C24: 2.18%

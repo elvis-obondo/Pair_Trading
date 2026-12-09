@@ -1,0 +1,703 @@
+{
+ "version": "v1",
+ "built_utc": "2026-10-26T18:30:15Z",
+ "note": "HL-MASTER1 version 1: pair + coin units, groups G0 G2 G2b G3 G4 G5 G6 G7 G8 G9a; Part Z deferred; G10 removed; waivers in NUMBERS HL-WAIVERS and HL-RECEIPTS",
+ "git_head": "101624b4047971eb4f051fe4ed98e06ec6082dfb",
+ "uncommitted_paths_at_build": 164,
+ "uncommitted_paths": [
+  " M CLAUDE.md",
+  " M research/dislocation_model/NUMBERS.md",
+  " M research/dislocation_model/envfeat.py",
+  " M research/dislocation_model/harness.py",
+  " M research/dislocation_model/paths.py",
+  " M research/hyperliquid/build2_ec2.sh",
+  " M research/hyperliquid/build2_fills.py",
+  " M research/open_positions.json",
+  " D scripts/download_1m.sh",
+  " M scripts/gcp_run.sh",
+  "?? attic/scripts/download_1m.sh",
+  "?? docs/DATASET_DICTIONARY.md",
+  "?? docs/HYPERLIQUID_HANDOFF.md",
+  "?? docs/STRATEGY_SUMMARY.md",
+  "?? docs/prompts/",
+  "?? docs/release_v1/",
+  "?? research/dataset/",
+  "?? research/dislocation_model/chopdrift.py",
+  "?? research/dislocation_model/coinevents.py",
+  "?? research/dislocation_model/copula.py",
+  "?? research/dislocation_model/delayed.py",
+  "?? research/dislocation_model/delayed2.py",
+  "?? research/dislocation_model/delayed3.py",
+  "?? research/dislocation_model/dependence.py",
+  "?? research/dislocation_model/drift_recur.py",
+  "?? research/dislocation_model/envelope.py",
+  "?? research/dislocation_model/eventflow.py",
+  "?? research/dislocation_model/eventstudy.py",
+  "?? research/dislocation_model/evmarket.py",
+  "?? research/dislocation_model/evvalid.py",
+  "?? research/dislocation_model/flowfeat.py",
+  "?? research/dislocation_model/flowvalid.py",
+  "?? research/dislocation_model/hl3_common.py",
+  "?? research/dislocation_model/hl3_crash.py",
+  "?? research/dislocation_model/hl3_nonzero.py",
+  "?? research/dislocation_model/hl3_reference.py",
+  "?? research/dislocation_model/hl3_split.py",
+  "?? research/dislocation_model/hl3_tests.py",
+  "?? research/dislocation_model/hl4_after.py",
+  "?? research/dislocation_model/hl4_impact.py",
+  "?? research/dislocation_model/hl4_tests.py",
+  "?? research/dislocation_model/hl5_features.py",
+  "?? research/dislocation_model/hl5_tests.py",
+  "?? research/dislocation_model/hl5_valid.py",
+  "?? research/dislocation_model/importance.py",
+  "?? research/dislocation_model/logs/chopdrift.log",
+  "?? research/dislocation_model/logs/copula.log",
+  "?? research/dislocation_model/logs/delayed.log",
+  "?? research/dislocation_model/logs/delayed2.log",
+  "?? research/dislocation_model/logs/delayed2_refresh.log",
+  "?? research/dislocation_model/logs/delayed3.log",
+  "?? research/dislocation_model/logs/delayed3_blocks.log",
+  "?? research/dislocation_model/logs/delayed_paths.log",
+  "?? research/dislocation_model/logs/dependence.log",
+  "?? research/dislocation_model/logs/drift_recur_30m.log",
+  "?? research/dislocation_model/logs/envelope_1m_DEFERRED.log",
+  "?? research/dislocation_model/logs/envelope_30m.log",
+  "?? research/dislocation_model/logs/envelope_cqr.log",
+  "?? research/dislocation_model/logs/envelope_match1m.log",
+  "?? research/dislocation_model/logs/envelope_match1m_cqr.log",
+  "?? research/dislocation_model/logs/envelope_match1m_stamp.log",
+  "?? research/dislocation_model/logs/envelope_run2_30m.log",
+  "?? research/dislocation_model/logs/hl3_chain.log",
+  "?? research/dislocation_model/logs/hl3_chain2.log",
+  "?? research/dislocation_model/logs/hl3_crash.log",
+  "?? research/dislocation_model/logs/hl3_fix_wrapper.log",
+  "?? research/dislocation_model/logs/hl3_flowfeat_build.log",
+  "?? research/dislocation_model/logs/hl3_flowfeat_validate.log",
+  "?? research/dislocation_model/logs/hl3_nonzero.log",
+  "?? research/dislocation_model/logs/hl3_paths.log",
+  "?? research/dislocation_model/logs/hl3_reference.log",
+  "?? research/dislocation_model/logs/hl3_regress_wrapper.log",
+  "?? research/dislocation_model/logs/hl3_split.log",
+  "?? research/dislocation_model/logs/hl3_tests.log",
+  "?? research/dislocation_model/logs/hl3_tests_regress.log",
+  "?? research/dislocation_model/logs/hl3_tests_wrapper.log",
+  "?? research/dislocation_model/logs/hl4_after.log",
+  "?? research/dislocation_model/logs/hl4_after.png",
+  "?? research/dislocation_model/logs/hl4_chain.log",
+  "?? research/dislocation_model/logs/hl4_chain2.log",
+  "?? research/dislocation_model/logs/hl4_chainB.log",
+  "?? research/dislocation_model/logs/hl4_chainC.log",
+  "?? research/dislocation_model/logs/hl4_coinevents.log",
+  "?? research/dislocation_model/logs/hl4_eventflow.log",
+  "?? research/dislocation_model/logs/hl4_eventstudy.log",
+  "?? research/dislocation_model/logs/hl4_evmarket.log",
+  "?? research/dislocation_model/logs/hl4_evvalid.log",
+  "?? research/dislocation_model/logs/hl4_impact.log",
+  "?? research/dislocation_model/logs/hl4_profile.png",
+  "?? research/dislocation_model/logs/hl4_tests.log",
+  "?? research/dislocation_model/logs/hl5_chain1.log",
+  "?? research/dislocation_model/logs/hl5_chain2.log",
+  "?? research/dislocation_model/logs/hl5_download.log",
+  "?? research/dislocation_model/logs/hl5_features.log",
+  "?? research/dislocation_model/logs/hl5_probe.log",
+  "?? research/dislocation_model/logs/hl5_probe2.log",
+  "?? research/dislocation_model/logs/hl5_probe3.log",
+  "?? research/dislocation_model/logs/hl5_smoke_chain.log",
+  "?? research/dislocation_model/logs/hl5_smoke_features.log",
+  "?? research/dislocation_model/logs/hl5_smoke_valid.log",
+  "?? research/dislocation_model/logs/hl5_tests.log",
+  "?? research/dislocation_model/logs/hl5_valid.log",
+  "?? research/dislocation_model/logs/importance.log",
+  "?? research/dislocation_model/logs/master_probe.log",
+  "?? research/dislocation_model/logs/meta_label_step0.log",
+  "?? research/dislocation_model/logs/meta_label_step1.log",
+  "?? research/dislocation_model/logs/meta_label_v2.log",
+  "?? research/dislocation_model/logs/meta_label_v2_fills.log",
+  "?? research/dislocation_model/logs/newfeat.log",
+  "?? research/dislocation_model/logs/newfeat_combined.log",
+  "?? research/dislocation_model/logs/newfeat_combined_registry.log",
+  "?? research/dislocation_model/logs/newfeat_horizons.log",
+  "?? research/dislocation_model/logs/newfeat_market_vol.log",
+  "?? research/dislocation_model/logs/newfeat_mvol_linear.log",
+  "?? research/dislocation_model/logs/reachfeat.log",
+  "?? research/dislocation_model/logs/reachfeat2.log",
+  "?? research/dislocation_model/logs/reachmu.log",
+  "?? research/dislocation_model/logs/reachmu2.log",
+  "?? research/dislocation_model/logs/reachmu_paths.log",
+  "?? research/dislocation_model/logs/rolling_window.log",
+  "?? research/dislocation_model/logs/tail_classifier.log",
+  "?? research/dislocation_model/logs/tail_refine.log",
+  "?? research/dislocation_model/logs/tail_refine_step2.log",
+  "?? research/dislocation_model/logs/vol1m.log",
+  "?? research/dislocation_model/logs/vol1m_mae_horizons.log",
+  "?? research/dislocation_model/logs/vol1m_mae_registry.log",
+  "?? research/dislocation_model/logs/vol1m_slope_cells.log",
+  "?? research/dislocation_model/logs/whycheck.log",
+  "?? research/dislocation_model/logs/whyfeat.log",
+  "?? research/dislocation_model/logs/whyscreen.log",
+  "?? research/dislocation_model/logs/whyscreen_B.log",
+  "?? research/dislocation_model/meta_label.py",
+  "?? research/dislocation_model/meta_label_v2.py",
+  "?? research/dislocation_model/newfeat.py",
+  "?? research/dislocation_model/reachfeat.py",
+  "?? research/dislocation_model/reachfeat2.py",
+  "?? research/dislocation_model/reachmu.py",
+  "?? research/dislocation_model/reachmu2.py",
+  "?? research/dislocation_model/rolling.py",
+  "?? research/dislocation_model/rolling_window.py",
+  "?? research/dislocation_model/tail_classifier.py",
+  "?? research/dislocation_model/vol1m.py",
+  "?? research/dislocation_model/whycheck.py",
+  "?? research/dislocation_model/whyfeat.py",
+  "?? research/dislocation_model/whyscreen.py",
+  "?? research/hyperliquid/build3_flow_compare.py",
+  "?? research/hyperliquid/build3_swap.sh",
+  "?? research/hyperliquid/build5_ec2.sh",
+  "?? research/hyperliquid/build5_wallets.py",
+  "?? research/hyperliquid/build7_ec2.sh",
+  "?? research/hyperliquid/build7_oi.py",
+  "?? research/hyperliquid/build8_ec2.sh",
+  "?? research/hyperliquid/build8_l2.py",
+  "?? research/hyperliquid/logs/build2_assemble_meta_d3.json",
+  "?? research/hyperliquid/logs/build3_part0_run.log",
+  "?? research/hyperliquid/logs/build3_part0_swap.log",
+  "?? research/hyperliquid/logs/build5_full.log",
+  "?? research/hyperliquid/logs/build5_missing_minutes.parquet",
+  "?? research/hyperliquid/logs/build5_pilot.log",
+  "?? research/hyperliquid/logs/build5_pilot/",
+  "?? research/hyperliquid/logs/build7_oifull.log",
+  "?? research/hyperliquid/logs/build7_oipilot.log",
+  "?? research/hyperliquid/logs/build7_oipilot/",
+  "?? research/hyperliquid/logs/build8_l2_pilot.log"
+ ],
+ "code_identity": "the code's identity rests on code_sha256 (the hashes of the files used), not on git_head, for as long as paths are uncommitted",
+ "code_sha256": {
+  "research/dataset/master_coin.py": "2fa04e7dfe1397fd21bfbba2e802fba2676b4df7565a608fab1e4b6b400cb724",
+  "research/dataset/master_coin_rewalk.py": "724471b6b49616d736b994efba5faa48c07f8de09c95f985d361a794d34bcb4d",
+  "research/dataset/master_colreport.py": "c93f165e48cd1864fcdb15f5b366798f567544a1018c256e91eef8ff6d3c9560",
+  "research/dataset/master_ctx_ingest.py": "931214a45ee7ec0219976663627a6781eeb18774287ce396bc221c3508b91d6e",
+  "research/dataset/master_drift_explain.py": "1d1c3201811c977fab159fa6e9c8a7d3a32315534f762df5ab3e5b60ef4212a5",
+  "research/dataset/master_events.py": "43d195c6df0e21bfbb6187f459eaeaf512ad46d0d4c1c32310c71a938540b6ab",
+  "research/dataset/master_eyeball.py": "0cbb6693f46aca9b8208e42145d51f2868d88e6104a9c3329dbfa80cca05f37a",
+  "research/dataset/master_funding.py": "b55236b34feb2af8105dab5f50612829cc294354f7a52378dbd91070fdaa1ac6",
+  "research/dataset/master_funding_check.py": "1d69e5e913c1b30f3f2bab896e2fdda2f37711770d0665c92d339640fa364062",
+  "research/dataset/master_g2.py": "f63f94ede921a9ed513cff3858a3e61a71dd4e022a0f1e48dd01c4903e9ca7db",
+  "research/dataset/master_g2_indep.py": "281ff2d9d2f4919d47ad57355a0707000bcb70a03fed9f1d1ebf5cc210d98aa2",
+  "research/dataset/master_g2b.py": "bf23ca5beaba7e52b4876969c9c70675f81073dc0a245d1e4d9f9e199582af34",
+  "research/dataset/master_g3.py": "18f33745ff42015f53968924c99b6f879c0dd967dbf15e232c486e5619c7fd06",
+  "research/dataset/master_g4.py": "e68d9be3e6ea51ecbd1148094299550a20b34b3204947ce8a385add2aa65c04a",
+  "research/dataset/master_g5.py": "36eb44def6ad258a40f12d1819516cce3e45a8f7e3cd7f053a3f7c385694a413",
+  "research/dataset/master_g5_run.py": "7dfc4cc7469c27269e758c0dce98012fc6de3ad309a48a9a521cf19270839fca",
+  "research/dataset/master_g6.py": "5483daed0df33eecaa01e1aba7a116ac32eeb1d75931e748a100adc15ceb37ee",
+  "research/dataset/master_g6_run.py": "46f8f7a20e585f472aad70267a024597005e2fe4f8886226c281da2db3ea4508",
+  "research/dataset/master_g7.py": "1429d7f7a84023172b644af8b4c110e0e7494da6d9fc3f32c97831022fa6923f",
+  "research/dataset/master_g8.py": "038f7020857c6d1bf2ce9e4be1b6589c2ba075497a1f643585dbff23c81799aa",
+  "research/dataset/master_g8_run.py": "c8c2fb57899df6b4b9a7725137d0ff7c6321b267fc24111215718ec17da0b176",
+  "research/dataset/master_g9a.py": "a243429bda1db5b7cefeef32c26c2fbc6c235ed388a719bd6e40dc7b853de35e",
+  "research/dataset/master_known.py": "78d3583a0b8b5cf00ea12d41924345893f613f0f012abfeb2ccfff0cac26a09c",
+  "research/dataset/master_label_summary.py": "a4a7c6870bb985883013d00177164fdfa7c7d3b2c7fd43342e5a14c80d34be5b",
+  "research/dataset/master_labels.py": "86a536af71171b33b7d1d5b2ffee602bf8c12983fbf732789daf3a28b02b448b",
+  "research/dataset/master_manifest.py": "9ec12057ab23a797cb2a9dde1eae204c9c2e5775b02399cccb6d146f9afea3fe",
+  "research/dataset/master_oi.py": "1739d233c1dc80ad0d44fe75ccf5e1a2b5eae0fa8026d4b97055710624471cda",
+  "research/dataset/master_oi_diag.py": "92bc6e7fdbd2b9d79782d7134cfb11f0ee1059753a3ed2a7eeee39cfd355356e",
+  "research/dataset/master_oi_gate2.py": "cb50b1bf2105129e6868e649b29b196725aac95ce608992e9a01bbcd6d97dee8",
+  "research/dataset/master_release_checks.py": "cad5f35ad09d55b8aa28c943e034cc8c896af0b67d03658751e584180045dfdd",
+  "research/dataset/master_seams.py": "f7c7152e63528a8411cf36baa69fae5a11953ce33b3bf6ffc78fd897798ee9f5",
+  "research/dataset/master_static.py": "10c8a50b259c7853e248774fef65f1575fffd71785c5c36508cec8cc354aee5c",
+  "research/dataset/master_tests.py": "fdc109aeb4a2883c3d12ea1c724757dd8b78a2f23c571c654367d364e78757ee",
+  "research/dataset/master_tests_g2b.py": "885d662849fda8e2e96dfdb1be90d1675702ac457484ad05461738c6e4d14f5b",
+  "research/dataset/master_tests_g3.py": "eaddc7daf80f0307901af2517e1d30845b9b404db3368e136b8bc3aa54bff369",
+  "research/dataset/master_tests_g4.py": "d7abed8bb6f83e58697b467fbf2e49a42becb7ce67f14befb6a74429e4795e8f",
+  "research/dataset/master_tests_g5.py": "29ad8496318dfe84dea83e9cd64558bf1c974e073662729509a9f159df49f9fa",
+  "research/dataset/master_tests_g6.py": "3cae4ef255393dd7b6967fda0284a63dec30906711d296e8bce93340c4259511",
+  "research/dataset/master_tests_g7.py": "77a87a73ec1eefdf274216b8c908fe78bced1f61b25490721f212c8fea403166",
+  "research/dataset/master_tests_g8.py": "e6290b0bca5cba8c478e60fc879d5672f40f8fa21e827fbac436a9156c318d11",
+  "research/dataset/master_tests_g9a.py": "b7334a566b7f7c49bad1ba3c5764964f7b44022b23f125775adfc227468f6462",
+  "research/hyperliquid/build7_ec2.sh": "a93ff8c4f467573eda5aef7f907386b1c565280d65b687cbf9db212af642fe82",
+  "research/hyperliquid/build7_oi.py": "8bba2a279f19800d3a2cd73844074fb4519c5bf2e030b4335bb84b224abcaf6e",
+  "research/hyperliquid/build8_ec2.sh": "107f3d2089a40f215450af7642a7f83bf97a5850870741b8d892cdc9e9813d82",
+  "research/hyperliquid/build8_l2.py": "a1698983be6531bc63cde9979891285afb63e8f8235040a5bc69da1df24f03ae",
+  "research/dislocation_model/flowfeat.py": "08e10aafa348274110b2ec424fbbf95f316bbdc5b846fb7e862e165aedcfaf00",
+  "research/dislocation_model/evmarket.py": "4d42bfe6f47b4c75246944b2dac8fa6d62f5fd06ed4b140ced866526d8851428"
+ },
+ "files": {
+  "pair/events.parquet": {
+   "size": 573569797,
+   "sha256": "ccb0065bb48f02f93b410d16fd931e1809ddd493058f32230607d01bd1952f00",
+   "rows": 6697756,
+   "columns": 22
+  },
+  "pair/events_y.npz": {
+   "size": 518900676,
+   "sha256": "b2a27e110e2402b63ce344612bda43e8eefeb11d5fa7c2bc91d0e1a523834248"
+  },
+  "pair/g2.parquet": {
+   "size": 610456117,
+   "sha256": "cae82710ff9196a664cb7372f52a667645c253110d0a071d38f8b3d20a3c09e4",
+   "rows": 6697756,
+   "columns": 25
+  },
+  "pair/g2b.parquet": {
+   "size": 248749850,
+   "sha256": "8be0e9bfcd27ae833c91ad5cef256b8d01d6f056cee460a746db2f4ca1d6a493",
+   "rows": 6697756,
+   "columns": 6
+  },
+  "pair/g3.parquet": {
+   "size": 243574366,
+   "sha256": "50db68f562c44b08f4f0d245d424d8bbd38c9f83216ff0224f8e470a7d0c123f",
+   "rows": 6697756,
+   "columns": 22
+  },
+  "pair/g4.parquet": {
+   "size": 744591014,
+   "sha256": "14471a7c5119f534fef045be2fd0d16bc25dc6c37f99abe2e4ccaed4a8e1e926",
+   "rows": 6697756,
+   "columns": 68
+  },
+  "pair/g5_a.parquet": {
+   "size": 1795570165,
+   "sha256": "93c0c96a2ba7eac62af65ece38ec4da58d86e0678505bf74e42036a75987042e",
+   "rows": 6697756,
+   "columns": 140
+  },
+  "pair/g5_b.parquet": {
+   "size": 2277820969,
+   "sha256": "04ee2b1b024cdacc6b203045830f9acc2830e8df3f167fb36b2b5e8fe28560af",
+   "rows": 6697756,
+   "columns": 140
+  },
+  "pair/g5_net.parquet": {
+   "size": 2343022720,
+   "sha256": "a734e6faa0cbf7d75af0d354d00b210a9a02a3b4094bbe00662d4bd952abaced",
+   "rows": 6697756,
+   "columns": 140
+  },
+  "pair/g5_shape.parquet": {
+   "size": 233362211,
+   "sha256": "5fb64e74bb3ee018d140d2eee773130ba46aff6f2d6503c326a77aa6efd4bdde",
+   "rows": 6697756,
+   "columns": 10
+  },
+  "pair/g6_a.parquet": {
+   "size": 1922518575,
+   "sha256": "c2ceb97da9af24ff6e3bf034dfe9f292624e97845a944951134bdc84c1a8448e",
+   "rows": 6697756,
+   "columns": 109
+  },
+  "pair/g6_b.parquet": {
+   "size": 2420531408,
+   "sha256": "2ddd1ad87285bb0d8bd83915db31a47547a6261c469c8959ff8d6e5f04dd3f1d",
+   "rows": 6697756,
+   "columns": 109
+  },
+  "pair/g6_net.parquet": {
+   "size": 2190111134,
+   "sha256": "3c2c0eff27cb95d342c2df96baf6b75a4075155304ae1772329b72e18b477166",
+   "rows": 6697756,
+   "columns": 93
+  },
+  "pair/g7.parquet": {
+   "size": 1903522309,
+   "sha256": "720d9ee5c8a894d21dc59e2f2de3a3160e97f0be7d8c0ea37eee50d77218beb6",
+   "rows": 6697756,
+   "columns": 111
+  },
+  "pair/g8.parquet": {
+   "size": 2558777913,
+   "sha256": "50c3a54fd2e7316aa1f91b75e8a799366e77444f186cad5c70e3e52c28ede3e4",
+   "rows": 6697756,
+   "columns": 115
+  },
+  "pair/g9a.parquet": {
+   "size": 607052742,
+   "sha256": "525228fbda5c2d2e857dfb9d52e5cdc2e9df2783173c1640ba972a683d42886e",
+   "rows": 6697756,
+   "columns": 50
+  },
+  "pair/labels.parquet": {
+   "size": 1113759422,
+   "sha256": "20ac0d7077024b3e1baf770e46449e2c453a1cd9334f5bc34c9d2c7c11848daa",
+   "rows": 6697756,
+   "columns": 35
+  },
+  "coin/events.parquet": {
+   "size": 6383302,
+   "sha256": "ab0b058eec2f31cc928b95b0bb107b3e46cce23b4d107f03d73c3a23ffecec5c",
+   "rows": 74607,
+   "columns": 17
+  },
+  "coin/g2.parquet": {
+   "size": 8384258,
+   "sha256": "40561bde3340f359d995cc167abeb1ecc477f99db82295b465d49800dddaf9e8",
+   "rows": 74607,
+   "columns": 25
+  },
+  "coin/g2b.parquet": {
+   "size": 3272626,
+   "sha256": "6c9b5ded696e31a802efb12d34d1195398128c8beaddc578745df6ee22c02d6f",
+   "rows": 74607,
+   "columns": 6
+  },
+  "coin/g3.parquet": {
+   "size": 1769576,
+   "sha256": "a05537816562d8aad092fd6cd009480262bde160a5d79820727fd16d82efbe9c",
+   "rows": 74607,
+   "columns": 15
+  },
+  "coin/g4.parquet": {
+   "size": 4850983,
+   "sha256": "1bc1e8730bafd9039c0543a493e126ad95e8dfb6db38272b81d5c80222e4bc7e",
+   "rows": 74607,
+   "columns": 33
+  },
+  "coin/g5_a.parquet": {
+   "size": 33550029,
+   "sha256": "25dfc595304f4d9d1aa1e7acae2c27ff7571ab45efdb52e3dddfbfc175f7fe61",
+   "rows": 74607,
+   "columns": 140
+  },
+  "coin/g5_net.parquet": {
+   "size": 33452945,
+   "sha256": "30eac1924c81d279397837c55e7ec7b7c216d72f4533a2b113fc0f671e605f44",
+   "rows": 74607,
+   "columns": 140
+  },
+  "coin/g5_shape.parquet": {
+   "size": 3150846,
+   "sha256": "1fcce1f8313390e0c1278e48ff54b3252546947eade00a385e12b51f8ed03ee9",
+   "rows": 74607,
+   "columns": 10
+  },
+  "coin/g6_a.parquet": {
+   "size": 35435918,
+   "sha256": "5297822304a465f56f4a794903b5db2738d439026ba33014c94342c8809f5218",
+   "rows": 74607,
+   "columns": 109
+  },
+  "coin/g7.parquet": {
+   "size": 10407010,
+   "sha256": "df18f9e454331e74b96d9f7fdca139960fa835a5ae9ef500e0ef1523d4107c58",
+   "rows": 74607,
+   "columns": 38
+  },
+  "coin/g8.parquet": {
+   "size": 14130419,
+   "sha256": "b582aee4fa530195a996ee597554a6aaf63c5e95a93c168499c5c0a4e4a9feeb",
+   "rows": 74607,
+   "columns": 42
+  },
+  "coin/g9a.parquet": {
+   "size": 9549965,
+   "sha256": "7e07612db8781c70f4ab27c00c50f6278585e01ea458df1a2303232cf4d7ba09",
+   "rows": 74607,
+   "columns": 50
+  },
+  "coin/labels.parquet": {
+   "size": 14904012,
+   "sha256": "a21632100fc47d9e17883289b59334a080196181c0447f75b9dde0e83019b3de",
+   "rows": 74607,
+   "columns": 35
+  }
+ },
+ "inputs": {
+  "wallet5/*": {
+   "files": 1521,
+   "bytes": 10152988721,
+   "newest_mtime": 1792096949.0
+  },
+  "oi/*": {
+   "files": 1014,
+   "bytes": 5273689212,
+   "newest_mtime": 1792878002.0
+  },
+  "l2/*": {
+   "files": 2050,
+   "bytes": 11264165993,
+   "newest_mtime": 1792991538.0
+  }
+ },
+ "validators": {
+  "master_events.log": {
+   "sha256": "028777a22a7b60f645c77ff776aa676f2605443310e658d21c2450e4313760e0",
+   "lines": []
+  },
+  "master_labels.log": {
+   "sha256": "9a9ca7115b1e997ed56b2a38a57a612c54d37fd54e58f67bd2784f91f553fbb9",
+   "lines": []
+  },
+  "master_coin.log": {
+   "sha256": "9457e788a163948144acef73150ed9c32979117dbd4615af2c63d5e8a231ea97",
+   "lines": []
+  },
+  "master_tests_g2.log": {
+   "sha256": "d30f08b6a7dcc05c2ee27d6c0c58d0244eb5c1b2627eb3a556e952d1b3d491f2",
+   "lines": [
+    "[KNOWN] proportional (b = +2a) and anti-proportional (b = -2a) legs: r2 = 1, |corr| = 1 with the right sign, beta = +-0.5, neutrality = 1/3, vol ratio = 0.5: PASS",
+    "[KNOWN] alternating spread: 335 crossings, phi = -1, half-life NaN; geometric 0.9^t: 0 crossings, phi = 0.9, half-life 3.2894 h: PASS",
+    "[SWAP] PASS (symmetric columns exact; spread-based columns reported)",
+    "[FLIP] PASS",
+    "[POISON] 1000 events x 2 variants (random overwrite, truncation) x 24 columns: features changed in 0 cases [63s]",
+    "[POISON labels] 100 events: label path after t = 0 changed in 100 of 100 finite events; the path at t = 0 unchanged: True",
+    "[POISON] PASS",
+    "[TESTS] ALL PASS  [160s]"
+   ]
+  },
+  "master_g2_indep.log": {
+   "sha256": "39dd95a0aedb8caf0bab8b503b80d2f4492ff8a5e139070b9510f6846c3a06bf",
+   "lines": [
+    "[G2 INDEP] 2000 events x 24 columns = 48,000 comparisons; mismatches 0; worst error / tolerance 0.001; columns not recomputed: []  [500s]",
+    "[G2 INDEP] PASS"
+   ]
+  },
+  "master_tests_g2b.log": {
+   "sha256": "59acbc9f44f94ec81e03ccd495185f2f263464c7d340f48409922dd11b1ba023",
+   "lines": [
+    "[G2b SWAP] 1000 real events: z_sym' = -sign(beta) z_sym, sigma_sym' = sigma_sym/|beta|, |z_sym'| = |z_sym|, threshold and trig unchanged: failures 0",
+    "[G2b SWAP] PASS",
+    "[G2b FLIP] 500 real events with negated log prices: z_sym flips, the rest unchanged: failures 0",
+    "[G2b FLIP] PASS",
+    "[G2b POISON] 1000 events, future overwritten and truncated: columns changed in 0 events",
+    "[G2b POISON] PASS",
+    "[G2b INDEP] 2000 events x 5 columns: mismatches 0; worst error / tolerance 0.000",
+    "[G2b INDEP] PASS",
+    "[TESTS G2b] ALL PASS [160s]"
+   ]
+  },
+  "master_tests_g3.log": {
+   "sha256": "044a68d8a69e0294e7304641e0105d5a48b033e7655f27ea2cbbd3dd1e2ffc58",
+   "lines": [
+    "[KNOWN] boundary (600 resolved, 599 not), recency order, shrinkage, as-of global rate, gap exclusion, mean minutes to mu: PASS",
+    "[POISON coin] 1000 events, all unresolved labels randomised: columns changed in 0 cases [13s]",
+    "[POISON coin] PASS",
+    "[POISON pair] 1000 events, all unresolved labels randomised: columns changed in 0 cases [1878s]",
+    "[POISON pair] PASS",
+    "[G3 INDEP coin] 2000 events x 14 columns = 28,000 comparisons; mismatches 0 [1s]",
+    "[G3 INDEP coin] PASS",
+    "[G3 INDEP pair] 2000 events x 14 columns = 28,000 comparisons; mismatches 0 [136s]",
+    "[G3 INDEP pair] PASS",
+    "[TESTS G3] ALL PASS"
+   ]
+  },
+  "master_tests_g4.log": {
+   "sha256": "269a0003afe8f16648daf77852b78a2f9a070bc8c2c350856109df638b0b539d",
+   "lines": [
+    "[G4 INVARIANTS] PASS (shares and ranks in [0,1], ages and mins_since_trade >= 0, time columns from t0, no duplicate ids)",
+    "[G4 SWAP] 2000 pair events: per-leg columns swap A <-> B, differences and log ratios negate, same_sector unchanged: failures 0",
+    "[G4 SWAP] PASS",
+    "[G4 POISON pair] 1000 events, future raw inputs and trigger-day-onwards daily flow of all coins randomised: columns changed in 0 cases [291s]",
+    "[G4 POISON pair] PASS",
+    "[G4 POISON coin] 300 events, future raw inputs and trigger-day-onwards daily flow of all coins randomised: columns changed in 0 cases [36s]",
+    "[G4 POISON coin] PASS",
+    "[G4 INDEP pair] 2000 events x 2 legs: 48,000 comparisons, mismatches 0, worst error / tolerance 0.001 [89s]",
+    "[G4 INDEP pair] PASS",
+    "[G4 INDEP coin] 500 events x 1 legs: 6,000 comparisons, mismatches 0, worst error / tolerance 0.001 [72s]",
+    "[G4 INDEP coin] PASS",
+    "[TESTS G4] ALL PASS [577s]"
+   ]
+  },
+  "master_tests_g5.log": {
+   "sha256": "7639ae2f22a63b9804af5a5f1e1db4731b152f78db4bc4a194cc6cf925dcfdb4",
+   "lines": [
+    "[G5 INVARIANTS] PASS (shares in [0,1], imb in [-1,1], net weights in [0,1], the twelve 5-minute bins add up to the 60-minute window)",
+    "[G5 SWAP] PASS on the building blocks (d held fixed): net(x_A, x_B, wA) = net(x_B, x_A, 1 - wA) and equals the stored net columns on 100,000 events; the leg block is a function of (coin, cutoff, push sign) only",
+    "[G5 INDEP] 2000 legs: 278,000 comparisons; mismatches 0; worst error / tolerance 0.001 [167s]",
+    "[G5 INDEP] PASS",
+    "[G5 POISON] 1000 pair legs + 300 coin legs (all raw flow minutes at or after o replaced), 139 columns each: changed in 0 cases [226s]",
+    "[G5 POISON] PASS",
+    "[TESTS G5] ALL PASS [498s]"
+   ]
+  },
+  "master_tests_g6_part1.log": {
+   "sha256": "28fbf562b69d63627213f8c56a33073140043abbf370910075ae20a4cf6633f9",
+   "lines": [
+    "[G6 INVARIANTS] PASS (shares in [0,1], push_total_all >= push_total_human, nw_all >= nw_human, vault_push_share = 1 - push_total_human / push_total_all)",
+    "[G6 INDEP] 1200 legs: 129,600 comparisons; mismatches 0; worst error / tolerance 0.001 [2125s]",
+    "[G6 INDEP] PASS"
+   ]
+  },
+  "master_tests_g6_indep2000.log": {
+   "sha256": "f01ac255587e55a864afe931e4103b036d86618479d69310ca2ec90cb4953170",
+   "lines": [
+    "[G6 INDEP] 2000 legs: 216,000 comparisons; mismatches 0; worst error / tolerance 0.001 [3397s]",
+    "[G6 INDEP] PASS",
+    "[TESTS G6 indep-only] PASS [3401s]"
+   ]
+  },
+  "master_tests_g6_poison_400.log": {
+   "sha256": "6654cf6480f067ea61ac496c6b531f97b290bc63f8f47dba307424aff6fac9b6",
+   "lines": [
+    "[G6 POISON] 400 legs, T1 rows at or after t0 and T2 days >= D overwritten / removed, 108 values each: legs changed 0 [1438s]",
+    "[G6 POISON] PASS",
+    "[TESTS G6 poison-only] PASS [1440s]"
+   ]
+  },
+  "master_tests_g7.log": {
+   "sha256": "3083176c58bcff708d5408f2e7cb7b2c2c1f2fb32c5ccc35a3ebb2cbb0cc4dea",
+   "lines": [
+    "[G7 INVARIANTS] PASS (ages in range, observed age <= 120, vault share in [0,1], hourly funding within +-5%, pair differences equal a - b)",
+    "[G7 INDEP] 1500 legs: 28,500 comparisons (observed OI, age, changes, reconstructed level and changes, funding as-of and means); mismatches 0; worst error / tolerance 0.021 [492s]",
+    "[G7 INDEP] PASS",
+    "[G7 POISON] 600 pair legs + 200 coin legs, overwrite and truncation, 37 columns each: changed in 0 cases [1368s]",
+    "[G7 POISON] PASS",
+    "[TESTS G7] ALL PASS [1879s]"
+   ]
+  },
+  "master_tests_g7_fund.log": {
+   "sha256": "567a05ae72590eed9795b95583c3ab083c082e8ba313e96b003f57fa1d6a357f",
+   "lines": [
+    "[G7 FUNDING AS-OF] 500 events with t0 on an hour mark: rows stamped in [t0, t0 + 60 s) perturbed -> columns changed 0 (must be 0); the row stamped just before t0 perturbed -> fund_last / prem_last moved by exactly the perturbation in 500 of 500 (must be all) [241s]",
+    "[G7 FUNDING AS-OF] PASS: the minute-floor convention is as-of correct",
+    "[TESTS G7 fund-only] PASS [1272s]"
+   ]
+  },
+  "master_tests_g8.log": {
+   "sha256": "10f466b1497cf0f78554b62f2db520004df802e7a7b2cc3f84ddc51434e3aa17",
+   "lines": [
+    "[RECOVERED EXCERPT, 2026-10-26; accepted without a full rerun by the user's decision of 2026-10-26, relayed by the planner pair-trading-f6, and by the checker pair-trading-78] This file is the transcript of the test lines printed by the master_tests_g8.py rerun of chain 21 (seeded, same trials as the first run plus the new miss-explanation lines). The original log file of that run was overwritten by a stale copy during a later sync; the lines below were captured from the run's output before that. A full rerun (about 43 minutes) was started and stopped to save time; the INVARIANTS line of the first run (chain 18) reads: [G8 INVARIANTS] PASS (crossed rows NaN, age in (0, 60], depth monotone in band, reach >= 0, imb in [-1, 1], trunc in {0,1}, d = a - b)",
+    "[G8 INDEP] 159,300 comparisons (3000 events, rel_* on 300); mismatches 0 [2376s]",
+    "[G8 INDEP] PASS",
+    "[G8 POISON] 36 (coin, cutoff) trials, every minute row with exchange time >= t0 overwritten in the RAW table: features at or before the cutoff changed in 0 cases for the rule (must be 0)",
+    "[G8 POISON] broken variant (row labelled t0 read instead of t0 - 1): the same poison changed the features in 34 of 36 trials (must be > 0: the test can see the bug)",
+    "[G8 POISON/AS-OF] PASS",
+    "[TESTS G8] ALL PASS [2570s]"
+   ]
+  },
+  "master_tests_g9a.log": {
+   "sha256": "c1415b375222c933418c95310649538f168d44eeef3199554df7867eb320e259",
+   "lines": [
+    "[G9a INVARIANTS] PASS (shares and ranks in [0,1], rv and ratios >= 0, coherence in [-1,1], rank NaN for the first 4,320 cutoffs)",
+    "[G9a INDEP] 2000 distinct bars: 66,000 comparisons (returns, volatilities, share up, dispersion, liquidation/ADL/backstop/taker windows with trailing medians, 7d/28d ratio); mismatches 0; worst error / tolerance 0.140 [15s]",
+    "[G9a INDEP] PASS",
+    "[G9a SEG INDEP] 2000 distinct bars: 18,000 comparisons of the _seg columns (returns, volatilities, ratio, 90-day ranks); mismatches 0",
+    "[G9a SEG INDEP] PASS",
+    "[G9a POISON truncation] 60 cutoffs, whole pipeline rerun on raw arrays cut at o_j: columns changed 0 [87s]",
+    "[G9a POISON overwrite] 8 cutoffs, every raw array after o_j replaced by random values: columns changed 0",
+    "[G9a POISON] PASS",
+    "[TESTS G9a] ALL PASS [181s]"
+   ]
+  },
+  "master_oi_gate2.log": {
+   "sha256": "7ac0c92196f7ce8621db77cd921cbd5cc6d0c04dae0bf9d00150ba2b2672e818",
+   "lines": [
+    "FAILURE BREAKDOWN (units definition applied). Pass share (both conditions), median |drift|, coin-days -- all days | second half:",
+    "   gate WITHOUT ADL and liquidation-heavy days: all 99.95%, second half 99.96% (for the user to see whether those days alone account for the shortfall; the verdict is not changed by it)",
+    "[OI GATE2] second half 99.96%, all days 99.94% (needs >= 95% on the held-out half AND on all days): PASS"
+   ]
+  },
+  "master_funding_check.log": {
+   "sha256": "28a33d08a55a1932202a54545e8aa41e61a03b425525fc5296c12027004d621a",
+   "lines": [
+    "[FUNDING CHECK] PASS: the best correlation is 0.99997 (rule: >= 0.9)  [1023s]"
+   ]
+  },
+  "master_release_checks.log": {
+   "sha256": "63f0ad4634e8a85b3ca091d7e3cbe11fe892d9d79b5adbaa9db5c82009b87f6a",
+   "lines": [
+    "[REWALK pair] 2,000 events x 8 label columns = 16,000 comparisons; mismatches 0",
+    "[REWALK pair] PASS",
+    "[RELEASE CHECKS] ALL PASS [275s]"
+   ]
+  },
+  "master_known.log": {
+   "sha256": "d4c289a7e2a4d3743a00825b290724af916c1e13508bfa009227f34a8ac96758",
+   "lines": [
+    "[KNOWN] 80 of 80 hand checks within tolerance  [575s]",
+    "[KNOWN] PASS"
+   ]
+  },
+  "master_coin_rewalk.log": {
+   "sha256": "e4d5b1a1a0a40300772c231b9879445b50a91762190ac5ddf593c55c391b7ae8",
+   "lines": [
+    "[REWALK coin independent benchmark] 600 events (500 with finite path): label_gap agrees on 600; 500 paths x 8 labels = 4,000 comparisons; mismatches 0  [25s]",
+    "[REWALK coin independent benchmark] PASS"
+   ]
+  },
+  "master_coin_rewalk_stored.log": {
+   "sha256": "b0c9c656f1fddbff5f68c29780932e3ab776697027ef2804f7556b22ea001d06",
+   "lines": [
+    "[REWALK coin STORED benchmark (ir from the coin stats), label logic and bridging re-done] 2000 events (2000 with finite path): label_gap agrees on 2000; 2000 paths x 8 labels = 16,000 comparisons; mismatches 0  [40s]",
+    "[REWALK coin STORED benchmark (ir from the coin stats), label logic and bridging re-done] PASS"
+   ]
+  },
+  "master_coin_gaps.log": {
+   "sha256": "f8efd7a701ce42f5e5f2b77987336a6472e7bdc3839334b6677a13a288c437f6",
+   "lines": []
+  },
+  "master_drift_explain_pair.log": {
+   "sha256": "b2ec26a16de2a1be1d8128e537a72d3e6a8cae213aa56bc5f019cd11b8edd84d",
+   "lines": []
+  },
+  "master_drift_explain_coin.log": {
+   "sha256": "992c7d016faa83660b8a8d076c1211ecb8f3370784efa381c0e96a852f4b74c8",
+   "lines": []
+  },
+  "master_seams_pair.log": {
+   "sha256": "6d8141844e0120f94b5f27a2c99d036e698e098a6052bff3474b3aa604965656",
+   "lines": []
+  },
+  "master_seams_coin.log": {
+   "sha256": "192ec90c4c4d49ad78057c2398e47513d7639f3ddc755eadf9d11e623040d112",
+   "lines": []
+  }
+ },
+ "superseded_logs": {
+  "master_chain10_done.log": "07a7d0423825f59647a9066d4345eb55daf2d11c33fab1fc2e4958c5609eb329",
+  "master_chain10_g5pass.log": "8cb17285391fe8d7759f5d605483aeeaa738c1a16d6447752a13a961d0c8be8b",
+  "master_chain11_done.log": "0a7e46c7b1da30f10c8a479ac8b31b0b9872f0cd0858077e64a55ed88ffd8f3b",
+  "master_chain12_done.log": "b887d299fcf34677527d317520623ee8f28fb0cae8378af96621abd989533c9f",
+  "master_chain13_done.log": "8789a3eb8b0bddfe09068a616d79f92d7e02b6afdc5d9a90ca33ac97a6b85a50",
+  "master_chain14_done.log": "81393f980ceeb826b980b33bb9d5b1dfabdc755ac654192b1ae1b155ab041acb",
+  "master_chain15_done.log": "5a26ede4b22eb8431e23701a2a22809911748bf09356842672cd3d3d01f52b39",
+  "master_chain17_done.log": "ab87a9653fcb9d1a594a99ffa17b5b6efd353f4a62713057da2ca7591c3245af",
+  "master_chain18_done.log": "c4d9958ac603caeb507701423ca27de8cfd4f348f15e04497483f89a2dc5e6db",
+  "master_chain19_done.log": "8b3417043da29ffc0fd6afc642885d546a76bc60c74bdc65df1101e47c85287b",
+  "master_chain20_done.log": "92bfb7400b5502353ec6f8ee663918248ca6c864aae15002e7cbfdbb139ed166",
+  "master_chain21_done.log": "a58febb3f34e07f0e24b4ad7a3b8482324cec789ebdad2483c7859feeb983eeb",
+  "master_chain22_done.log": "ec8dfceed55cbad4fdfb62c866670a8673a22f9be83239214dd296c7519c2155",
+  "master_chain5_done.log": "9115ea373e29316d97f036481a98a24f8cdf5cb5f118d5bd29c5b7ad4bd0843c",
+  "master_chain5_pull.log": "b16377786788b35d5d5cd87fce0c0eb3f3f5bbd83ab6b9b1375dde697d23e796",
+  "master_chain6_done.log": "cfa404ae87977957f1aa01c70759ab4f49c032add10e29307277578377a7ec4c",
+  "master_chain7_done.log": "f4cc07532c9c359638faac8dbafb42940e51922c7081bf1e2215f968f036c0bf",
+  "master_chain8_done.log": "923c1d373ca4eab0d1c7b3e0269428a47d2b0f155247aaeea04dfdf0090dc492",
+  "master_chain9_done.log": "03d5a3db2a72cbe0b8880d7081257d3261bfa98a0ddd50b29a1b8639a6988fc2",
+  "master_chain_14.log": "b4a6c06672677cf0e25ec72bec83beae33305cee4b8087f168962014373b02bb",
+  "master_coin_rewalk_diag.log": "fd8c223df5807fddf51c451eeae3df72cc2ffdf300e327e0c831aa6eb304806b",
+  "master_coin_rewalk_diag3.log": "b65be4c7b2e974a9094398294490345f74a83103cad6cc0e5fde85b5cace8bba",
+  "master_colreport_coin.log": "f70684493cef07d49f19fb4df0c72659d20d872ef146a9591d024469da8e67f6",
+  "master_colreport_pair.log": "3d1d8024b79bf7d43f7ab933676041964a9cc9c903c1852b6ca53fab3f43f427",
+  "master_ctx_ingest.log": "202dbebbd538cf809341ab120724a8cebf89803c76859fce63d9ecab75550894",
+  "master_ctx_pull.log": "e4e6e7f8cb7e6ad2d1f1ac65ac4e67130e14714f1b23ab84fbf5b3038323886b",
+  "master_events_smoke.log": "3a075793da1b0f7ad849e1b6f6740c027efc9e7440cb7805e4aa5f00fc1c6be8",
+  "master_eyeball.log": "30a8e038e5db74b86d7c457a8f47ddd1931d2963ecfc298b7a50a272fae3cdd3",
+  "master_funding.log": "d39133af34c99f58a0e5291b7bee7ef8b973d8b7bdd4557a4728c8e795ca43a7",
+  "master_g2.log": "074ec9905070a81534ce4e9381b988b75d6f029ada4152eda8e887f4f2d0659e",
+  "master_g2b_coin.log": "036f8c78cbdc33b2a5a9610ccf336969c8c6ea451f2df12720013ed9c865b178",
+  "master_g2b_pair.log": "f4759d3bc7ef268aca91565ba351d747319bd768ab47e8f3b6fba0e1faf0dd0b",
+  "master_g3.log": "fb2cfce0b933e1fe2cfc8651795127a48fdf53cea1efcf5453a33f2f9679287d",
+  "master_g4.log": "001750918d86bad687fc96bd9f698948676fdba8dfb294ec15e565af27bbefd4",
+  "master_g5.log": "25e30123dbf22327063bf0ffd24d67f77ef0bda62c2cff1c370cd560ce99c485",
+  "master_g6.log": "d688dcc233f0c4b812771d64125bda133e9f474694241ea1430c18e2c43d7237",
+  "master_g7.log": "6e27f473b6ade9c18a81bd0c02672f697018fce33dd00462bd48de33fbc2a2e5",
+  "master_g8.log": "b1b05f1fa6aceb746d728434bdfa85533e5a6467325426417dff0079f77593e3",
+  "master_g9a.log": "e85709ac835fcba7ab95bd2f30a2cce1772a1ed51a93db7c093399cea4a37bb5",
+  "master_label_summary.log": "b20036753f2d3385dde6650acbc8911a8b1021e253dbdc5e7671c94dde55bad1",
+  "master_manifest_v1.log": "62a01bf06c12f0039808ca3df313d825a0de2ab731532c2163da1a7e221a887f",
+  "master_oi_diag.log": "3ebe1dcdb9ce346bb1048b9838b9bcfd20c75dd22882ecf352f5d1079c459609",
+  "master_oi_gate.log": "5770577b7a0724d9272c0594584dbb6d10f9a4dc7ad643a1809bca373616dbc2",
+  "master_oi_lag.log": "eaa2633ecf2a3b0fc839af89232eeb3fedac0c385be7e8e213709566c59ca274",
+  "master_oi_level.log": "2012970ea898c31015e2d5af3c98a5372426e5393585702ea740326e0b931703",
+  "master_oi_lstar.log": "0d0272d017c64f57f2893bde7df9d9bbbca8dd0c687e63f6f8024cc57fefde3e",
+  "master_oi_pull.log": "723dd414f6937f812f832e9d68af6a8656d86de46f3a3e0a63db6a483905e56d",
+  "master_probe2.log": "d3d00d219781649e2028992e376a3dcdc19d2d658be435605f328b8e4c4574c6",
+  "master_probe3.log": "114d15de5096a3bb18af14877edc6abd303123fa4dd56686169a81d78ef3f7e2",
+  "master_probe4.log": "88f1450035849974d070acc4319dd5e9c6621c299db0a8479fbab3cd5bd373c5",
+  "master_probe5.log": "bb89fcc383ca033bcdb613f24850e7c89d797d83e48dee456aa5f6ff9af80da7",
+  "master_probe6.log": "31a1d62b860fdf99589455564370f41a6a69102bba86cf0afb6b8ae66a9774a8",
+  "master_static.log": "d469392001907bb03a741eebcdf40c9feedb904fa5c8086409805376a33c8b07",
+  "master_tests_g6.log": "28fbf562b69d63627213f8c56a33073140043abbf370910075ae20a4cf6633f9",
+  "master_tests_g6_indep_1839.log": "83e438c8de30abcdea8c256b7ec1cf891a401917062d18c967dc7f231cb9a7e6",
+  "master_tests_g6_poison.log": "a43d7be5e3ad9827cee7a50ea7f76b90cc0817a343619038185356c4c243370e",
+  "master_tests_g8_poison1000.log": "8b20c9e2154e8352d02686b383c76645c15d0f82483107d7a268dc6caf325838"
+ }
+}
