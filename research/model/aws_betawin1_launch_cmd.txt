@@ -1,0 +1,27 @@
+# HL-BETAWIN1: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat (AWS spend, S3 reads and writes). One yes covers both launches if the user says so.
+# Before the launch:
+#   1. Commit the checked files (checker's OK on the staged list), then build the payload from the committed tree:
+#        git archive --format=tar.gz HEAD research docs user_data/strategies > /tmp/betawin1_payload.tar.gz ; shasum -a 256 it (no data files are tracked)
+#      and upload it to s3://pair-trading-hl-289869684922/betawin1/payload/<sha>.tar.gz   (S3 write, a few MB)
+#   2. Substitute __PAYLOAD_SHA__ and __SET__ in aws_betawin1_userdata.sh into aws_betawin1_userdata_b7d.sh and aws_betawin1_userdata_b14d.sh (the substituted copies are not committed).
+# TWO machines in parallel, one per set: r6i.4xlarge (16 vCPU, 128 GiB), ON-DEMAND, Tokyo, same AMI / profile / network as HL-REBUILD1; 300 GB gp3 root volume. Behaviour at shutdown: STOP.
+for SET in b7d b14d; do
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r6i.4xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-initiated-shutdown-behavior stop \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":300,"VolumeType":"gp3"}}]' \
+  --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=betawin1-$SET},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-BETAWIN1-$SET}]" \
+  --user-data file://research/model/aws_betawin1_userdata_$SET.sh \
+  --count 1
+done
+# Sizing (from HL-REBUILD1's logs, read by script: rebuild1_finish.log and the stage logs): stages evmarket..g8 118 min, tests 150 min, finish 9.5 min, pull + setup about 30 min; B1 (25 min) and R1 are skipped
+# here; the mid bars are pulled (4.5 GB). About 5.1 h per set, 10.2 instance-hours for both, in parallel. Hard stop 9 h each (shutdown -h +540).
+# Cost (rates ASSUMED, typed from REBUILD1's launch file, not looked up): r6i.4xlarge 1.34 USD/h x 5.1 h x 2 = about 13.7 USD; hard stop 9 h x 2 = at most about 24 USD. Volumes: plain gp3, 300 GB x an assumed
+# 0.096 USD per GB-month = about 1 USD a day per instance while the volume exists (kept after the stop until the builder terminates the instance with the user's yes).
+# S3 writes: about 20 GB per set under master/versions/v2_<set>, v2_<set>_vault and betawin1/<set>/ at an assumed 0.025 USD/GB-month = about 1 USD/month for both. S3 reads: same region, transfer 0.
+# Watcher on each launch: INSTANCE_ID=i-xxxx ./research/model/aws_rebuild1_watcher.sh &   (unchanged script; its message names the REBUILD1 log path, the BETAWIN1 log is s3://.../betawin1/run_logs/<set>_<instance>/betawin1-run.log)

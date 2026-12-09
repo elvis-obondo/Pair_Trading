@@ -1,0 +1,49 @@
+diff --git a/research/model/diagnostics/rebuild1_finish.py b/research/model/diagnostics/rebuild1_finish.py
+index eb4ca63..f7b68b2 100644
+--- a/research/model/diagnostics/rebuild1_finish.py
++++ b/research/model/diagnostics/rebuild1_finish.py
+@@ -30,7 +30,8 @@ W = os.environ.get("REBUILD1_WORK", "/data/rebuild1")
+ WORK = os.path.join(ROOT, "research", "datasets", "master", "work")
+ OUT = os.path.join(W, "out")
+ BUCKET, REGION = MB.BUCKET, MB.REGION
+-PFX = {"search": "master/versions/v2", "vault": "master/versions/v2_vault"}
++SET = os.environ["BETAWIN_SET"]              # HL-BETAWIN1 instance patch: b7d or b14d (output prefixes, manifest version, log prefixes, code list, six tested groups)
++PFX = {"search": f"master/versions/v2_{SET}", "vault": f"master/versions/v2_{SET}_vault"}
+ BARS = os.path.join(ROOT, "user_data", "data", "hyperliquid", "futures")
+ T_TEST = pd.Timestamp("2025-12-21")          # first test block (harness.TEST_BLOCK_STARTS[1]); before it: training months, where synthetic mids exist
+ T_VAULT = pd.Timestamp("2026-07-12")         # harness.GAP_DAY = SEARCH_END: t0 on or after it is not search
+@@ -224,7 +225,7 @@ def main():
+     stp = os.path.join(W, "test_status.json")
+     assert os.path.exists(stp), "test_status.json is missing: nothing is uploaded"
+     tst = json.load(open(stp))
+-    assert set(tst) == {"t_g5", "t_g6", "t_g7", "t_g8", "t_g9a"} and all(v["status"] in ("CLEARED", "NOT CLEARED") for v in tst.values()), f"test_status.json does not list the five groups: {sorted(tst)}"
++    assert set(tst) == {"t_g2b", "t_g5", "t_g6", "t_g7", "t_g8", "t_g9a"} and all(v["status"] in ("CLEARED", "NOT CLEARED") for v in tst.values()), f"test_status.json does not list the six groups: {sorted(tst)}"
+     for k in sorted(tst):
+         log(f"[FINISH] input-group test {k}: {tst[k]['status']} (exit {tst[k]['exit_code']})")
+     for side_name in PFX:
+@@ -232,12 +233,12 @@ def main():
+         json.dump(tst, open(os.path.join(OUT, side_name, "TEST_STATUS.json"), "w"), indent=1)
+     # manifests and upload
+     code = sorted(glob.glob(os.path.join(ROOT, "research", "dataset", "master_*.py")) + glob.glob(os.path.join(ROOT, "research", "dislocation_model", "*.py"))
+-                  + glob.glob(os.path.join(HERE, "rebuild1_*.py")) + [os.path.join(ROOT, "research", "model", "rebuild1_instance.patch"), os.path.join(ROOT, "research", "model", "rebuild1_run.sh"), os.path.join(ROOT, "research", "model", "rebuild1_rules.md")])
++                  + glob.glob(os.path.join(HERE, "rebuild1_*.py")) + glob.glob(os.path.join(HERE, "betawin1_*.py")) + [os.path.join(ROOT, "research", "model", "rebuild1_instance.patch"), os.path.join(ROOT, "research", "model", f"betawin1_{SET}.patch"), os.path.join(ROOT, "research", "model", "betawin1_run.sh"), os.path.join(ROOT, "research", "model", "rebuild1_run.sh"), os.path.join(ROOT, "research", "model", "rebuild1_rules.md")])
+     logs = sorted(glob.glob(os.path.join(ROOT, "research", "dataset", "logs", "master_*.log")) + glob.glob(os.path.join(W, "*.log")))
+     for side_name, pfx in PFX.items():
+         ls = sh(["aws", "s3api", "list-objects-v2", "--bucket", BUCKET, "--prefix", pfx + "/", "--max-items", "1", "--region", REGION, "--query", "Contents[0].Key", "--output", "text"])
+         assert ls.stdout.strip() in ("None", ""), f"s3://{BUCKET}/{pfx}/ already holds objects ({ls.stdout.strip()}): refusing to write"
+-        man = {"version": "v2" if side_name == "search" else "v2_vault", "built": time.strftime("%FT%TZ", time.gmtime()), "files": {}, "code": {os.path.relpath(c, ROOT): sha(c) for c in code},
++        man = {"version": f"v2_{SET}" if side_name == "search" else f"v2_{SET}_vault", "built": time.strftime("%FT%TZ", time.gmtime()), "files": {}, "code": {os.path.relpath(c, ROOT): sha(c) for c in code},
+                "logs": {os.path.basename(c): sha(c) for c in logs}, "bars_sha256_of_all_files": hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
+                "input_group_tests": {k: {"status": v["status"], "exit_code": v["exit_code"]} for k, v in sorted(tst.items())}}
+         for unit in ("pair", "coin"):
+@@ -246,8 +247,8 @@ def main():
+         json.dump(man, open(os.path.join(OUT, side_name, "MANIFEST.json"), "w"), indent=1)
+         sh(["aws", "s3", "cp", os.path.join(OUT, side_name) + "/", f"s3://{BUCKET}/{pfx}/", "--recursive", "--region", REGION, "--only-show-errors"])
+         log(f"[FINISH] uploaded {len(man['files'])} files + MANIFEST.json to s3://{BUCKET}/{pfx}/ ({sum(v['bytes'] for v in man['files'].values()) / 1e9:.2f} GB)")
+-    sh(["aws", "s3", "cp", os.path.join(ROOT, "research", "dataset", "logs") + "/", f"s3://{BUCKET}/rebuild1/logs/dataset/", "--recursive", "--exclude", "*", "--include", "master_*.log", "--region", REGION, "--only-show-errors"])
+-    sh(["aws", "s3", "cp", W + "/", f"s3://{BUCKET}/rebuild1/logs/work/", "--recursive", "--exclude", "*", "--include", "*.log", "--include", "*.json", "--region", REGION, "--only-show-errors"])
++    sh(["aws", "s3", "cp", os.path.join(ROOT, "research", "dataset", "logs") + "/", f"s3://{BUCKET}/betawin1/{SET}/logs/dataset/", "--recursive", "--exclude", "*", "--include", "master_*.log", "--region", REGION, "--only-show-errors"])
++    sh(["aws", "s3", "cp", W + "/", f"s3://{BUCKET}/betawin1/{SET}/logs/work/", "--recursive", "--exclude", "*", "--include", "*.log", "--include", "*.json", "--region", REGION, "--only-show-errors"])
+     assert "vault_loader" not in sys.modules      # the gate above ran before any write; checked again here at the end
+     log("[FINISH] check: vault_loader not imported; vault files written by position, no vault outcome read or printed")
+     log(f"[FINISH] done  [{time.time() - t0:.0f}s]")
