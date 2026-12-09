@@ -1,21 +1,40 @@
-[TALLY] script corner_tally.py sha256 033543d93cc2
+[TALLY] script corner_tally.py sha256 bfc9a49e3719
 [TALLY] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
 [TALLY] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
 
 [TALLY] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421 (reached 761,255, share 31.4513%); midpoint 2025-09-10 19:15:00 (= view 2, asserted)
 [TALLY] scored months (view 6): 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, 2025-12; first scored t0 2025-07-01 00:00:00, last t0 2025-12-20 23:30:00
 [TALLY] picks 2025-07: FTT, BLAST, GAS, COMP, MOODENG, PAXG, ARK, STRK, DYM, SAND
+[TALLY] pairs 2025-07: pairs with an earlier event P = 12,720; top 1% k = ceil(0.01 x P) = 128; first pair DYM-SAND (30 earlier events, share 83.33%); last pair DYM-LTC (30 earlier events, share 63.33%)
 [TALLY] picks 2025-08: FTT, BLAST, ADA, MOODENG, ONDO, MERL, IOTA, ZRO, COMP, ZETA
+[TALLY] pairs 2025-08: pairs with an earlier event P = 13,040; top 1% k = ceil(0.01 x P) = 131; first pair ATOM-PUMP (3 earlier events, share 100.00%); last pair OM-TURBO (51 earlier events, share 54.90%)
 [TALLY] picks 2025-09: FTT, BLAST, PROMPT, PAXG, COMP, PROVE, MOODENG, GOAT, MERL, FET
+[TALLY] pairs 2025-09: pairs with an earlier event P = 13,528; top 1% k = ceil(0.01 x P) = 136; first pair ADA-XPL (5 earlier events, share 100.00%); last pair FTT-RUNE (74 earlier events, share 52.70%)
 [TALLY] picks 2025-10: ASTER, FTT, AVNT, SKY, NIL, PAXG, BLAST, PROMPT, YZY, MAVIA
+[TALLY] pairs 2025-10: pairs with an earlier event P = 14,629; top 1% k = ceil(0.01 x P) = 147; first pair ASTER-BSV (7 earlier events, share 100.00%); last pair ASTER-ONDO (5 earlier events, share 60.00%)
 [TALLY] picks 2025-11: YZY, SKY, FTT, BLAST, APEX, PROMPT, USTC, PAXG, ZEC, MAVIA
+[TALLY] pairs 2025-11: pairs with an earlier event P = 15,931; top 1% k = ceil(0.01 x P) = 160; first pair MEGA-YZY (3 earlier events, share 100.00%); last pair APEX-ME (30 earlier events, share 50.00%)
 [TALLY] picks 2025-12: YZY, CC, BLAST, SKY, FTT, USTC, MAVIA, HMSTR, OM, COMP
+[TALLY] pairs 2025-12: pairs with an earlier event P = 16,471; top 1% k = ceil(0.01 x P) = 165; first pair ICP-MORPHO (16 earlier events, share 81.25%); last pair IP-YZY (82 earlier events, share 48.78%)
 
 [TALLY] STACKED TABLE over the scored months 2025-07 .. 2025-12, each row inside the rows above it; points = percentage points of share
                                      row |    events  reached   share | vs row above  vs row 0
                            0  all events | 2,098,894  654,212  31.17% |          n/a       n/a
                           1  + |z| < 2.5 | 1,090,460  395,948  36.31% |        +5.14     +5.14
    2  + >= 1 coin in that month's top 10 |   123,788   47,581  38.44% |        +2.13     +7.27
+3  + pair in that month's top 1% of pairs |     5,890    2,228  37.83% |        -0.61     +6.66
+side: row 1 + pair in top 1% (no coin pick) |    10,957    4,034  36.82% |        +0.51     +5.65   (vs row 1 / vs row 0)
+
+[TALLY] PER MONTH: row 3 (inside row 2) and the side line (inside row 1); events, reached, share
+   month | row 1 events row 2 events | row 3: events  reached   share | side: events  reached   share
+ 2025-07 |      136,480       15,946 |           467      159  34.05% |        1,260      447  35.48%
+ 2025-08 |      176,038       20,915 |           651      260  39.94% |        1,776      660  37.16%
+ 2025-09 |      195,123       22,687 |           783      297  37.93% |        1,982      725  36.58%
+ 2025-10 |      215,089       24,548 |         1,885      633  33.58% |        2,266      742  32.74%
+ 2025-11 |      228,723       23,811 |         1,367      536  39.21% |        2,268      854  37.65%
+ 2025-12 |      139,007       15,881 |           737      343  46.54% |        1,405      606  43.13%
+
+[TALLY] NOTES (no new rows): the live version of view 3 (coins) is the view 6 rule = row 2. The live version of view 5 (small |z| in the best coins) is rows 1 + 2.
 [TALLY] receipt: rows 0, 1, 2 equal the 'total' row of /Users/elvisobondo/Pair_Trading/research/model/logs/corner6/repick_months.csv (sha256 7faa35f26d89) (baseline, small baseline, (b) >= 1 picked coin small): events and reached (asserted)
 
 [TALLY] CUTS TESTED THAT ADD LITTLE OUT OF SAMPLE (source log, lines read from it)
