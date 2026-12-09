@@ -1,0 +1,6 @@
+[RB1-SEEN] pid 3490 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+  coin 40/197  [5s]
+  coin 80/197  [10s]
+  coin 120/197  [14s]
+  coin 160/197  [19s]
+[EVMARKET] 197 coins; 1-minute returns finite on 727,584 of 729,208 minutes with >= 31 coins; min n 0, median 178, max 191; hole minutes 114; breadth finite at 24,101 of 24,307 cutoffs  [24s]

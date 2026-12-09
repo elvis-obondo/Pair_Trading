@@ -13464,3 +13464,267 @@ t_g5: AssertionError: cumulative sum overflows int64 at this scale
 [BW1-AWS] betawin1_run.sh exit 0  Wed Dec  9 19:14:52 UTC 2026
 ```
 
+## [BETAWIN1 b14d] Dataset v2_b14d: beta/alpha window 672 bars, everything else as v2
+
+Script: research/model/diagnostics/betawin1_numbers.py b14d. Logs: research/model/logs/betawin1/b14d/ (copied from S3 betawin1/run_logs/). Code: commit with the HL-BETAWIN1 files; the only change to the chain is the instance patch shown below (plus the test-only patch where stated).
+
+### Instance diff (the log's own `git diff` of the code files)
+From betawin1-run.log: files in the diff: research/dataset/master_events.py, research/dataset/master_labels.py, research/model/diagnostics/rebuild1_finish.py, research/rolling_spread.py
+
+```
+diff --git a/research/rolling_spread.py b/research/rolling_spread.py
+index f3fe682..520c2cd 100644
+--- a/research/rolling_spread.py
++++ b/research/rolling_spread.py
+@@ -171,6 +171,9 @@ def min_bars_required(bar_hours: float) -> int:
+ # docstring and are NOT alternate trading paths.
+ HEDGE_ESTIMATOR = "ratio"
+ 
++# HL-BETAWIN1 instance patch (b14d): the beta/alpha window in bars; mu and sigma stay on `window` (96). Instance tree only, never in git.
++BETAWIN_BARS = 672
++
+ 
+ def rolling_beta_alpha(a: np.ndarray, b: np.ndarray, window: int):
+     """Rolling SYMMETRIC hedge ratio of a against b, vectorised.
+@@ -301,7 +304,7 @@ def rolling_spread_stats(price_a: np.ndarray,
+     if not (np.isfinite(a).all() and np.isfinite(b).all()):
+         return blank
+ 
+-    beta, alpha = rolling_beta_alpha(a, b, window)
++    beta, alpha = rolling_beta_alpha(a, b, BETAWIN_BARS)
+     spread = a - beta * b - alpha
+     s = pd.Series(spread)
+     mu = s.rolling(window).mean().to_numpy()
+```
+
+From betawin1-resume.log: files in the diff: research/dataset/master_events.py, research/dataset/master_labels.py, research/dataset/master_tests.py, research/model/diagnostics/rebuild1_finish.py, research/rolling_spread.py
+
+```
+diff --git a/research/rolling_spread.py b/research/rolling_spread.py
+index f3fe682..520c2cd 100644
+--- a/research/rolling_spread.py
++++ b/research/rolling_spread.py
+@@ -171,6 +171,9 @@ def min_bars_required(bar_hours: float) -> int:
+ # docstring and are NOT alternate trading paths.
+ HEDGE_ESTIMATOR = "ratio"
+ 
++# HL-BETAWIN1 instance patch (b14d): the beta/alpha window in bars; mu and sigma stay on `window` (96). Instance tree only, never in git.
++BETAWIN_BARS = 672
++
+ 
+ def rolling_beta_alpha(a: np.ndarray, b: np.ndarray, window: int):
+     """Rolling SYMMETRIC hedge ratio of a against b, vectorised.
+@@ -301,7 +304,7 @@ def rolling_spread_stats(price_a: np.ndarray,
+     if not (np.isfinite(a).all() and np.isfinite(b).all()):
+         return blank
+ 
+-    beta, alpha = rolling_beta_alpha(a, b, window)
++    beta, alpha = rolling_beta_alpha(a, b, BETAWIN_BARS)
+     spread = a - beta * b - alpha
+     s = pd.Series(spread)
+     mu = s.rolling(window).mean().to_numpy()
+```
+
+### Report stage (betawin1_report.py output, verbatim)
+```
+[BW1] set b14d: beta/alpha window BETAWIN_BARS = 672 bars (14 days); mu and sigma window stays 96 bars; trigger rule, segments, labels unchanged
+[BW1] r2 (events table column r2, G2 r2_2d): still 96 bars, but now measures how well the LONG-window beta fits the last 2 days of prices (in v2 the beta was fitted on those same 96 bars)
+[BW1] first bar index (inside a NaN-free segment, 0 = first bar) at which the quantity is finite, found by running rolling_spread_stats on a test series:
+[BW1]   v2 (beta 96): first finite beta 95, first finite z 190, so the first possible trigger (z finite + 96 bars of |z| history for the 99th-percentile threshold + 1 bar to cross) is index 287; events also need index >= 335 (master_events floor, unchanged) -> first trigger index 335
+[BW1]   b14d (beta 672): first finite beta 671, first finite z 766, so the first possible trigger (z finite + 96 bars of |z| history for the 99th-percentile threshold + 1 bar to cross) is index 863; events also need index >= 335 (master_events floor, unchanged) -> first trigger index 863
+[BW1] pair: events kept (after the 2026-07-08 drop) by month; b14d versus v2 (v2 from its finish log, counts only); lost = v2 - b14d
+         v2_total  b14d_total    lost  v2_train  b14d_train  v2_test  b14d_test  v2_vault  b14d_vault
+2025-06    335622      203137  132485    335622      203137        0          0         0           0
+2025-07    281643      249587   32056    281643      249587        0          0         0           0
+2025-08    342959      245177   97782    342959      245177        0          0         0           0
+2025-09    380572      361577   18995    380572      361577        0          0         0           0
+2025-10    417789      410424    7365    417789      410424        0          0         0           0
+2025-11    435902      416092   19810    435902      416092        0          0         0           0
+2025-12    448561      421655   26906    280385      260631   168176     161024         0           0
+2026-01    477631      445481   32150         0           0   477631     445481         0           0
+2026-02    438075      429020    9055         0           0   438075     429020         0           0
+2026-03    493171      468435   24736         0           0   493171     468435         0           0
+2026-04    473514      451765   21749         0           0   473514     451765         0           0
+2026-05    419990      399636   20354         0           0   419990     399636         0           0
+2026-06    342271      179281  162990         0           0   342271     179281         0           0
+2026-07    308162      144215  163947         0           0    87281      80212    220881       64003
+2026-08    422108      400580   21528         0           0        0          0    422108      400580
+2026-09    410775      382288   28487         0           0        0          0    410775      382288
+2026-10    172241      165641    6600         0           0        0          0    172241      165641
+ALL       6600986     5773991  826995   2474872     2146625  2900109    2614854   1226005     1012512
+[BW1] pair: events kept 5,773,991 (v2 6,600,986); train / test / vault = 2,146,625 / 2,614,854 / 1,012,512 (v2 2,474,872 / 2,900,109 / 1,226,005)
+[BW1] pair: NaN counts by split (the 'young' trigger cases: beta_stab needs 672 finite betas, the 7-day columns need a trigger older than 336 bars; no code change, NaN stays NaN):
+                        train     test    vault
+events                2146625  2614854  1012512
+events.beta_stab NaN    62717    44307    35935
+events.r2 NaN               0        0        0
+events.beta NaN             0        0        0
+events.mu NaN               0        0        0
+events.sigma NaN            0        0        0
+g2.r2_7d NaN                0        0        0
+g2.corr_30m_7d NaN          0        0        0
+g2.beta_chg_7d NaN      63316    44673    36013
+g2.vol_ratio_7d NaN         0        0        0
+g2.crossings_7d NaN         0        0        0
+g2.phi_7d NaN               0        0        0
+[BW1] coin: events kept (after the 2026-07-08 drop) by month; b14d versus v2 (v2 from its finish log, counts only); lost = v2 - b14d
+         v2_total  b14d_total  lost  v2_train  b14d_train  v2_test  b14d_test  v2_vault  b14d_vault
+2025-05        31           0    31        31           0        0          0         0           0
+2025-06      4116        2647  1469      4116        2647        0          0         0           0
+2025-07      3822        3667   155      3822        3667        0          0         0           0
+2025-08      4295        3512   783      4295        3512        0          0         0           0
+2025-09      4496        4355   141      4496        4355        0          0         0           0
+2025-10      4593        4746  -153      4593        4746        0          0         0           0
+2025-11      4707        4697    10      4707        4697        0          0         0           0
+2025-12      4808        4546   262      2998        2841     1810       1705         0           0
+2026-01      5096        4991   105         0           0     5096       4991         0           0
+2026-02      4570        4555    15         0           0     4570       4555         0           0
+2026-03      5126        5034    92         0           0     5126       5034         0           0
+2026-04      4851        4767    84         0           0     4851       4767         0           0
+2026-05      4649        4533   116         0           0     4649       4533         0           0
+2026-06      4036        2141  1895         0           0     4036       2141         0           0
+2026-07      3819        1627  2192         0           0     1009        913      2810         714
+2026-08      4721        4621   100         0           0        0          0      4721        4621
+2026-09      4556        4398   158         0           0        0          0      4556        4398
+2026-10      1958        1892    66         0           0        0          0      1958        1892
+ALL         74250       66729  7521     29058       26465    31147      28639     14045       11625
+[BW1] coin: events kept 66,729 (v2 74,250); train / test / vault = 26,465 / 28,639 / 11,625 (v2 29,058 / 31,147 / 14,045)
+[BW1] coin: NaN counts by split (the 'young' trigger cases: beta_stab needs 672 finite betas, the 7-day columns need a trigger older than 336 bars; no code change, NaN stays NaN):
+                     train   test  vault
+events               26465  28639  11625
+events.r2 NaN            0      0      0
+events.beta NaN          0      0      0
+events.mu NaN            0      0      0
+events.sigma NaN         0      0      0
+g2.r2_7d NaN             0      0      0
+g2.corr_30m_7d NaN       0      0      0
+g2.beta_chg_7d NaN     642    482    361
+g2.vol_ratio_7d NaN      0      0      0
+g2.crossings_7d NaN      0      0      0
+g2.phi_7d NaN            0      0      0
+g2.beta_stab NaN       636    476    359
+[BW1] done  [10s]
+```
+
+### Finish stage (rebuild1_finish.log, headline lines verbatim)
+```
+[FINISH] bar directory unchanged since rebuild1_prep.py: 394 files, sha256 of every file equal
+[FINISH] ===== PAIR UNIT: 5,774,253 events built; entry 2025-06-12 14:30:00 .. 2026-10-13 13:00:00 =====
+[FINISH] pair: events dropped because the entry or exit needs 2026-07-08: 262 (rule: the mids stamped T+30 .. T+630 min meet that day); kept 5,773,991
+[FINISH] pair: train / test / vault = 2,146,625 / 2,614,854 / 1,012,512
+[FINISH] pair: label_gap events in the search period (availability, not an outcome): 140,026 of 4,761,479
+[FINISH] R6 (pair): search events with a finite 1-minute path: 4,621,453; 30m close from the mid stamped exactly T+30 on 4,621,453; with an older mid 0 (must be 0: a missing T+30 mid makes the path NaN); stage log max |P[0] - z| = 0.000e+00 (< 1e-9 asserted by the stage)
+[FINISH] ===== COIN UNIT: 66,808 events built; entry 2025-06-12 14:30:00 .. 2026-10-13 21:30:00 =====
+[FINISH] coin: events dropped because the entry or exit needs 2026-07-08: 79 (rule: the mids stamped T+30 .. T+630 min meet that day); kept 66,729
+[FINISH] coin: train / test / vault = 26,465 / 28,639 / 11,625
+[FINISH] coin: label_gap events in the search period (availability, not an outcome): 1,517 of 55,104
+[FINISH] R6 (coin): search events with a finite 1-minute path: 53,587; 30m close from the mid stamped exactly T+30 on 53,587; with an older mid 0 (must be 0: a missing T+30 mid makes the path NaN); stage log max |P[0] - z| = 2.800e-13 (< 1e-9 asserted by the stage)
+[FINISH] input-group test t_g2b: NOT CLEARED (exit 1)
+[FINISH] input-group test t_g5: NOT CLEARED (exit 1)
+[FINISH] input-group test t_g6: CLEARED (exit 0)
+[FINISH] input-group test t_g7: CLEARED (exit 0)
+[FINISH] input-group test t_g8: CLEARED (exit 0)
+[FINISH] input-group test t_g9a: CLEARED (exit 0)
+[FINISH] uploaded 32 files + MANIFEST.json to s3://pair-trading-hl-289869684922/master/versions/v2_b14d/ (14.57 GB)
+[FINISH] uploaded 32 files + MANIFEST.json to s3://pair-trading-hl-289869684922/master/versions/v2_b14d_vault/ (3.00 GB)
+[FINISH] check: vault_loader not imported; vault files written by position, no vault outcome read or printed
+[FINISH] done  [981s]
+```
+
+### Input-group tests (test_status.json)
+```
+t_g2b: NOT CLEARED (exit 1)
+t_g5: NOT CLEARED (exit 1)
+t_g6: CLEARED (exit 0)
+t_g7: CLEARED (exit 0)
+t_g8: CLEARED (exit 0)
+t_g9a: CLEARED (exit 0)
+```
+
+Why the NOT CLEARED ones failed (last line of each test log):
+```
+t_g2b: AssertionError
+t_g5: AssertionError: cumulative sum overflows int64 at this scale
+```
+
+### Run log: stage and test results
+```
+-- betawin1-run.log
+[BW1-RUN] 2026-12-09T14:27:32Z done inputs_check: [INPUTS] all counts asserted
+[BW1-RUN] 2026-12-09T14:29:43Z done prep: [PREP] bar directory /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, sha256 of each written to /data/rebuild1/bars_sha.json (combined a807808b72f7)  [57s]
+[BW1-RUN] 2026-12-09T14:30:07Z done s_evmarket: [EVMARKET] 197 coins; 1-minute returns finite on 727,584 of 729,208 minutes with >= 31 coins; min n 0, median 178, max 191; hole minutes 114; breadth finite at 24,101 of 24,307 cutoffs  [24s]
+[BW1-RUN] 2026-12-09T14:30:50Z done s_coinevents: [WROTE] datasets/ev_events.parquet, datasets/ev_pairs.parquet  [42s]
+[BW1-RUN] 2026-12-09T14:33:31Z done s_events: Freq: M
+[BW1-RUN] 2026-12-09T14:38:06Z done s_labels: [REBUILD1] build 3 reproduction block skipped (build 3 is on last-trade closes)
+[BW1-RUN] 2026-12-09T14:41:10Z done s_eventflow:   NaN share, events, mk_liq   C24: 1.99%
+[BW1-RUN] 2026-12-09T14:42:08Z done s_coin:   seg_bars               NaN   0.00%  p5 +1145  median +5387
+[BW1-RUN] 2026-12-09T14:44:41Z done s_g2: 2026-10          0.0       0.0000      0.0228       0.0
+[BW1-RUN] 2026-12-09T14:46:00Z done s_g2b_pair:   |z_sym| > threshold_sym at the event bar for 31.26% of events
+[BW1-RUN] 2026-12-09T14:46:05Z done s_g2b_coin:   |z_sym| > threshold_sym at the event bar for 31.55% of events
+[BW1-RUN] 2026-12-09T14:46:29Z done s_g3:   coin_reach_shrunk_diff     NaN   0.15%  median -0.002111  p95 +0.102
+[BW1-RUN] 2026-12-09T14:50:22Z done s_g4: 2026-10     0.0016          0.0016        0.0      0.0
+[BW1-RUN] 2026-12-09T14:51:25Z done s_g9a:   [62s]
+[BW1-RUN] 2026-12-09T14:54:39Z done s_oi_level:   [193s]
+[BW1-RUN] 2026-12-09T15:07:35Z done s_funding_check: [FUNDING CHECK] PASS: the best correlation is 0.99997 (rule: >= 0.9)  [775s]
+[BW1-RUN] 2026-12-09T15:25:47Z done s_g7: 2026-10        0.6158        0.0000          0.0              0.6575
+[BW1-RUN] 2026-12-09T15:37:59Z done s_g5:   contrib_b                NaN   0.30%  median +0.002291  p5 -0.01247  p95 +0.04235
+[BW1-RUN] 2026-12-09T16:19:04Z done s_g6:   a_push_total_all_1440  NaN   1.99%  median +2.163e+05  p5 +2.736e+04  p95 +1.219e+07
+[BW1-RUN] 2026-12-09T16:21:03Z done s_g8:    a_book_reach_bid_bp: NaN 5.3%  median +38.99  by month NaN%: 25-06 0 25-07 1 25-08 0 25-09 0 25-10 22 25-11 36 25-12 1 26-01 2 26-02 2 26-03 3 26-04 3 26-05 3 26-06 2 26-07 3 26-08 0 26-09 0 26-10 
+[BW1-RUN] 2026-12-09T16:23:08Z FAILED t_g2 (exit 1); last lines of research/dataset/logs/master_tests_g2.log:
+[BW1-AWS] betawin1_run.sh exit 1  Wed Dec  9 16:23:08 UTC 2026
+-- betawin1-resume.log
+[BW1-RESUME] start Wed Dec  9 18:14:12 UTC 2026
+[BW1-RESUME] done markers kept: inputs_check patch place prep pull s_coin s_coinevents s_eventflow s_events s_evmarket s_funding_check s_g2 s_g2b_coin s_g2b_pair s_g3 s_g4 s_g5 s_g6 s_g7 s_g8 s_g9a s_labels s_oi_level sha_v2 
+[BW1-RESUME] diagnostic exit 0; verdict line:
+[BW1-RUN] 2026-12-09T18:16:50Z skip inputs_check (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip prep (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_evmarket (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_coinevents (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_events (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_labels (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_eventflow (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_coin (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g2 (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g2b_pair (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g2b_coin (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g3 (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g4 (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g9a (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_oi_level (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_funding_check (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g7 (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g5 (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g6 (done marker)
+[BW1-RUN] 2026-12-09T18:16:50Z skip s_g8 (done marker)
+[BW1-RUN] 2026-12-09T18:18:53Z done t_g2: [TESTS] ALL PASS  [119s]
+[BW1-RUN] 2026-12-09T18:19:32Z TEST FAILED t_g2b (exit 1): group NOT CLEARED, the run continues; last lines of research/dataset/logs/master_tests_g2b.log:
+[BW1-RUN] test status t_g2b: NOT CLEARED (exit 1)
+[BW1-RUN] 2026-12-09T18:48:16Z done t_g3: [TESTS G3] ALL PASS
+[BW1-RUN] 2026-12-09T18:55:41Z done t_g4: [TESTS G4] ALL PASS [445s]
+[BW1-RUN] 2026-12-09T19:00:52Z TEST FAILED t_g5 (exit 1): group NOT CLEARED, the run continues; last lines of research/dataset/logs/master_tests_g5.log:
+[BW1-RUN] test status t_g5: NOT CLEARED (exit 1)
+[BW1-RUN] 2026-12-09T19:39:26Z done t_g6: [TESTS G6] ALL PASS [2313s]
+[BW1-RUN] test status t_g6: CLEARED (exit 0)
+[BW1-RUN] 2026-12-09T20:02:55Z done t_g7: [TESTS G7] ALL PASS [1408s]
+[BW1-RUN] test status t_g7: CLEARED (exit 0)
+[BW1-RUN] 2026-12-09T20:34:50Z done t_g8: [TESTS G8] ALL PASS [1914s]
+[BW1-RUN] test status t_g8: CLEARED (exit 0)
+[BW1-RUN] 2026-12-09T20:37:38Z done t_g9a: [TESTS G9a] ALL PASS [167s]
+[BW1-RUN] test status t_g9a: CLEARED (exit 0)
+[BW1-RUN] 2026-12-09T20:40:27Z done r_release: [RELEASE CHECKS] ALL PASS [168s]
+[BW1-RUN] 2026-12-09T20:40:38Z done report: [BW1] done  [10s]
+[BW1-RUN] 2026-12-09T20:57:00Z done finish: [FINISH] done  [981s]
+[BW1-RUN] 2026-12-09T20:57:00Z ALL DONE
+[BW1-RESUME] betawin1_run.sh exit 0  Wed Dec  9 20:57:00 UTC 2026
+```
+
+### t_g2 label-poison collision diagnostic (b14d; betawin1_poison_collision.py, verbatim)
+```
+[COLLIDE] label part: 100 sampled events; events whose t = 0 minute lies inside another sampled event's poison span (same coin, 1 <= T_j - T_k <= 699 min): 1
+  event 1792898: inside the span of event 1775061 (coin BRETT, 60 min later)
+[COLLIDE] events whose path at t = 0 changed after the poison: 1: [1792898]
+[COLLIDE] changed but NOT a victim: []; victim but NOT changed: []
+[COLLIDE] VERDICT: HYPOTHESIS CONFIRMED (changed == victims, non-empty)
+[COLLIDE] the test's own assertion fired as in the run: AssertionError 
+```
+

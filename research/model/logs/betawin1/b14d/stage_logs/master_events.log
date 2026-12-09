@@ -1,0 +1,35 @@
+[RB1-SEEN] pid 3542 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[INFO] panel 24305 bars x 197 tickers 2025-05-25 15:00:00 -> 2026-10-13 23:00:00; 18915 pairs; shortest usable segment 356 bars
+  2000 pairs, 625,395 triggers  [13s]
+  4000 pairs, 1,185,659 triggers  [22s]
+  6000 pairs, 1,835,490 triggers  [34s]
+  8000 pairs, 2,353,326 triggers  [43s]
+  10000 pairs, 2,973,057 triggers  [54s]
+  12000 pairs, 3,602,566 triggers  [65s]
+  14000 pairs, 4,228,267 triggers  [75s]
+  16000 pairs, 4,872,808 triggers  [86s]
+  18000 pairs, 5,488,420 triggers  [97s]
+[DONE] 5,774,253 triggers over 18,822 pairs; 2025-06-12 14:30:00 -> 2026-10-13 13:00:00  [151s]
+  per pair: median 345, max 464; long 50.2%
+[INVARIANT] max |y00 - z| 0.000e+00 (must be < 1e-4)
+[REBUILD1] v1 reproduction block skipped (v1 rows are on last-trade closes)
+[MONTH] triggers per month:
+entry_time
+2025-06    203137
+2025-07    249587
+2025-08    245177
+2025-09    361577
+2025-10    410424
+2025-11    416092
+2025-12    421655
+2026-01    445481
+2026-02    429020
+2026-03    468435
+2026-04    451765
+2026-05    399636
+2026-06    179281
+2026-07    144477
+2026-08    400580
+2026-09    382288
+2026-10    165641
+Freq: M

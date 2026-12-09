@@ -1,0 +1,57 @@
+[RB1-SEEN] pid 4385 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G5] 583 (coin, unit, leg) blocks over 195 coins  [26s]
+  coin 20/195  [37s]
+  coin 40/195  [45s]
+  coin 60/195  [52s]
+  coin 80/195  [60s]
+  coin 100/195  [68s]
+  coin 120/195  [77s]
+  coin 140/195  [84s]
+  coin 160/195  [91s]
+  coin 180/195  [99s]
+[G5] price shape and weights  [518s]
+[G5] coin-unit price shape  [533s]
+[G5 pair] written: leg a/b/net x 139 columns, price shape 9  [724s]
+  a_imb_60                   NaN   0.23%  median +0.08089  p5 -0.6521  p95 +0.7422
+  a_forced_share_60          NaN   0.23%  median +0  p5 +0  p95 +0.003095
+  a_backstop_share_1440      NaN   1.65%  median +0  p5 +0  p95 +0
+  a_adl_share_1440           NaN   1.65%  median +0  p5 +0  p95 +0
+  a_open_close_ratio_360     NaN   0.42%  median +0.4964  p5 +0.1475  p95 +0.8361
+  a_volume_ratio_60          NaN   0.09%  median +1.297  p5 +0.2478  p95 +12.69
+  a_wallets_per_musd_60      NaN   0.23%  median +0.8428  p5 +0.1801  p95 +2.857
+  a_twap_share_60            NaN   7.84%  median +0  p5 +0  p95 +0.1275
+  a_slope_cum_imb_30         NaN   0.44%  median +0.003082  p5 -0.02612  p95 +0.03039
+  a_mins_since_forced_any    NaN  72.10%  median +216  p5 +2  p95 +1274
+  a_mins_since_forced_spike  NaN  93.14%  median +191  p5 +2  p95 +1251
+  a_accel_share              NaN   0.48%  median +0.2129  p5 +0.01401  p95 +0.798
+  ps_realized_var          NaN   0.35%  median +0.6043  p5 +0.1156  p95 +4.002
+  ps_efficiency            NaN   0.35%  median +0.2107  p5 +0.04052  p95 +0.4401
+  ps_max_step              NaN   0.35%  median +0.3273  p5 +0.1271  p95 +1.163
+  ps_max_step_min          NaN   0.35%  median +36  p5 +2  p95 +57
+  ps_mins_since_big_step   NaN  31.74%  median +10  p5 +0  p95 +51
+  ps_drawdown              NaN   0.35%  median +0.0854  p5 +0  p95 +0.6924
+  w_a                      NaN   0.00%  median +0.5  p5 +0  p95 +1
+  contrib_a                NaN   0.00%  median +0.004889  p5 -0.01305  p95 +0.03883
+  contrib_b                NaN   0.00%  median +0.004617  p5 -0.01026  p95 +0.05499
+[G5 coin] written: leg a/b/net x 139 columns, price shape 9  [730s]
+  a_imb_60                   NaN   0.27%  median +0.06403  p5 -0.661  p95 +0.7429
+  a_forced_share_60          NaN   0.27%  median +0  p5 +0  p95 +0.002157
+  a_backstop_share_1440      NaN   1.99%  median +0  p5 +0  p95 +0
+  a_adl_share_1440           NaN   1.99%  median +0  p5 +0  p95 +0
+  a_open_close_ratio_360     NaN   0.54%  median +0.4975  p5 +0.1435  p95 +0.8386
+  a_volume_ratio_60          NaN   0.13%  median +1.368  p5 +0.2535  p95 +13.38
+  a_wallets_per_musd_60      NaN   0.28%  median +0.8136  p5 +0.1735  p95 +2.807
+  a_twap_share_60            NaN   9.12%  median +0  p5 +0  p95 +0.1352
+  a_slope_cum_imb_30         NaN   0.45%  median +0.00248  p5 -0.02669  p95 +0.03045
+  a_mins_since_forced_any    NaN  72.75%  median +236  p5 +2  p95 +1284
+  a_mins_since_forced_spike  NaN  92.59%  median +233  p5 +2  p95 +1275
+  a_accel_share              NaN   0.54%  median +0.2203  p5 +0.01374  p95 +0.8137
+  ps_realized_var          NaN   0.44%  median +0.567  p5 +0.09975  p95 +3.97
+  ps_efficiency            NaN   0.44%  median +0.2103  p5 +0.04091  p95 +0.444
+  ps_max_step              NaN   0.44%  median +0.3129  p5 +0.1158  p95 +1.153
+  ps_max_step_min          NaN   0.44%  median +35  p5 +2  p95 +57
+  ps_mins_since_big_step   NaN  36.00%  median +10  p5 +0  p95 +52
+  ps_drawdown              NaN   0.44%  median +0.07692  p5 +0  p95 +0.6762
+  w_a                      NaN   0.00%  median +1  p5 +1  p95 +1
+  contrib_a                NaN   0.01%  median +0.00444  p5 -0.01777  p95 +0.03872
+  contrib_b                NaN   0.30%  median +0.002291  p5 -0.01247  p95 +0.04235

@@ -1,0 +1,93 @@
+[RB1-SEEN] pid 4184 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G7] 195 coins; loading ctx minute arrays ...
+[G7] ctx loaded  [657s]
+[G7] fills deltas and vault inventories loaded (170 coins with vault fills)  [711s]
+  coin 20/195  [848s]
+  coin 40/195  [870s]
+  coin 60/195  [892s]
+  coin 80/195  [915s]
+  coin 100/195  [937s]
+  coin 120/195  [960s]
+  coin 140/195  [982s]
+  coin 160/195  [1005s]
+  coin 180/195  [1027s]
+[G7 pair] 5,774,253 rows x 110 columns  [1078s]
+  a_oi_obs_usd             NaN   4.00%  median +1.621e+06  p5 +1.858e+05  p95 +4.817e+07
+  a_oi_obs_age             NaN   4.00%  median +0  p5 +0  p95 +0
+  a_oi_rec_usd             NaN   0.00%  median +1.645e+06  p5 +1.842e+05  p95 +4.944e+07
+  a_oi_rec_age             NaN   0.00%  median +0  p5 +0  p95 +0
+  a_oi_rec_chg_24h         NaN   0.00%  median -0.001402  p5 -0.1283  p95 +0.1712
+  a_oi_over_taker_24h      NaN   1.65%  median +3.442  p5 +0.8507  p95 +14.4
+  a_oi_delta_24h           NaN   1.65%  median -0.001368  p5 -0.1472  p95 +0.1466
+  a_fund_last              NaN   0.00%  median +1.25e-05  p5 -8.499e-05  p95 +1.25e-05
+  a_fund_mean_24h          NaN   0.00%  median +1.063e-05  p5 -7.11e-05  p95 +2.107e-05
+  a_prem_last              NaN   0.00%  median -0.000188  p5 -0.00118  p95 +0.0005397
+  a_prem_chg_24h           NaN   0.01%  median +1.55e-06  p5 -0.0006599  p95 +0.0006891
+  a_fund_age_h             NaN   0.00%  median +0.5  p5 +0.5  p95 +1
+  a_ctx_funding_inst       NaN   4.47%  median +1.25e-05  p5 -9.6e-05  p95 +1.25e-05
+  a_ctx_basis              NaN   4.47%  median -0.0007273  p5 -0.00266  p95 +0.001193
+  a_ctx_impact_spread_bp   NaN   4.47%  median +13.79  p5 +2.285  p95 +52.99
+  a_vault_net_usd          NaN   0.00%  median +0  p5 +0  p95 +0
+  a_vault_gross_usd        NaN   0.00%  median +0  p5 +0  p95 +0
+  a_vault_share_of_oi      NaN   0.00%  median +0  p5 +0  p95 +0
+  a_vault_net_chg_24h      NaN   0.01%  median +0  p5 +0  p95 +0
+  NaN share by month (a_oi_obs_usd, a_oi_rec_usd, a_fund_last, a_ctx_funding_inst):
+         a_oi_obs_usd  a_oi_rec_usd  a_fund_last  a_ctx_funding_inst
+m                                                                   
+2025-06        0.0000        0.0000          0.0              0.0000
+2025-07        0.0004        0.0004          0.0              0.0004
+2025-08        0.0000        0.0000          0.0              0.0000
+2025-09        0.0000        0.0000          0.0              0.0000
+2025-10        0.0000        0.0000          0.0              0.0000
+2025-11        0.0000        0.0000          0.0              0.0000
+2025-12        0.0000        0.0000          0.0              0.0000
+2026-01        0.0000        0.0000          0.0              0.0000
+2026-02        0.0000        0.0000          0.0              0.0000
+2026-03        0.0000        0.0000          0.0              0.0000
+2026-04        0.0000        0.0000          0.0              0.0000
+2026-05        0.0000        0.0000          0.0              0.0000
+2026-06        0.0000        0.0000          0.0              0.0000
+2026-07        0.0000        0.0000          0.0              0.0000
+2026-08        0.0692        0.0000          0.0              0.0850
+2026-09        0.2660        0.0000          0.0              0.2970
+2026-10        0.6132        0.0000          0.0              0.6680
+[G7 coin] 66,808 rows x 37 columns  [1091s]
+  a_oi_obs_usd             NaN   3.96%  median +1.701e+06  p5 +1.916e+05  p95 +5.677e+07
+  a_oi_obs_age             NaN   3.95%  median +0  p5 +0  p95 +0
+  a_oi_rec_usd             NaN   0.01%  median +1.72e+06  p5 +1.901e+05  p95 +5.965e+07
+  a_oi_rec_age             NaN   0.00%  median +0  p5 +0  p95 +0
+  a_oi_rec_chg_24h         NaN   0.00%  median -0.001382  p5 -0.1271  p95 +0.1722
+  a_oi_over_taker_24h      NaN   1.99%  median +3.455  p5 +0.852  p95 +14.16
+  a_oi_delta_24h           NaN   1.99%  median -0.001337  p5 -0.1453  p95 +0.1474
+  a_fund_last              NaN   0.00%  median +1.25e-05  p5 -7.74e-05  p95 +1.27e-05
+  a_fund_mean_24h          NaN   0.00%  median +1.102e-05  p5 -6.221e-05  p95 +2.375e-05
+  a_prem_last              NaN   0.00%  median -0.0001746  p5 -0.001119  p95 +0.0006016
+  a_prem_chg_24h           NaN   0.01%  median +2.253e-06  p5 -0.0006521  p95 +0.0006789
+  a_fund_age_h             NaN   0.00%  median +0.5  p5 +0.5  p95 +1
+  a_ctx_funding_inst       NaN   4.39%  median +1.25e-05  p5 -8.879e-05  p95 +1.25e-05
+  a_ctx_basis              NaN   4.39%  median -0.0006902  p5 -0.002569  p95 +0.001253
+  a_ctx_impact_spread_bp   NaN   4.39%  median +13.14  p5 +2.06  p95 +54.19
+  a_vault_net_usd          NaN   0.01%  median +0  p5 +0  p95 +0
+  a_vault_gross_usd        NaN   0.01%  median +0  p5 +0  p95 +0
+  a_vault_share_of_oi      NaN   0.01%  median +0  p5 +0  p95 +0
+  a_vault_net_chg_24h      NaN   0.02%  median +0  p5 +0  p95 +0
+  NaN share by month (a_oi_obs_usd, a_oi_rec_usd, a_fund_last, a_ctx_funding_inst):
+         a_oi_obs_usd  a_oi_rec_usd  a_fund_last  a_ctx_funding_inst
+m                                                                   
+2025-06        0.0000        0.0000          0.0              0.0000
+2025-07        0.0003        0.0003          0.0              0.0003
+2025-08        0.0000        0.0000          0.0              0.0000
+2025-09        0.0000        0.0000          0.0              0.0000
+2025-10        0.0000        0.0000          0.0              0.0000
+2025-11        0.0000        0.0000          0.0              0.0000
+2025-12        0.0000        0.0000          0.0              0.0000
+2026-01        0.0000        0.0000          0.0              0.0000
+2026-02        0.0000        0.0000          0.0              0.0000
+2026-03        0.0000        0.0000          0.0              0.0000
+2026-04        0.0000        0.0000          0.0              0.0000
+2026-05        0.0015        0.0000          0.0              0.0031
+2026-06        0.0000        0.0000          0.0              0.0000
+2026-07        0.0018        0.0018          0.0              0.0000
+2026-08        0.0766        0.0000          0.0              0.0939
+2026-09        0.2535        0.0000          0.0              0.2824
+2026-10        0.6158        0.0000          0.0              0.6575

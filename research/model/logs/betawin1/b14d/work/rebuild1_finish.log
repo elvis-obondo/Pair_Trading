@@ -1,0 +1,104 @@
+[RB1-SEEN] pid 3103 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[FINISH] selftest passed: 2026-07-08 drop interval, split boundaries, synthetic / fill touch counts
+[FINISH] script sha256 dbaa1c6885ed; work /data/rebuild1
+[FINISH] bar directory unchanged since rebuild1_prep.py: 394 files, sha256 of every file equal
+[MIDBARS] FILL1 tables read 412, absent 0 days; ext tables read 506, absent 0 days; the FILL1 tables hold 193 of the 195 listed coins, none outside the list; coins with no FILL1 row: ['PONS', 'USELESS'] (their v1 bars must start on or after 2026-07-12: asserted in build_bars)
+[MIDBARS] mid arrays: 197 coins; cells loaded src 1 125,021,622, src 2 5,033,923, src 3 8,151 (a cell present in both a FILL1 table and an ext table keeps the FILL1 one)
+[FINISH] ===== PAIR UNIT: 5,774,253 events built; entry 2025-06-12 14:30:00 .. 2026-10-13 13:00:00 =====
+[FINISH] pair: events dropped because the entry or exit needs 2026-07-08: 262 (rule: the mids stamped T+30 .. T+630 min meet that day); kept 5,773,991
+[FINISH] pair: events by month and split (counts only):
+s          test   train   vault   total
+m                                      
+2025-06       0  203137       0  203137
+2025-07       0  249587       0  249587
+2025-08       0  245177       0  245177
+2025-09       0  361577       0  361577
+2025-10       0  410424       0  410424
+2025-11       0  416092       0  416092
+2025-12  161024  260631       0  421655
+2026-01  445481       0       0  445481
+2026-02  429020       0       0  429020
+2026-03  468435       0       0  468435
+2026-04  451765       0       0  451765
+2026-05  399636       0       0  399636
+2026-06  179281       0       0  179281
+2026-07   80212       0   64003  144215
+2026-08       0       0  400580  400580
+2026-09       0       0  382288  382288
+2026-10       0       0  165641  165641
+[FINISH] pair: train / test / vault = 2,146,625 / 2,614,854 / 1,012,512
+[FINISH] pair: label_gap events in the search period (availability, not an outcome): 140,026 of 4,761,479
+[FINISH] pair: search events by month that touch a synthetic mid (src 3) at entry or at exit, and whose 30m close used a mid older than the stamp T + 30 (age 1 to 5):
+         entry_on_synthetic_mid  exit_on_synthetic_mid  30m_close_from_older_mid
+month                                                                           
+2025-06                       0                      0                         0
+2025-07                      94                      0                        94
+2025-08                       0                      0                         0
+2025-09                       0                      5                         0
+2025-10                       0                      0                         0
+2025-11                       0                      0                         0
+2025-12                       0                      0                         0
+2026-01                       0                      0                         0
+2026-02                       0                      0                         0
+2026-03                       0                      0                         0
+2026-04                       0                      0                         0
+2026-05                       0                      0                         0
+2026-06                       0                      0                         0
+2026-07                       0                      0                         0
+[FINISH] R6 (pair): search events with a finite 1-minute path: 4,621,453; 30m close from the mid stamped exactly T+30 on 4,621,453; with an older mid 0 (must be 0: a missing T+30 mid makes the path NaN); stage log max |P[0] - z| = 0.000e+00 (< 1e-9 asserted by the stage)
+[FINISH] pair: 16 group files + events_summary written for search and vault (rows by position; event_id renumbered 0..N-1 per file, build_event_id in events_summary; files holding an event_id column: 16 of 16; no other event-id column exists, asserted)  [901s]
+[FINISH] ===== COIN UNIT: 66,808 events built; entry 2025-06-12 14:30:00 .. 2026-10-13 21:30:00 =====
+[FINISH] coin: events dropped because the entry or exit needs 2026-07-08: 79 (rule: the mids stamped T+30 .. T+630 min meet that day); kept 66,729
+[FINISH] coin: events by month and split (counts only):
+s        test  train  vault  total
+m                                 
+2025-06     0   2647      0   2647
+2025-07     0   3667      0   3667
+2025-08     0   3512      0   3512
+2025-09     0   4355      0   4355
+2025-10     0   4746      0   4746
+2025-11     0   4697      0   4697
+2025-12  1705   2841      0   4546
+2026-01  4991      0      0   4991
+2026-02  4555      0      0   4555
+2026-03  5034      0      0   5034
+2026-04  4767      0      0   4767
+2026-05  4533      0      0   4533
+2026-06  2141      0      0   2141
+2026-07   913      0    714   1627
+2026-08     0      0   4621   4621
+2026-09     0      0   4398   4398
+2026-10     0      0   1892   1892
+[FINISH] coin: train / test / vault = 26,465 / 28,639 / 11,625
+[FINISH] coin: label_gap events in the search period (availability, not an outcome): 1,517 of 55,104
+[FINISH] coin: search events by month that touch a synthetic mid (src 3) at entry or at exit, and whose 30m close used a mid older than the stamp T + 30 (age 1 to 5):  [coin unit: leg A only; leg B is the benchmark]
+         entry_on_synthetic_mid  exit_on_synthetic_mid  30m_close_from_older_mid
+month                                                                           
+2025-06                       0                      0                         0
+2025-07                       1                      0                         1
+2025-08                       0                      0                         0
+2025-09                       0                      0                         0
+2025-10                       0                      0                         0
+2025-11                       0                      0                         0
+2025-12                       0                      0                         0
+2026-01                       0                      0                         0
+2026-02                       0                      0                         0
+2026-03                       0                      0                         0
+2026-04                       0                      0                         0
+2026-05                       0                      0                         0
+2026-06                       0                      0                         0
+2026-07                       0                      0                         0
+[FINISH] R6 (coin): search events with a finite 1-minute path: 53,587; 30m close from the mid stamped exactly T+30 on 53,587; with an older mid 0 (must be 0: a missing T+30 mid makes the path NaN); stage log max |P[0] - z| = 2.800e-13 (< 1e-9 asserted by the stage)
+[FINISH] coin: 13 group files + events_summary written for search and vault (rows by position; event_id renumbered 0..N-1 per file, build_event_id in events_summary; files holding an event_id column: 13 of 13; no other event-id column exists, asserted)  [904s]
+[FINISH] v1 search-period pair events that involved the 11 lost coins (the 9 with no mids, plus BTC and ETH; Part A log): 98,512 of 5,406,502 = 1.8221%; they cannot appear in v2 (the coins are not in the panel)
+[FINISH] v1 search-period coin events that involved the 11 lost coins (the 9 with no mids, plus BTC and ETH; Part A log): 635 of 60,029 = 1.0578%; they cannot appear in v2 (the coins are not in the panel)
+[FINISH] input-group test t_g2b: NOT CLEARED (exit 1)
+[FINISH] input-group test t_g5: NOT CLEARED (exit 1)
+[FINISH] input-group test t_g6: CLEARED (exit 0)
+[FINISH] input-group test t_g7: CLEARED (exit 0)
+[FINISH] input-group test t_g8: CLEARED (exit 0)
+[FINISH] input-group test t_g9a: CLEARED (exit 0)
+[FINISH] uploaded 32 files + MANIFEST.json to s3://pair-trading-hl-289869684922/master/versions/v2_b14d/ (14.57 GB)
+[FINISH] uploaded 32 files + MANIFEST.json to s3://pair-trading-hl-289869684922/master/versions/v2_b14d_vault/ (3.00 GB)
+[FINISH] check: vault_loader not imported; vault files written by position, no vault outcome read or printed
+[FINISH] done  [981s]

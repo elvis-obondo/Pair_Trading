@@ -1,0 +1,15 @@
+[RB1-SEEN] pid 2629 bar dir /root/Pair_Trading/user_data/data/hyperliquid/futures: 394 files, names+sizes sha256 c154fc5f2386
+[G8 INVARIANTS] PASS (crossed rows NaN, age in (0, 60], depth monotone in band, reach >= 0, imb in [-1, 1], trunc in {0,1}, d = a - b)
+[G8 INDEP] 159,300 comparisons (3000 events, rel_* on 300); mismatches 0 [1765s]
+[G8 INDEP] PASS
+[G8 POISON] 36 (coin, cutoff) trials, every minute row with exchange time >= t0 overwritten in the RAW table: features at or before the cutoff changed in 0 cases for the rule (must be 0)
+[G8 POISON] broken variant (row labelled t0 read instead of t0 - 1): the same poison changed the features in 30 of 36 trials (must be > 0: the test can see the bug)
+[G8 POISON] broken-variant miss: coin IOTA, cutoff 12811: the raw table has a row labelled t0: False; a row labelled t0 - 1: True  -> the t0 row does not exist, so reading it gives NaN with or without the poison
+[G8 POISON] broken-variant miss: coin DASH, cutoff 811: the raw table has a row labelled t0: False; a row labelled t0 - 1: False  -> the t0 row does not exist, so reading it gives NaN with or without the poison
+[G8 POISON] broken-variant miss: coin DASH, cutoff 7455: the raw table has a row labelled t0: False; a row labelled t0 - 1: False  -> the t0 row does not exist, so reading it gives NaN with or without the poison
+[G8 POISON] broken-variant miss: coin MEGA, cutoff 6263: the raw table has a row labelled t0: False; a row labelled t0 - 1: False  -> the t0 row does not exist, so reading it gives NaN with or without the poison
+[G8 POISON] broken-variant miss: coin RESOLV, cutoff 538: the raw table has a row labelled t0: False; a row labelled t0 - 1: False  -> the t0 row does not exist, so reading it gives NaN with or without the poison
+[G8 POISON] broken-variant miss: coin kNEIRO, cutoff 15847: the raw table has a row labelled t0: False; a row labelled t0 - 1: True  -> the t0 row does not exist, so reading it gives NaN with or without the poison
+[G8 AS-OF] deleted t0 - 1 row: value carried from an older minute in 0 cases (must be 0)
+[G8 POISON/AS-OF] PASS
+[TESTS G8] ALL PASS [1914s]
