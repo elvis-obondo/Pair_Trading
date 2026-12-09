@@ -12430,3 +12430,52 @@ Script: research/model/diagnostics/corner3_coins.py (sha256 0abe50b86a26). Log: 
 
 [CORNER3] vault_loader not imported (asserted). DONE
 ```
+
+## [CORNER view 4] Reach-mu share by dislocation size (|z| at entry), train months and two halves
+
+Script: research/model/diagnostics/corner4_size.py (sha256 c413f193beef). Log: research/model/diagnostics/corner4_size.log. Input: s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet (split == train, label_gap == 1 dropped; same file as views 1 to 3). CSV (data, not committed): research/model/logs/corner4/size_bands.csv. Everything below is the log, verbatim.
+
+```
+[CORNER4] script corner4_size.py sha256 c413f193beef
+[CORNER4] input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[CORNER4] local copy /private/tmp/claude-501/s/424268604529/scratchpad/corner1_in/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+
+[CORNER4] size column: abs_z of events_summary.parquet = |z| at entry (sigma units)
+[CORNER4] train events in file 2,474,872; label_gap == 1 dropped 54,451; used 2,420,421
+[CORNER4] first t0 2025-06-01 15:00:00, last t0 2025-12-20 23:30:00, midpoint 2025-09-10 19:15:00 (equals the view 2 midpoint, asserted)
+[CORNER4] baseline share: all train months 31.4513% (761,255 / 2,420,421); half 1 31.5724% (330,894 / 1,048,049); half 2 31.3589% (430,361 / 1,372,372)
+[CORNER4] |z| on the used events: min 0.3855, 1st percentile 1.1485, median 2.4616, 99th percentile 5.5246, max 9.6652
+
+[CORNER4] BAND TABLE, |z| in [lo, hi), fixed edges
+               |       all train months        |            half 1             |            half 2            
+               |    events  reached   share |    events  reached   share |    events  reached   share
+      [0, 2.5) | 1,262,980  463,448  36.69% |   547,217  204,442  37.36% |   715,763  259,006  36.19%
+      [2.5, 3) |   564,308  156,279  27.69% |   250,846   69,041  27.52% |   313,462   87,238  27.83%
+      [3, 3.5) |   309,356   76,638  24.77% |   135,038   32,965  24.41% |   174,318   43,673  25.05%
+      [3.5, 4) |   144,242   33,337  23.11% |    61,454   13,682  22.26% |    82,788   19,655  23.74%
+      [4, 4.5) |    65,887   14,633  22.21% |    27,027    5,684  21.03% |    38,860    8,949  23.03%
+      [4.5, 5) |    31,956    7,202  22.54% |    12,677    2,592  20.45% |    19,279    4,610  23.91%
+        [5, 6) |    26,476    6,038  22.81% |     9,238    1,883  20.38% |    17,238    4,155  24.10%
+        [6, 7) |     8,776    2,200  25.07% |     2,364      417  17.64% |     6,412    1,783  27.81%
+        [7, 8) |     4,167      961  23.06% |     1,216      150  12.34% |     2,951      811  27.48%
+       [8, 10) |     2,273      519  22.83% |       972       38   3.91% |     1,301      481  36.97%
+     [10, inf) |         0        0      n/a |         0        0      n/a |         0        0      n/a
+
+[CORNER4] CUMULATIVE TABLE, |z| >= edge
+               |       all train months        |            half 1             |            half 2            
+               |    events  reached   share |    events  reached   share |    events  reached   share
+          >= 3 |   593,133  141,528  23.86% |   249,986   57,411  22.97% |   343,147   84,117  24.51%
+          >= 4 |   139,535   31,553  22.61% |    53,494   10,764  20.12% |    86,041   20,789  24.16%
+          >= 5 |    41,692    9,718  23.31% |    13,790    2,488  18.04% |    27,902    7,230  25.91%
+          >= 6 |    15,216    3,680  24.19% |     4,552      605  13.29% |    10,664    3,075  28.84%
+          >= 8 |     2,273      519  22.83% |       972       38   3.91% |     1,301      481  36.97%
+         >= 10 |         0        0      n/a |         0        0      n/a |         0        0      n/a
+
+[CORNER4] TOP 1% by |z| (all train months): k = ceil(0.01 x 2,420,421) = 24,205; cutoff = the 24,205-th largest |z| = 5.5246; events with |z| >= cutoff: 24,205
+[CORNER4]   all train months: events 24,205, reached 5,780, share 23.8794%
+[CORNER4]   same cutoff in half 1: events 7,424, reached 1,194, share 16.0830%  (half-1 baseline 31.5724%)
+[CORNER4]   same cutoff in half 2: events 16,781, reached 4,586, share 27.3285%  (half-2 baseline 31.3589%)
+[CORNER4] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/corner4/size_bands.csv  (18 rows; data file, not committed)
+
+[CORNER4] vault_loader not imported (asserted). DONE
+```
