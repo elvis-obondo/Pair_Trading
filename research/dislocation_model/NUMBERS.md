@@ -17588,3 +17588,202 @@ Scripts: research/model/prob1_ab.py (refit and analyse stages), research/model/d
 [PROB1-AB] B5 RULING A PROB1 total: picks 2,677, $4,805.58, weeks in the test span 30, weeks with picks 18; best 3 weeks 2026-03-23 $2,117.60, 2026-03-09 $1,666.87, 2026-04-27 $1,629.19; share of total profit from the best 3 weeks 1.127
 
 ```
+
+## [HL-PROB1-V2-SIZING] HL-PROB1 v2 sizing: blank share by month of every input, time per trial, projection of the search, confirm and walk-forward, memory; no score was read, no rule chosen, no search run
+
+Scripts: research/model/diagnostics/prob1_v2_sizing.py (the instance run), prob1_v2_sizing_numbers_gen.py (this section); launch files research/model/aws_prob1_v2_sizing_userdata.sh and aws_prob1_v2_sizing_launch_cmd.txt. Logs: research/model/logs/prob1/v2sizing/ (prob1_v2_sizing.log, prob1_v2_sizing.json, run_logs/). Full-run logs used: logs/prob1/full1/out/prob1_fit.log, run_logs, logs/prob1/prob1_sizing.json, logs/prob1/spot_prices.txt.
+
+```
+[V2-GEN] 1. BLANK (NaN) SHARE BY MONTH, EVERY INPUT (receipt only: the brief has no regime rule; nothing is chosen from this)
+[V2-SIZE] 2. NAN-SHARE month 2025-06: rows 335,458
+[V2-SIZE] 2. NAN-SHARE month 2025-07: rows 281,465
+[V2-SIZE] 2. NAN-SHARE month 2025-08: rows 342,215
+[V2-SIZE] 2. NAN-SHARE month 2025-09: rows 381,234
+[V2-SIZE] 2. NAN-SHARE month 2025-10: rows 417,607
+[V2-SIZE] 2. NAN-SHARE month 2025-11: rows 434,456
+[V2-SIZE] 2. NAN-SHARE month 2025-12: rows 450,107
+[V2-SIZE] 2. NAN-SHARE month 2026-01: rows 472,587
+[V2-SIZE] 2. NAN-SHARE month 2026-02: rows 436,569
+[V2-SIZE] 2. NAN-SHARE month 2026-03: rows 487,761
+[V2-SIZE] 2. NAN-SHARE month 2026-04: rows 468,098
+[V2-SIZE] 2. NAN-SHARE month 2026-05: rows 411,140
+[V2-SIZE] 2. NAN-SHARE month 2026-06: rows 334,408
+[V2-SIZE] 2. NAN-SHARE month 2026-07: rows 87,454
+[V2-SIZE] 2. INPUTS: 540 in the matrix; of the four strict-7-day-index inputs ['ret_idx_7d', 'rank90_idx_abs_ret_7d', 'rank90_idx_abs_ret_7d_seg'] are present; 537 inputs remain after dropping them (timing below still uses all 540: 4 extra columns change a tree's time by well under 1%)
+[V2-GEN] rows per month: 2025-06 335,458; 2025-07 281,465; 2025-08 342,215; 2025-09 381,234; 2025-10 417,607; 2025-11 434,456; 2025-12 450,107; 2026-01 472,587; 2026-02 436,569; 2026-03 487,761; 2026-04 468,098; 2026-05 411,140; 2026-06 334,408; 2026-07 87,454
+[V2-GEN] full table (every input x month, share of rows blank): research/model/logs/prob1/v2sizing/nan_share_by_month.csv (540 inputs)
+[V2-GEN] inputs with no blank in any month: 131 of 540; inputs with a blank share > 0 in some month: 409
+[V2-GEN] FLAG RULE (report only, stated here before the numbers; the builder drops nothing): an input is flagged when max over months of its blank share minus min over months >= 0.50 ('jumps between eras'); a second list gives >= 0.10 and < 0.50.
+[V2-GEN] FLAGGED >= 0.50: 11 inputs
+[V2-GEN]   ret_idx_7d: jump 1.000; share by month 2025-06:0.56 2025-07:0.37 2025-08:0.25 2025-09:0.00 2025-10:0.00 2025-11:0.00 2025-12:0.00 2026-01:0.71 2026-02:0.90 2026-03:0.66 2026-04:0.84 2026-05:0.68 2026-06:1.00 2026-07:1.00
+[V2-GEN]   rank90_idx_rv_24h_seg: jump 1.000; share by month 2025-06:1.00 2025-07:1.00 2025-08:0.73 2025-09:0.00 2025-10:0.00 2025-11:0.00 2025-12:0.00 2026-01:0.00 2026-02:0.00 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   rank90_idx_rv_24h: jump 1.000; share by month 2025-06:1.00 2025-07:1.00 2025-08:0.73 2025-09:0.00 2025-10:0.00 2025-11:0.00 2025-12:0.00 2026-01:0.00 2026-02:0.00 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   rank90_idx_abs_ret_7d_seg: jump 1.000; share by month 2025-06:1.00 2025-07:1.00 2025-08:0.73 2025-09:0.00 2025-10:0.00 2025-11:0.00 2025-12:0.00 2026-01:0.00 2026-02:0.00 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   rank90_idx_abs_ret_7d: jump 1.000; share by month 2025-06:1.00 2025-07:1.00 2025-08:1.00 2025-09:0.85 2025-10:0.00 2025-11:0.00 2025-12:0.00 2026-01:0.71 2026-02:1.00 2026-03:1.00 2026-04:1.00 2026-05:1.00 2026-06:1.00 2026-07:1.00
+[V2-GEN]   d_rv_24h_rel90: jump 0.811; share by month 2025-06:0.81 2025-07:0.02 2025-08:0.01 2025-09:0.05 2025-10:0.09 2025-11:0.03 2025-12:0.02 2026-01:0.01 2026-02:0.03 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   slot2_rv_24h_rel90: jump 0.810; share by month 2025-06:0.81 2025-07:0.01 2025-08:0.01 2025-09:0.03 2025-10:0.05 2025-11:0.02 2025-12:0.01 2026-01:0.01 2026-02:0.01 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   slot1_rv_24h_rel90: jump 0.809; share by month 2025-06:0.81 2025-07:0.01 2025-08:0.01 2025-09:0.02 2025-10:0.04 2025-11:0.02 2025-12:0.01 2026-01:0.01 2026-02:0.01 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   d_ret_30d: jump 0.778; share by month 2025-06:0.78 2025-07:0.02 2025-08:0.01 2025-09:0.05 2025-10:0.09 2025-11:0.03 2025-12:0.02 2026-01:0.01 2026-02:0.03 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   slot2_ret_30d: jump 0.777; share by month 2025-06:0.78 2025-07:0.01 2025-08:0.01 2025-09:0.03 2025-10:0.05 2025-11:0.01 2025-12:0.01 2026-01:0.01 2026-02:0.01 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN]   slot1_ret_30d: jump 0.776; share by month 2025-06:0.78 2025-07:0.01 2025-08:0.01 2025-09:0.02 2025-10:0.04 2025-11:0.02 2025-12:0.01 2026-01:0.01 2026-02:0.01 2026-03:0.00 2026-04:0.00 2026-05:0.00 2026-06:0.00 2026-07:0.00
+[V2-GEN] watch 0.10 .. 0.50: 151 inputs
+[V2-GEN]   d_rel_bid_d10: jump 0.496; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.50 2025-12:0.06 2026-01:0.08 2026-02:0.11 2026-03:0.11 2026-04:0.11 2026-05:0.07 2026-06:0.12 2026-07:0.14
+[V2-GEN]   d_rel_ask_d10: jump 0.496; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.50 2025-12:0.06 2026-01:0.08 2026-02:0.11 2026-03:0.11 2026-04:0.11 2026-05:0.07 2026-06:0.12 2026-07:0.14
+[V2-GEN]   d_chg6h_imb_10: jump 0.482; share by month 2025-06:0.06 2025-07:0.05 2025-08:0.03 2025-09:0.03 2025-10:0.31 2025-11:0.51 2025-12:0.12 2026-01:0.18 2026-02:0.28 2026-03:0.25 2026-04:0.26 2026-05:0.20 2026-06:0.26 2026-07:0.28
+[V2-GEN]   d_chg1h_imb_10: jump 0.478; share by month 2025-06:0.06 2025-07:0.05 2025-08:0.03 2025-09:0.03 2025-10:0.31 2025-11:0.51 2025-12:0.12 2026-01:0.19 2026-02:0.28 2026-03:0.25 2026-04:0.27 2026-05:0.20 2026-06:0.26 2026-07:0.27
+[V2-GEN]   d_rel_bid_d50: jump 0.474; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.06
+[V2-GEN]   d_rel_bid_d25: jump 0.474; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.01 2026-01:0.04 2026-02:0.04 2026-03:0.03 2026-04:0.05 2026-05:0.04 2026-06:0.04 2026-07:0.07
+[V2-GEN]   d_rel_ask_d50: jump 0.474; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.06
+[V2-GEN]   d_rel_ask_d25: jump 0.474; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.01 2026-01:0.04 2026-02:0.04 2026-03:0.03 2026-04:0.05 2026-05:0.04 2026-06:0.04 2026-07:0.07
+[V2-GEN]   slot1_rel_bid_d10: jump 0.465; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.03 2026-01:0.05 2026-02:0.06 2026-03:0.06 2026-04:0.07 2026-05:0.05 2026-06:0.07 2026-07:0.08
+[V2-GEN]   slot1_rel_ask_d10: jump 0.465; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.03 2026-01:0.05 2026-02:0.06 2026-03:0.06 2026-04:0.07 2026-05:0.05 2026-06:0.07 2026-07:0.08
+[V2-GEN]   slot2_rel_bid_d10: jump 0.465; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.03 2026-01:0.06 2026-02:0.07 2026-03:0.07 2026-04:0.07 2026-05:0.05 2026-06:0.07 2026-07:0.09
+[V2-GEN]   slot2_rel_ask_d10: jump 0.465; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.47 2025-12:0.03 2026-01:0.06 2026-02:0.07 2026-03:0.07 2026-04:0.07 2026-05:0.05 2026-06:0.07 2026-07:0.09
+[V2-GEN]   slot2_rel_bid_d50: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.02 2026-02:0.02 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.04
+[V2-GEN]   slot2_rel_bid_d25: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.03 2026-04:0.04 2026-05:0.03 2026-06:0.03 2026-07:0.05
+[V2-GEN]   slot2_rel_ask_d50: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.02 2026-02:0.02 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.04
+[V2-GEN]   slot2_rel_ask_d25: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.03 2026-04:0.04 2026-05:0.03 2026-06:0.03 2026-07:0.05
+[V2-GEN]   slot1_rel_bid_d50: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.03 2026-02:0.02 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.04
+[V2-GEN]   slot1_rel_bid_d25: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.03 2026-04:0.04 2026-05:0.03 2026-06:0.03 2026-07:0.05
+[V2-GEN]   slot1_rel_ask_d50: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.03 2026-02:0.02 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.04
+[V2-GEN]   slot1_rel_ask_d25: jump 0.453; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.33 2025-11:0.45 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.03 2026-04:0.04 2026-05:0.03 2026-06:0.03 2026-07:0.05
+[V2-GEN]   d_chg6h_slip_buy_1k: jump 0.443; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.11
+[V2-GEN]   d_chg6h_slip_sell_1k: jump 0.443; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.11
+[V2-GEN]   d_chg6h_spread_bp: jump 0.443; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.11
+[V2-GEN]   d_chg6h_bid_d10: jump 0.443; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.11
+[V2-GEN]   d_chg6h_ask_d10: jump 0.443; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.11
+[V2-GEN]   d_chg1h_slip_buy_1k: jump 0.437; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   d_chg1h_slip_sell_1k: jump 0.437; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   d_chg1h_spread_bp: jump 0.437; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   d_chg1h_bid_d10: jump 0.437; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   d_chg1h_ask_d10: jump 0.437; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.44 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   slot2_chg6h_imb_10: jump 0.432; share by month 2025-06:0.03 2025-07:0.03 2025-08:0.02 2025-09:0.02 2025-10:0.28 2025-11:0.45 2025-12:0.07 2026-01:0.13 2026-02:0.18 2026-03:0.16 2026-04:0.18 2026-05:0.13 2026-06:0.17 2026-07:0.21
+[V2-GEN]   slot2_chg1h_imb_10: jump 0.427; share by month 2025-06:0.03 2025-07:0.03 2025-08:0.02 2025-09:0.02 2025-10:0.28 2025-11:0.44 2025-12:0.08 2026-01:0.13 2026-02:0.17 2026-03:0.17 2026-04:0.19 2026-05:0.13 2026-06:0.18 2026-07:0.20
+[V2-GEN]   slot1_chg6h_imb_10: jump 0.426; share by month 2025-06:0.03 2025-07:0.03 2025-08:0.01 2025-09:0.01 2025-10:0.27 2025-11:0.44 2025-12:0.06 2026-01:0.11 2026-02:0.15 2026-03:0.14 2026-04:0.14 2026-05:0.11 2026-06:0.15 2026-07:0.17
+[V2-GEN]   slot1_chg1h_imb_10: jump 0.423; share by month 2025-06:0.03 2025-07:0.03 2025-08:0.01 2025-09:0.01 2025-10:0.28 2025-11:0.43 2025-12:0.06 2026-01:0.11 2026-02:0.15 2026-03:0.14 2026-04:0.15 2026-05:0.11 2026-06:0.15 2026-07:0.16
+[V2-GEN]   d_imb_10: jump 0.411; share by month 2025-06:0.04 2025-07:0.04 2025-08:0.02 2025-09:0.02 2025-10:0.29 2025-11:0.43 2025-12:0.10 2026-01:0.14 2026-02:0.21 2026-03:0.18 2026-04:0.20 2026-05:0.15 2026-06:0.20 2026-07:0.21
+[V2-GEN]   slot2_chg6h_slip_buy_1k: jump 0.407; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.41 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.10
+[V2-GEN]   slot2_chg6h_slip_sell_1k: jump 0.407; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.41 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.10
+[V2-GEN]   slot2_chg6h_spread_bp: jump 0.407; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.41 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.10
+[V2-GEN]   slot2_chg6h_bid_d10: jump 0.407; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.41 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.10
+[V2-GEN]   slot2_chg6h_ask_d10: jump 0.407; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.41 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.10
+[V2-GEN]   slot1_chg6h_slip_buy_1k: jump 0.405; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   slot1_chg6h_slip_sell_1k: jump 0.405; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   slot1_chg6h_spread_bp: jump 0.405; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   slot1_chg6h_bid_d10: jump 0.405; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   slot1_chg6h_ask_d10: jump 0.405; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.04 2026-04:0.05 2026-05:0.04 2026-06:0.05 2026-07:0.09
+[V2-GEN]   slot2_chg1h_slip_buy_1k: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot2_chg1h_slip_sell_1k: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot2_chg1h_spread_bp: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot2_chg1h_bid_d10: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot2_chg1h_ask_d10: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.04 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot1_chg1h_slip_sell_1k: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.03 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot1_chg1h_slip_buy_1k: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.03 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot1_chg1h_spread_bp: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.03 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot1_chg1h_bid_d10: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.03 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   slot1_chg1h_ask_d10: jump 0.401; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.40 2025-12:0.01 2026-01:0.05 2026-02:0.03 2026-03:0.05 2026-04:0.06 2026-05:0.04 2026-06:0.05 2026-07:0.08
+[V2-GEN]   d_imb_25: jump 0.376; share by month 2025-06:0.01 2025-07:0.01 2025-08:0.00 2025-09:0.00 2025-10:0.24 2025-11:0.38 2025-12:0.02 2026-01:0.04 2026-02:0.05 2026-03:0.04 2026-04:0.06 2026-05:0.05 2026-06:0.04 2026-07:0.07
+[V2-GEN]   slot2_imb_10: jump 0.375; share by month 2025-06:0.02 2025-07:0.02 2025-08:0.01 2025-09:0.01 2025-10:0.27 2025-11:0.39 2025-12:0.06 2026-01:0.09 2026-02:0.13 2026-03:0.12 2026-04:0.13 2026-05:0.10 2026-06:0.13 2026-07:0.14
+[V2-GEN]   d_imb_50: jump 0.372; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.24 2025-11:0.37 2025-12:0.01 2026-01:0.03 2026-02:0.03 2026-03:0.02 2026-04:0.03 2026-05:0.03 2026-06:0.02 2026-07:0.06
+[V2-GEN]   d_slip_sell_1k: jump 0.371; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.37 2025-12:0.00 2026-01:0.02 2026-02:0.03 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.06
+[V2-GEN]   d_slip_buy_1k: jump 0.371; share by month 2025-06:0.00 2025-07:0.00 2025-08:0.00 2025-09:0.00 2025-10:0.23 2025-11:0.37 2025-12:0.00 2026-01:0.02 2026-02:0.03 2026-03:0.02 2026-04:0.03 2026-05:0.02 2026-06:0.02 2026-07:0.06
+[V2-GEN]   ... 91 more in the csv
+
+[V2-GEN] 2. ROW COUNTS OF THE WINDOWS (verbatim)
+[V2-SIZE] 1. MATRIX built: 5,340,559 rows x 540 columns float32 = 11.5 GB; 220 s; peak 86.4 GB
+[V2-SIZE] 3. WINDOWS search_train 952,873; search_gap 6,265; search_val 794,479; confirm_fit 1,562,715; confirm_val 187,163; confirm_refit 1,753,617; confirm_test_start_row 1,757,979; confirm_test_rows 716,660
+[V2-SIZE] 3. WALK-FORWARD P1: train 1,603,845, validation 859,906, refit 2,469,169, test 640,490
+[V2-SIZE] 3. WALK-FORWARD P2: train 2,182,956, validation 911,522, refit 3,103,957, test 436,569
+[V2-SIZE] 3. WALK-FORWARD P3: train 2,631,241, validation 903,497, refit 3,546,039, test 487,761
+[V2-SIZE] 3. WALK-FORWARD P4: train 3,103,957, validation 918,591, refit 4,033,720, test 468,098
+[V2-SIZE] 3. WALK-FORWARD P5: train 3,546,039, validation 952,162, refit 4,503,860, test 411,140
+[V2-SIZE] 3. WALK-FORWARD P6: train 4,033,720, validation 879,238, refit 4,918,697, test 421,862
+[V2-SIZE] 4. target b: rows with a denominator wa x sigma x 1e4 that is not finite or not > 0: train 0 of 952,873, validation 0 of 794,479 (set to 0 for timing only)
+[V2-SIZE] 4. target c groups (one per t0): train 4,364 groups, mean 218.3, max 3185; validation 2,907 groups, mean 273.3, max 4684
+[V2-SIZE] 4. TARGET SET-UP seconds: a 0.00, b 0.01, c 0.04, d 0.35, e 0.00
+
+[V2-GEN] 3. TIME PER TREE (mean after the warm-up, validation Dataset attached; five settings spanning the ranges) AND THE SCORE
+[V2-SIZE] 5. DATASETS max_bin 63: train 14.6 s, validation 3.3 s, peak 22.9 GB (the process peak since this build began), resident after 22.9 GB
+[V2-SIZE] 5. DATASETS max_bin 127: train 13.5 s, validation 3.7 s, peak 29.3 GB (the process peak since this build began), resident after 29.3 GB
+[V2-SIZE] 5. DATASETS max_bin 255: train 12.9 s, validation 3.8 s, peak 33.9 GB (the process peak since this build began), resident after 33.9 GB
+[V2-SIZE] 6. TIMING target a S1 small/fast: leaves 15, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.017 s/tree, median 0.017, max 0.019; first tree 0.3 s; mean leaves 15.0; peak 34.0 GB
+[V2-SIZE] 6. TIMING target a S2 large/slow: leaves 255, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.242 s/tree, median 0.258, max 0.275; first tree 0.5 s; mean leaves 255.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target a S3 middle: leaves 63, min_data 3000, max_bin 127, lr 0.05: 25 trees after 5 warm-up: mean 0.047 s/tree, median 0.047, max 0.056; first tree 0.3 s; mean leaves 63.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target a S4 large, big leaves: leaves 255, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.087 s/tree, median 0.090, max 0.124; first tree 0.3 s; mean leaves 37.1; peak 34.3 GB
+[V2-SIZE] 6. TIMING target a S5 small, tiny leaves: leaves 15, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.016 s/tree, median 0.016, max 0.018; first tree 0.2 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target b S1 small/fast: leaves 15, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.017 s/tree, median 0.017, max 0.022; first tree 0.2 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target b S2 large/slow: leaves 255, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.252 s/tree, median 0.270, max 0.287; first tree 0.5 s; mean leaves 255.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target b S3 middle: leaves 63, min_data 3000, max_bin 127, lr 0.05: 25 trees after 5 warm-up: mean 0.049 s/tree, median 0.049, max 0.054; first tree 0.3 s; mean leaves 63.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target b S4 large, big leaves: leaves 255, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.088 s/tree, median 0.091, max 0.113; first tree 0.3 s; mean leaves 36.2; peak 34.3 GB
+[V2-SIZE] 6. TIMING target b S5 small, tiny leaves: leaves 15, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.016 s/tree, median 0.016, max 0.018; first tree 0.2 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target d S1 small/fast: leaves 15, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.018 s/tree, median 0.018, max 0.019; first tree 0.3 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target d S2 large/slow: leaves 255, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.270 s/tree, median 0.290, max 0.310; first tree 0.5 s; mean leaves 255.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target d S3 middle: leaves 63, min_data 3000, max_bin 127, lr 0.05: 25 trees after 5 warm-up: mean 0.050 s/tree, median 0.050, max 0.056; first tree 0.3 s; mean leaves 63.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target d S4 large, big leaves: leaves 255, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.095 s/tree, median 0.100, max 0.128; first tree 0.3 s; mean leaves 36.3; peak 34.3 GB
+[V2-SIZE] 6. TIMING target d S5 small, tiny leaves: leaves 15, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.018 s/tree, median 0.018, max 0.023; first tree 0.2 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target e S1 small/fast: leaves 15, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.018 s/tree, median 0.018, max 0.022; first tree 0.3 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target e S2 large/slow: leaves 255, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.281 s/tree, median 0.302, max 0.319; first tree 0.6 s; mean leaves 255.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target e S3 middle: leaves 63, min_data 3000, max_bin 127, lr 0.05: 25 trees after 5 warm-up: mean 0.060 s/tree, median 0.052, max 0.086; first tree 0.4 s; mean leaves 63.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target e S4 large, big leaves: leaves 255, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.090 s/tree, median 0.094, max 0.118; first tree 0.3 s; mean leaves 36.2; peak 34.3 GB
+[V2-SIZE] 6. TIMING target e S5 small, tiny leaves: leaves 15, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.019 s/tree, median 0.018, max 0.028; first tree 0.3 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target c S1 small/fast: leaves 15, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.032 s/tree, median 0.032, max 0.038; first tree 0.3 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target c S2 large/slow: leaves 255, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.290 s/tree, median 0.310, max 0.339; first tree 0.6 s; mean leaves 255.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target c S3 middle: leaves 63, min_data 3000, max_bin 127, lr 0.05: 25 trees after 5 warm-up: mean 0.067 s/tree, median 0.066, max 0.074; first tree 0.3 s; mean leaves 63.0; peak 34.3 GB
+[V2-SIZE] 6. TIMING target c S4 large, big leaves: leaves 255, min_data 20000, max_bin 63, lr 0.1: 25 trees after 5 warm-up: mean 0.120 s/tree, median 0.131, max 0.144; first tree 0.4 s; mean leaves 35.5; peak 34.3 GB
+[V2-SIZE] 6. TIMING target c S5 small, tiny leaves: leaves 15, min_data 500, max_bin 255, lr 0.02: 25 trees after 5 warm-up: mean 0.034 s/tree, median 0.033, max 0.046; first tree 0.3 s; mean leaves 15.0; peak 34.3 GB
+[V2-SIZE] 7. SECTION 5 SCORE: 61 validation days, 9 weeks; evaluation median 0.06 s of 5 timed (values discarded); weekly standard error (2,000 draws) 0.001 s
+
+[V2-GEN] per target: mean over the five settings / fastest / slowest, seconds per tree: a clipped y 0.082 / 0.016 / 0.242; b sigma-scaled 0.085 / 0.016 / 0.252; c lambdarank 0.109 / 0.032 / 0.290; d within-bar rank 0.090 / 0.018 / 0.270; e y > 0 (log-loss) 0.093 / 0.018 / 0.281
+[V2-GEN] Dataset build per trial (mean of the three max_bin values, train + validation): 17.3 s; score evaluation 0.06 s; weekly standard error 0.001 s; target set-up total 0.40 s; machine setup before the first python line (measured in the full run) 177 s; matrix build 220 s
+
+[V2-GEN] 4. PROJECTION OF THE SEARCH: 300 trials = 5 targets x 60, 10 startup trials per target never pruned; spot r7i.8xlarge ap-northeast-1d mean 0.7754 / maximum 0.7862 USD/h
+[V2-GEN] --- a Dataset BUILT FOR EVERY TRIAL (conservative)
+[V2-GEN] mean trees per unpruned trial 400, pruned share 0%: 1 machine 4.83 h, 3.74 - 3.79 USD; 2 machines (split c/e | rest) wall 2.82 h, total machine-hours 4.95, 3.84 - 3.89 USD
+[V2-GEN] mean trees per unpruned trial 400, pruned share 25%: 1 machine 4.49 h, 3.48 - 3.53 USD; 2 machines (split c/e | rest) wall 2.63 h, total machine-hours 4.61, 3.58 - 3.63 USD
+[V2-GEN] mean trees per unpruned trial 400, pruned share 50%: 1 machine 4.15 h, 3.22 - 3.26 USD; 2 machines (split c/e | rest) wall 2.44 h, total machine-hours 4.27, 3.31 - 3.36 USD
+[V2-GEN] mean trees per unpruned trial 400, pruned share 75%: 1 machine 3.81 h, 2.95 - 2.99 USD; 2 machines (split a/b/d | rest) wall 2.25 h, total machine-hours 3.93, 3.05 - 3.09 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 0%: 1 machine 9.72 h, 7.54 - 7.64 USD; 2 machines (split a/b/d | rest) wall 5.57 h, total machine-hours 9.85, 7.64 - 7.74 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 25%: 1 machine 8.36 h, 6.48 - 6.57 USD; 2 machines (split a/b/d | rest) wall 4.81 h, total machine-hours 8.49, 6.58 - 6.67 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 50%: 1 machine 7.00 h, 5.43 - 5.51 USD; 2 machines (split c/e | rest) wall 4.04 h, total machine-hours 7.13, 5.53 - 5.60 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 75%: 1 machine 5.64 h, 4.38 - 4.44 USD; 2 machines (split c/e | rest) wall 3.28 h, total machine-hours 5.77, 4.47 - 4.53 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 0%: 1 machine 26.04 h, 20.19 - 20.47 USD; 2 machines (split a/b/d | rest) wall 14.74 h, total machine-hours 26.17, 20.29 - 20.57 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 25%: 1 machine 21.28 h, 16.50 - 16.73 USD; 2 machines (split c/e | rest) wall 12.07 h, total machine-hours 21.41, 16.60 - 16.83 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 50%: 1 machine 16.52 h, 12.81 - 12.99 USD; 2 machines (split c/e | rest) wall 9.39 h, total machine-hours 16.65, 12.91 - 13.09 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 75%: 1 machine 11.76 h, 9.12 - 9.25 USD; 2 machines (split c/e | rest) wall 6.72 h, total machine-hours 11.89, 9.22 - 9.35 USD
+[V2-GEN] no pruning at 3,000 trees per trial for every trial, per target hours: a 4.69, b 4.83, c 6.03, d 5.10, e 5.27
+[V2-GEN] --- Datasets REUSED across trials (set_label / set_group)
+[V2-GEN] mean trees per unpruned trial 400, pruned share 0%: 1 machine 3.39 h, 2.63 - 2.66 USD; 2 machines (split c/e | rest) wall 1.96 h, total machine-hours 3.51, 2.72 - 2.76 USD
+[V2-GEN] mean trees per unpruned trial 400, pruned share 25%: 1 machine 3.05 h, 2.36 - 2.40 USD; 2 machines (split c/e | rest) wall 1.77 h, total machine-hours 3.17, 2.46 - 2.49 USD
+[V2-GEN] mean trees per unpruned trial 400, pruned share 50%: 1 machine 2.71 h, 2.10 - 2.13 USD; 2 machines (split c/e | rest) wall 1.58 h, total machine-hours 2.83, 2.20 - 2.23 USD
+[V2-GEN] mean trees per unpruned trial 400, pruned share 75%: 1 machine 2.37 h, 1.84 - 1.86 USD; 2 machines (split c/e | rest) wall 1.39 h, total machine-hours 2.49, 1.93 - 1.96 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 0%: 1 machine 8.28 h, 6.42 - 6.51 USD; 2 machines (split c/e | rest) wall 4.71 h, total machine-hours 8.41, 6.52 - 6.61 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 25%: 1 machine 6.92 h, 5.37 - 5.44 USD; 2 machines (split c/e | rest) wall 3.95 h, total machine-hours 7.05, 5.47 - 5.54 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 50%: 1 machine 5.56 h, 4.31 - 4.37 USD; 2 machines (split c/e | rest) wall 3.18 h, total machine-hours 5.69, 4.41 - 4.47 USD
+[V2-GEN] mean trees per unpruned trial 1,000, pruned share 75%: 1 machine 4.20 h, 3.26 - 3.31 USD; 2 machines (split c/e | rest) wall 2.42 h, total machine-hours 4.33, 3.36 - 3.40 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 0%: 1 machine 24.60 h, 19.08 - 19.34 USD; 2 machines (split c/e | rest) wall 13.88 h, total machine-hours 24.73, 19.18 - 19.44 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 25%: 1 machine 19.84 h, 15.39 - 15.60 USD; 2 machines (split c/e | rest) wall 11.21 h, total machine-hours 19.97, 15.48 - 15.70 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 50%: 1 machine 15.08 h, 11.70 - 11.86 USD; 2 machines (split c/e | rest) wall 8.53 h, total machine-hours 15.21, 11.79 - 11.96 USD
+[V2-GEN] mean trees per unpruned trial 3,000, pruned share 75%: 1 machine 10.32 h, 8.01 - 8.12 USD; 2 machines (split c/e | rest) wall 5.86 h, total machine-hours 10.45, 8.10 - 8.21 USD
+[V2-GEN] no pruning at 3,000 trees per trial for every trial, per target hours: a 4.40, b 4.54, c 5.74, d 4.82, e 4.98
+
+[V2-GEN] 5. CONFIRM (two tree fits with early stopping, two refits, C1) AND WALK-FORWARD (six periods, tree-count fit + refit, C1 from the full run's measured seconds), one machine
+[V2-GEN] full run's measured C1 seconds per period: P1 222, P2 393, P3 389, P4 460, P5 559, P6 621; sum 2644 s
+[V2-GEN] T 400 (refit 200 trees), mean s/tree 0.092 s/tree: confirm 0.13 h, walk-forward 1.18 h, together 1.31 h = 1.01 - 1.03 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 400 (refit 200 trees), fastest timed fit 0.016 s/tree: confirm 0.09 h, walk-forward 0.93 h, together 1.01 h = 0.78 - 0.80 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 400 (refit 200 trees), slowest timed fit 0.290 s/tree: confirm 0.24 h, walk-forward 1.83 h, together 2.07 h = 1.61 - 1.63 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 1,000 (refit 800 trees), mean s/tree 0.092 s/tree: confirm 0.24 h, walk-forward 1.83 h, together 2.07 h = 1.61 - 1.63 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 1,000 (refit 800 trees), fastest timed fit 0.016 s/tree: confirm 0.11 h, walk-forward 1.06 h, together 1.16 h = 0.90 - 0.91 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 1,000 (refit 800 trees), slowest timed fit 0.290 s/tree: confirm 0.58 h, walk-forward 3.86 h, together 4.44 h = 3.44 - 3.49 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 3,000 (refit 3,000 trees), mean s/tree 0.092 s/tree: confirm 0.61 h, walk-forward 4.15 h, together 4.76 h = 3.69 - 3.74 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 3,000 (refit 3,000 trees), fastest timed fit 0.016 s/tree: confirm 0.17 h, walk-forward 1.52 h, together 1.69 h = 1.31 - 1.33 USD (before the machine setup and matrix build, 0.11 h)
+[V2-GEN] T 3,000 (refit 3,000 trees), slowest timed fit 0.290 s/tree: confirm 1.76 h, walk-forward 11.01 h, together 12.77 h = 9.90 - 10.04 USD (before the machine setup and matrix build, 0.11 h)
+
+[V2-GEN] 6. WHOLE PIPELINE (search + confirm + walk-forward), search with pruned share 50% and a Dataset built per trial; T the same for the three stages; 1 machine and 2 machines (the second machine takes half the search; confirm and walk-forward on one machine)
+[V2-GEN] T 400: 1 machine 5.45 h, 4.23 - 4.29 USD; 2 machines wall 3.75 h, machine-hours 5.58, 4.33 - 4.39 USD
+[V2-GEN] T 1,000: 1 machine 9.07 h, 7.04 - 7.13 USD; 2 machines wall 6.12 h, machine-hours 9.20, 7.13 - 7.23 USD
+[V2-GEN] T 3,000: 1 machine 21.28 h, 16.50 - 16.73 USD; 2 machines wall 14.15 h, machine-hours 21.41, 16.60 - 16.83 USD
+
+[V2-GEN] 7. MEMORY (GB, peak resident)
+[V2-GEN] matrix build peak 86.4; matrix 11.5; search-window Datasets: max_bin 63 peak 22.9; max_bin 127 peak 29.3; max_bin 255 peak 33.9; the largest peak of the 25 timing fits 34.3; the peak of the last timing fit 34.3 (each phase's peak counter is reset before it and read after it)
+[V2-GEN] largest walk-forward fold (P6, from the FULL RUN's sizing, same code and rows): train + validation Datasets peak 56.9; refit Dataset peak 67.3; C1 peak 107.1; matrix build peak 86.4
+```
