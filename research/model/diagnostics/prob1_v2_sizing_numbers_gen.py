@@ -1,7 +1,7 @@
-"""HL-PROB1 v2 sizing: prints the NUMBERS.md section [HL-PROB1-V2-SIZING]: the regime pre-check, the timings, the projection and the memory. Every figure is read from a log or a JSON; the only typed things are the projection RULES below.
+"""HL-PROB1 v2 sizing: prints the NUMBERS.md section [HL-PROB1-V2-SIZING]: the blank share by month of every input, the timings, the projection and the memory. Every figure is read from a log or a JSON; the only typed things are the projection RULES below.
 Usage: python diagnostics/prob1_v2_sizing_numbers_gen.py [V2_DIR] > section.md     (default V2_DIR = research/model/logs/prob1/v2sizing; an argument is for the laptop dry run only)
 Inputs: V2_DIR/prob1_v2_sizing.json and .log (prob1_v2_sizing.py, on the instance), V2_DIR/run_logs/*/prob1-v2sizing-run.log; the full run's logs/prob1/full1/out/prob1_fit.log (per-period refit and C1 seconds) and run log;
-logs/prob1/prob1_sizing.json (the full run's sizing: memory of the largest fold, C1 memory); logs/prob1/spot_prices.txt; research/dataset/master_g9a.py (the lines that define the regime input, printed verbatim).
+logs/prob1/prob1_sizing.json (the full run's sizing: memory of the largest fold, C1 memory); logs/prob1/spot_prices.txt; V2_DIR/nan_share_by_month.csv.
 
 PROJECTION RULES (stated before any result; the brief's numbers: 5 targets x 60 trials, 10 startup trials, no pruning before 200 trees, early stopping patience 200, score every 10 trees):
   s_tree(target) = the mean over the five timed settings of the measured mean seconds per tree (the TPE draws settings log-uniformly across the ranges; the five timed settings span them); the fastest and the slowest setting give the range.
@@ -114,19 +114,29 @@ def wf_s(T, Tr, st):
     return tot
 
 
-print("## [HL-PROB1-V2-SIZING] HL-PROB1 v2 sizing: regime pre-check, time per trial, projection of the search, confirm and walk-forward, memory; no score was read, no rule chosen, no search run\n")
+print("## [HL-PROB1-V2-SIZING] HL-PROB1 v2 sizing: blank share by month of every input, time per trial, projection of the search, confirm and walk-forward, memory; no score was read, no rule chosen, no search run\n")
 print("Scripts: research/model/diagnostics/prob1_v2_sizing.py (the instance run), prob1_v2_sizing_numbers_gen.py (this section); launch files research/model/aws_prob1_v2_sizing_userdata.sh and aws_prob1_v2_sizing_launch_cmd.txt. "
       "Logs: research/model/logs/prob1/v2sizing/ (prob1_v2_sizing.log, prob1_v2_sizing.json, run_logs/). Full-run logs used: logs/prob1/full1/out/prob1_fit.log, run_logs, logs/prob1/prob1_sizing.json, logs/prob1/spot_prices.txt.\n")
 print("```")
-print("[V2-GEN] 1. REGIME PRE-CHECK: rank90_idx_abs_ret_7d")
-gl = rd(os.path.join(H, "..", "..", "dataset", "master_g9a.py"))
-for a, b in ((5, 5), (40, 40), (93, 104), (126, 133), (215, 215)):
-    for i in range(a, b + 1):
-        print(f"[V2-GEN] research/dataset/master_g9a.py line {i}: {gl[i - 1][:230]}")
-print("[V2-GEN] Reading: the windows of every input of this bar are [o - W, o) (line 5), W for the 7-day index return is 10,080 minutes (line 40); the column is rank90(|ret_idx_7d|) (line 215); rank90 compares the value with the PREVIOUS 4,320 samples only, the window is x[i : i + n] for the value at i + n (lines 98-103).")
+print("[V2-GEN] 1. BLANK (NaN) SHARE BY MONTH, EVERY INPUT (receipt only: the brief has no regime rule; nothing is chosen from this)")
 for l in rd(os.path.join(V2, "prob1_v2_sizing.log")):
-    if "PRE-CHECK" in l:
+    if "] 2. " in l:
         print(l)
+nz = [l.rstrip("\n").split(",") for l in rd(os.path.join(V2, "nan_share_by_month.csv"))]
+mons, rows_m = nz[0][1:], [int(v) for v in nz[1][1:]]
+tab = {r[0]: [float(v) for v in r[1:]] for r in nz[2:]}
+print("[V2-GEN] rows per month: " + "; ".join(f"{m} {n:,}" for m, n in zip(mons, rows_m)))
+print(f"[V2-GEN] full table (every input x month, share of rows blank): research/model/logs/prob1/v2sizing/nan_share_by_month.csv ({len(tab)} inputs)")
+print(f"[V2-GEN] inputs with no blank in any month: {sum(1 for v in tab.values() if max(v) == 0)} of {len(tab)}; inputs with a blank share > 0 in some month: {sum(1 for v in tab.values() if max(v) > 0)}")
+print("[V2-GEN] FLAG RULE (report only, stated here before the numbers; the builder drops nothing): an input is flagged when max over months of its blank share minus min over months >= 0.50 ('jumps between eras'); a second list gives >= 0.10 and < 0.50.")
+for lab, lo_, hi_ in (("FLAGGED >= 0.50", 0.50, 9.0), ("watch 0.10 .. 0.50", 0.10, 0.50)):
+    fl = sorted(((max(v) - min(v), k) for k, v in tab.items() if lo_ <= max(v) - min(v) < hi_), reverse=True)
+    print(f"[V2-GEN] {lab}: {len(fl)} inputs")
+    for d, k in fl[:60]:
+        v = tab[k]
+        print(f"[V2-GEN]   {k}: jump {d:.3f}; share by month " + " ".join(f"{m}:{x:.2f}" for m, x in zip(mons, v)))
+    if len(fl) > 60:
+        print(f"[V2-GEN]   ... {len(fl) - 60} more in the csv")
 print()
 print("[V2-GEN] 2. ROW COUNTS OF THE WINDOWS (verbatim)")
 for l in rd(os.path.join(V2, "prob1_v2_sizing.log")):
