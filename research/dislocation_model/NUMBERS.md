@@ -14667,3 +14667,113 @@ ALL EVENTS (thousands) |   194   240   238   357   405   411   420   426   417  
 [VIEW B] CSVs written to /Users/elvisobondo/Pair_Trading/research/model/logs/cornerB/ (data files, not committed)
 [VIEW B] vault_loader not imported (asserted). DONE
 ```
+
+
+## [CORNER view C] Reach share by |z| band at entry, v2 vs v2_b7d vs v2_b14d (train + test)
+
+Script: research/model/diagnostics/corner_viewC.py. Log: research/model/diagnostics/corner_viewC.log (script and input sha256 are in its first lines). Inputs: the same three pair-unit events_summary.parquet files as view A (v2, v2_b7d, v2_b14d; no new S3 read). Rows: split train and test, label_gap == 1 dropped, events as stored; size = abs_z (|z| at entry, in sigma); reached = reach_10h. Bands are view 4's fixed bands. Each dataset's band totals (all, train, test) are asserted equal to view A's totals. No minimum-event cut; counts are shown. The CSV is in research/model/logs/cornerC/ (data, not committed). Everything below is the log, verbatim.
+
+```
+[VIEW C] script corner_viewC.py sha256 202b47097886
+[VIEW C] receipt file /Users/elvisobondo/Pair_Trading/research/model/logs/cornerA/totals.csv sha256 37370f42268a
+[VIEW C] v2: input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[VIEW C] v2: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+[VIEW C] v2: rows in file 5,374,981; label_gap == 1 dropped 171,419; events used 5,203,562; reached 1,629,280 (31.3109%)
+[VIEW C] v2: events and reached for train+test, train and test equal view A's totals (asserted)
+
+[VIEW C] v2_b7d: input s3://pair-trading-hl-289869684922/master/versions/v2_b7d/pair/events_summary.parquet
+[VIEW C] v2_b7d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b7d/events_summary.parquet  size 98,867,939 bytes  sha256 68cbf45a2041
+[VIEW C] v2_b7d: rows in file 5,053,908; label_gap == 1 dropped 152,832; events used 4,901,076; reached 1,168,843 (23.8487%)
+[VIEW C] v2_b7d: events and reached for train+test, train and test equal view A's totals (asserted)
+
+[VIEW C] v2_b14d: input s3://pair-trading-hl-289869684922/master/versions/v2_b14d/pair/events_summary.parquet
+[VIEW C] v2_b14d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b14d/events_summary.parquet  size 93,316,056 bytes  sha256 276e2a4eadad
+[VIEW C] v2_b14d: rows in file 4,761,479; label_gap == 1 dropped 140,026; events used 4,621,453; reached 1,052,955 (22.7841%)
+[VIEW C] v2_b14d: events and reached for train+test, train and test equal view A's totals (asserted)
+
+[VIEW C] 1. BAND TABLE: |z| at entry, all train + test events; share = reached within 10 h / events; % = the band's share of the dataset's events
+        band |                  v2                  |                v2_b7d                |               v2_b14d               
+             |    events  reached   share   % ev |    events  reached   share   % ev |    events  reached   share   % ev
+    [0, 2.5) | 2,712,548  997,988  36.79% 52.13% | 2,424,962  720,889  29.73% 49.48% | 2,248,825  654,680  29.11% 48.66%
+    [2.5, 3) | 1,211,312  332,632  27.46% 23.28% | 1,218,347  248,058  20.36% 24.86% | 1,174,255  226,642  19.30% 25.41%
+    [3, 3.5) |   674,051  164,323  24.38% 12.95% |   665,812  113,505  17.05% 13.59% |   632,243   99,037  15.66% 13.68%
+    [3.5, 4) |   316,460   71,556  22.61%  6.08% |   301,340   45,616  15.14%  6.15% |   278,280   38,292  13.76%  6.02%
+    [4, 4.5) |   142,208   30,865  21.70%  2.73% |   135,281   19,197  14.19%  2.76% |   123,997   15,678  12.64%  2.68%
+    [4.5, 5) |    66,333   14,357  21.64%  1.27% |    65,241    8,844  13.56%  1.33% |    61,377    7,314  11.92%  1.33%
+      [5, 6) |    52,413   11,376  21.70%  1.01% |    55,438    7,318  13.20%  1.13% |    56,657    6,125  10.81%  1.23%
+      [6, 7) |    17,254    3,894  22.57%  0.33% |    20,204    2,869  14.20%  0.41% |    24,848    2,546  10.25%  0.54%
+      [7, 8) |     7,256    1,530  21.09%  0.14% |     9,189    1,525  16.60%  0.19% |    13,202    1,371  10.38%  0.29%
+     [8, 10) |     3,727      759  20.36%  0.07% |     5,262    1,022  19.42%  0.11% |     7,769    1,270  16.35%  0.17%
+   [10, inf) |         0        0      n/a  0.00% |         0        0      n/a  0.00% |         0        0      n/a  0.00%
+       TOTAL | 5,203,562 1,629,280  31.31% 100.00% | 4,901,076 1,168,843  23.85% 100.00% | 4,621,453 1,052,955  22.78% 100.00%
+
+[VIEW C] 2. v2: TRAIN vs TEST by band (train / test = stored split)
+        band | train events  reached   share | test events  reached   share
+    [0, 2.5) |    1,262,980  463,448  36.69% |   1,449,568  534,540  36.88%
+    [2.5, 3) |      564,308  156,279  27.69% |     647,004  176,353  27.26%
+    [3, 3.5) |      309,356   76,638  24.77% |     364,695   87,685  24.04%
+    [3.5, 4) |      144,242   33,337  23.11% |     172,218   38,219  22.19%
+    [4, 4.5) |       65,887   14,633  22.21% |      76,321   16,232  21.27%
+    [4.5, 5) |       31,956    7,202  22.54% |      34,377    7,155  20.81%
+      [5, 6) |       26,476    6,038  22.81% |      25,937    5,338  20.58%
+      [6, 7) |        8,776    2,200  25.07% |       8,478    1,694  19.98%
+      [7, 8) |        4,167      961  23.06% |       3,089      569  18.42%
+     [8, 10) |        2,273      519  22.83% |       1,454      240  16.51%
+   [10, inf) |            0        0      n/a |           0        0      n/a
+       TOTAL |    2,420,421  761,255  31.45% |   2,783,141  868,025  31.19%
+
+[VIEW C] 2. v2_b7d: TRAIN vs TEST by band (train / test = stored split)
+        band | train events  reached   share | test events  reached   share
+    [0, 2.5) |    1,126,165  334,202  29.68% |   1,298,797  386,687  29.77%
+    [2.5, 3) |      567,877  116,861  20.58% |     650,470  131,197  20.17%
+    [3, 3.5) |      303,524   53,189  17.52% |     362,288   60,316  16.65%
+    [3.5, 4) |      135,186   21,049  15.57% |     166,154   24,567  14.79%
+    [4, 4.5) |       61,293    9,153  14.93% |      73,988   10,044  13.58%
+    [4.5, 5) |       30,581    4,369  14.29% |      34,660    4,475  12.91%
+      [5, 6) |       27,280    3,916  14.35% |      28,158    3,402  12.08%
+      [6, 7) |       10,103    1,646  16.29% |      10,101    1,223  12.11%
+      [7, 8) |        4,934    1,000  20.27% |       4,255      525  12.34%
+     [8, 10) |        3,336      811  24.31% |       1,926      211  10.96%
+   [10, inf) |            0        0      n/a |           0        0      n/a
+       TOTAL |    2,270,279  546,196  24.06% |   2,630,797  622,647  23.67%
+
+[VIEW C] 2. v2_b14d: TRAIN vs TEST by band (train / test = stored split)
+        band | train events  reached   share | test events  reached   share
+    [0, 2.5) |    1,030,105  297,124  28.84% |   1,218,720  357,556  29.34%
+    [2.5, 3) |      537,379  103,873  19.33% |     636,876  122,769  19.28%
+    [3, 3.5) |      282,076   44,903  15.92% |     350,167   54,134  15.46%
+    [3.5, 4) |      122,688   17,542  14.30% |     155,592   20,750  13.34%
+    [4, 4.5) |       54,882    7,087  12.91% |      69,115    8,591  12.43%
+    [4.5, 5) |       27,912    3,500  12.54% |      33,465    3,814  11.40%
+      [5, 6) |       27,160    3,171  11.68% |      29,497    2,954  10.01%
+      [6, 7) |       11,339    1,478  13.03% |      13,509    1,068   7.91%
+      [7, 8) |        6,253      872  13.95% |       6,949      499   7.18%
+     [8, 10) |        4,639      973  20.97% |       3,130      297   9.49%
+   [10, inf) |            0        0      n/a |           0        0      n/a
+       TOTAL |    2,104,433  480,523  22.83% |   2,517,020  572,432  22.74%
+
+[VIEW C] 3. CUMULATIVE: |z| >= c, all train + test events
+    |z| >= c |                  v2                  |                v2_b7d                |               v2_b14d               
+             |    events  reached   share   % ev |    events  reached   share   % ev |    events  reached   share   % ev
+        >= 3 | 1,279,702  298,660  23.34% 24.59% | 1,257,767  199,896  15.89% 25.66% | 1,198,373  171,633  14.32% 25.93%
+        >= 4 |   289,191   62,781  21.71%  5.56% |   290,615   40,775  14.03%  5.93% |   287,850   34,304  11.92%  6.23%
+        >= 5 |    80,650   17,559  21.77%  1.55% |    90,093   12,734  14.13%  1.84% |   102,476   11,312  11.04%  2.22%
+        >= 6 |    28,237    6,183  21.90%  0.54% |    34,655    5,416  15.63%  0.71% |    45,819    5,187  11.32%  0.99%
+        >= 8 |     3,727      759  20.36%  0.07% |     5,262    1,022  19.42%  0.11% |     7,769    1,270  16.35%  0.17%
+       >= 10 |         0        0      n/a  0.00% |         0        0      n/a  0.00% |         0        0      n/a  0.00%
+
+[VIEW C] 4. TOP 1% by |z| within each dataset: k = ceil(0.01 x N); cutoff = the k-th largest |z|; every event with |z| >= cutoff (more than k only on ties at the cutoff)
+ dataset |          N        k  cutoff |z| |   events  reached   share | baseline
+      v2 |  5,203,562   52,036      5.3994 |   52,036   11,323  21.76% |   31.31%
+  v2_b7d |  4,901,076   49,011      5.6243 |   49,011    7,355  15.01% |   23.85%
+ v2_b14d |  4,621,453   46,215      5.9884 |   46,215    5,225  11.31% |   22.78%
+
+[VIEW C] 5. |z| SUMMARY per dataset (all train + test events; percentiles by numpy linear interpolation)
+ dataset |      min       p1   median      p99       max
+      v2 |   0.3208   1.1429   2.4620   5.3994    9.6652
+  v2_b7d |   0.3545   1.2155   2.5088   5.6242    9.6758
+ v2_b14d |   0.3634   1.2634   2.5221   5.9884    9.6795
+
+[VIEW C] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/cornerC/viewC.csv (data file, not committed)
+[VIEW C] vault_loader not imported (asserted). DONE
+```
