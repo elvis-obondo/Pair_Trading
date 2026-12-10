@@ -30,6 +30,8 @@ sys.path.insert(0, os.path.join(HERE, "diagnostics"))
 import live_source_check as L  # noqa: E402
 import role_relabel as RR  # noqa: E402
 
+STATUS_OK = 0        # ytaker_search.status is int8: diagnostics/s2_target_lib.py lines 18-20: OK, NO_ENTRY, NO_EXIT, NO_EXIT_CAP = 0, 1, 2, 3; diagnostics/ytaker2_build.py line 39: NO_SPREAD = 4
+STATUS_NAMES = {0: "ok", 1: "no_entry_mid", 2: "no_exit_mid", 3: "no_exit_mid_cap", 4: "no_spread"}
 ROW_START = pd.Timestamp("2025-06-01")
 NEARCOPY_START, NEARCOPY_END = pd.Timestamp("2025-06-01"), pd.Timestamp("2025-10-01")   # first fold's training months 2025-06 .. 2025-09
 NEARCOPY_THR = 0.98
@@ -157,14 +159,14 @@ def build_matrix(sets_dir, log, ytaker_path=None):
     # ---- rows
     yt = pq.read_table(ytaker_path or P("ytaker_search"), columns=["event_id", "split", "t0", "status", "y_taker"])
     ev = yt.column("event_id").to_numpy()
-    status = yt.column("status").to_pylist() if yt.schema.field("status").type == pa.string() else None
-    assert status is not None, "status is not a string column"
+    status = yt.column("status").to_numpy()
+    assert status.dtype == np.int8, f"status is {status.dtype}, expected the int8 codes of s2_target_lib"
     t0 = yt.column("t0").to_numpy().astype("datetime64[ns]")
     split = np.array(yt.column("split").to_pylist())
     y = yt.column("y_taker").cast(pa.float64()).to_numpy()
     n_all = len(ev)
-    ok = np.array([s == "ok" for s in status])
-    log(f"[PROB1-MATRIX] step 1 rows: ytaker_search {n_all:,} events (split train {int((split == 'train').sum()):,}, test {int((split == 'test').sum()):,}); status ok {int(ok.sum()):,}; statuses {dict(pd.Series(status).value_counts())}")
+    ok = status == STATUS_OK
+    log(f"[PROB1-MATRIX] step 1 rows: ytaker_search {n_all:,} events (split train {int((split == 'train').sum()):,}, test {int((split == 'test').sum()):,}); status ok {int(ok.sum()):,}; statuses { {STATUS_NAMES.get(int(k), int(k)): int(v) for k, v in zip(*np.unique(status, return_counts=True))} }")
     assert set(np.unique(split)) <= {"train", "test"}, f"unexpected split values {np.unique(split)}"
     late = t0 >= np.datetime64(ROW_START)
     log(f"[PROB1-MATRIX] step 1 rows: status ok and t0 >= {ROW_START.date()}: {int((ok & late).sum()):,} (ok rows before {ROW_START.date()} dropped: {int((ok & ~late).sum()):,})")
