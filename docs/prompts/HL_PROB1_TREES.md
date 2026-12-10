@@ -18,6 +18,9 @@ costs period by period, and whether trees beat a straight-line model and a plain
 - D4 Inputs: groups G2..G9a of the set, minus (a) any column the live-source check marks "no live source", (b) G5
   unless t_g5 is CLEARED. No scaling or clipping; NaN uses LightGBM's own missing handling. Columns degenerate on the
   fit rows are dropped (harness rule).
+  STEP 0 RESULT (user approved 2026-12-10; live_source_check.py / .log): of 1,124 pair columns, 678 LIVE are kept;
+  the 393 NODE columns (G5 234, G6 144, G7 9, G9a 6) and the 53 CHANGED columns (G7 50, G8 2, G4 1) are DROPPED.
+  t_g5 is CLEARED on v2, so G5's LIVE columns stay. Inputs = the 678 LIVE columns + G10, before the near-copy rule.
 - D5 NO coin names as inputs. Instead, COIN TRAITS at entry, from past data only, per leg and labelled by ROLE (long
   leg / short leg, from the trade's direction at entry, not coin A / coin B):
   - recent volatility (7 days of 30-minute returns);
@@ -32,6 +35,10 @@ costs period by period, and whether trees beat a straight-line model and a plain
   ones are built as one new group (G10, coin traits) with the same rules as the others: past data only, a poison
   (look-ahead) test, an independent recomputation, and a live source. Existing columns are re-labelled by role, not
   duplicated.
+  STEP 0 RESULT (user approved 2026-12-10): 6 traits covered, 4 partly, 2 missing. G10 = per leg g10_rv30_7d,
+  g10_spread_med_7d, g10_vol24_usd, g10_oi_rank, g10_fund_sd_24h, g10_fund_sd_7d, g10_fund_range_24h; per pair
+  g10_beta_96, g10_beta_336, g10_beta_672, g10_beta_std, g10_beta_range (definitions: live_source_check.log section
+  6). Role relabel a_/b_ -> long/short per row in the model matrix (log section 7); d_* columns flip sign on a swap.
 - D6 Near-copies: of any two inputs with |Spearman| > 0.98, keep one (the one listed first in the dictionary). The
   list is decided ONCE on the first fold's training months (2025-06 .. 2025-09) and fixed for all folds. Logged.
 
