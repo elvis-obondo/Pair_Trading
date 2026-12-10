@@ -1,0 +1,19 @@
+[TALLY2] script corner_tally2.py sha256 d6c54add506f
+[TALLY2] receipt file /Users/elvisobondo/Pair_Trading/research/model/logs/cornerA/totals.csv sha256 37370f42268a
+[TALLY2] v2: input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[TALLY2] v2: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+[TALLY2] v2: rows in file 5,374,981; label_gap == 1 dropped 171,419; used 5,203,562
+[TALLY2] v2_b7d: input s3://pair-trading-hl-289869684922/master/versions/v2_b7d/pair/events_summary.parquet
+[TALLY2] v2_b7d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b7d/events_summary.parquet  size 98,867,939 bytes  sha256 68cbf45a2041
+[TALLY2] v2_b7d: rows in file 5,053,908; label_gap == 1 dropped 152,832; used 4,901,076
+[TALLY2] v2_b14d: input s3://pair-trading-hl-289869684922/master/versions/v2_b14d/pair/events_summary.parquet
+[TALLY2] v2_b14d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b14d/events_summary.parquet  size 93,316,056 bytes  sha256 276e2a4eadad
+[TALLY2] v2_b14d: rows in file 4,761,479; label_gap == 1 dropped 140,026; used 4,621,453
+[TALLY2] receipt: row 0 of every dataset equals the 'train+test' row of the view A totals (events and reached; asserted)
+
+[TALLY2] TABLE (train + test events, label_gap == 1 dropped); reached = reaches mu within 10 h on mids
+                     row |             v2             |           v2_b7d           |          v2_b14d          
+                         |    events  reached   share |    events  reached   share |    events  reached   share
+           0  all events | 5,203,562 1,629,280  31.31% | 4,901,076 1,168,843  23.85% | 4,621,453 1,052,955  22.78%
+
+[TALLY2] vault_loader not imported (asserted). DONE
