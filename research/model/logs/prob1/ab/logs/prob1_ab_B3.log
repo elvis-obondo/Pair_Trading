@@ -1,0 +1,78 @@
+[PROB1-AB] B3 AS-CODED PROB1 P1: top-1% events (score >= cutoff) 81,029; removed by 'prediction > 0' 79,918; kept 1,111; mean bp of the removed -2.307
+[PROB1-AB] B3 AS-CODED PROB1 P2: top-1% events (score >= cutoff) 19,424; removed by 'prediction > 0' 19,177; kept 247; mean bp of the removed 9.076
+[PROB1-AB] B3 AS-CODED PROB1 P3: top-1% events (score >= cutoff) 13,621; removed by 'prediction > 0' 12,025; kept 1,596; mean bp of the removed -18.826
+[PROB1-AB] B3 AS-CODED PROB1 P4: top-1% events (score >= cutoff) 17,094; removed by 'prediction > 0' 16,468; kept 626; mean bp of the removed -46.599
+[PROB1-AB] B3 AS-CODED PROB1 P5: top-1% events (score >= cutoff) 55,503; removed by 'prediction > 0' 55,360; kept 143; mean bp of the removed -17.079
+[PROB1-AB] B3 AS-CODED PROB1 P6: top-1% events (score >= cutoff) 49,008; removed by 'prediction > 0' 48,696; kept 312; mean bp of the removed 11.995
+[PROB1-AB] B3 AS-CODED C1 P1: top-1% events (score >= cutoff) 42,255; removed by 'prediction > 0' 39,481; kept 2,774; mean bp of the removed -11.999
+[PROB1-AB] B3 AS-CODED C1 P2: top-1% events (score >= cutoff) 5,884; removed by 'prediction > 0' 0; kept 5,884; mean bp of the removed nan
+[PROB1-AB] B3 AS-CODED C1 P3: top-1% events (score >= cutoff) 27,690; removed by 'prediction > 0' 27,690; kept 0; mean bp of the removed -14.669
+[PROB1-AB] B3 AS-CODED C1 P4: top-1% events (score >= cutoff) 28,049; removed by 'prediction > 0' 27,964; kept 85; mean bp of the removed -3.654
+[PROB1-AB] B3 AS-CODED C1 P5: top-1% events (score >= cutoff) 5,566; removed by 'prediction > 0' 4,411; kept 1,155; mean bp of the removed 43.527
+[PROB1-AB] B3 AS-CODED C1 P6: top-1% events (score >= cutoff) 6,017; removed by 'prediction > 0' 4,817; kept 1,200; mean bp of the removed 35.798
+[PROB1-AB] ===== B3 AS-CODED FILTER OFF (top 1% only), OVERLAP ALLOWED =====
+[PROB1-RESULT] PROB1 P1: picks 81,029, mean -1.096 bp, median 22.363, share > 0 0.563, total $-2,663.68
+[PROB1-RESULT] PROB1 P2: picks 19,424, mean 10.734 bp, median 29.405, share > 0 0.579, total $6,254.96
+[PROB1-RESULT] PROB1 P3: picks 13,621, mean -17.490 bp, median -12.478, share > 0 0.475, total $-7,146.92
+[PROB1-RESULT] PROB1 P4: picks 17,094, mean -38.946 bp, median 10.158, share > 0 0.527, total $-19,972.35
+[PROB1-RESULT] PROB1 P5: picks 55,503, mean -16.021 bp, median 4.737, share > 0 0.514, total $-26,675.88
+[PROB1-RESULT] PROB1 P6: picks 49,008, mean 12.206 bp, median 32.784, share > 0 0.588, total $17,946.34
+[PROB1-RESULT] PROB1 POOLED: picks 235,679, mean -4.562 bp, median 18.053, share > 0 0.550, total $-32,257.52
+[PROB1-RESULT] C1 P1: picks 42,255, mean -10.045 bp, median 17.736, share > 0 0.545, total $-12,733.09
+[PROB1-RESULT] C1 P2: picks 5,884, mean 20.798 bp, median 47.445, share > 0 0.593, total $3,671.20
+[PROB1-RESULT] C1 P3: picks 27,690, mean -14.669 bp, median -8.158, share > 0 0.478, total $-12,185.33
+[PROB1-RESULT] C1 P4: picks 28,049, mean -3.603 bp, median 4.319, share > 0 0.510, total $-3,032.23
+[PROB1-RESULT] C1 P5: picks 5,566, mean 67.394 bp, median 55.532, share > 0 0.621, total $11,253.44
+[PROB1-RESULT] C1 P6: picks 6,017, mean 53.611 bp, median 57.160, share > 0 0.616, total $9,677.36
+[PROB1-RESULT] C1 POOLED: picks 115,461, mean -0.967 bp, median 12.175, share > 0 0.530, total $-3,348.65
+[PROB1-RESULT] C2 P1: picks 8,661, mean 38.545 bp, median 60.612, share > 0 0.604, total $10,015.17
+[PROB1-RESULT] C2 P2: picks 5,825, mean 47.900 bp, median 71.326, share > 0 0.598, total $8,370.50
+[PROB1-RESULT] C2 P3: picks 6,619, mean 52.231 bp, median 55.883, share > 0 0.579, total $10,371.54
+[PROB1-RESULT] C2 P4: picks 5,734, mean -10.891 bp, median 27.455, share > 0 0.535, total $-1,873.39
+[PROB1-RESULT] C2 P5: picks 5,091, mean 62.069 bp, median 79.229, share > 0 0.634, total $9,479.78
+[PROB1-RESULT] C2 P6: picks 5,694, mean 63.584 bp, median 84.454, share > 0 0.651, total $10,861.35
+[PROB1-RESULT] C2 POOLED: picks 37,624, mean 41.839 bp, median 64.239, share > 0 0.599, total $47,224.95
+[PROB1-GATE] B3 AS-CODED FILTER OFF (top 1% only), OVERLAP ALLOWED per-period average bp (0 when no picks): P1 -1.096, P2 10.734, P3 -17.490, P4 -38.946, P5 -16.021, P6 12.206
+[PROB1-GATE] B3 AS-CODED FILTER OFF (top 1% only), OVERLAP ALLOWED 1. average over periods -8.435 bp > 0: False; 2. periods > 0: 2 of 6 (need 5): False; 3. day-resampled average, 5th percentile -26.105 bp > 0: False (10000 repeats, seed 12345)
+[PROB1-GATE] B3 AS-CODED FILTER OFF (top 1% only), OVERLAP ALLOWED 4. vs C1: PROB1 -8.435 bp vs 18.914 bp; paired day-resampled difference 5th percentile -48.646 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] B3 AS-CODED FILTER OFF (top 1% only), OVERLAP ALLOWED 4. vs C2: PROB1 -8.435 bp vs 42.240 bp; paired day-resampled difference 5th percentile -73.866 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] B3 AS-CODED FILTER OFF (top 1% only), OVERLAP ALLOWED VERDICT: FAIL (1: False, 2: False, 3: False, 4: False)
+[PROB1-AB] B3 RULING A PROB1 P1: top-1% events (score >= cutoff) 30,541; removed by 'prediction > 0' 30,541; kept 0; mean bp of the removed 26.737
+[PROB1-AB] B3 RULING A PROB1 P2: top-1% events (score >= cutoff) 12,402; removed by 'prediction > 0' 12,402; kept 0; mean bp of the removed 0.955
+[PROB1-AB] B3 RULING A PROB1 P3: top-1% events (score >= cutoff) 13,621; removed by 'prediction > 0' 12,025; kept 1,596; mean bp of the removed -18.826
+[PROB1-AB] B3 RULING A PROB1 P4: top-1% events (score >= cutoff) 17,094; removed by 'prediction > 0' 16,468; kept 626; mean bp of the removed -46.599
+[PROB1-AB] B3 RULING A PROB1 P5: top-1% events (score >= cutoff) 55,503; removed by 'prediction > 0' 55,360; kept 143; mean bp of the removed -17.079
+[PROB1-AB] B3 RULING A PROB1 P6: top-1% events (score >= cutoff) 49,008; removed by 'prediction > 0' 48,696; kept 312; mean bp of the removed 11.995
+[PROB1-AB] B3 RULING A C1 P1: top-1% events (score >= cutoff) 42,255; removed by 'prediction > 0' 39,481; kept 2,774; mean bp of the removed -11.999
+[PROB1-AB] B3 RULING A C1 P2: top-1% events (score >= cutoff) 5,884; removed by 'prediction > 0' 0; kept 5,884; mean bp of the removed nan
+[PROB1-AB] B3 RULING A C1 P3: top-1% events (score >= cutoff) 27,690; removed by 'prediction > 0' 27,690; kept 0; mean bp of the removed -14.669
+[PROB1-AB] B3 RULING A C1 P4: top-1% events (score >= cutoff) 28,049; removed by 'prediction > 0' 27,964; kept 85; mean bp of the removed -3.654
+[PROB1-AB] B3 RULING A C1 P5: top-1% events (score >= cutoff) 5,566; removed by 'prediction > 0' 4,411; kept 1,155; mean bp of the removed 43.527
+[PROB1-AB] B3 RULING A C1 P6: top-1% events (score >= cutoff) 6,017; removed by 'prediction > 0' 4,817; kept 1,200; mean bp of the removed 35.798
+[PROB1-AB] ===== B3 RULING A FILTER OFF (top 1% only), OVERLAP ALLOWED =====
+[PROB1-RESULT] PROB1 P1: picks 30,541, mean 26.737 bp, median 47.927, share > 0 0.630, total $24,497.32
+[PROB1-RESULT] PROB1 P2: picks 12,402, mean 0.955 bp, median 27.736, share > 0 0.557, total $355.36
+[PROB1-RESULT] PROB1 P3: picks 13,621, mean -17.490 bp, median -12.478, share > 0 0.475, total $-7,146.92
+[PROB1-RESULT] PROB1 P4: picks 17,094, mean -38.946 bp, median 10.158, share > 0 0.527, total $-19,972.35
+[PROB1-RESULT] PROB1 P5: picks 55,503, mean -16.021 bp, median 4.737, share > 0 0.514, total $-26,675.88
+[PROB1-RESULT] PROB1 P6: picks 49,008, mean 12.206 bp, median 32.784, share > 0 0.588, total $17,946.34
+[PROB1-RESULT] PROB1 POOLED: picks 178,169, mean -2.057 bp, median 20.695, share > 0 0.555, total $-10,996.12
+[PROB1-RESULT] C1 P1: picks 42,255, mean -10.045 bp, median 17.736, share > 0 0.545, total $-12,733.09
+[PROB1-RESULT] C1 P2: picks 5,884, mean 20.798 bp, median 47.445, share > 0 0.593, total $3,671.20
+[PROB1-RESULT] C1 P3: picks 27,690, mean -14.669 bp, median -8.158, share > 0 0.478, total $-12,185.33
+[PROB1-RESULT] C1 P4: picks 28,049, mean -3.603 bp, median 4.319, share > 0 0.510, total $-3,032.23
+[PROB1-RESULT] C1 P5: picks 5,566, mean 67.394 bp, median 55.532, share > 0 0.621, total $11,253.44
+[PROB1-RESULT] C1 P6: picks 6,017, mean 53.611 bp, median 57.160, share > 0 0.616, total $9,677.36
+[PROB1-RESULT] C1 POOLED: picks 115,461, mean -0.967 bp, median 12.175, share > 0 0.530, total $-3,348.65
+[PROB1-RESULT] C2 P1: picks 8,661, mean 38.545 bp, median 60.612, share > 0 0.604, total $10,015.17
+[PROB1-RESULT] C2 P2: picks 5,825, mean 47.900 bp, median 71.326, share > 0 0.598, total $8,370.50
+[PROB1-RESULT] C2 P3: picks 6,619, mean 52.231 bp, median 55.883, share > 0 0.579, total $10,371.54
+[PROB1-RESULT] C2 P4: picks 5,734, mean -10.891 bp, median 27.455, share > 0 0.535, total $-1,873.39
+[PROB1-RESULT] C2 P5: picks 5,091, mean 62.069 bp, median 79.229, share > 0 0.634, total $9,479.78
+[PROB1-RESULT] C2 P6: picks 5,694, mean 63.584 bp, median 84.454, share > 0 0.651, total $10,861.35
+[PROB1-RESULT] C2 POOLED: picks 37,624, mean 41.839 bp, median 64.239, share > 0 0.599, total $47,224.95
+[PROB1-GATE] B3 RULING A FILTER OFF (top 1% only), OVERLAP ALLOWED per-period average bp (0 when no picks): P1 26.737, P2 0.955, P3 -17.490, P4 -38.946, P5 -16.021, P6 12.206
+[PROB1-GATE] B3 RULING A FILTER OFF (top 1% only), OVERLAP ALLOWED 1. average over periods -5.426 bp > 0: False; 2. periods > 0: 3 of 6 (need 5): False; 3. day-resampled average, 5th percentile -22.790 bp > 0: False (10000 repeats, seed 12345)
+[PROB1-GATE] B3 RULING A FILTER OFF (top 1% only), OVERLAP ALLOWED 4. vs C1: PROB1 -5.426 bp vs 18.914 bp; paired day-resampled difference 5th percentile -44.906 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] B3 RULING A FILTER OFF (top 1% only), OVERLAP ALLOWED 4. vs C2: PROB1 -5.426 bp vs 42.240 bp; paired day-resampled difference 5th percentile -68.941 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] B3 RULING A FILTER OFF (top 1% only), OVERLAP ALLOWED VERDICT: FAIL (1: False, 2: False, 3: False, 4: False)

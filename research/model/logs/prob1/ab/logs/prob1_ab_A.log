@@ -1,0 +1,128 @@
+[PROB1-AB] A report start 2026-12-10T20:58:01Z; code hash 2c36ce92c06e591a
+[PROB1-AB] A RULING A: a setting replaces the default (63, 10000) only if its average bp per pick is higher than the default's in BOTH validation months, NaN (no picks) = 0 bp on both sides; highest mean of the two months wins
+[PROB1-AB] A P1: monthly averages (NaN = no picks) (63, 1000) 204.899/-497.633; (63, 10000) nan/nan; (255, 1000) 204.899/-497.633; (255, 10000) nan/nan; qualifiers []; as-coded choice (63, 1000); ruling A choice (63, 10000)  <- CHANGED
+[PROB1-AB] A P2: monthly averages (NaN = no picks) (63, 1000) -17.077/209.841; (63, 10000) nan/nan; (255, 1000) -98.863/147.343; (255, 10000) nan/nan; qualifiers []; as-coded choice (63, 1000); ruling A choice (63, 10000)  <- CHANGED
+[PROB1-AB] A P3: monthly averages (NaN = no picks) (63, 1000) 91.036/15.852; (63, 10000) nan/nan; (255, 1000) -64.586/47.679; (255, 10000) nan/nan; qualifiers [(63, 1000)]; as-coded choice (63, 1000); ruling A choice (63, 1000)
+[PROB1-AB] A P4: monthly averages (NaN = no picks) (63, 1000) 139.430/270.936; (63, 10000) 59.170/20.003; (255, 1000) -110.517/145.269; (255, 10000) 24.164/21.731; qualifiers [(63, 1000)]; as-coded choice (63, 1000); ruling A choice (63, 1000)
+[PROB1-AB] A P5: monthly averages (NaN = no picks) (63, 1000) 146.637/62.859; (63, 10000) 42.211/-17.253; (255, 1000) 95.257/7.064; (255, 10000) nan/nan; qualifiers [(63, 1000), (255, 1000)]; as-coded choice (63, 1000); ruling A choice (63, 1000)
+[PROB1-AB] A P6: monthly averages (NaN = no picks) (63, 1000) 162.376/87.565; (63, 10000) nan/nan; (255, 1000) 111.004/118.887; (255, 10000) nan/nan; qualifiers [(63, 1000), (255, 1000)]; as-coded choice (63, 1000); ruling A choice (63, 1000)
+[PROB1-AB] A periods changed by ruling A: ['P1', 'P2']
+[PROB1-AB] A P1: refit (63, 10000) with 1 trees on the refit rows; 640,490 test predictions loaded
+[PROB1-AB] A P2: refit (63, 10000) with 1 trees on the refit rows; 436,569 test predictions loaded
+[PROB1-AB] P1 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 2,469,169 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P1 RULING A: refit (63, 10000) with 1 trees on 2,469,169 rows; test predictions 640,490 saved
+[PROB1-AB] P2 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 3,103,957 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P2 RULING A: refit (63, 10000) with 1 trees on 3,103,957 rows; test predictions 436,569 saved
+[PROB1-AB] P3 DETERMINISM: as-coded refit (63, 1000) with 3 trees on 3,546,039 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P4 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 4,033,720 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P5 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 4,503,860 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P6 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 4,918,697 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] A the as-coded gate lines (per-period averages, tests 1 to 4 and the verdict, overlap allowed and one position per pair) were re-computed here and equal prob1_report.log line for line (asserted)
+[PROB1-AB] ===== AS-CODED OVERLAP ALLOWED =====
+[PROB1-RESULT] PROB1 P1: picks 1,111, mean 86.044 bp, median 99.710, share > 0 0.664, total $2,867.83
+[PROB1-RESULT] PROB1 P2: picks 247, mean 139.430 bp, median 115.907, share > 0 0.818, total $1,033.18
+[PROB1-RESULT] PROB1 P3: picks 1,596, mean -7.425 bp, median 5.409, share > 0 0.504, total $-355.49
+[PROB1-RESULT] PROB1 P4: picks 626, mean 162.376 bp, median 94.269, share > 0 0.722, total $3,049.42
+[PROB1-RESULT] PROB1 P5: picks 143, mean 393.505 bp, median 386.423, share > 0 0.930, total $1,688.13
+[PROB1-RESULT] PROB1 P6: picks 312, mean 45.247 bp, median 151.940, share > 0 0.683, total $423.51
+[PROB1-RESULT] PROB1 POOLED: picks 4,035, mean 71.926 bp, median 89.779, share > 0 0.630, total $8,706.59
+[PROB1-RESULT] C1 P1: picks 2,774, mean 17.772 bp, median 22.646, share > 0 0.569, total $1,478.96
+[PROB1-RESULT] C1 P2: picks 5,884, mean 20.798 bp, median 47.445, share > 0 0.593, total $3,671.20
+[PROB1-RESULT] C1 P3: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] C1 P4: picks 85, mean 13.107 bp, median 44.145, share > 0 0.776, total $33.42
+[PROB1-RESULT] C1 P5: picks 1,155, mean 158.544 bp, median 92.104, share > 0 0.674, total $5,493.56
+[PROB1-RESULT] C1 P6: picks 1,200, mean 125.116 bp, median 94.434, share > 0 0.632, total $4,504.17
+[PROB1-RESULT] C1 POOLED: picks 11,098, mean 45.598 bp, median 45.196, share > 0 0.601, total $15,181.31
+[PROB1-RESULT] C2 P1: picks 8,661, mean 38.545 bp, median 60.612, share > 0 0.604, total $10,015.17
+[PROB1-RESULT] C2 P2: picks 5,825, mean 47.900 bp, median 71.326, share > 0 0.598, total $8,370.50
+[PROB1-RESULT] C2 P3: picks 6,619, mean 52.231 bp, median 55.883, share > 0 0.579, total $10,371.54
+[PROB1-RESULT] C2 P4: picks 5,734, mean -10.891 bp, median 27.455, share > 0 0.535, total $-1,873.39
+[PROB1-RESULT] C2 P5: picks 5,091, mean 62.069 bp, median 79.229, share > 0 0.634, total $9,479.78
+[PROB1-RESULT] C2 P6: picks 5,694, mean 63.584 bp, median 84.454, share > 0 0.651, total $10,861.35
+[PROB1-RESULT] C2 POOLED: picks 37,624, mean 41.839 bp, median 64.239, share > 0 0.599, total $47,224.95
+[PROB1-GATE] AS-CODED OVERLAP ALLOWED per-period average bp (0 when no picks): P1 86.044, P2 139.430, P3 -7.425, P4 162.376, P5 393.505, P6 45.247
+[PROB1-GATE] AS-CODED OVERLAP ALLOWED 1. average over periods 136.530 bp > 0: True; 2. periods > 0: 5 of 6 (need 5): True; 3. day-resampled average, 5th percentile 67.444 bp > 0: True (10000 repeats, seed 12345)
+[PROB1-GATE] AS-CODED OVERLAP ALLOWED 4. vs C1: PROB1 136.530 bp vs 55.889 bp; paired day-resampled difference 5th percentile 16.745 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] AS-CODED OVERLAP ALLOWED 4. vs C2: PROB1 136.530 bp vs 42.240 bp; paired day-resampled difference 5th percentile 22.527 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] AS-CODED OVERLAP ALLOWED VERDICT: PASS (1: True, 2: True, 3: True, 4: True)
+[PROB1-AB] ===== RULING A OVERLAP ALLOWED =====
+[PROB1-RESULT] PROB1 P1: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] PROB1 P2: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] PROB1 P3: picks 1,596, mean -7.425 bp, median 5.409, share > 0 0.504, total $-355.49
+[PROB1-RESULT] PROB1 P4: picks 626, mean 162.376 bp, median 94.269, share > 0 0.722, total $3,049.42
+[PROB1-RESULT] PROB1 P5: picks 143, mean 393.505 bp, median 386.423, share > 0 0.930, total $1,688.13
+[PROB1-RESULT] PROB1 P6: picks 312, mean 45.247 bp, median 151.940, share > 0 0.683, total $423.51
+[PROB1-RESULT] PROB1 POOLED: picks 2,677, mean 59.838 bp, median 75.858, share > 0 0.598, total $4,805.58
+[PROB1-RESULT] C1 P1: picks 2,774, mean 17.772 bp, median 22.646, share > 0 0.569, total $1,478.96
+[PROB1-RESULT] C1 P2: picks 5,884, mean 20.798 bp, median 47.445, share > 0 0.593, total $3,671.20
+[PROB1-RESULT] C1 P3: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] C1 P4: picks 85, mean 13.107 bp, median 44.145, share > 0 0.776, total $33.42
+[PROB1-RESULT] C1 P5: picks 1,155, mean 158.544 bp, median 92.104, share > 0 0.674, total $5,493.56
+[PROB1-RESULT] C1 P6: picks 1,200, mean 125.116 bp, median 94.434, share > 0 0.632, total $4,504.17
+[PROB1-RESULT] C1 POOLED: picks 11,098, mean 45.598 bp, median 45.196, share > 0 0.601, total $15,181.31
+[PROB1-RESULT] C2 P1: picks 8,661, mean 38.545 bp, median 60.612, share > 0 0.604, total $10,015.17
+[PROB1-RESULT] C2 P2: picks 5,825, mean 47.900 bp, median 71.326, share > 0 0.598, total $8,370.50
+[PROB1-RESULT] C2 P3: picks 6,619, mean 52.231 bp, median 55.883, share > 0 0.579, total $10,371.54
+[PROB1-RESULT] C2 P4: picks 5,734, mean -10.891 bp, median 27.455, share > 0 0.535, total $-1,873.39
+[PROB1-RESULT] C2 P5: picks 5,091, mean 62.069 bp, median 79.229, share > 0 0.634, total $9,479.78
+[PROB1-RESULT] C2 P6: picks 5,694, mean 63.584 bp, median 84.454, share > 0 0.651, total $10,861.35
+[PROB1-RESULT] C2 POOLED: picks 37,624, mean 41.839 bp, median 64.239, share > 0 0.599, total $47,224.95
+[PROB1-GATE] RULING A OVERLAP ALLOWED per-period average bp (0 when no picks): P1 0.000, P2 0.000, P3 -7.425, P4 162.376, P5 393.505, P6 45.247
+[PROB1-GATE] RULING A OVERLAP ALLOWED 1. average over periods 98.951 bp > 0: True; 2. periods > 0: 3 of 6 (need 5): False; 3. day-resampled average, 5th percentile 31.366 bp > 0: True (10000 repeats, seed 12345)
+[PROB1-GATE] RULING A OVERLAP ALLOWED 4. vs C1: PROB1 98.951 bp vs 55.889 bp; paired day-resampled difference 5th percentile -17.311 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] RULING A OVERLAP ALLOWED 4. vs C2: PROB1 98.951 bp vs 42.240 bp; paired day-resampled difference 5th percentile -12.495 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] RULING A OVERLAP ALLOWED VERDICT: FAIL (1: True, 2: False, 3: True, 4: False)
+[PROB1-AB] ===== AS-CODED ONE POSITION PER PAIR =====
+[PROB1-RESULT] PROB1 P1: picks 1,110, mean 86.256 bp, median 100.096, share > 0 0.665, total $2,872.34
+[PROB1-RESULT] PROB1 P2: picks 247, mean 139.430 bp, median 115.907, share > 0 0.818, total $1,033.18
+[PROB1-RESULT] PROB1 P3: picks 1,589, mean -5.800 bp, median 8.300, share > 0 0.506, total $-276.46
+[PROB1-RESULT] PROB1 P4: picks 626, mean 162.376 bp, median 94.269, share > 0 0.722, total $3,049.42
+[PROB1-RESULT] PROB1 P5: picks 143, mean 393.505 bp, median 386.423, share > 0 0.930, total $1,688.13
+[PROB1-RESULT] PROB1 P6: picks 286, mean 16.951 bp, median 133.063, share > 0 0.657, total $145.44
+[PROB1-RESULT] PROB1 POOLED: picks 4,001, mean 70.916 bp, median 88.764, share > 0 0.629, total $8,512.04
+[PROB1-RESULT] C1 P1: picks 2,774, mean 17.772 bp, median 22.646, share > 0 0.569, total $1,478.96
+[PROB1-RESULT] C1 P2: picks 5,516, mean 19.149 bp, median 44.871, share > 0 0.585, total $3,168.84
+[PROB1-RESULT] C1 P3: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] C1 P4: picks 85, mean 13.107 bp, median 44.145, share > 0 0.776, total $33.42
+[PROB1-RESULT] C1 P5: picks 1,118, mean 161.263 bp, median 92.693, share > 0 0.676, total $5,408.78
+[PROB1-RESULT] C1 P6: picks 1,120, mean 133.752 bp, median 102.751, share > 0 0.650, total $4,494.05
+[PROB1-RESULT] C1 POOLED: picks 10,613, mean 45.806 bp, median 44.232, share > 0 0.599, total $14,584.04
+[PROB1-RESULT] C2 P1: picks 8,394, mean 35.699 bp, median 57.871, share > 0 0.602, total $8,989.63
+[PROB1-RESULT] C2 P2: picks 5,669, mean 49.300 bp, median 72.772, share > 0 0.599, total $8,384.49
+[PROB1-RESULT] C2 P3: picks 6,509, mean 52.995 bp, median 55.445, share > 0 0.578, total $10,348.32
+[PROB1-RESULT] C2 P4: picks 5,513, mean -9.421 bp, median 30.727, share > 0 0.539, total $-1,558.20
+[PROB1-RESULT] C2 P5: picks 4,994, mean 62.585 bp, median 79.187, share > 0 0.632, total $9,376.42
+[PROB1-RESULT] C2 P6: picks 5,419, mean 60.198 bp, median 82.648, share > 0 0.649, total $9,786.38
+[PROB1-RESULT] C2 POOLED: picks 36,498, mean 41.397 bp, median 63.848, share > 0 0.599, total $45,327.04
+[PROB1-GATE] AS-CODED ONE POSITION PER PAIR per-period average bp (0 when no picks): P1 86.256, P2 139.430, P3 -5.800, P4 162.376, P5 393.505, P6 16.951
+[PROB1-GATE] AS-CODED ONE POSITION PER PAIR 1. average over periods 132.120 bp > 0: True; 2. periods > 0: 5 of 6 (need 5): True; 3. day-resampled average, 5th percentile 66.011 bp > 0: True (10000 repeats, seed 12345)
+[PROB1-GATE] AS-CODED ONE POSITION PER PAIR 4. vs C1: PROB1 132.120 bp vs 57.507 bp; paired day-resampled difference 5th percentile 13.100 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] AS-CODED ONE POSITION PER PAIR 4. vs C2: PROB1 132.120 bp vs 41.892 bp; paired day-resampled difference 5th percentile 21.152 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] AS-CODED ONE POSITION PER PAIR VERDICT: PASS (1: True, 2: True, 3: True, 4: True)
+[PROB1-AB] ===== RULING A ONE POSITION PER PAIR =====
+[PROB1-RESULT] PROB1 P1: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] PROB1 P2: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] PROB1 P3: picks 1,589, mean -5.800 bp, median 8.300, share > 0 0.506, total $-276.46
+[PROB1-RESULT] PROB1 P4: picks 626, mean 162.376 bp, median 94.269, share > 0 0.722, total $3,049.42
+[PROB1-RESULT] PROB1 P5: picks 143, mean 393.505 bp, median 386.423, share > 0 0.930, total $1,688.13
+[PROB1-RESULT] PROB1 P6: picks 286, mean 16.951 bp, median 133.063, share > 0 0.657, total $145.44
+[PROB1-RESULT] PROB1 POOLED: picks 2,644, mean 58.075 bp, median 74.016, share > 0 0.596, total $4,606.53
+[PROB1-RESULT] C1 P1: picks 2,774, mean 17.772 bp, median 22.646, share > 0 0.569, total $1,478.96
+[PROB1-RESULT] C1 P2: picks 5,516, mean 19.149 bp, median 44.871, share > 0 0.585, total $3,168.84
+[PROB1-RESULT] C1 P3: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] C1 P4: picks 85, mean 13.107 bp, median 44.145, share > 0 0.776, total $33.42
+[PROB1-RESULT] C1 P5: picks 1,118, mean 161.263 bp, median 92.693, share > 0 0.676, total $5,408.78
+[PROB1-RESULT] C1 P6: picks 1,120, mean 133.752 bp, median 102.751, share > 0 0.650, total $4,494.05
+[PROB1-RESULT] C1 POOLED: picks 10,613, mean 45.806 bp, median 44.232, share > 0 0.599, total $14,584.04
+[PROB1-RESULT] C2 P1: picks 8,394, mean 35.699 bp, median 57.871, share > 0 0.602, total $8,989.63
+[PROB1-RESULT] C2 P2: picks 5,669, mean 49.300 bp, median 72.772, share > 0 0.599, total $8,384.49
+[PROB1-RESULT] C2 P3: picks 6,509, mean 52.995 bp, median 55.445, share > 0 0.578, total $10,348.32
+[PROB1-RESULT] C2 P4: picks 5,513, mean -9.421 bp, median 30.727, share > 0 0.539, total $-1,558.20
+[PROB1-RESULT] C2 P5: picks 4,994, mean 62.585 bp, median 79.187, share > 0 0.632, total $9,376.42
+[PROB1-RESULT] C2 P6: picks 5,419, mean 60.198 bp, median 82.648, share > 0 0.649, total $9,786.38
+[PROB1-RESULT] C2 POOLED: picks 36,498, mean 41.397 bp, median 63.848, share > 0 0.599, total $45,327.04
+[PROB1-GATE] RULING A ONE POSITION PER PAIR per-period average bp (0 when no picks): P1 0.000, P2 0.000, P3 -5.800, P4 162.376, P5 393.505, P6 16.951
+[PROB1-GATE] RULING A ONE POSITION PER PAIR 1. average over periods 94.505 bp > 0: True; 2. periods > 0: 3 of 6 (need 5): False; 3. day-resampled average, 5th percentile 29.852 bp > 0: True (10000 repeats, seed 12345)
+[PROB1-GATE] RULING A ONE POSITION PER PAIR 4. vs C1: PROB1 94.505 bp vs 57.507 bp; paired day-resampled difference 5th percentile -21.137 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] RULING A ONE POSITION PER PAIR 4. vs C2: PROB1 94.505 bp vs 41.892 bp; paired day-resampled difference 5th percentile -13.549 bp; beats and 5th percentile > 0: False
+[PROB1-GATE] RULING A ONE POSITION PER PAIR VERDICT: FAIL (1: True, 2: False, 3: True, 4: False)

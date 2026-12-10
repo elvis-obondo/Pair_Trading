@@ -1,0 +1,199 @@
+[PROB1-AB] refit start 2026-12-10T20:39:13Z; threads 16; lightgbm 4.7.0; code hash 2c36ce92c06e591a
+[PROB1-AB] P1: as-coded (63, 1000), ruling A (63, 10000)  CHANGED
+[PROB1-AB] P2: as-coded (63, 1000), ruling A (63, 10000)  CHANGED
+[PROB1-AB] P3: as-coded (63, 1000), ruling A (63, 1000)
+[PROB1-AB] P4: as-coded (63, 1000), ruling A (63, 1000)
+[PROB1-AB] P5: as-coded (63, 1000), ruling A (63, 1000)
+[PROB1-AB] P6: as-coded (63, 1000), ruling A (63, 1000)
+[PROB1-MATRIX] step 1 rows: ytaker_search 5,374,981 events (split train 2,474,872, test 2,900,109); status ok 5,340,559; statuses {'ok': 5340559, 'no_entry_mid': 233, 'no_exit_mid_cap': 6, 'no_spread': 34183}
+[PROB1-MATRIX] step 1 rows: status ok and t0 >= 2025-06-01: 5,340,559 (ok rows before 2025-06-01 dropped: 0)
+[PROB1-MATRIX] step 1 rows: model rows 5,340,559 (train 2,474,639, test 2,865,920); t0 2025-06-01 15:00:00 .. 2026-07-07 13:30:00; first test t0 2025-12-21 00:00:00
+[PROB1-MATRIX] step 2 columns: LIVE (file, column) rows 678; distinct names 676; G10 columns 19
+[PROB1-MATRIX] step 2 columns: inputs before relabel and near-copy rule 695 (= 676 + 19)
+[PROB1-MATRIX] read events: 13 columns
+[PROB1-MATRIX] read g2: 22 columns
+[PROB1-MATRIX] read g2b: 5 columns
+[PROB1-MATRIX] read g5_shape: 9 columns
+[PROB1-MATRIX] read g9a: 43 columns
+[PROB1-MATRIX] read g3: 21 columns
+[PROB1-MATRIX] read g8: 112 columns
+[PROB1-MATRIX] read g5_net: 61 columns
+[PROB1-MATRIX] read g4: 53 columns
+[PROB1-MATRIX] read g5_b: 61 columns
+[PROB1-MATRIX] read g5_a: 61 columns
+[PROB1-MATRIX] read g6_b: 60 columns
+[PROB1-MATRIX] read g6_net: 44 columns
+[PROB1-MATRIX] read g7: 51 columns
+[PROB1-MATRIX] read g6_a: 60 columns
+[PROB1-MATRIX] read g10: 19 columns
+[PROB1-MATRIX] step 3 role relabel: 695 inputs -> 696 columns (roles_same_dir added; leg pairs merged; share of rows with both legs in the same direction 0.1196)
+[PROB1-MATRIX] D6 Spearman definition: each column is ranked ONCE over its own finite rows (average ties); Pearson is then taken on those ranks over the rows where BOTH columns are finite (planner ruling 2026-12-10)
+[PROB1-MATRIX] step 4 near-copy rule on rows t0 2025-06-01 .. 2025-09-30 (1,340,372 rows): constant columns skipped 5; pairs with |rho| > 0.98: dropped 151 of 696 -> 545 kept
+[PROB1-MATRIX]   near-copy dropped bars_into_segment (kept seg_bars, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped n_prev_triggers (kept n_prev_resolved, rho +0.9981)
+[PROB1-MATRIX]   near-copy dropped r2_2d (kept r2, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_all_1440 (kept slot1_pers_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_all_1440 (kept slot2_pers_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_1440 (kept net_pers_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_1440 (kept slot1_nw_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_1440 (kept slot2_nw_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_human_360 (kept slot1_pers_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_human_360 (kept slot2_pers_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_human_30 (kept slot1_pers_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_human_30 (kept slot2_pers_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_all_30 (kept slot1_top3_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_all_30 (kept slot2_top3_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_60 (kept slot1_nw_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_60 (kept slot2_nw_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_360 (kept slot1_nw_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_360 (kept slot2_nw_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_7d_seg (kept ret_idx_7d, rho +0.9983)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_human_60 (kept slot1_pers_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_human_60 (kept slot2_pers_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_30 (kept slot1_nw_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_30 (kept slot2_nw_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_all_1440 (kept slot1_top3_human_1440, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_all_1440 (kept slot2_top3_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_human_1440 (kept slot1_top3_human_1440, rho +0.9831)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_human_1440 (kept slot2_top3_human_1440, rho +0.9839)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_1440 (kept slot1_top3_human_1440, rho +0.9831)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_1440 (kept slot2_top3_human_1440, rho +0.9839)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_human_60 (kept slot1_top3_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_human_60 (kept slot2_top3_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_360 (kept net_pers_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_1440 (kept net_top3_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_liq_7d (kept slot1_liq_rank_7d, rho +0.9866)
+[PROB1-MATRIX]   near-copy dropped slot2_liq_7d (kept slot2_liq_rank_7d, rho +0.9866)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_360 (kept slot1_hhi_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_360 (kept slot2_hhi_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_all_360 (kept slot1_top3_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_all_360 (kept slot2_top3_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_all_1440 (kept slot1_top1_human_1440, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_all_1440 (kept slot2_top1_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_hhi_human_1440 (kept net_hhi_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_liq_30d (kept slot1_liq_rank_30d, rho +0.9898)
+[PROB1-MATRIX]   near-copy dropped slot2_liq_30d (kept slot2_liq_rank_30d, rho +0.9902)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_30 (kept slot1_hhi_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_30 (kept slot2_hhi_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_all_360 (kept slot1_top1_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_all_360 (kept slot2_top1_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_60 (kept slot1_hhi_human_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_60 (kept slot2_hhi_human_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_3 (kept net_imb_30m_pre_5, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_7 (kept net_imb_30m_pre_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_mid (kept slot1_log_price, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_mid (kept slot2_log_price, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_1440 (kept net_top1_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30 (kept slot1_imb_30m_11, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30 (kept slot2_imb_30m_11, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_6h_seg (kept ret_idx_6h, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_mins_since_trade_sfx (kept slot1_mins_since_trade, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_mins_since_trade_sfx (kept slot2_mins_since_trade, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_30 (kept net_pers_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_30 (kept net_top3_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_60 (kept net_pers_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_pre_8 (kept net_imb_30m_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_all_30 (kept slot1_top1_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_all_30 (kept slot2_top1_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_360 (kept net_top3_all_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_human_60 (kept slot1_top1_all_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_human_60 (kept slot2_top1_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_hhi_all_360 (kept net_hhi_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_9 (kept net_imb_30m_pre_11, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_8 (kept net_imb_30m_pre_10, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_tier1_max_leverage (kept slot1_max_leverage, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_tier1_max_leverage (kept slot2_max_leverage, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_1h_seg (kept ret_idx_1h, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_human_30 (kept slot1_push_total_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_human_30 (kept slot2_push_total_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_360 (kept net_top1_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped ret_idx_24h (kept share_up_24h, rho +0.9842)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_4 (kept net_imb_30m_pre_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_human_60 (kept slot1_push_total_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_human_60 (kept slot2_push_total_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_5 (kept net_imb_30m_pre_7, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_7 (kept slot1_imb_30m_pre_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_7 (kept slot2_imb_30m_pre_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_4 (kept slot1_imb_30m_pre_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_4 (kept slot2_imb_30m_pre_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_60 (kept net_top3_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_3 (kept slot1_imb_30m_pre_5, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_3 (kept slot2_imb_30m_pre_5, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_pre_8 (kept slot1_imb_30m_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_pre_8 (kept slot2_imb_30m_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_24h_seg (kept share_up_24h, rho +0.9843)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_all_360 (kept slot1_push_total_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_all_360 (kept slot2_push_total_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_8 (kept slot1_imb_30m_pre_10, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_8 (kept slot2_imb_30m_pre_10, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_360 (kept net_vault_absorb_share_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_1440 (kept net_vault_absorb_share_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_human_1440 (kept slot1_push_total_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_human_1440 (kept slot2_push_total_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_1 (kept net_imb_30m_pre_3, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_60 (kept net_vault_absorb_share_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_push_share_360 (kept net_vault_absorb_share_360, rho +0.9869)
+[PROB1-MATRIX]   near-copy dropped net_vault_push_share_60 (kept net_vault_absorb_share_60, rho +0.9879)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_2 (kept net_imb_30m_pre_4, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_1 (kept slot1_imb_30m_pre_3, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_1 (kept slot2_imb_30m_pre_3, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped halflife_h (kept phi_7d, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_share_360 (kept slot1_vault_absorb_ratio_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_share_360 (kept slot2_vault_absorb_ratio_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_ratio_1440 (kept slot1_vault_absorb_share_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_ratio_1440 (kept slot2_vault_absorb_share_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_pre_2 (kept slot1_imb_30m_0, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_pre_2 (kept slot2_imb_30m_0, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_share_30 (kept net_vault_absorb_share_60, rho +0.9841)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_30 (kept net_vault_absorb_share_60, rho +0.9841)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_pre_11 (kept slot1_imb_30m_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_pre_11 (kept slot2_imb_30m_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_ratio_60 (kept slot1_vault_absorb_share_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_ratio_60 (kept slot2_vault_absorb_share_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_360 (kept slot2_vault_absorb_ratio_360, rho +0.9987)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_1440 (kept slot2_vault_absorb_share_1440, rho +0.9965)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_5 (kept slot1_imb_30m_pre_7, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_5 (kept slot2_imb_30m_pre_7, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_2 (kept slot1_imb_30m_pre_4, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_2 (kept slot2_imb_30m_pre_4, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_push_share_60 (kept slot1_vault_absorb_share_60, rho +0.9805)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_60 (kept slot2_vault_absorb_share_60, rho +0.9980)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_share_30 (kept slot2_vault_absorb_share_60, rho +0.9902)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_ratio_30 (kept slot1_vault_absorb_share_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_ratio_30 (kept slot2_vault_absorb_share_60, rho +0.9902)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_pre_2 (kept net_imb_30m_0, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_hhi_human_30 (kept net_hhi_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_push_share_30 (kept slot1_vault_absorb_share_30, rho +0.9866)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_30 (kept slot2_vault_absorb_share_60, rho +0.9882)
+[PROB1-MATRIX]   near-copy dropped net_hhi_human_60 (kept net_hhi_all_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot1_fund_age_h (kept mins_since_top_hour, rho -0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_fund_age_h (kept mins_since_top_hour, rho -0.9999)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_60 (kept net_top1_human_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_30 (kept net_top1_human_30, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_11 (kept net_imb_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_g10_vol24_usd (kept slot1_wallets_raw_1440, rho -0.9844)
+[PROB1-MATRIX]   near-copy dropped slot2_g10_vol24_usd (kept slot2_wallets_raw_1440, rho -0.9844)
+[PROB1-MATRIX]   near-copy dropped slot1_g10_oi_rank (kept slot1_oi_obs_usd, rho +0.9924)
+[PROB1-MATRIX]   near-copy dropped slot2_g10_oi_rank (kept slot2_oi_obs_usd, rho +0.9924)
+[PROB1-MATRIX]   near-copy dropped slot1_g10_fund_range_24h (kept slot1_g10_fund_sd_24h, rho +0.9971)
+[PROB1-MATRIX]   near-copy dropped slot2_g10_fund_range_24h (kept slot2_g10_fund_sd_24h, rho +0.9970)
+[PROB1-MATRIX]   near-copy dropped g10_beta_96 (kept beta, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped g10_beta_range (kept g10_beta_std, rho +0.9991)
+[PROB1-MATRIX]   near-copy dropped roles_same_dir (kept sign_beta, rho -1.0000)
+[PROB1-MATRIX] step 5 degenerate rule on the largest fit's rows (P6 refit, 4,918,697 rows): 5 dropped (['g2_nan_1m', 'net_max_abs_imb_5m_bin', 'd_fund_age_h', 'slot1_crossed', 'slot2_crossed'])
+[PROB1-MATRIX] INPUT COUNT: 695 before relabel -> 696 after relabel -> 545 after the near-copy rule -> 540 after the degenerate rule
+[PROB1-AB] P1 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 2,469,169 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P1 RULING A: refit (63, 10000) with 1 trees on 2,469,169 rows; test predictions 640,490 saved
+[PROB1-AB] P1 done in 54 s
+[PROB1-AB] P2 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 3,103,957 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P2 RULING A: refit (63, 10000) with 1 trees on 3,103,957 rows; test predictions 436,569 saved
+[PROB1-AB] P2 done in 65 s
+[PROB1-AB] P3 DETERMINISM: as-coded refit (63, 1000) with 3 trees on 3,546,039 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P3 done in 74 s
+[PROB1-AB] P4 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 4,033,720 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P4 done in 83 s
+[PROB1-AB] P5 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 4,503,860 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P5 done in 104 s
+[PROB1-AB] P6 DETERMINISM: as-coded refit (63, 1000) with 1 trees on 4,918,697 rows; test predictions equal the saved pred_trees exactly: True
+[PROB1-AB] P6 done in 113 s
+[PROB1-AB] vault_loader was not imported (asserted); refit done; periods whose as-coded refit did NOT reproduce the saved predictions: []
