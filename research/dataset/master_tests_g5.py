@@ -31,6 +31,23 @@ def _raw(c):
     return _cache[c]
 
 
+def poison_raw(raw, o, rg):
+    """copy of the raw flow arrays with every minute at or after o replaced by a value that DIFFERS from the original and stays inside the column's own range (NaN minutes become values too):
+    shares (top3_taker_share, in [0, 1]) move by 0.5 inside [0, 1] (x <= 0.5 -> x + 0.5, x > 0.5 -> x - 0.5, NaN -> 0.5); counts (n_taker_wallets) get an integer 1..100 added; USD columns get uniform(1, 100) added.
+    A share poisoned to 1..101 times the real USD flow overflowed the int64 cumulative sum of top3n in master_g5.ccum (SCALE 1e6); in range, it cannot."""
+    P = {k: v.copy() for k, v in raw.items()}
+    for k, v in P.items():
+        n = len(v) - o
+        x = np.nan_to_num(v[o:], nan=-1.0) if k == "top3_taker_share" else np.nan_to_num(v[o:])
+        if k == "top3_taker_share":
+            v[o:] = np.where(x < 0, 0.5, np.where(x <= 0.5, x + 0.5, x - 0.5))
+        elif k == "n_taker_wallets":
+            v[o:] = x + rg.integers(1, 101, n)
+        else:
+            v[o:] = x + rg.uniform(1, 1e2, n)
+    return P
+
+
 def poison_job(args):
     c, rows = args
     raw = _raw(c)
@@ -39,9 +56,7 @@ def poison_job(args):
     rg = np.random.default_rng(abs(hash(c)) % (2 ** 32))
     for o, s in rows:
         base = G5.leg_block(A, np.array([o]), np.array([float(s)]))
-        P = {k: v.copy() for k, v in raw.items()}
-        for k, v in P.items():
-            v[o:] = np.nan_to_num(v[o:]) + rg.uniform(1, 1e2, len(v) - o)      # original + at least 1, so every replaced value differs from its original (NaN minutes become values too)
+        P = poison_raw(raw, o, rg)
         Ap = G5.build_A(P)
         got = G5.leg_block(Ap, np.array([o]), np.array([float(s)]))
         for k in base:

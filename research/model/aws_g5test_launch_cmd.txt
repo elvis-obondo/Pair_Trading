@@ -1,0 +1,26 @@
+# HL-G5TEST: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat (AWS spend, S3 reads, one S3 write: the payload).
+# Before the launch (each needs the user's yes, stated with size and cost):
+#   1. Commit the checked code (master_tests_g5.py and these two files), then build the payload from the COMMITTED tree and sha256 it:
+#        git archive --format=tar.gz HEAD research > /tmp/g5test_payload.tar.gz ; shasum -a 256 /tmp/g5test_payload.tar.gz        (about 122 MB; no data file is tracked)
+#      S3 write (new object, nothing overwritten):  aws s3 cp /tmp/g5test_payload.tar.gz s3://pair-trading-hl-289869684922/g5test/payload/<sha>.tar.gz --region ap-northeast-1
+#   2. Substitute __PAYLOAD_SHA__ in aws_g5test_userdata.sh into aws_g5test_userdata_run.sh (untracked).
+# One machine: r6i.2xlarge (8 vCPU, 64 GiB), ON-DEMAND, Tokyo, same AMI / profile / network as the S1 / S2 / REBUILD1 runs; 100 GB gp3 root volume (inputs about 11 GB + environment). Shutdown behaviour: STOP (the volume survives for diagnosis).
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r6i.2xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-initiated-shutdown-behavior stop \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=g5test},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-G5-poison-test-v2}]' \
+  --user-data file://research/model/aws_g5test_userdata_run.sh \
+  --count 1
+# Then at once, from the builder's session: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh > <scratchpad>/watcher_g5.out &     (read-only; it prints the state changes; its closing message names the REBUILD1 log
+#   path, the real log is s3://pair-trading-hl-289869684922/g5test/run_logs/<id>/g5test-run.log)
+# Inputs read from S3, same region (no transfer cost): master/versions/v2/pair/{events,g5_a,g5_b,g5_net,g5_shape}.parquet and coin/{events,g5_a,g5_net,g5_shape}.parquet (about 4.9 GiB per the S3 listing), the v2 MANIFEST.json,
+#   build2/d3/asm/flow/ (206 objects, 6.07 GB). The v2_vault prefix is NOT read. Nothing is written to S3 except the payload and the run logs under g5test/.
+# Cost (rates ASSUMED, typed, not looked up; they are half of the r6i.4xlarge rate of launch 6, 1.34 USD/h): r6i.2xlarge about 0.67 USD/h. Estimate: setup 5 to 10 min, pulls 3 to 6 min, the test about 10 to 15 min (the independent check took 111 s in launch 6
+#   at 10 workers; the poison part is estimated at about 3 to 8 min on 8 workers) = about 0.5 to 1 h = about 0.35 to 0.7 USD. The 3 h hard stop caps the instance at about 2 USD. The 100 GB gp3 volume (assumed 0.096 USD per GB-month)
+#   is about 0.3 USD a day while it exists; it is KEPT after the stop until the builder terminates the instance with the user's yes. S3 writes: the 122 MB payload and small logs, well under 0.01 USD a month.
