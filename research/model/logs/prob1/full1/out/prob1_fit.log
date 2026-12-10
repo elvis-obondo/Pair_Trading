@@ -1,0 +1,317 @@
+[PROB1-RUN] fit start 2026-12-10T16:42:49Z; periods ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']; threads 16; max trees 2000; lightgbm 4.7.0
+[PROB1-MATRIX] step 1 rows: ytaker_search 5,374,981 events (split train 2,474,872, test 2,900,109); status ok 5,340,559; statuses {'ok': 5340559, 'no_entry_mid': 233, 'no_exit_mid_cap': 6, 'no_spread': 34183}
+[PROB1-MATRIX] step 1 rows: status ok and t0 >= 2025-06-01: 5,340,559 (ok rows before 2025-06-01 dropped: 0)
+[PROB1-MATRIX] step 1 rows: model rows 5,340,559 (train 2,474,639, test 2,865,920); t0 2025-06-01 15:00:00 .. 2026-07-07 13:30:00; first test t0 2025-12-21 00:00:00
+[PROB1-MATRIX] step 2 columns: LIVE (file, column) rows 678; distinct names 676; G10 columns 19
+[PROB1-MATRIX] step 2 columns: inputs before relabel and near-copy rule 695 (= 676 + 19)
+[PROB1-MATRIX] read events: 13 columns
+[PROB1-MATRIX] read g2: 22 columns
+[PROB1-MATRIX] read g2b: 5 columns
+[PROB1-MATRIX] read g5_shape: 9 columns
+[PROB1-MATRIX] read g9a: 43 columns
+[PROB1-MATRIX] read g3: 21 columns
+[PROB1-MATRIX] read g8: 112 columns
+[PROB1-MATRIX] read g5_net: 61 columns
+[PROB1-MATRIX] read g4: 53 columns
+[PROB1-MATRIX] read g5_b: 61 columns
+[PROB1-MATRIX] read g5_a: 61 columns
+[PROB1-MATRIX] read g6_b: 60 columns
+[PROB1-MATRIX] read g6_net: 44 columns
+[PROB1-MATRIX] read g7: 51 columns
+[PROB1-MATRIX] read g6_a: 60 columns
+[PROB1-MATRIX] read g10: 19 columns
+[PROB1-MATRIX] step 3 role relabel: 695 inputs -> 696 columns (roles_same_dir added; leg pairs merged; share of rows with both legs in the same direction 0.1196)
+[PROB1-MATRIX] D6 Spearman definition: each column is ranked ONCE over its own finite rows (average ties); Pearson is then taken on those ranks over the rows where BOTH columns are finite (planner ruling 2026-12-10)
+[PROB1-MATRIX] step 4 near-copy rule on rows t0 2025-06-01 .. 2025-09-30 (1,340,372 rows): constant columns skipped 5; pairs with |rho| > 0.98: dropped 151 of 696 -> 545 kept
+[PROB1-MATRIX]   near-copy dropped bars_into_segment (kept seg_bars, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped n_prev_triggers (kept n_prev_resolved, rho +0.9981)
+[PROB1-MATRIX]   near-copy dropped r2_2d (kept r2, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_all_1440 (kept slot1_pers_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_all_1440 (kept slot2_pers_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_1440 (kept net_pers_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_1440 (kept slot1_nw_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_1440 (kept slot2_nw_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_human_360 (kept slot1_pers_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_human_360 (kept slot2_pers_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_human_30 (kept slot1_pers_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_human_30 (kept slot2_pers_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_all_30 (kept slot1_top3_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_all_30 (kept slot2_top3_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_60 (kept slot1_nw_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_60 (kept slot2_nw_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_360 (kept slot1_nw_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_360 (kept slot2_nw_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_7d_seg (kept ret_idx_7d, rho +0.9983)
+[PROB1-MATRIX]   near-copy dropped slot1_pers_human_60 (kept slot1_pers_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_pers_human_60 (kept slot2_pers_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_nw_human_30 (kept slot1_nw_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_nw_human_30 (kept slot2_nw_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_all_1440 (kept slot1_top3_human_1440, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_all_1440 (kept slot2_top3_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_human_1440 (kept slot1_top3_human_1440, rho +0.9831)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_human_1440 (kept slot2_top3_human_1440, rho +0.9839)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_1440 (kept slot1_top3_human_1440, rho +0.9831)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_1440 (kept slot2_top3_human_1440, rho +0.9839)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_human_60 (kept slot1_top3_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_human_60 (kept slot2_top3_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_360 (kept net_pers_all_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_1440 (kept net_top3_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_liq_7d (kept slot1_liq_rank_7d, rho +0.9866)
+[PROB1-MATRIX]   near-copy dropped slot2_liq_7d (kept slot2_liq_rank_7d, rho +0.9866)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_360 (kept slot1_hhi_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_360 (kept slot2_hhi_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top3_all_360 (kept slot1_top3_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top3_all_360 (kept slot2_top3_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_all_1440 (kept slot1_top1_human_1440, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_all_1440 (kept slot2_top1_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_hhi_human_1440 (kept net_hhi_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_liq_30d (kept slot1_liq_rank_30d, rho +0.9898)
+[PROB1-MATRIX]   near-copy dropped slot2_liq_30d (kept slot2_liq_rank_30d, rho +0.9902)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_30 (kept slot1_hhi_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_30 (kept slot2_hhi_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_all_360 (kept slot1_top1_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_all_360 (kept slot2_top1_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_hhi_all_60 (kept slot1_hhi_human_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_hhi_all_60 (kept slot2_hhi_human_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_3 (kept net_imb_30m_pre_5, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_7 (kept net_imb_30m_pre_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_mid (kept slot1_log_price, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_mid (kept slot2_log_price, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_1440 (kept net_top1_human_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30 (kept slot1_imb_30m_11, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30 (kept slot2_imb_30m_11, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_6h_seg (kept ret_idx_6h, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_mins_since_trade_sfx (kept slot1_mins_since_trade, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_mins_since_trade_sfx (kept slot2_mins_since_trade, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_30 (kept net_pers_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_30 (kept net_top3_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_pers_human_60 (kept net_pers_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_pre_8 (kept net_imb_30m_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_all_30 (kept slot1_top1_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_all_30 (kept slot2_top1_human_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_360 (kept net_top3_all_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot1_top1_human_60 (kept slot1_top1_all_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_top1_human_60 (kept slot2_top1_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_hhi_all_360 (kept net_hhi_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_9 (kept net_imb_30m_pre_11, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_8 (kept net_imb_30m_pre_10, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_tier1_max_leverage (kept slot1_max_leverage, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_tier1_max_leverage (kept slot2_max_leverage, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_1h_seg (kept ret_idx_1h, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_human_30 (kept slot1_push_total_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_human_30 (kept slot2_push_total_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_360 (kept net_top1_human_360, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped ret_idx_24h (kept share_up_24h, rho +0.9842)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_4 (kept net_imb_30m_pre_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_human_60 (kept slot1_push_total_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_human_60 (kept slot2_push_total_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_5 (kept net_imb_30m_pre_7, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_7 (kept slot1_imb_30m_pre_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_7 (kept slot2_imb_30m_pre_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_4 (kept slot1_imb_30m_pre_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_4 (kept slot2_imb_30m_pre_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_top3_human_60 (kept net_top3_all_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_3 (kept slot1_imb_30m_pre_5, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_3 (kept slot2_imb_30m_pre_5, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_pre_8 (kept slot1_imb_30m_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_pre_8 (kept slot2_imb_30m_6, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped ret_idx_24h_seg (kept share_up_24h, rho +0.9843)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_all_360 (kept slot1_push_total_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_all_360 (kept slot2_push_total_human_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_8 (kept slot1_imb_30m_pre_10, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_8 (kept slot2_imb_30m_pre_10, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_360 (kept net_vault_absorb_share_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_1440 (kept net_vault_absorb_share_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_push_total_human_1440 (kept slot1_push_total_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_push_total_human_1440 (kept slot2_push_total_all_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_1 (kept net_imb_30m_pre_3, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_60 (kept net_vault_absorb_share_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_push_share_360 (kept net_vault_absorb_share_360, rho +0.9869)
+[PROB1-MATRIX]   near-copy dropped net_vault_push_share_60 (kept net_vault_absorb_share_60, rho +0.9879)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_2 (kept net_imb_30m_pre_4, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_1 (kept slot1_imb_30m_pre_3, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_1 (kept slot2_imb_30m_pre_3, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped halflife_h (kept phi_7d, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_share_360 (kept slot1_vault_absorb_ratio_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_share_360 (kept slot2_vault_absorb_ratio_360, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_ratio_1440 (kept slot1_vault_absorb_share_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_ratio_1440 (kept slot2_vault_absorb_share_1440, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_pre_2 (kept slot1_imb_30m_0, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_pre_2 (kept slot2_imb_30m_0, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_share_30 (kept net_vault_absorb_share_60, rho +0.9841)
+[PROB1-MATRIX]   near-copy dropped net_vault_absorb_ratio_30 (kept net_vault_absorb_share_60, rho +0.9841)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_pre_11 (kept slot1_imb_30m_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_pre_11 (kept slot2_imb_30m_9, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_ratio_60 (kept slot1_vault_absorb_share_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_ratio_60 (kept slot2_vault_absorb_share_60, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_360 (kept slot2_vault_absorb_ratio_360, rho +0.9987)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_1440 (kept slot2_vault_absorb_share_1440, rho +0.9965)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_5 (kept slot1_imb_30m_pre_7, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_5 (kept slot2_imb_30m_pre_7, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_imb_30m_2 (kept slot1_imb_30m_pre_4, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_imb_30m_2 (kept slot2_imb_30m_pre_4, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_push_share_60 (kept slot1_vault_absorb_share_60, rho +0.9805)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_60 (kept slot2_vault_absorb_share_60, rho +0.9980)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_share_30 (kept slot2_vault_absorb_share_60, rho +0.9902)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_absorb_ratio_30 (kept slot1_vault_absorb_share_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_absorb_ratio_30 (kept slot2_vault_absorb_share_60, rho +0.9902)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_pre_2 (kept net_imb_30m_0, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped net_hhi_human_30 (kept net_hhi_all_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_vault_push_share_30 (kept slot1_vault_absorb_share_30, rho +0.9866)
+[PROB1-MATRIX]   near-copy dropped slot2_vault_push_share_30 (kept slot2_vault_absorb_share_60, rho +0.9882)
+[PROB1-MATRIX]   near-copy dropped net_hhi_human_60 (kept net_hhi_all_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped slot1_fund_age_h (kept mins_since_top_hour, rho -0.9999)
+[PROB1-MATRIX]   near-copy dropped slot2_fund_age_h (kept mins_since_top_hour, rho -0.9999)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_60 (kept net_top1_human_60, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped net_top1_all_30 (kept net_top1_human_30, rho +0.9999)
+[PROB1-MATRIX]   near-copy dropped net_imb_30m_11 (kept net_imb_30, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped slot1_g10_vol24_usd (kept slot1_wallets_raw_1440, rho -0.9844)
+[PROB1-MATRIX]   near-copy dropped slot2_g10_vol24_usd (kept slot2_wallets_raw_1440, rho -0.9844)
+[PROB1-MATRIX]   near-copy dropped slot1_g10_oi_rank (kept slot1_oi_obs_usd, rho +0.9924)
+[PROB1-MATRIX]   near-copy dropped slot2_g10_oi_rank (kept slot2_oi_obs_usd, rho +0.9924)
+[PROB1-MATRIX]   near-copy dropped slot1_g10_fund_range_24h (kept slot1_g10_fund_sd_24h, rho +0.9971)
+[PROB1-MATRIX]   near-copy dropped slot2_g10_fund_range_24h (kept slot2_g10_fund_sd_24h, rho +0.9970)
+[PROB1-MATRIX]   near-copy dropped g10_beta_96 (kept beta, rho +1.0000)
+[PROB1-MATRIX]   near-copy dropped g10_beta_range (kept g10_beta_std, rho +0.9991)
+[PROB1-MATRIX]   near-copy dropped roles_same_dir (kept sign_beta, rho -1.0000)
+[PROB1-MATRIX] step 5 degenerate rule on the largest fit's rows (P6 refit, 4,918,697 rows): 5 dropped (['g2_nan_1m', 'net_max_abs_imb_5m_bin', 'd_fund_age_h', 'slot1_crossed', 'slot2_crossed'])
+[PROB1-MATRIX] INPUT COUNT: 695 before relabel -> 696 after relabel -> 545 after the near-copy rule -> 540 after the degenerate rule
+[PROB1-RUN] P1 start: train 1,603,845 (gap before validation 5,418), validation 859,906 (gap before test 5,470), refit 2,469,169, test 640,490
+[PROB1-RUN] P1 degenerate on the train rows (1,603,845): 0 of 540 columns
+[PROB1-RUN] P1 train+validation Datasets 22 s
+[PROB1-RUN] P1 setting (63, 1000): 201 trees run, best iteration 1, validation L2 at best 62677.6645, picks per month 1763/853, average bp per pick 204.899/-497.633, 15 s
+[PROB1-RUN] P1 setting (63, 10000): 201 trees run, best iteration 1, validation L2 at best 62709.3510, picks per month 0/0, average bp per pick nan/nan, 18 s
+[PROB1-RUN] P1 setting (255, 1000): 201 trees run, best iteration 1, validation L2 at best 62664.5440, picks per month 1763/853, average bp per pick 204.899/-497.633, 31 s
+[PROB1-RUN] P1 setting (255, 10000): 201 trees run, best iteration 1, validation L2 at best 62714.5892, picks per month 0/0, average bp per pick nan/nan, 23 s
+[PROB1-RUN] P1 setting choice: monthly average bp per pick {(63, 1000): (204.8992156982422, -497.63275146484375), (63, 10000): (nan, nan), (255, 1000): (204.8992156982422, -497.63275146484375), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P1 degenerate on the refit rows (2,469,169): 0 of 540 columns
+[PROB1-RUN] P1 refit on 2,469,169 rows, 1 trees, 53 s; test predictions 640,490; top gain: rank90_idx_abs_ret_7d 2.69e+09, r2 1.7e+09, ret_btc_1h 1.44e+09, slot2_fund_mean_7d 1.35e+09, ret_eth_1h 1.27e+09
+[PROB1-RUN] P1 C1 columns constant after the median fill on the train rows (weight 0 by construction): 0
+[PROB1-RUN] P1 C1 alpha 16.06: non-zero weights 4, picks 9938/330, average bp per pick 1.675/33.030, score 17.352
+[PROB1-RUN] P1 C1 alpha 8.049: non-zero weights 16, picks 5486/5545, average bp per pick -110.957/-125.591, score -118.274
+[PROB1-RUN] P1 C1 alpha 4.034: non-zero weights 32, picks 5147/5014, average bp per pick -25.084/-61.155, score -43.120
+[PROB1-RUN] P1 C1 alpha 2.022: non-zero weights 76, picks 5220/4927, average bp per pick 3.507/-73.149, score -34.821
+[PROB1-RUN] P1 C1 alpha 1.013: non-zero weights 132, picks 5394/4870, average bp per pick 21.876/-37.728, score -7.926
+[PROB1-RUN] P1 C1 alpha 0.5079: non-zero weights 222, picks 5200/4663, average bp per pick 13.307/-26.821, score -6.757
+[PROB1-RUN] P1 C1 alpha 0.2545: non-zero weights 301, picks 5226/4512, average bp per pick 2.734/-43.615, score -20.441
+[PROB1-RUN] P1 C1 alpha 0.1276: non-zero weights 377, picks 5676/4550, average bp per pick -2.219/-43.977, score -23.098
+[PROB1-RUN] P1 C1 alpha 0.06393: non-zero weights 416, picks 5753/4659, average bp per pick -20.323/-40.532, score -30.427
+[PROB1-RUN] P1 C1 alpha 0.03204: non-zero weights 447, picks 5798/4745, average bp per pick -24.666/-35.380, score -30.023
+[PROB1-RUN] P1 C1: penalty index 0 (alpha 16.06; largest 16.06), scores [17.352, -118.274, -43.12, -34.821, -7.926, -6.757, -20.441, -23.098, -30.427, -30.023]; refit non-zero weights 4; convergence warnings 1; 222 s
+[PROB1-RUN] P1 done in 6.5 min
+[PROB1-RUN] P2 start: train 2,182,956 (gap before validation 9,479), validation 911,522 (gap before test 11,172), refit 3,103,957, test 436,569
+[PROB1-RUN] P2 degenerate on the train rows (2,182,956): 0 of 540 columns
+[PROB1-RUN] P2 train+validation Datasets 30 s
+[PROB1-RUN] P2 setting (63, 1000): 201 trees run, best iteration 1, validation L2 at best 38318.8363, picks per month 985/510, average bp per pick -17.077/209.841, 18 s
+[PROB1-RUN] P2 setting (63, 10000): 201 trees run, best iteration 1, validation L2 at best 38343.6303, picks per month 0/0, average bp per pick nan/nan, 22 s
+[PROB1-RUN] P2 setting (255, 1000): 201 trees run, best iteration 1, validation L2 at best 38321.5441, picks per month 2394/1456, average bp per pick -98.863/147.343, 35 s
+[PROB1-RUN] P2 setting (255, 10000): 201 trees run, best iteration 1, validation L2 at best 38352.0081, picks per month 0/0, average bp per pick nan/nan, 32 s
+[PROB1-RUN] P2 setting choice: monthly average bp per pick {(63, 1000): (-17.07748031616211, 209.84120178222656), (63, 10000): (nan, nan), (255, 1000): (-98.86289978027344, 147.34344482421875), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P2 degenerate on the refit rows (3,103,957): 0 of 540 columns
+[PROB1-RUN] P2 refit on 3,103,957 rows, 1 trees, 69 s; test predictions 436,569; top gain: rank90_idx_abs_ret_7d 3.25e+09, ret_eth_6h 2.17e+09, beta 2.09e+09, r2 1.89e+09, ret_eth_1h 9.32e+08
+[PROB1-RUN] P2 C1 columns constant after the median fill on the train rows (weight 0 by construction): 0
+[PROB1-RUN] P2 C1 alpha 13.27: non-zero weights 5, picks 883/3914, average bp per pick -223.334/46.217, score -88.558
+[PROB1-RUN] P2 C1 alpha 6.651: non-zero weights 10, picks 5416/5160, average bp per pick -103.364/23.594, score -39.885
+[PROB1-RUN] P2 C1 alpha 3.334: non-zero weights 32, picks 5212/5379, average bp per pick -67.107/43.724, score -11.692
+[PROB1-RUN] P2 C1 alpha 1.671: non-zero weights 85, picks 5351/5168, average bp per pick -34.357/36.354, score 0.998
+[PROB1-RUN] P2 C1 alpha 0.8374: non-zero weights 142, picks 5299/5095, average bp per pick -28.113/10.801, score -8.656
+[PROB1-RUN] P2 C1 alpha 0.4197: non-zero weights 239, picks 5394/5156, average bp per pick -21.720/10.661, score -5.529
+[PROB1-RUN] P2 C1 alpha 0.2103: non-zero weights 320, picks 5347/5293, average bp per pick -19.734/9.983, score -4.875
+[PROB1-RUN] P2 C1 alpha 0.1054: non-zero weights 373, picks 5320/5441, average bp per pick -17.727/10.752, score -3.488
+[PROB1-RUN] P2 C1 alpha 0.05283: non-zero weights 409, picks 5328/5414, average bp per pick -18.190/12.535, score -2.827
+[PROB1-RUN] P2 C1 alpha 0.02648: non-zero weights 447, picks 5330/5430, average bp per pick -15.614/15.536, score -0.039
+[PROB1-RUN] P2 C1: penalty index 3 (alpha 1.671; largest 13.27), scores [-88.558, -39.885, -11.692, 0.998, -8.656, -5.529, -4.875, -3.488, -2.827, -0.039]; refit non-zero weights 70; convergence warnings 1; 393 s
+[PROB1-RUN] P2 done in 10.2 min
+[PROB1-RUN] P3 start: train 2,631,241 (gap before validation 11,301), validation 903,497 (gap before test 5,659), refit 3,546,039, test 487,761
+[PROB1-RUN] P3 degenerate on the train rows (2,631,241): 0 of 540 columns
+[PROB1-RUN] P3 train+validation Datasets 35 s
+[PROB1-RUN] P3 setting (63, 1000): 203 trees run, best iteration 3, validation L2 at best 47226.3355, picks per month 2085/3795, average bp per pick 91.036/15.852, 21 s
+[PROB1-RUN] P3 setting (63, 10000): 202 trees run, best iteration 2, validation L2 at best 47278.5118, picks per month 0/0, average bp per pick nan/nan, 26 s
+[PROB1-RUN] P3 setting (255, 1000): 203 trees run, best iteration 3, validation L2 at best 47210.9443, picks per month 5347/6104, average bp per pick -64.586/47.679, 38 s
+[PROB1-RUN] P3 setting (255, 10000): 202 trees run, best iteration 2, validation L2 at best 47268.9903, picks per month 0/0, average bp per pick nan/nan, 40 s
+[PROB1-RUN] P3 setting choice: monthly average bp per pick {(63, 1000): (91.03612518310547, 15.852313995361328), (63, 10000): (nan, nan), (255, 1000): (-64.58628845214844, 47.67890548706055), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 3 trees
+[PROB1-RUN] P3 degenerate on the refit rows (3,546,039): 0 of 540 columns
+[PROB1-RUN] P3 refit on 3,546,039 rows, 3 trees, 79 s; test predictions 487,761; top gain: beta 6.05e+09, rank90_idx_abs_ret_7d 5.98e+09, sigma 3.99e+09, global_reach_asof 2.87e+09, ps_efficiency 1.53e+09
+[PROB1-RUN] P3 C1 columns constant after the median fill on the train rows (weight 0 by construction): 0
+[PROB1-RUN] P3 C1 alpha 11.94: non-zero weights 4, picks 3371/2873, average bp per pick 38.574/152.638, score 95.606
+[PROB1-RUN] P3 C1 alpha 5.983: non-zero weights 13, picks 5636/4544, average bp per pick 16.334/27.143, score 21.738
+[PROB1-RUN] P3 C1 alpha 2.999: non-zero weights 32, picks 5379/5252, average bp per pick 39.724/39.897, score 39.810
+[PROB1-RUN] P3 C1 alpha 1.503: non-zero weights 88, picks 5239/5538, average bp per pick 49.580/27.374, score 38.477
+[PROB1-RUN] P3 C1 alpha 0.7532: non-zero weights 150, picks 5186/5531, average bp per pick 30.724/17.170, score 23.947
+[PROB1-RUN] P3 C1 alpha 0.3775: non-zero weights 236, picks 5268/5316, average bp per pick 18.513/15.519, score 17.016
+[PROB1-RUN] P3 C1 alpha 0.1892: non-zero weights 314, picks 5626/5252, average bp per pick 9.450/22.783, score 16.117
+[PROB1-RUN] P3 C1 alpha 0.09483: non-zero weights 373, picks 6142/5331, average bp per pick 2.643/16.801, score 9.722
+[PROB1-RUN] P3 C1 alpha 0.04753: non-zero weights 422, picks 6382/5396, average bp per pick 1.111/16.425, score 8.768
+[PROB1-RUN] P3 C1 alpha 0.02382: non-zero weights 449, picks 6460/5413, average bp per pick 3.585/16.471, score 10.028
+[PROB1-RUN] P3 C1: penalty index 0 (alpha 11.94; largest 11.94), scores [95.606, 21.738, 39.81, 38.477, 23.947, 17.016, 16.117, 9.722, 8.768, 10.028]; refit non-zero weights 4; convergence warnings 1; 389 s
+[PROB1-RUN] P3 done in 10.8 min
+[PROB1-RUN] P4 start: train 3,103,957 (gap before validation 11,172), validation 918,591 (gap before test 5,739), refit 4,033,720, test 468,098
+[PROB1-RUN] P4 degenerate on the train rows (3,103,957): 0 of 540 columns
+[PROB1-RUN] P4 train+validation Datasets 40 s
+[PROB1-RUN] P4 setting (63, 1000): 201 trees run, best iteration 1, validation L2 at best 41047.0509, picks per month 247/302, average bp per pick 139.430/270.936, 24 s
+[PROB1-RUN] P4 setting (63, 10000): 209 trees run, best iteration 9, validation L2 at best 41037.9868, picks per month 5174/5685, average bp per pick 59.170/20.003, 30 s
+[PROB1-RUN] P4 setting (255, 1000): 201 trees run, best iteration 1, validation L2 at best 41060.7860, picks per month 2941/1405, average bp per pick -110.517/145.269, 43 s
+[PROB1-RUN] P4 setting (255, 10000): 209 trees run, best iteration 9, validation L2 at best 41054.4290, picks per month 5188/4949, average bp per pick 24.164/21.731, 50 s
+[PROB1-RUN] P4 setting choice: monthly average bp per pick {(63, 1000): (139.43043518066406, 270.9356994628906), (63, 10000): (59.17014694213867, 20.003416061401367), (255, 1000): (-110.51660919189453, 145.26934814453125), (255, 10000): (24.16388702392578, 21.730735778808594)}; settings beating the default (63, 10000) in both months: [(63, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P4 degenerate on the refit rows (4,033,720): 0 of 540 columns
+[PROB1-RUN] P4 refit on 4,033,720 rows, 1 trees, 86 s; test predictions 468,098; top gain: rank90_idx_abs_ret_7d 3.86e+09, sigma 1.54e+09, sandwich 1.31e+09, ret_eth_6h 1.2e+09, mkt_taker_1h_rel 7.44e+08
+[PROB1-RUN] P4 C1 columns constant after the median fill on the train rows (weight 0 by construction): 0
+[PROB1-RUN] P4 C1 alpha 11: non-zero weights 5, picks 3193/95, average bp per pick 174.921/526.445, score 350.683
+[PROB1-RUN] P4 C1 alpha 5.512: non-zero weights 13, picks 4606/4361, average bp per pick 15.894/45.041, score 30.468
+[PROB1-RUN] P4 C1 alpha 2.763: non-zero weights 38, picks 5677/6021, average bp per pick 13.687/38.976, score 26.332
+[PROB1-RUN] P4 C1 alpha 1.385: non-zero weights 74, picks 5927/6409, average bp per pick 21.350/38.572, score 29.961
+[PROB1-RUN] P4 C1 alpha 0.6939: non-zero weights 156, picks 6138/6685, average bp per pick 21.848/36.757, score 29.303
+[PROB1-RUN] P4 C1 alpha 0.3478: non-zero weights 235, picks 5811/6814, average bp per pick 23.117/32.373, score 27.745
+[PROB1-RUN] P4 C1 alpha 0.1743: non-zero weights 309, picks 5576/6845, average bp per pick 22.469/31.225, score 26.847
+[PROB1-RUN] P4 C1 alpha 0.08736: non-zero weights 373, picks 5327/6859, average bp per pick 18.475/34.175, score 26.325
+[PROB1-RUN] P4 C1 alpha 0.04378: non-zero weights 414, picks 5316/6877, average bp per pick 14.949/33.491, score 24.220
+[PROB1-RUN] P4 C1 alpha 0.02194: non-zero weights 450, picks 5321/7003, average bp per pick 13.120/33.257, score 23.188
+[PROB1-RUN] P4 C1: penalty index 0 (alpha 11; largest 11), scores [350.683, 30.468, 26.332, 29.961, 29.303, 27.745, 26.847, 26.325, 24.22, 23.188]; refit non-zero weights 4; convergence warnings 1; 460 s
+[PROB1-RUN] P4 done in 12.7 min
+[PROB1-RUN] P5 start: train 3,546,039 (gap before validation 5,659), validation 952,162 (gap before test 3,697), refit 4,503,860, test 411,140
+[PROB1-RUN] P5 degenerate on the train rows (3,546,039): 0 of 540 columns
+[PROB1-RUN] P5 train+validation Datasets 45 s
+[PROB1-RUN] P5 setting (63, 1000): 201 trees run, best iteration 1, validation L2 at best 36043.2988, picks per month 396/977, average bp per pick 146.637/62.859, 27 s
+[PROB1-RUN] P5 setting (63, 10000): 205 trees run, best iteration 5, validation L2 at best 36038.4132, picks per month 3401/1938, average bp per pick 42.211/-17.253, 35 s
+[PROB1-RUN] P5 setting (255, 1000): 201 trees run, best iteration 1, validation L2 at best 36063.0510, picks per month 608/1296, average bp per pick 95.257/7.064, 49 s
+[PROB1-RUN] P5 setting (255, 10000): 202 trees run, best iteration 2, validation L2 at best 36028.2746, picks per month 0/0, average bp per pick nan/nan, 57 s
+[PROB1-RUN] P5 setting choice: monthly average bp per pick {(63, 1000): (146.63697814941406, 62.858882904052734), (63, 10000): (42.210880279541016, -17.253019332885742), (255, 1000): (95.2567367553711, 7.064428806304932), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P5 degenerate on the refit rows (4,503,860): 0 of 540 columns
+[PROB1-RUN] P5 refit on 4,503,860 rows, 1 trees, 114 s; test predictions 411,140; top gain: rank90_idx_abs_ret_7d 3.75e+09, sigma 1.68e+09, volratio_eth 1.2e+09, sandwich 1.19e+09, ret_eth_6h 1.07e+09
+[PROB1-RUN] P5 C1 columns constant after the median fill on the train rows (weight 0 by construction): 0
+[PROB1-RUN] P5 C1 alpha 10.32: non-zero weights 5, picks 0/89, average bp per pick nan/5.190, score nan
+[PROB1-RUN] P5 C1 alpha 5.171: non-zero weights 12, picks 3416/2872, average bp per pick 47.274/60.221, score 53.747
+[PROB1-RUN] P5 C1 alpha 2.592: non-zero weights 31, picks 5495/4560, average bp per pick 28.288/18.515, score 23.401
+[PROB1-RUN] P5 C1 alpha 1.299: non-zero weights 84, picks 6020/4940, average bp per pick 34.140/21.440, score 27.790
+[PROB1-RUN] P5 C1 alpha 0.651: non-zero weights 157, picks 6081/5041, average bp per pick 37.408/24.422, score 30.915
+[PROB1-RUN] P5 C1 alpha 0.3263: non-zero weights 246, picks 6043/5057, average bp per pick 36.542/23.378, score 29.960
+[PROB1-RUN] P5 C1 alpha 0.1635: non-zero weights 327, picks 6279/5165, average bp per pick 33.864/14.470, score 24.167
+[PROB1-RUN] P5 C1 alpha 0.08196: non-zero weights 381, picks 6540/5174, average bp per pick 30.176/7.306, score 18.741
+[PROB1-RUN] P5 C1 alpha 0.04108: non-zero weights 428, picks 6599/5211, average bp per pick 28.840/8.260, score 18.550
+[PROB1-RUN] P5 C1 alpha 0.02059: non-zero weights 456, picks 6634/5223, average bp per pick 28.397/7.368, score 17.883
+[PROB1-RUN] P5 C1: penalty index 1 (alpha 5.171; largest 10.32), scores [None, 53.747, 23.401, 27.79, 30.915, 29.96, 24.167, 18.741, 18.55, 17.883]; refit non-zero weights 10; convergence warnings 0; 559 s
+[PROB1-RUN] P5 done in 15.3 min
+[PROB1-RUN] P6 start: train 4,033,720 (gap before validation 5,739), validation 879,238 (gap before test 0), refit 4,918,697, test 421,862
+[PROB1-RUN] P6 degenerate on the train rows (4,033,720): 0 of 540 columns
+[PROB1-RUN] P6 train+validation Datasets 51 s
+[PROB1-RUN] P6 setting (63, 1000): 201 trees run, best iteration 1, validation L2 at best 41808.2646, picks per month 626/1068, average bp per pick 162.376/87.565, 29 s
+[PROB1-RUN] P6 setting (63, 10000): 201 trees run, best iteration 1, validation L2 at best 41800.5197, picks per month 0/0, average bp per pick nan/nan, 34 s
+[PROB1-RUN] P6 setting (255, 1000): 201 trees run, best iteration 1, validation L2 at best 41802.1650, picks per month 1197/1628, average bp per pick 111.004/118.887, 50 s
+[PROB1-RUN] P6 setting (255, 10000): 201 trees run, best iteration 1, validation L2 at best 41812.4624, picks per month 0/0, average bp per pick nan/nan, 60 s
+[PROB1-RUN] P6 setting choice: monthly average bp per pick {(63, 1000): (162.37576293945312, 87.56450653076172), (63, 10000): (nan, nan), (255, 1000): (111.0041275024414, 118.88739013671875), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P6 degenerate on the refit rows (4,918,697): 0 of 540 columns
+[PROB1-RUN] P6 refit on 4,918,697 rows, 1 trees, 115 s; test predictions 421,862; top gain: rank90_idx_abs_ret_7d 2.67e+09, sigma 1.66e+09, sandwich 1.33e+09, slot2_coin_reach_shrunk 1.22e+09, volratio_eth 1.17e+09
+[PROB1-RUN] P6 C1 columns constant after the median fill on the train rows (weight 0 by construction): 0
+[PROB1-RUN] P6 C1 alpha 9.599: non-zero weights 5, picks 92/207, average bp per pick 0.496/99.314, score 49.905
+[PROB1-RUN] P6 C1 alpha 4.811: non-zero weights 13, picks 2796/2964, average bp per pick 39.790/122.981, score 81.385
+[PROB1-RUN] P6 C1 alpha 2.411: non-zero weights 31, picks 4480/4620, average bp per pick 26.361/73.169, score 49.765
+[PROB1-RUN] P6 C1 alpha 1.208: non-zero weights 75, picks 4920/5068, average bp per pick 23.444/52.018, score 37.731
+[PROB1-RUN] P6 C1 alpha 0.6057: non-zero weights 160, picks 4993/4890, average bp per pick 26.510/55.005, score 40.757
+[PROB1-RUN] P6 C1 alpha 0.3036: non-zero weights 247, picks 4991/5022, average bp per pick 27.894/64.963, score 46.428
+[PROB1-RUN] P6 C1 alpha 0.1521: non-zero weights 322, picks 5056/5033, average bp per pick 23.949/73.389, score 48.669
+[PROB1-RUN] P6 C1 alpha 0.07625: non-zero weights 382, picks 5051/4987, average bp per pick 20.436/75.821, score 48.129
+[PROB1-RUN] P6 C1 alpha 0.03822: non-zero weights 429, picks 5053/4964, average bp per pick 17.414/71.223, score 44.318
+[PROB1-RUN] P6 C1 alpha 0.01915: non-zero weights 460, picks 5075/4986, average bp per pick 17.898/69.023, score 43.461
+[PROB1-RUN] P6 C1: penalty index 1 (alpha 4.811; largest 9.599), scores [49.905, 81.385, 49.765, 37.731, 40.757, 46.428, 48.669, 48.129, 44.318, 43.461]; refit non-zero weights 10; convergence warnings 0; 621 s
+[PROB1-RUN] P6 done in 16.6 min
+[PROB1-RUN] vault_loader was not imported (asserted); fit stage done
