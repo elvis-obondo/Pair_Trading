@@ -1,0 +1,92 @@
+[LIVE-SRC] column list docs/release_v1/partz_v1_pair.csv: 1,124 pair-unit columns in 15 files
+
+[LIVE-SRC] 1. COLUMNS BY GROUP AND STATUS (pair unit; LIVE = public API plus the system's own recorded history; CHANGED = a source exists but the live value is a different quantity; NODE = only via a self-run node; NO = none)
+status                   LIVE  CHANGED  NODE  NO  total
+group                                                  
+events (keys, geometry)    13        0     0   0     13
+G2                         24        0     0   0     24
+G2b                         5        0     0   0      5
+G3                         21        0     0   0     21
+G4                         53        1     0   0     54
+G5                        192        0   234   0    426
+G6                        164        0   144   0    308
+G7                         51       50     9   0    110
+G8                        112        2     0   0    114
+G9a                        43        0     6   0     49
+ALL                       678       53   393   0   1124
+
+[LIVE-SRC] 2. WHAT EACH GROUP NEEDS (column count per live source, by group)
+src                      chs  ctx  fund   l2  meta  node  own  px  trades
+group                                                                    
+events (keys, geometry)    0    0     0    0     0     0    0  13       0
+G2                         0    0     0    0     0     0    0  24       0
+G2b                        0    0     0    0     0     0    0   5       0
+G3                         0    0     0    0     0     0   21   0       0
+G4                         0    5     0    0     6     0    0  26      17
+G5                         0    0     0    0     0   234    0   9     183
+G6                         0    0     0    0     0   144    0   0     164
+G7                        21   56    24    0     0     9    0   0       0
+G8                         0    0     0  114     0     0    0   0       0
+G9a                        0    0     0    0     0     6    2  40       1
+
+[LIVE-SRC] 3. COLUMNS WITH NO PUBLIC LIVE SOURCE (NODE) AND CHANGED ONES, by group and name stem
+  NODE G9a (6 columns, 6 stems after dropping the leg prefix and window): adl_usd_24h, mkt_backstop_usd_24h, mkt_liq_1h, mkt_liq_24h, mkt_liq_ratio_7d_28d, rank90_mkt_liq_24h
+  NODE G6 (144 columns, 12 stems after dropping the leg prefix and window): bot_all_W, bot_human_W, prior_forced_all_W, prior_forced_human_W, skill_cov_all_W, skill_cov_human_W, skill_mean_all_W, skill_mean_human_W, topd_all_W, topd_human_W, twap_all_W, twap_human_W
+  NODE G5 (234 columns, 48 stems after dropping the leg prefix and window): adl_ratio_W, adl_share_W, backstop_ratio_W, backstop_share_W, close_push_W, forced_30m_0, forced_30m_1, forced_30m_10, forced_30m_11, forced_30m_2, forced_30m_3, forced_30m_4, forced_30m_5, forced_30m_6, forced_30m_7, forced_30m_8, forced_30m_9, forced_30m_pre_0, forced_30m_pre_1, forced_30m_pre_10, forced_30m_pre_11, forced_30m_pre_2, forced_30m_pre_3, forced_30m_pre_4, forced_30m_pre_5, forced_30m_pre_6, forced_30m_pre_7, forced_30m_pre_8, forced_30m_pre_9, forced_5m_0, forced_5m_1, forced_5m_10, forced_5m_11, forced_5m_2, forced_5m_3, forced_5m_4, forced_5m_5, forced_5m_6, forced_5m_7, forced_5m_8, forced_5m_9, forced_net_W, forced_share_W, mins_since_forced_any, mins_since_forced_spike, open_close_ratio_W, open_push_W, twap_share_W
+  NODE G7 (9 columns, 3 stems after dropping the leg prefix and window): oi_delta_1h, oi_delta_24h, oi_delta_6h
+  CHANGED G8 (2 columns, 1 stems after dropping the leg prefix and window): snapshot_age_s
+  CHANGED G7 (50 columns, 17 stems after dropping the leg prefix and window): ctx_age_min, oi_obs_age, oi_over_taker_24h, oi_rec_age, oi_rec_chg_1h, oi_rec_chg_24h, oi_rec_chg_6h, oi_rec_chg_7d, oi_rec_in_gap, oi_rec_usd, vault_gross_usd, vault_leader_usd, vault_net_chg_1h, vault_net_chg_24h, vault_net_chg_6h, vault_net_usd, vault_share_of_oi
+  CHANGED G4 (1 columns, 1 stems after dropping the leg prefix and window): near_seam
+
+[LIVE-SRC] 4. WHY (one line per rule outcome)
+  events (keys, geometry) | LIVE | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 13 columns | e.g. vol_48: entry geometry from the legs' 30-minute bars and 1-minute closes
+  G2 | LIVE | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 24 columns | e.g. vratio: computed from the legs' price history only
+  G2b | LIVE | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 5 columns | e.g. threshold_sym: computed from the legs' price history only
+  G5 | LIVE | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 9 columns | e.g. ps_realized_var: price path shape and leg weights from prices
+  G9a | LIVE | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 40 columns | e.g. rv_idx_24h_seg: BTC / ETH / equal-weight index returns, volatility, breadth from the mids of all coins
+  G3 | LIVE | the system's own event detector and stored outcomes | 21 columns | e.g. a_coin_n_resolved: past events of the same pair / coin and their resolved outcomes: needs the detector running on all pairs since the start and the outcome paths stored
+  G8 | CHANGED | l2Book ws (all coins) | 2 columns | e.g. b_snapshot_age_s: live the book is current (age about 0); training reads the snapshot of the previous minute
+  G8 | LIVE | l2Book ws (all coins) | 112 columns | e.g. a_bid_d50: book levels, spread, depth, slippage from the l2Book stream; rel_* / chg* need 7 days of the system's own book history (backfill from the archive)
+  G9a | NODE | self-run non-validator node, --write-fills (dir, closedPnl, liquidation, twapId) | 6 columns | e.g. mkt_liq_24h: market-wide forced / ADL / backstop USD needs the fills' liquidation objects
+  G9a | LIVE | the system's own event detector and stored outcomes | 2 columns | e.g. n_triggers_prev_24h: counts of the system's own triggers
+  G5 | LIVE | trades ws (all coins): px, sz, side, users, time, tid | 183 columns | e.g. net_volume_ratio_360: taker buy / sell USD, taker wallets and their shares from the trades stream (side meaning to verify)
+  G4 | LIVE | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 25 columns | e.g. b_rv_24h_rel90: price returns and volatility from 1-minute closes / time of day
+  G7 | CHANGED | metaAndAssetCtxs REST (all coins, one call per minute) / activeAssetCtx ws | 29 columns | e.g. b_oi_over_taker_24h: training anchors to observed OI and adds the fills-based change; live reads observed OI every minute (age 0, no gap flag)
+  G6 | LIVE | trades ws (all coins): px, sz, side, users, time, tid | 164 columns | e.g. b_pers_human_1440: wallet shares of the pushing taker USD from trades users (persistence needs 7 days of the system's own wallet history)
+  G4 | LIVE | trades ws (all coins): px, sz, side, users, time, tid | 17 columns | e.g. b_liq_rank_30d: daily / minute taker notional and trade presence from the trades stream
+  G7 | LIVE | metaAndAssetCtxs REST (all coins, one call per minute) / activeAssetCtx ws | 27 columns | e.g. a_ctx_impact_spread_bp: ctx funding, premium, mark / oracle and impact prices (premium and impactPxs only in the REST call)
+  G6 | NODE | self-run non-validator node, --write-fills (dir, closedPnl, liquidation, twapId) | 144 columns | e.g. net_twap_human_360: closed PnL, own liquidations and TWAP per wallet are in fills only; 30-day wallet history needed
+  G5 | NODE | self-run non-validator node, --write-fills (dir, closedPnl, liquidation, twapId) | 234 columns | e.g. net_twap_share_360: twapId is in the fills / TWAP statuses only
+  G7 | LIVE | fundingHistory REST | 24 columns | e.g. b_fund_mean_24h: hourly funding rows stamped before t0
+  G9a | LIVE | trades ws (all coins): px, sz, side, users, time, tid | 1 columns | e.g. mkt_taker_1h_rel: market-wide taker notional from the trades stream
+  G4 | LIVE | info meta (max leverage, szDecimals, universe) + a static sector table | 6 columns | e.g. a_size_decimals: static snapshot in training (hindsight, one snapshot); live reads the current value
+  G4 | LIVE | metaAndAssetCtxs REST (all coins, one call per minute) / activeAssetCtx ws | 5 columns | e.g. a_listing_age_days: first day seen in asset_ctxs / the universe list; for coins listed before the recorder, from the asset_ctxs archive
+  G7 | NODE | self-run non-validator node, --write-fills (dir, closedPnl, liquidation, twapId) | 9 columns | e.g. b_oi_delta_1h: fills-based open-interest change (live could instead difference the observed OI, a different column)
+  G4 | CHANGED | own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives | 1 columns | e.g. near_seam: a flag for archive holes; live it is always 0 or means a recorder gap
+  G7 | CHANGED | clearinghouseState REST for the 4 HLP liquidator wallets and the vault leader | 21 columns | e.g. b_vault_net_usd: live reads the vault positions from clearinghouseState; training reconstructs them from fills (same reason as oi_rec): a different measurement of the same quantity
+
+[LIVE-SRC] 5. D5 COIN TRAITS -> EXISTING COLUMNS (leg columns exist as a_ and b_; the role label is applied per row, see 7)
+  PARTLY  | recent volatility (7 days of 30-minute returns) | existing: a_rv_7d, a_rv_24h, a_rv_24h_rel90 | rv_7d is the sd of 1-MINUTE returns over 10,080 minutes (G4). The sd of 30-MINUTE returns over 336 bars per leg is not stored (G2 stores only the ratio vol_ratio_7d = sd A / sd B).
+  PARTLY  | usual bid-ask spread | existing: a_spread_bp, a_chg1h_spread_bp, a_chg6h_spread_bp | G8 has the spread at t0 and its 1 h / 6 h changes; the usual level (trailing median spread) is not stored.
+  YES     | order-book depth near the best prices | existing: a_bid_d10, a_ask_d10, a_bid_d25, a_ask_d25, a_rel_bid_d10, a_rel_ask_d10 | depth at t0 within 10 / 25 / 50 bp of mid, and depth over its own trailing 336-cutoff median (rel_*; the median itself is depth / rel).
+  PARTLY  | 24-hour traded volume | existing: a_volume_ratio_1440, a_liq_7d, a_liq_30d | G5 has the 24 h taker notional over its trailing median (volume_ratio_1440); G4 the mean DAILY taker notional of the last 7 / 30 UTC days. The raw 24 h USD is not stored.
+  YES     | open interest | existing: a_oi_obs_usd, a_oi_rec_usd, a_oi_over_taker_24h, a_vault_share_of_oi | G7.
+  NO      | open-interest rank among coins at that moment | existing: (none) | not stored (G4 ranks liquidity, liq_rank_7d / 30d, not OI).
+  YES     | days since Hyperliquid listing | existing: a_listing_age_days | G4.
+  YES     | funding level | existing: a_fund_last, a_fund_mean_8h, a_fund_mean_24h, a_fund_mean_7d, a_ctx_funding_inst, a_prem_last | G7.
+  PARTLY  | recent funding swings | existing: a_fund_mean_8h, a_fund_mean_24h, a_fund_mean_7d | only the means at three horizons; a spread (sd or max - min of the hourly rates) is not stored.
+  YES     | pair: recent correlation of the two coins | existing: corr_30m_2d, corr_30m_7d, corr_1m_24h, r2_2d, r2_7d | G2 (leg-symmetric).
+  YES     | pair: volatility ratio | existing: vol_ratio_2d, vol_ratio_7d | G2 (A over B: reciprocal under a leg swap, so relabel by role as long / short).
+  NO      | pair: spread of beta across the 2-, 7- and 14-day windows | existing: beta, beta_chg_24h, beta_chg_7d, beta_stab | G2 has the entry beta at the dataset's own window (v2: 96 bars = 2 days) and its changes over time, not betas at three windows at the same entry.
+  TOTAL: 12 traits: 6 fully covered, 4 partly covered, 2 missing
+
+[LIVE-SRC] 6. G10 PROPOSAL for the partly covered and missing traits (past data only: every window ends at t0 - 1 minute or at the trigger bar; same rules as the other groups: poison test, independent recomputation, live source)
+  g10_rv30_7d (per leg) | sd (ddof 1) of the leg's 30-minute log returns over the 336 bars ending at the trigger bar (the same bars as G2's vol_ratio_7d), NaN if fewer than 70% usable | live: own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives
+  g10_spread_med_7d (per leg) | median of spread_bp over the previous 336 half-hour cutoff rows, not including the current one, at least 144 finite (the rule of G8's rel_* columns) | live: l2Book ws (all coins) (7 days of the system's own book rows)
+  g10_vol24_usd (per leg) | taker buy + sell USD over the 1,440 minutes ending at t0 - 1 (the numerator of G5's volume_ratio_1440), as a raw USD level | live: trades ws (all coins): px, sz, side, users, time, tid
+  g10_oi_rank (per leg) | percentile rank (0..1) of oi_obs_usd among coins with a value at that cutoff (the rule of G4's liq_rank_*) | live: metaAndAssetCtxs REST (all coins, one call per minute) / activeAssetCtx ws (all coins in one call)
+  g10_fund_sd_24h, g10_fund_sd_7d, g10_fund_range_24h (per leg) | sd and (max - min) of the hourly funding rates stamped before t0 over the last 24 h / 7 days; NaN if fewer than 75% of the hours are present (G7's rule) | live: fundingHistory REST
+  g10_beta_96, g10_beta_336, g10_beta_672, g10_beta_std, g10_beta_range (pair) | the entry beta (vol-matched sd(a)/sd(b) signed by the covariance, G2's definition) re-fitted on the 96 / 336 / 672 30-minute bars ending at the trigger bar from the SAME dataset's prices; the std and the max - min of the three | live: own 1-minute mid recorder (activeAssetCtx midPx / bbo / l2Book mid for all coins); backfill from the asset_ctxs and L2 archives (14 days of 30-minute mids)
+
+[LIVE-SRC] 7. ROLE LABELLING (not a G10 column): a per-row relabel a_/b_ -> long leg / short leg in the model matrix, before the near-copy rule; the long leg is the leg bought at entry. From the label rules (s2_target_rules.md line 9 (dir_a / dir_b)): leg A is SHORT if z >= 0, else LONG; leg B is long if (z >= 0) == (beta >= 0), else short. d_* (a - b) columns flip sign when the roles swap, the leg-symmetric pair columns do not change.
+[LIVE-SRC] DONE
