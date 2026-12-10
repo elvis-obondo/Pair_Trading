@@ -1,0 +1,21 @@
+[G10SIZE] INPUTS TO PULL (objects, GiB)
+[G10SIZE]   rebuild1/mid_bars/                                     394 objects    4.205 GiB   30m panel (197 coins) + 1-minute mid closes
+[G10SIZE]   ctxs/                                                 1252 objects   11.830 GiB   asset_ctxs day files (open_interest, time, coin)
+[G10SIZE]   build8/full/                                           496 objects   10.470 GiB   G8 l2 day tables (cutoff rows for spread_bp)
+[G10SIZE]   build2/d3/asm/flow/                                    206 objects    5.654 GiB   per-coin flow (taker buy / sell USD)
+[G10SIZE]   fundinghist/                                           235 objects    0.054 GiB   hourly funding rows
+[G10SIZE]   master/versions/v2/pair/events.parquet                   1 objects    0.394 GiB   v2 search events
+[G10SIZE]   master/versions/v2_vault/pair/events.parquet             1 objects    0.090 GiB   v2 vault events (geometry only)
+[G10SIZE]   master/versions/v2/pair/events_summary.parquet           1 objects    0.099 GiB   split flag
+[G10SIZE]   master/versions/v2/pair/g7.parquet                       1 objects    1.335 GiB   receipt: stored a_/b_oi_obs_usd
+[G10SIZE]   master/versions/v2/pair/g8.parquet                       1 objects    1.774 GiB   receipt: stored a_/b_spread_bp
+[G10SIZE]   TOTAL pull 35.91 GiB (disk need with the work files: see memory section)
+[G10SIZE] ROWS
+[G10SIZE]   v2 search events 5,374,981; v2 vault events 1,226,005; output columns 19 (+ event_id) float32 -> search file about 0.40 GiB, vault file about 0.09 GiB before compression
+[G10SIZE] MEMORY (arrays held at once in the build; 195 tradeable coins)
+[G10SIZE]   grid: 729,208 minutes, 24,307 half-hour cutoffs, 30-minute panel about 24,306 bars x 197 columns = 0.036 GiB
+[G10SIZE]   raw per coin: buy, sell, open interest, 1-minute log close = 4 x 5.8 MB = 23.3 MB; x 195 coins = 4.24 GiB
+[G10SIZE]   cutoff-grid series: 6 per coin x 0.19 MB x 195 = 0.212 GiB; oi matrix + rank matrix 0.071 GiB
+[G10SIZE]   per-event columns: (6,600,986 events) x 20 columns x 8 B (float64 while building) = 0.98 GiB; beta kernel returns 3 x 8 B x events = 0.15 GiB
+[G10SIZE]   events frames: 0.54 GiB (11 columns)
+[G10SIZE] TIME REFERENCES (v1 stage seconds from rebuild1_sizing.log section 4; same readers, 6-8 processes): G2 319 (pair kernel), G7 1,775 (asset_ctxs open interest load is its main part), G8 186 (l2 day tables), G5 812 (flow)

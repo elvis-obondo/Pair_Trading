@@ -1,0 +1,251 @@
+PASS  slot1_x = B, A, A, A, B
+PASS  slot2_x = A, B, B, B, A
+PASS  d_x flips sign only on swapped rows 0 and 4
+PASS  d_x equals slot1_x - slot2_x on every row
+PASS  slot1_y = 6, 2, 3, 4, 10
+PASS  roles_same_dir = 0, 0, 1, 1, 0
+PASS  pair column unchanged
+PASS  no a_ / b_ columns left
+PASS  suffix-form pair swaps like the prefix form: slot1_mins_since_trade = 6, 2, 3, 4, 10
+PASS  w_a becomes the slot-1 leg's weight: slot1_w = 0.6, 0.4, 0.55, 0.55, 0.5 (1 - w_a where slot 1 is B)
+PASS  no w_a or *_a / *_b suffix column left
+PASS  coin-based vol_ratio_2d: reciprocal on swapped rows 0 and 4 only
+PASS  coin-based liq_logratio_7d and coin_reach_shrunk_diff: negated on swapped rows 0 and 4 only
+PASS  spread-based column (beta_col) stays in A / B order on every row
+PASS  directions match the hand table: dir_a = -1,+1,-1,+1,-1; dir_b = +1,-1,-1,+1,+1
+[RELABEL] the v1 pair list has 678 LIVE (file, column) rows = 676 distinct names (beta and beta_stab are in both events and g2); + 19 G10 columns = 695 inputs before the near-copy rule
+[RELABEL] LEG columns (relabelled by role):
+[RELABEL]   prefix a_/b_ pair: 205 stems = 410 columns -> slot1_<x> / slot2_<x> (long leg first; A, B kept on beta < 0 rows)
+[RELABEL]       accel_share, ask_d10, ask_d25, ask_d50, bid_d10, bid_d25, bid_d50, book_reach_ask_bp, book_reach_bid_bp, chg1h_ask_d10, chg1h_bid_d10, chg1h_imb_10, chg1h_slip_buy_1k, chg1h_slip_sell_1k, chg1h_spread_bp, chg6h_ask_d10, chg6h_bid_d10, chg6h_imb_10, chg6h_slip_buy_1k, chg6h_slip_sell_1k, chg6h_spread_bp, coin_n_resolved, coin_reach_raw, coin_reach_shrunk, crossed, ctx_basis, ctx_funding_inst, ctx_impact_spread_bp, ctx_premium_inst, fund_age_h, fund_last, fund_mean_24h, fund_mean_7d, fund_mean_8h, g10_fund_range_24h, g10_fund_sd_24h, g10_fund_sd_7d, g10_oi_rank, g10_rv30_7d, g10_spread_med_7d, g10_vol24_usd, hhi_all_1440, hhi_all_30, hhi_all_360, hhi_all_60, hhi_human_1440, hhi_human_30, hhi_human_360, hhi_human_60, imb_10, imb_1440, imb_25, imb_30, imb_30m_0, imb_30m_1, imb_30m_10, imb_30m_11, imb_30m_2, imb_30m_3, imb_30m_4, imb_30m_5, imb_30m_6, imb_30m_7, imb_30m_8, imb_30m_9, imb_30m_pre_0, imb_30m_pre_1, imb_30m_pre_10, imb_30m_pre_11, imb_30m_pre_2, imb_30m_pre_3, imb_30m_pre_4, imb_30m_pre_5, imb_30m_pre_6, imb_30m_pre_7, imb_30m_pre_8, imb_30m_pre_9, imb_360, imb_50, imb_5m_0, imb_5m_1, imb_5m_10, imb_5m_11, imb_5m_2, imb_5m_3, imb_5m_4, imb_5m_5, imb_5m_6, imb_5m_7, imb_5m_8, imb_5m_9, imb_60, liq_30d, liq_7d, liq_rank_30d, liq_rank_7d, listing_age_days, listing_left_censored, log_price, max_abs_imb_5m, max_abs_imb_5m_bin, max_leverage, mid, mins_since_trade, nw_all_1440, nw_all_30, nw_all_360, nw_all_60, nw_human_1440, nw_human_30, nw_human_360, nw_human_60, oi_obs_chg_1h, oi_obs_chg_24h, oi_obs_chg_6h, oi_obs_chg_7d, oi_obs_usd, pers_all_1440, pers_all_30, pers_all_360, pers_all_60, pers_human_1440, pers_human_30, pers_human_360, pers_human_60, prem_chg_1h, prem_chg_24h, prem_last, push_total_all_1440, push_total_all_30, push_total_all_360, push_total_all_60, push_total_human_1440, push_total_human_30, push_total_human_360, push_total_human_60, rel_ask_d10, rel_ask_d25, rel_ask_d50, rel_bid_d10, rel_bid_d25, rel_bid_d50, ret_30d, ret_7d, rv_24h, rv_24h_rel90, rv_7d, size_decimals, slip_buy_1k, slip_sell_1k, slope_cum_imb_30, slope_cum_imb_60, spread_bp, tier1_max_leverage, top1_all_1440, top1_all_30, top1_all_360, top1_all_60, top1_human_1440, top1_human_30, top1_human_360, top1_human_60, top3_1440, top3_30, top3_360, top3_60, top3_all_1440, top3_all_30, top3_all_360, top3_all_60, top3_human_1440, top3_human_30, top3_human_360, top3_human_60, traded_share_24h, trunc_ask_10, trunc_ask_25, trunc_ask_50, trunc_bid_10, trunc_bid_25, trunc_bid_50, vault_absorb_ratio_1440, vault_absorb_ratio_30, vault_absorb_ratio_360, vault_absorb_ratio_60, vault_absorb_share_1440, vault_absorb_share_30, vault_absorb_share_360, vault_absorb_share_60, vault_push_share_1440, vault_push_share_30, vault_push_share_360, vault_push_share_60, volume_ratio_1440, volume_ratio_30, volume_ratio_360, volume_ratio_60, wallets_per_musd_1440, wallets_per_musd_30, wallets_per_musd_360, wallets_per_musd_60, wallets_raw_1440, wallets_raw_30, wallets_raw_360, wallets_raw_60
+[RELABEL]   prefix d_ (a - b): 59 stems = 59 columns -> d_<x> = slot1 - slot2 (sign flips when slot 1 is B)
+[RELABEL]       ask_d10, ask_d25, ask_d50, bid_d10, bid_d25, bid_d50, book_reach_ask_bp, book_reach_bid_bp, chg1h_ask_d10, chg1h_bid_d10, chg1h_imb_10, chg1h_slip_buy_1k, chg1h_slip_sell_1k, chg1h_spread_bp, chg6h_ask_d10, chg6h_bid_d10, chg6h_imb_10, chg6h_slip_buy_1k, chg6h_slip_sell_1k, chg6h_spread_bp, ctx_basis, ctx_funding_inst, ctx_impact_spread_bp, ctx_premium_inst, fund_age_h, fund_last, fund_mean_24h, fund_mean_7d, fund_mean_8h, imb_10, imb_25, imb_50, liq_rank_30d, liq_rank_7d, listing_age_days, log_price, oi_obs_chg_1h, oi_obs_chg_24h, oi_obs_chg_6h, oi_obs_chg_7d, oi_obs_usd, prem_chg_1h, prem_chg_24h, prem_last, rel_ask_d10, rel_ask_d25, rel_ask_d50, rel_bid_d10, rel_bid_d25, rel_bid_d50, ret_30d, ret_7d, rv_24h, rv_24h_rel90, rv_7d, slip_buy_1k, slip_sell_1k, spread_bp, traded_share_24h
+[RELABEL]   suffix _a/_b pair: 2 stems = 4 columns -> slot1_<x> / slot2_<x>
+[RELABEL]       contrib, mins_since_trade
+[RELABEL]   w_a (one-sided): 1 stems = 1 columns -> slot1_w = slot-1 leg's weight (w_a, or 1 - w_a when slot 1 is B; wB = 1 - wA, master_g5_run.py line 128)
+[RELABEL]       w_a
+[RELABEL] PAIR columns, one line each: class | action | column | defining line
+[RELABEL]   2 spread-based | stays A / B order                                              | abs_beta                     | research/dataset/master_g2.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | alpha                        | docs/DATASET_DICTIONARY.md:15
+[RELABEL]   symmetric      | passes through (position in the segment)                       | bars_into_segment            | docs/DATASET_DICTIONARY.md:17
+[RELABEL]   2 spread-based | stays A / B order                                              | beta                         | docs/DATASET_DICTIONARY.md:15
+[RELABEL]   2 spread-based | stays A / B order                                              | beta_chg_24h                 | research/dataset/master_g2.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | beta_chg_7d                  | research/dataset/master_g2.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | beta_stab                    | docs/DATASET_DICTIONARY.md:16
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | both_traded_share_24h        | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | breadth_extreme_1h           | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | coherence_7d                 | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   1 coin-based   | negate when slot 1 is B                                        | coin_reach_shrunk_diff       | research/dataset/master_g3.py:145
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | corr_1m_24h                  | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | corr_30m_2d                  | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | corr_30m_7d                  | research/dataset/master_g2.py:31
+[RELABEL]   2 spread-based | stays A / B order                                              | crossings_7d                 | research/dataset/master_g2.py:20
+[RELABEL]   2 spread-based | stays A / B order                                              | d                            | docs/DATASET_DICTIONARY.md:14
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | days_since_last_trigger      | research/dataset/master_g3.py:19
+[RELABEL]   2 spread-based | stays A / B order                                              | g10_beta_336                 | research/dataset/master_g10.py:18
+[RELABEL]   2 spread-based | stays A / B order                                              | g10_beta_672                 | research/dataset/master_g10.py:18
+[RELABEL]   2 spread-based | stays A / B order                                              | g10_beta_96                  | research/dataset/master_g10.py:18
+[RELABEL]   2 spread-based | stays A / B order                                              | g10_beta_range               | research/dataset/master_g10.py:18
+[RELABEL]   2 spread-based | stays A / B order                                              | g10_beta_std                 | research/dataset/master_g10.py:18
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | g2_nan_1m                    | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | global_reach_asof            | research/dataset/master_g3.py:19
+[RELABEL]   2 spread-based | stays A / B order                                              | halflife_h                   | research/dataset/master_g2.py:20
+[RELABEL]   symmetric      | passes through (time of day)                                   | hour_cos                     | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (time of day)                                   | hour_sin                     | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | last1_reach                  | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | last2_reach                  | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | last3_reach                  | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | last4_reach                  | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | last5_mean                   | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | last5_reach                  | research/dataset/master_g3.py:19
+[RELABEL]   1 coin-based   | negate when slot 1 is B                                        | liq_logratio_30d             | research/dataset/master_g4.py:145
+[RELABEL]   1 coin-based   | negate when slot 1 is B                                        | liq_logratio_7d              | research/dataset/master_g4.py:145
+[RELABEL]   symmetric      | passes through (time of day)                                   | mins_since_top_hour          | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | mkt_taker_1h_rel             | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   2 spread-based | stays A / B order                                              | mu                           | docs/DATASET_DICTIONARY.md:15
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | n_1m_24h                     | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | n_live_coins                 | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | n_other_triggers_same_bar    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | n_prev_resolved              | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | n_prev_triggers              | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | n_triggers_prev_24h          | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_accel_share              | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_all_1440             | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_all_30               | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_all_360              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_all_60               | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_human_1440           | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_human_30             | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_human_360            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_hhi_human_60             | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_1440                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30                   | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_0                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_1                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_10               | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_11               | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_2                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_3                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_4                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_5                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_6                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_7                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_8                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_9                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_0            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_1            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_10           | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_11           | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_2            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_3            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_4            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_5            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_6            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_7            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_8            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_30m_pre_9            | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_360                  | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_0                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_1                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_10                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_11                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_2                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_3                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_4                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_5                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_6                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_7                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_8                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_5m_9                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_imb_60                   | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_max_abs_imb_5m           | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_max_abs_imb_5m_bin       | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_all_1440            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_all_30              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_all_360             | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_all_60              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_human_1440          | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_human_30            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_human_360           | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_pers_human_60            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_slope_cum_imb_30         | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_slope_cum_imb_60         | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_all_1440            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_all_30              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_all_360             | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_all_60              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_human_1440          | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_human_30            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_human_360           | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top1_human_60            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_top3_1440                | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_top3_30                  | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_top3_360                 | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_top3_60                  | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_all_1440            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_all_30              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_all_360             | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_all_60              | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_human_1440          | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_human_30            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_human_360           | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_top3_human_60            | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_ratio_1440  | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_ratio_30    | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_ratio_360   | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_ratio_60    | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_share_1440  | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_share_30    | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_share_360   | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_absorb_share_60    | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_push_share_1440    | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_push_share_30      | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_push_share_360     | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G6 net is weighted with G5's w_a, same swap-invariant form) | net_vault_push_share_60      | docs/DATASET_DICTIONARY.md:79
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_volume_ratio_1440        | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_volume_ratio_30          | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_volume_ratio_360         | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_volume_ratio_60          | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_per_musd_1440    | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_per_musd_30      | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_per_musd_360     | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_per_musd_60      | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_raw_1440         | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_raw_30           | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_raw_360          | research/dataset/master_tests_g5.py:10
+[RELABEL]   symmetric      | passes through (G5 net = wA x_A + wB x_B is swap-invariant)    | net_wallets_raw_60           | research/dataset/master_tests_g5.py:10
+[RELABEL]   2 spread-based | stays A / B order                                              | neutrality                   | research/dataset/master_g2.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | phi_7d                       | research/dataset/master_g2.py:20
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | prev_mean_minutes_to_mu      | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | prev_reach_raw               | research/dataset/master_g3.py:19
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | prev_reach_shrunk            | research/dataset/master_g3.py:19
+[RELABEL]   2 spread-based | stays A / B order                                              | ps_drawdown                  | research/dataset/master_g5.py:247
+[RELABEL]   2 spread-based | stays A / B order                                              | ps_efficiency                | research/dataset/master_g5.py:247
+[RELABEL]   2 spread-based | stays A / B order                                              | ps_max_step                  | research/dataset/master_g5.py:247
+[RELABEL]   2 spread-based | stays A / B order                                              | ps_max_step_min              | research/dataset/master_g5.py:247
+[RELABEL]   2 spread-based | stays A / B order                                              | ps_mins_since_big_step       | research/dataset/master_g5.py:247
+[RELABEL]   2 spread-based | stays A / B order                                              | ps_realized_var              | research/dataset/master_g5.py:247
+[RELABEL]   2 spread-based | stays A / B order                                              | r2                           | docs/DATASET_DICTIONARY.md:15
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | r2_2d                        | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | r2_7d                        | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rank90_idx_abs_ret_7d        | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rank90_idx_abs_ret_7d_seg    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rank90_idx_rv_24h            | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rank90_idx_rv_24h_seg        | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_btc_1h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_btc_24h                  | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_btc_6h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_btc_7d                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_eth_1h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_eth_24h                  | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_eth_6h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_eth_7d                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_1h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_1h_seg               | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_24h                  | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_24h_seg              | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_6h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_6h_seg               | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_7d                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | ret_idx_7d_seg               | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_btc_1h                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_btc_24h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_btc_7d                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_eth_1h                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_eth_24h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_eth_7d                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_idx_1h                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_idx_24h                   | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_idx_24h_seg               | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_idx_7d                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | rv_idx_7d_seg                | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   2 spread-based | stays A / B order                                              | sandwich                     | research/dataset/master_g2.py:20
+[RELABEL]   symmetric      | passes through (unchanged by a leg swap)                       | seg_bars                     | research/dataset/master_g2.py:31
+[RELABEL]   symmetric      | passes through (time of day)                                   | sess_asia                    | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (time of day)                                   | sess_europe                  | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (time of day)                                   | sess_us                      | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | share_up_24h                 | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   2 spread-based | stays A / B order                                              | sigma                        | docs/DATASET_DICTIONARY.md:15
+[RELABEL]   2 spread-based | stays A / B order                                              | sigma_sym                    | research/dataset/master_g2b.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | sign_beta                    | research/dataset/master_g2.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | threshold                    | docs/DATASET_DICTIONARY.md:14
+[RELABEL]   2 spread-based | stays A / B order                                              | threshold_sym                | research/dataset/master_g2b.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | trig_sym                     | research/dataset/master_g2b.py:15
+[RELABEL]   symmetric      | passes through (the pair's own event history)                  | triggers_last_7d             | research/dataset/master_g3.py:19
+[RELABEL]   2 spread-based | stays A / B order                                              | vol_48                       | docs/DATASET_DICTIONARY.md:16
+[RELABEL]   1 coin-based   | reciprocal when slot 1 is B                                    | vol_ratio_2d                 | research/dataset/master_g2.py:19
+[RELABEL]   1 coin-based   | reciprocal when slot 1 is B                                    | vol_ratio_7d                 | research/dataset/master_g2.py:19
+[RELABEL]   2 spread-based | stays A / B order                                              | vol_slope                    | research/dataset/master_g2.py:20
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | volratio_btc                 | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | volratio_eth                 | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | volratio_idx                 | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | volratio_idx_seg             | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   2 spread-based | stays A / B order                                              | vratio                       | research/dataset/master_g2.py:20
+[RELABEL]   symmetric      | passes through (time of day)                                   | weekend                      | research/dataset/master_g4.py:20
+[RELABEL]   symmetric      | passes through (market-level, identical for every event of a bar) | xs_std_1h                    | docs/DATASET_DICTIONARY.md:69
+[RELABEL]   2 spread-based | stays A / B order                                              | z                            | docs/DATASET_DICTIONARY.md:14
+[RELABEL]   2 spread-based | stays A / B order                                              | z_ratio                      | research/dataset/master_g2b.py:15
+[RELABEL]   2 spread-based | stays A / B order                                              | z_sym                        | research/dataset/master_g2b.py:15
+[RELABEL] pair columns by class: {'2 spread-based': 37, 'symmetric': 179, '1 coin-based': 5}
+PASS  every LIVE column is a leg column or is classified with a cited line
+PASS  every classified column is a pair column (not a leg form)
+PASS  the code lists the coin-based swaps exactly as the classification says
