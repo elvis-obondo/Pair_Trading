@@ -1,0 +1,20 @@
+# HL-PROB1 FOLLOW-UP A and B, refit stage: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat. Same machine, AMI, profile, network and zone as the full run.
+# Before the launch: commit the checked code, build the payload from the COMMITTED tree: git archive --format=tar.gz HEAD research docs/release_v1/partz_v1_pair.csv > <scratchpad>/prob1_ab_payload.tar.gz ; shasum -a 256 it;
+#   S3 write (new object): aws s3 cp <tarball> s3://pair-trading-hl-289869684922/prob1/payload/<sha>.tar.gz --region ap-northeast-1 ; substitute __PAYLOAD_SHA__ in aws_prob1_ab_userdata.sh into aws_prob1_ab_userdata_run.sh (untracked).
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=prob1-ab},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-PROB1-ab-refit}]' \
+  --user-data file://research/model/aws_prob1_ab_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh (Monitor tool). Logs and results: s3://pair-trading-hl-289869684922/prob1/ab1/<payload sha>/ (run log, ab/: trees_*.csv, A_P*_pred.npz, prob1_ab_refit.log).
+# Reads: the 18 v2 search files, the v2 MANIFEST, the full run's out/ folder (prob1/full1/422e6fd9.../out, about 190 MB); no vault file. Writes: one payload object and the ab1 results (a few MB). Hard stop 1.5 h.
+# Cost estimate (not billed figures): matrix 4 min + 6 refit Datasets about 5 min + installs and input pull about 8 min = 15 to 25 min; at the 7-day mean spot price 0.775 USD/h that is 0.2 to 0.35 USD; the 1.5 h hard stop caps it at about 1.2 USD at the max price 0.786 USD/h.
+
