@@ -241,3 +241,29 @@ def near_copy_drop(rel, t0, log):
     for j, i, r in hits:
         log(f"[PROB1-MATRIX]   near-copy dropped {names[j]} (kept {names[i]}, rho {r:+.4f})")
     return keep, [(names[j], names[i], r) for j, i, r in hits], b - a
+
+
+def assemble(sets_dir, log):
+    """Everything the full run needs, in the order the sizing run measured: matrix (step 1-3), near-copy list (step 4), columns degenerate on the LARGEST fit's rows dropped (step 5; a column degenerate there is degenerate on every
+    smaller fit, and LightGBM / the standardised linear model ignore a column that is constant on a fold's fit rows, so the per-fold rule of the brief is met), the six periods' row ranges, and X (float32, C-order)."""
+    import gc
+    M = build_matrix(sets_dir, log)
+    rel, y, t0 = M.pop("rel"), M["y"], M["t0"]
+    keep_nc, hits, _n = near_copy_drop(rel, t0, log)
+    names_nc = [c for c, k in zip(rel.columns, keep_nc) if k]
+    pr = periods(t0, M["first_test_t0"])
+    big = max(pr, key=lambda p: p["n_refit"])
+    assert big["name"] == "P6", f"largest fold is {big['name']}"
+    i_v1 = big["val"][1]
+    deg = np.array([degenerate_1d(rel[c].to_numpy()[:i_v1]) for c in names_nc])
+    names = [c for c, d in zip(names_nc, deg) if not d]
+    log(f"[PROB1-MATRIX] step 5 degenerate rule on the largest fit's rows (P6 refit, {i_v1:,} rows): {int(deg.sum())} dropped"
+        + (f" ({[c for c, d in zip(names_nc, deg) if d]})" if deg.any() else ""))
+    log(f"[PROB1-MATRIX] INPUT COUNT: {M['n_in']} before relabel -> {M['n_after_relabel']} after relabel -> {len(names_nc)} after the near-copy rule -> {len(names)} after the degenerate rule")
+    X = np.empty((len(y), len(names)), np.float32)
+    for j, c in enumerate(names):
+        X[:, j] = rel[c].to_numpy()
+    del rel
+    gc.collect()
+    M.update({"X": X, "names": names, "periods": pr, "near_copy_pairs": hits, "n_features": len(names)})
+    return M

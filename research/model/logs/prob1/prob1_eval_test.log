@@ -1,0 +1,20 @@
+[PROB1E] PASS cutoff = np.percentile(99) of the events in [t0 - 24 h, t0), first 24 h and windows < 100 give none mismatches 0
+[PROB1E] PASS every event at one timestamp shares one cutoff 
+[PROB1E] PASS poison: changing every score at or after t0 leaves the cutoffs of events at t0 and before unchanged 
+[PROB1E] PASS no pick in the first 24 h 
+[PROB1E] PASS a model pick needs score > 0; C2-style (positive=False) does not 
+[PROB1E] PASS about 1% of the eligible events are picked share 0.0131
+[PROB1E] PASS summ: n, mean, median, share > 0, total $ at $300 per pick 
+[PROB1E] PASS month_avgs returns finite averages and counts for both halves 10.0 10.0 6 6
+[PROB1E] PASS a setting replaces the default only if it wins BOTH months; best mean of the winners (255, 1000) [(255, 1000), (255, 10000)]
+[PROB1E] PASS no setting wins both months (or a NaN month): default kept 
+[PROB1E] PASS default with no picks: any finite pair beats it 
+[PROB1E] PASS choose_penalty: best positive score 
+[PROB1E] PASS choose_penalty: tie takes the largest penalty (first) 
+[PROB1E] PASS choose_penalty: none positive takes the largest penalty (index 0) 
+[PROB1E] PASS one position per pair: a pick is skipped while the pair is open (end exclusive), later picks kept [True, False, True, True, False]
+[PROB1E] PASS concentration: peak 250 USD on coin 0 at minute 105, 5 minutes over 200 on coin 0 (minutes 105-109) {'peak_usd': 250.0, 'peak_coin': 0, 'peak_minute': 105, 'minutes': 106, 'share_over': 0.04716981132075472, 'minutes_over': 5, 'episodes': 1, 'coins_over_ever': 1, 'first_minute': 100}
+[PROB1E] PASS identical models: difference 0 in every draw; a period with no picks counts 0; constant y gives the average 5/2 [2.5 2.5 2.5] [0. 0. 0.]
+[PROB1E] PASS same seed reproduces the draws 
+[PROB1E] PASS day resampling: the mean of draws is near the plain pick average, and the draws vary mean -0.00 sd 4.05
+[PROB1E] ALL PASS
