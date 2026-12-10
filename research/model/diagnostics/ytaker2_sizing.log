@@ -1,0 +1,23 @@
+[YT2-SIZING] v2: finish log research/model/logs/rebuild1_v2/work/rebuild1_finish.log: train 2,474,872, test 2,900,109, vault 1,226,005; search (train + test) 5,374,981; all 6,600,986
+[YT2-SIZING] v2_b7d: finish log research/model/logs/betawin1/b7d/work/rebuild1_finish.log: train 2,318,093, test 2,735,815, vault 1,116,752; search (train + test) 5,053,908; all 6,170,660
+[YT2-SIZING] v2_b14d: finish log research/model/logs/betawin1/b14d/work/rebuild1_finish.log: train 2,146,625, test 2,614,854, vault 1,012,512; search (train + test) 4,761,479; all 5,773,991
+[YT2-SIZING] events over the three sets (search + vault): 18,545,637
+[YT2-SIZING] old v1 build (s2_target_build.log): 6,658,517 events (search + vault), total 367 s (55.1 s per million events, loading included); output s2_labels_search.parquet 394 MB, s2_labels_vault.parquet 96 MB
+[YT2-SIZING] old build stage 1 (availability), from the last progress line of each period: 6,658,517 events in about 225 s = 33.8 s per million; the rest of the old run (loading, stage 2, receipts, writing) 142 s
+[YT2-SIZING] ESTIMATE run time, DESIGN (b): stage 1 twice (counts and stops, then per set with y) = 2 x 18,545,637 x 33.8 s per million = 21 min, plus the old run's non-stage-1 time per set (142 s x 3 sets = 7 min, an upper bound: the matrices load once) = about 28 min at most; with one stage 1 only it would be 18 min
+[YT2-SIZING] input FILL1 day tables: 412 objects, 0.62 GB (manifest; S3 keys from the manifest's own column: laptop/research/model/logs/fill1/mids/20250525.parquet ...)
+[YT2-SIZING] input G8 slim day files: 496 objects, 1.30 GB (manifest; S3 keys from the manifest's own column: laptop/research/model/logs/s2/g8_slim/20250525.parquet ...)
+[YT2-SIZING] input fundinghist files: 195 objects, 0.05 GB (manifest; S3 keys from the manifest's own column: fundinghist/0G.parquet ...)
+[YT2-SIZING] input B1 extension tables (rebuild1/mids_ext/): 506 day tables, 25,158,845 rows (rebuild1_midbars.log); ESTIMATE 0.24 GB at the G8 slim's 9.7 bytes per row (134,679,461 rows, 1.30 GB)
+[YT2-SIZING] v2: pulled sizes (corner_viewD.log): events_cols 168 MB, events_beta 68 MB, events_summary 106 MB; ESTIMATE the 9 columns of the search events file 303 MB (cols + beta + alpha as beta-sized), vault side x 0.228 = 69 MB, summaries (search file as a whole; the vault summary scaled the same way) 106 MB + 24 MB
+[YT2-SIZING] v2_b7d: pulled sizes (corner_viewD.log): events_cols 157 MB, events_beta 63 MB, events_summary 99 MB; ESTIMATE the 9 columns of the search events file 284 MB (cols + beta + alpha as beta-sized), vault side x 0.221 = 63 MB, summaries (search file as a whole; the vault summary scaled the same way) 99 MB + 22 MB
+[YT2-SIZING] v2_b14d: pulled sizes (corner_viewD.log): events_cols 148 MB, events_beta 60 MB, events_summary 93 MB; ESTIMATE the 9 columns of the search events file 268 MB (cols + beta + alpha as beta-sized), vault side x 0.213 = 57 MB, summaries (search file as a whole; the vault summary scaled the same way) 93 MB + 20 MB
+[YT2-SIZING] axis 501 days 2025-06-01 .. 2026-10-14 x 195 coins = 140,680,800 coin-minutes
+[YT2-SIZING] matrices: log mid float64 1.13 GB; src uint8 0.14 GB; half-spread float32 0.56 GB; crossed bool 0.14 GB; sum 1.97 GB (the real-only view is src != 3 on the same arrays, no second copy)
+[YT2-SIZING] working set per chunk of 5,000 events: one (5,000 x 661) float64 array 26 MB; about 15 live arrays = 0.40 GB
+[YT2-SIZING] INPUT TOTAL to pull from S3 (ESTIMATE where marked): FILL1 0.62 + extension 0.24 (est.) + G8 slim 1.30 + funding 0.05 + events and summaries of the three sets 1.41 (est.) = 3.62 GB
+[YT2-SIZING] events frame of the largest set (6,600,986 rows x about 14 columns x 8 bytes) 0.74 GB; outputs: ESTIMATE 73.6 bytes per event (the old files: 490 MB for 6,658,517 events; the new files carry 4 more columns) x 18,545,637 events = 1.36 GB for the six files; largest set 486 MB
+[YT2-SIZING] ESTIMATE peak memory, DESIGN (b) (one set at a time): matrices 1.97 GB + chunk arrays 0.40 GB + events frame 0.74 GB + labels in memory 0.49 GB = 3.6 GB
+[YT2-SIZING] for comparison, DESIGN (a) (compact availability state of all three sets kept, 25 bytes per event, events frame re-read per set): + 0.46 GB = 4.1 GB; with full per-set frames kept it would be + 2.08 GB for the frames alone
+[YT2-SIZING] laptop disk: free 16.7 GB of 245.1 GB
+[YT2-SIZING] DONE (no S3 access, no data file read)

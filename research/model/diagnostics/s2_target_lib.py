@@ -62,17 +62,31 @@ def gap_scan(miss, kend):
     return mx, runs
 
 
-def scan_paths(A, B, s, beta, alpha, mu, sigma, kmax_visible=None):
+SRC_SYNTH = 3         # src code of a synthetic mid (FILL1 step 2; training months only); src 1 = ctxs, 2 = G8 are REAL
+
+
+def real_view(A, src):
+    """REAL-mid view of a window of path mids: cells whose src is synthetic (3) become NaN (HL-YTAKER2 rule R3: entry, exit and gaps read real mids only)."""
+    return np.where(src == SRC_SYNTH, np.nan, A)
+
+
+def scan_paths(A, B, s, beta, alpha, mu, sigma, kmax_visible=None, Ar=None, Br=None):
     """AVAILABILITY STAGE (no gross, no return, no y): entry check, trigger, exit stamp, status, gap runs and flags.
     A, B: (n, KW) log real mids. s = +1 if z >= 0 else -1. Trigger = first k in 1..600 with s*Pf[k] <= 0 on the forward-filled path Pf, else k = 600 (timeout) if both filled mids exist at 600.
     Exit stamp = first k_x in [trig, trig + 60] where BOTH legs have a REAL mid. The filled path decides the trigger only; the exit price is read at k_x from the real mids.
-    kmax_visible (receipt only): if given, mids stamped after this per-row k are NOT used (set NaN), to prove the trigger does not depend on later mids."""
+    kmax_visible (receipt only): if given, mids stamped after this per-row k are NOT used (set NaN), to prove the trigger does not depend on later mids.
+    Ar, Br (HL-YTAKER2): the REAL-mid view of the same windows (NaN where the cell is missing or synthetic, src 3). A, B are the PATH mids (any src) and feed ONLY the filled path Pf, i.e. the trigger. The entry check,
+    the exit window and exit stamp, the gap runs and flags, and n_filled's notion of 'real' read Ar, Br. Default None = the real view is the path view (A, B), the v1 behaviour. kmax_visible overwrites BOTH views."""
     n = A.shape[0]
+    if Ar is None:
+        Ar, Br = A, B
     if kmax_visible is not None:
         late = np.arange(KW)[None, :] > kmax_visible[:, None]
         A = np.where(late, np.nan, A)
         B = np.where(late, np.nan, B)
-    realA, realB = np.isfinite(A), np.isfinite(B)
+        Ar = np.where(late, np.nan, Ar)
+        Br = np.where(late, np.nan, Br)
+    realA, realB = np.isfinite(Ar), np.isfinite(Br)
     both = realA & realB
     Af, Bf = ffill_limited(A), ffill_limited(B)
     P = s[:, None] * ((Af - beta[:, None] * Bf - alpha[:, None] - mu[:, None]) / sigma[:, None])
@@ -94,7 +108,7 @@ def scan_paths(A, B, s, beta, alpha, mu, sigma, kmax_visible=None):
     mxU, rU = gap_scan(~both, kend)
     leg = np.maximum(mxA, mxB)
     in_trig = (k >= 1) & (k <= np.where(trig > 0, trig, 0)[:, None])
-    n_filled = ((np.isfinite(Af) & ~realA) & in_trig).sum(1) + ((np.isfinite(Bf) & ~realB) & in_trig).sum(1)
+    n_filled = ((np.isfinite(Af) & ~realA) & in_trig).sum(1) + ((np.isfinite(Bf) & ~realB) & in_trig).sum(1)      # leg-minutes before the trigger where the path used a non-real value (forward-filled or synthetic)
     z0 = P[:, 0]
     return dict(status=status, trigger_k=trig.astype(np.int32), exit_k=np.where(status == OK, kx, -1).astype(np.int32), exit_reason=np.where(trig < 0, 0, reason).astype(np.int8),
                 max_gap_len_leg=leg.astype(np.int32), gap_flag=(leg >= GAP_FLAG_MIN) & (status != NO_ENTRY),

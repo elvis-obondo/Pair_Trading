@@ -14886,3 +14886,267 @@ Script: research/model/diagnostics/corner_viewD.py. Log: research/model/diagnost
 [VIEW D] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/cornerD/viewD.csv (data file, not committed)
 [VIEW D] vault_loader not imported (asserted). DONE
 ```
+
+## [HL-YTAKER2] y_taker money label on v2, v2_b7d and v2_b14d (search train + test, and vault labels written unread)
+
+Scripts: research/model/diagnostics/ytaker2_pull.py, ytaker2_build.py, ytaker2_tests.py (with s2_target_tests.py as the v1 regression), ytaker2_rewalk.py, ytaker2_readout.py, and this section's generator ytaker2_numbers_gen.py. Library: s2_target_lib.py (real-mid view). Rules: research/model/ytaker2_rules.md over s2_target_rules.md sections 2-7. Logs: research/model/logs/ytaker2/*.log (text, committed; the pulled inputs and the output parquets are not committed). The build, re-walk and readout logs carry the script sha256 in their first lines (the build log also the lib, rules and every input sha256); the s2 regression log has its own script line; the tests log and the pull log carry none (the pull log is from the first pull version), so the committed ytaker2_tests.py sha256 is printed on the closing line.
+
+Every line below is copied verbatim from those logs by the generator; the vault files were written by the build and never read or summarised (the readout and the re-walk read the search files only). The log also holds the by-month and by-tier counts and the per-day G8-absent lines.
+
+Funding note: an earlier build run of this task took its funding files from an empty S3 prefix and priced funding at 0 on every event. That run, its logs and its outputs were discarded and are not used anywhere. The run below is the corrected one (funding files: see the 'funding:' line).
+
+The pull log below was written by the FIRST version of ytaker2_pull.py (committed here in its corrected form): its funding line shows the empty S3 prefix (0 files). The funding files were then fetched once by hand with `aws s3 sync s3://pair-trading-hl-289869684922/fundinghist/ <work>/fundinghist` (read only, same data as the pull's funding step) and are receipted by the folder listing at the end of this block. Everything else in the pull log is unchanged by the fix.
+
+**1. Input pull**
+
+```
+[YT2PULL] work folder /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/in
+[YT2PULL] laptop/research/model/logs/fill1/mids/ -> fill1_mids: 412 files, 0.615 GB
+[YT2PULL] rebuild1/mids_ext/ -> mids_ext: 506 files, 0.147 GB
+[YT2PULL] laptop/research/model/logs/s2/g8_slim/ -> g8_slim: 496 files, 1.301 GB
+[YT2PULL] laptop/research/model/logs/profit1/fundinghist_cache/ -> fundinghist: 0 files, 0.000 GB
+[YT2PULL] master/versions/v2/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 5,374,981 rows -> 257 MB, sha256 69a03da7e382
+[FUNDING INPUT, local folder research/model/logs/ytaker2/in/fundinghist] 234 coin parquet files + 1 other file(s), 58.3 MB; sha256 of the sorted names and bytes of the coin files ab6c1f287b20
+```
+
+**2. Build (two passes, design b)**
+
+```
+[YT2BUILD] script sha256 ff14bf3b5c5f; lib d0c94b1dc1b2; rules ytaker2_rules.md sha256 51b276339d7a; work /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/in; out /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out
+[YT2BUILD] MEMORY start: swap total = 5120.00M  used = 4119.81M  free = 1000.19M  (encrypted); free + inactive + purgeable + speculative 1.64 GB; this process's peak RSS so far 0.10 GB; elapsed 0s
+[YT2BUILD] mids: FILL1 412 day tables (20250525 .. 20260711), 103,308,749 cells on the axis; B1 extension 506 day tables (20250525 .. 20261013), 23,702,041 cells on the axis
+[YT2BUILD] mids: cells by src: ctxs 122,025,606, G8 4,977,033, synthetic 8,151; coin-minutes on the axis 140,680,800
+[YT2BUILD] mids: first synthetic minute 2025-06-01 11:17:00, last synthetic minute 2025-12-20 07:48:00
+[YT2BUILD] G8 slim: 496 day files, 123,290,034 rows used; first 20250525, last 20261023; usable half-spreads 121,654,329, crossed 0
+[YT2BUILD] days on the axis with no G8 slim file: 21 (the 21 known absent days; manifest logs/s2/g8_slim_manifest.json sha256 8987ce67e11d, 496 days)
+[YT2BUILD] coin-month median half-spread table (195, 17); coin-months with no usable row 297 of 3315
+[YT2BUILD] MEMORY after the mid, half-spread and median tables: swap total = 6144.00M  used = 4987.06M  free = 1156.94M  (encrypted); free + inactive + purgeable + speculative 1.37 GB; this process's peak RSS so far 0.92 GB; elapsed 46s
+[YT2BUILD] v2: COUNTS equal the finish log logs/rebuild1_v2/work/rebuild1_finish.log (sha256 f66d454e9aae): train 2,474,872, test 2,900,109, vault 1,226,005 (asserted)
+[YT2BUILD] v2: tier: events by tier least liquid third 3,785,677, middle third 2,123,931, most liquid third 691,378, none 0; coins in the events without a COSTS1 tier: search side 0, vault side 0
+[YT2BUILD] [period] search ALL: n 5,374,981; ok 5,374,742 no_entry_mid 233 no_exit_mid 0 no_exit_mid_cap 6; label_gap == 1 171,419; entry src both ctxs 100.0%, any G8 0.0% (of 5,374,748 with entry mids); entry vs exit source differs 0.1% of ok; cap drops 6 (0.0% of n); gap_flag per-leg 13,966 (0.3% of n, 0.3% of with-entry); union 13,966 (0.3%); mean n_filled (ok) 0.15; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] search train: n 2,474,872; ok 2,474,639 no_entry_mid 233 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 54,451; entry src both ctxs 100.0%, any G8 0.0% (of 2,474,639 with entry mids); entry vs exit source differs 0.0% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 13,960 (0.6% of n, 0.6% of with-entry); union 13,960 (0.6%); mean n_filled (ok) 0.22; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] search test: n 2,900,109; ok 2,900,103 no_entry_mid 0 no_exit_mid 0 no_exit_mid_cap 6; label_gap == 1 116,968; entry src both ctxs 100.0%, any G8 0.0% (of 2,900,109 with entry mids); entry vs exit source differs 0.1% of ok; cap drops 6 (0.0% of n); gap_flag per-leg 6 (0.0% of n, 0.0% of with-entry); union 6 (0.0%); mean n_filled (ok) 0.09; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] vault: n 1,226,005; ok 1,226,005 no_entry_mid 0 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 59,855; entry src both ctxs 78.1%, any G8 21.9% (of 1,226,005 with entry mids); entry vs exit source differs 18.4% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 0 (0.0% of n, 0.0% of with-entry); union 0 (0.0%); mean n_filled (ok) 0.10; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] v2 GAP-RUN LENGTHS search train: per-leg runs 236,258: 1 60.8%, 2 16.2%, 3-5 8.8%, 6-10 8.8%, 11-30 5.4%, 31+ 0.0%; union runs 126,305: 1 63.1%, 2 15.4%, 3-5 8.2%, 6-10 8.2%, 11-30 5.1%, 31+ 0.0%
+[YT2BUILD] v2 GAP-RUN LENGTHS search test: per-leg runs 207,082: 1 73.2%, 2 25.1%, 3-5 1.7%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%; union runs 104,081: 1 73.3%, 2 25.0%, 3-5 1.7%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%
+[YT2BUILD] v2 GAP-RUN LENGTHS vault: per-leg runs 102,658: 1 82.8%, 2 17.2%, 3-5 0.0%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%; union runs 51,329: 1 82.8%, 2 17.2%, 3-5 0.0%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%
+[YT2BUILD] v2 HARD STOP CHECK (split = test, 2,900,109 events): cap drops 6 = 0.000% of all (limit 1%; 0.000% of the 2,900,109 with entry mids); per-leg gap_flag 6 = 0.000% of all (limit 10%; 0.000% of with-entry); union flag (sensitivity) 6 = 0.000%
+[YT2BUILD] v2: availability fingerprint (sha256 of every stage-1 array) e4ed894978abbcbd
+[YT2BUILD] MEMORY end of pass 1, v2: swap total = 7168.00M  used = 6438.00M  free = 730.00M  (encrypted); free + inactive + purgeable + speculative 1.76 GB; this process's peak RSS so far 1.48 GB; elapsed 340s
+[YT2BUILD] v2_b7d: COUNTS equal the finish log logs/betawin1/b7d/work/rebuild1_finish.log (sha256 829a623857f6): train 2,318,093, test 2,735,815, vault 1,116,752 (asserted)
+[YT2BUILD] v2_b7d: tier: events by tier least liquid third 3,557,466, middle third 1,972,723, most liquid third 640,471, none 0; coins in the events without a COSTS1 tier: search side 0, vault side 0
+[YT2BUILD] [period] search ALL: n 5,053,908; ok 5,053,713 no_entry_mid 195 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 152,832; entry src both ctxs 100.0%, any G8 0.0% (of 5,053,713 with entry mids); entry vs exit source differs 0.1% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 12,692 (0.3% of n, 0.3% of with-entry); union 12,692 (0.3%); mean n_filled (ok) 0.15; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] search train: n 2,318,093; ok 2,317,898 no_entry_mid 195 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 47,814; entry src both ctxs 100.0%, any G8 0.0% (of 2,317,898 with entry mids); entry vs exit source differs 0.0% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 12,692 (0.5% of n, 0.5% of with-entry); union 12,692 (0.5%); mean n_filled (ok) 0.20; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] search test: n 2,735,815; ok 2,735,815 no_entry_mid 0 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 105,018; entry src both ctxs 100.0%, any G8 0.0% (of 2,735,815 with entry mids); entry vs exit source differs 0.1% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 0 (0.0% of n, 0.0% of with-entry); union 0 (0.0%); mean n_filled (ok) 0.10; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] vault: n 1,116,752; ok 1,116,752 no_entry_mid 0 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 53,537; entry src both ctxs 77.0%, any G8 23.0% (of 1,116,752 with entry mids); entry vs exit source differs 20.7% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 0 (0.0% of n, 0.0% of with-entry); union 0 (0.0%); mean n_filled (ok) 0.10; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] v2_b7d GAP-RUN LENGTHS search train: per-leg runs 211,089: 1 63.2%, 2 15.1%, 3-5 7.2%, 6-10 9.1%, 11-30 5.5%, 31+ 0.0%; union runs 109,764: 1 64.4%, 2 14.7%, 3-5 6.9%, 6-10 8.7%, 11-30 5.3%, 31+ 0.0%
+[YT2BUILD] v2_b7d GAP-RUN LENGTHS search test: per-leg runs 194,896: 1 68.1%, 2 30.3%, 3-5 1.6%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%; union runs 97,944: 1 68.2%, 2 30.1%, 3-5 1.6%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%
+[YT2BUILD] v2_b7d GAP-RUN LENGTHS vault: per-leg runs 96,532: 1 80.8%, 2 19.2%, 3-5 0.0%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%; union runs 48,266: 1 80.8%, 2 19.2%, 3-5 0.0%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%
+[YT2BUILD] v2_b7d HARD STOP CHECK (split = test, 2,735,815 events): cap drops 0 = 0.000% of all (limit 1%; 0.000% of the 2,735,815 with entry mids); per-leg gap_flag 0 = 0.000% of all (limit 10%; 0.000% of with-entry); union flag (sensitivity) 0 = 0.000%
+[YT2BUILD] v2_b7d: availability fingerprint (sha256 of every stage-1 array) 3ac977d1674dca21
+[YT2BUILD] MEMORY end of pass 1, v2_b7d: swap total = 8192.00M  used = 6677.12M  free = 1514.88M  (encrypted); free + inactive + purgeable + speculative 1.84 GB; this process's peak RSS so far 1.62 GB; elapsed 593s
+[YT2BUILD] v2_b14d: COUNTS equal the finish log logs/betawin1/b14d/work/rebuild1_finish.log (sha256 2eda2a2ed0c3): train 2,146,625, test 2,614,854, vault 1,012,512 (asserted)
+[YT2BUILD] v2_b14d: tier: events by tier least liquid third 3,340,189, middle third 1,835,520, most liquid third 598,282, none 0; coins in the events without a COSTS1 tier: search side 0, vault side 0
+[YT2BUILD] [period] search ALL: n 4,761,479; ok 4,761,383 no_entry_mid 94 no_exit_mid 0 no_exit_mid_cap 2; label_gap == 1 140,026; entry src both ctxs 100.0%, any G8 0.0% (of 4,761,385 with entry mids); entry vs exit source differs 0.1% of ok; cap drops 2 (0.0% of n); gap_flag per-leg 9,622 (0.2% of n, 0.2% of with-entry); union 9,622 (0.2%); mean n_filled (ok) 0.13; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] search train: n 2,146,625; ok 2,146,531 no_entry_mid 94 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 42,192; entry src both ctxs 100.0%, any G8 0.0% (of 2,146,531 with entry mids); entry vs exit source differs 0.0% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 9,620 (0.4% of n, 0.4% of with-entry); union 9,620 (0.4%); mean n_filled (ok) 0.18; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] search test: n 2,614,854; ok 2,614,852 no_entry_mid 0 no_exit_mid 0 no_exit_mid_cap 2; label_gap == 1 97,834; entry src both ctxs 100.0%, any G8 0.0% (of 2,614,854 with entry mids); entry vs exit source differs 0.1% of ok; cap drops 2 (0.0% of n); gap_flag per-leg 2 (0.0% of n, 0.0% of with-entry); union 2 (0.0%); mean n_filled (ok) 0.10; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] [period] vault: n 1,012,512; ok 1,012,512 no_entry_mid 0 no_exit_mid 0 no_exit_mid_cap 0; label_gap == 1 51,540; entry src both ctxs 74.8%, any G8 25.2% (of 1,012,512 with entry mids); entry vs exit source differs 22.7% of ok; cap drops 0 (0.0% of n); gap_flag per-leg 0 (0.0% of n, 0.0% of with-entry); union 0 (0.0%); mean n_filled (ok) 0.11; z0_mid <= 0 0.0% of with-entry
+[YT2BUILD] v2_b14d GAP-RUN LENGTHS search train: per-leg runs 191,910: 1 67.5%, 2 15.7%, 3-5 6.8%, 6-10 9.3%, 11-30 0.7%, 31+ 0.0%; union runs 100,193: 1 68.6%, 2 15.2%, 3-5 6.5%, 6-10 8.9%, 11-30 0.7%, 31+ 0.0%
+[YT2BUILD] v2_b14d GAP-RUN LENGTHS search test: per-leg runs 184,479: 1 66.5%, 2 31.9%, 3-5 1.7%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%; union runs 92,710: 1 66.6%, 2 31.7%, 3-5 1.7%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%
+[YT2BUILD] v2_b14d GAP-RUN LENGTHS vault: per-leg runs 94,194: 1 77.9%, 2 22.1%, 3-5 0.0%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%; union runs 47,097: 1 77.9%, 2 22.1%, 3-5 0.0%, 6-10 0.0%, 11-30 0.0%, 31+ 0.0%
+[YT2BUILD] v2_b14d HARD STOP CHECK (split = test, 2,614,854 events): cap drops 2 = 0.000% of all (limit 1%; 0.000% of the 2,614,854 with entry mids); per-leg gap_flag 2 = 0.000% of all (limit 10%; 0.000% of with-entry); union flag (sensitivity) 2 = 0.000%
+[YT2BUILD] v2_b14d: availability fingerprint (sha256 of every stage-1 array) 7e724122516264b0
+[YT2BUILD] MEMORY end of pass 1, v2_b14d: swap total = 8192.00M  used = 6642.19M  free = 1549.81M  (encrypted); free + inactive + purgeable + speculative 1.80 GB; this process's peak RSS so far 1.89 GB; elapsed 826s
+[YT2BUILD] v2: no synthetic (src 3) minute at or after the first split = test t0: last src 3 minute 2025-12-20 07:48:00, first test t0 2025-12-21 00:00:00 (asserted; no synthetic mid exists in the test months or the vault)
+[YT2BUILD] v2_b7d: no synthetic (src 3) minute at or after the first split = test t0: last src 3 minute 2025-12-20 07:48:00, first test t0 2025-12-21 00:00:00 (asserted; no synthetic mid exists in the test months or the vault)
+[YT2BUILD] v2_b14d: no synthetic (src 3) minute at or after the first split = test t0: last src 3 minute 2025-12-20 07:48:00, first test t0 2025-12-21 00:00:00 (asserted; no synthetic mid exists in the test months or the vault)
+[YT2BUILD] funding: 195 of 195 coins have a fundinghist file; coins without: []
+[YT2BUILD] v2: COUNTS equal the finish log logs/rebuild1_v2/work/rebuild1_finish.log (sha256 f66d454e9aae): train 2,474,872, test 2,900,109, vault 1,226,005 (asserted)
+[YT2BUILD] v2: tier: events by tier least liquid third 3,785,677, middle third 2,123,931, most liquid third 691,378, none 0; coins in the events without a COSTS1 tier: search side 0, vault side 0
+[YT2BUILD] v2: pass 2 availability stage reproduces pass 1 exactly (fingerprint e4ed894978abbcbd, asserted)
+[YT2BUILD] RECEIPT poison (path and real arrays, per-event copies; mids stamped after k_trig overwritten with NaN): sample 20,000 events (seeded); trigger_k unchanged on 20,000, exit_reason unchanged on 20,000
+[YT2BUILD] stage 2: half-spread leg-stamps (4 per ok event): own 24,866,952, shifted +-1 min 292,797, coin-month median 1,163,244 (cause at own stamp: day file absent 896,120, minute absent 267,124, crossed 0), none -> no_spread 79,995
+[YT2BUILD] [period] search ALL: events with a cost stage 5,374,742; no_spread drops 34,183; with >= 1 shifted (+-1 min) half-spread 2.9%; with >= 1 median-imputed 5.9% (first cause: day file absent 3.6%, minute absent 2.3%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] search train: events with a cost stage 2,474,639; no_spread drops 0; with >= 1 shifted (+-1 min) half-spread 2.4%; with >= 1 median-imputed 10.0% (first cause: day file absent 7.8%, minute absent 2.2%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] search test: events with a cost stage 2,900,103; no_spread drops 34,183; with >= 1 shifted (+-1 min) half-spread 3.3%; with >= 1 median-imputed 2.3% (first cause: day file absent 0.0%, minute absent 2.3%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] vault: events with a cost stage 1,226,005; no_spread drops 6,084; with >= 1 shifted (+-1 min) half-spread 0.2%; with >= 1 median-imputed 2.6% (first cause: day file absent 2.3%, minute absent 0.2%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] v2 FINAL STATUS COUNTS: search train: ok 2,474,639, no_entry_mid 233, no_exit_mid 0, no_exit_mid_cap 0, no_spread 0; search test: ok 2,865,920, no_entry_mid 0, no_exit_mid 0, no_exit_mid_cap 6, no_spread 34,183; vault: ok 1,219,921, no_entry_mid 0, no_exit_mid 0, no_exit_mid_cap 0, no_spread 6,084
+[YT2BUILD] v2 NO_SPREAD CAUSE search train: 0 coin-leg hits in 0 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): 
+[YT2BUILD] v2 NO_SPREAD CAUSE search test: 34,255 coin-leg hits in 12 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): AXS m7: 1126; DASH m7: 1263; SKR m7: 523; XMR m7: 1991; AZTEC m8: 1637; AZTEC m9: 5613; AZTEC m10: 4878; CHIP m10: 403; AZTEC m11: 4183; CHIP m11: 4929; AZTEC m12: 3846; CHIP m12: 3863
+[YT2BUILD] v2 NO_SPREAD CAUSE vault: 6,084 coin-leg hits in 3 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): CASHCAT m13: 2114; CASHCAT m14: 2649; CASHCAT m15: 1321
+[YT2BUILD] v2 RECEIPT identity: the stored components reproduce the label on 6,560,480 ok events: max abs diff 0.00e+00 bp (values are not printed); entry fee = 4.5 bp on all: True; wa + wb = 1 on all: True; ok events with a NaN label: 0
+[YT2BUILD] v2 wrote logs/ytaker2/out/v2/ytaker_search.parquet: 5,374,981 rows, 453 MB, sha256 034a8a10a632
+[YT2BUILD] v2 RECEIPT identity on the WRITTEN file ytaker_search.parquet (read back, float32 component columns): ok events 5,340,559, max abs diff 1.62e-04 bp (tolerance 1e-3; values not printed)
+[YT2BUILD] v2 wrote logs/ytaker2/out/v2/ytaker_vault.parquet: 1,226,005 rows, 103 MB, sha256 8dbac2488c6c
+[YT2BUILD] v2 RECEIPT identity on the WRITTEN file ytaker_vault.parquet (read back, float32 component columns): ok events 1,219,921, max abs diff 2.22e-05 bp (tolerance 1e-3; values not printed)
+[YT2BUILD] MEMORY end of pass 2, v2: swap total = 10240.00M  used = 8957.00M  free = 1283.00M  (encrypted); free + inactive + purgeable + speculative 4.40 GB; this process's peak RSS so far 2.79 GB; elapsed 1134s
+[YT2BUILD] v2_b7d: COUNTS equal the finish log logs/betawin1/b7d/work/rebuild1_finish.log (sha256 829a623857f6): train 2,318,093, test 2,735,815, vault 1,116,752 (asserted)
+[YT2BUILD] v2_b7d: tier: events by tier least liquid third 3,557,466, middle third 1,972,723, most liquid third 640,471, none 0; coins in the events without a COSTS1 tier: search side 0, vault side 0
+[YT2BUILD] v2_b7d: pass 2 availability stage reproduces pass 1 exactly (fingerprint 3ac977d1674dca21, asserted)
+[YT2BUILD] RECEIPT poison (path and real arrays, per-event copies; mids stamped after k_trig overwritten with NaN): sample 20,000 events (seeded); trigger_k unchanged on 20,000, exit_reason unchanged on 20,000
+[YT2BUILD] stage 2: half-spread leg-stamps (4 per ok event): own 23,310,377, shifted +-1 min 289,141, coin-month median 1,020,525 (cause at own stamp: day file absent 774,184, minute absent 246,341, crossed 0), none -> no_spread 61,817
+[YT2BUILD] [period] search ALL: events with a cost stage 5,053,713; no_spread drops 26,954; with >= 1 shifted (+-1 min) half-spread 3.0%; with >= 1 median-imputed 6.0% (first cause: day file absent 3.8%, minute absent 2.2%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] search train: events with a cost stage 2,317,898; no_spread drops 0; with >= 1 shifted (+-1 min) half-spread 2.5%; with >= 1 median-imputed 10.4% (first cause: day file absent 8.2%, minute absent 2.2%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] search test: events with a cost stage 2,735,815; no_spread drops 26,954; with >= 1 shifted (+-1 min) half-spread 3.5%; with >= 1 median-imputed 2.3% (first cause: day file absent 0.0%, minute absent 2.3%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] vault: events with a cost stage 1,116,752; no_spread drops 4,051; with >= 1 shifted (+-1 min) half-spread 0.2%; with >= 1 median-imputed 0.3% (first cause: day file absent 0.0%, minute absent 0.3%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] v2_b7d FINAL STATUS COUNTS: search train: ok 2,317,898, no_entry_mid 195, no_exit_mid 0, no_exit_mid_cap 0, no_spread 0; search test: ok 2,708,861, no_entry_mid 0, no_exit_mid 0, no_exit_mid_cap 0, no_spread 26,954; vault: ok 1,112,701, no_entry_mid 0, no_exit_mid 0, no_exit_mid_cap 0, no_spread 4,051
+[YT2BUILD] v2_b7d NO_SPREAD CAUSE search train: 0 coin-leg hits in 0 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): 
+[YT2BUILD] v2_b7d NO_SPREAD CAUSE search test: 27,004 coin-leg hits in 10 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): AXS m7: 362; DASH m7: 453; XMR m7: 824; AZTEC m8: 753; AZTEC m9: 5227; AZTEC m10: 4840; AZTEC m11: 4126; CHIP m11: 4315; AZTEC m12: 3107; CHIP m12: 2997
+[YT2BUILD] v2_b7d NO_SPREAD CAUSE vault: 4,051 coin-leg hits in 3 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): CASHCAT m13: 1408; CASHCAT m14: 2028; CASHCAT m15: 615
+[YT2BUILD] v2_b7d RECEIPT identity: the stored components reproduce the label on 6,139,460 ok events: max abs diff 0.00e+00 bp (values are not printed); entry fee = 4.5 bp on all: True; wa + wb = 1 on all: True; ok events with a NaN label: 0
+[YT2BUILD] v2_b7d wrote logs/ytaker2/out/v2_b7d/ytaker_search.parquet: 5,053,908 rows, 421 MB, sha256 53c106432155
+[YT2BUILD] v2_b7d RECEIPT identity on the WRITTEN file ytaker_search.parquet (read back, float32 component columns): ok events 5,026,759, max abs diff 1.61e-04 bp (tolerance 1e-3; values not printed)
+[YT2BUILD] v2_b7d wrote logs/ytaker2/out/v2_b7d/ytaker_vault.parquet: 1,116,752 rows, 92 MB, sha256 382a66ce24f5
+[YT2BUILD] v2_b7d RECEIPT identity on the WRITTEN file ytaker_vault.parquet (read back, float32 component columns): ok events 1,112,701, max abs diff 2.61e-05 bp (tolerance 1e-3; values not printed)
+[YT2BUILD] MEMORY end of pass 2, v2_b7d: swap total = 9216.00M  used = 8539.81M  free = 676.19M  (encrypted); free + inactive + purgeable + speculative 3.52 GB; this process's peak RSS so far 3.07 GB; elapsed 1461s
+[YT2BUILD] v2_b14d: COUNTS equal the finish log logs/betawin1/b14d/work/rebuild1_finish.log (sha256 2eda2a2ed0c3): train 2,146,625, test 2,614,854, vault 1,012,512 (asserted)
+[YT2BUILD] v2_b14d: tier: events by tier least liquid third 3,340,189, middle third 1,835,520, most liquid third 598,282, none 0; coins in the events without a COSTS1 tier: search side 0, vault side 0
+[YT2BUILD] v2_b14d: pass 2 availability stage reproduces pass 1 exactly (fingerprint 7e724122516264b0, asserted)
+[YT2BUILD] RECEIPT poison (path and real arrays, per-event copies; mids stamped after k_trig overwritten with NaN): sample 20,000 events (seeded); trigger_k unchanged on 20,000, exit_reason unchanged on 20,000
+[YT2BUILD] stage 2: half-spread leg-stamps (4 per ok event): own 21,801,046, shifted +-1 min 276,747, coin-month median 973,528 (cause at own stamp: day file absent 749,948, minute absent 223,580, crossed 0), none -> no_spread 44,259
+[YT2BUILD] [period] search ALL: events with a cost stage 4,761,383; no_spread drops 20,756; with >= 1 shifted (+-1 min) half-spread 3.1%; with >= 1 median-imputed 6.0% (first cause: day file absent 3.9%, minute absent 2.2%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] search train: events with a cost stage 2,146,531; no_spread drops 0; with >= 1 shifted (+-1 min) half-spread 2.7%; with >= 1 median-imputed 10.8% (first cause: day file absent 8.6%, minute absent 2.2%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] search test: events with a cost stage 2,614,852; no_spread drops 20,756; with >= 1 shifted (+-1 min) half-spread 3.4%; with >= 1 median-imputed 2.1% (first cause: day file absent 0.0%, minute absent 2.1%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] [period] vault: events with a cost stage 1,012,512; no_spread drops 1,407; with >= 1 shifted (+-1 min) half-spread 0.3%; with >= 1 median-imputed 0.3% (first cause: day file absent 0.0%, minute absent 0.3%, crossed 0.0%); funding_missing (a leg without a file) 0.0%; events with >= 1 missing funding hour 0.0%
+[YT2BUILD] v2_b14d FINAL STATUS COUNTS: search train: ok 2,146,531, no_entry_mid 94, no_exit_mid 0, no_exit_mid_cap 0, no_spread 0; search test: ok 2,594,096, no_entry_mid 0, no_exit_mid 0, no_exit_mid_cap 2, no_spread 20,756; vault: ok 1,011,105, no_entry_mid 0, no_exit_mid 0, no_exit_mid_cap 0, no_spread 1,407
+[YT2BUILD] v2_b14d NO_SPREAD CAUSE search train: 0 coin-leg hits in 0 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): 
+[YT2BUILD] v2_b14d NO_SPREAD CAUSE search test: 20,779 coin-leg hits in 6 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): AZTEC m9: 4993; AZTEC m10: 4734; AZTEC m11: 4080; CHIP m11: 2992; AZTEC m12: 2040; CHIP m12: 1940
+[YT2BUILD] v2_b14d NO_SPREAD CAUSE vault: 1,407 coin-leg hits in 2 coin-months (a leg whose coin has no usable G8 half-spread row anywhere in the calendar month of the event): CASHCAT m13: 313; CASHCAT m14: 1094
+[YT2BUILD] v2_b14d RECEIPT identity: the stored components reproduce the label on 5,751,732 ok events: max abs diff 0.00e+00 bp (values are not printed); entry fee = 4.5 bp on all: True; wa + wb = 1 on all: True; ok events with a NaN label: 0
+[YT2BUILD] v2_b14d wrote logs/ytaker2/out/v2_b14d/ytaker_search.parquet: 4,761,479 rows, 398 MB, sha256 2acfec7dba08
+[YT2BUILD] v2_b14d RECEIPT identity on the WRITTEN file ytaker_search.parquet (read back, float32 component columns): ok events 4,740,627, max abs diff 1.84e-04 bp (tolerance 1e-3; values not printed)
+[YT2BUILD] v2_b14d wrote logs/ytaker2/out/v2_b14d/ytaker_vault.parquet: 1,012,512 rows, 82 MB, sha256 e1ff43e417c1
+[YT2BUILD] v2_b14d RECEIPT identity on the WRITTEN file ytaker_vault.parquet (read back, float32 component columns): ok events 1,011,105, max abs diff 2.81e-05 bp (tolerance 1e-3; values not printed)
+[YT2BUILD] MEMORY end of pass 2, v2_b14d: swap total = 9216.00M  used = 8312.19M  free = 903.81M  (encrypted); free + inactive + purgeable + speculative 3.17 GB; this process's peak RSS so far 3.07 GB; elapsed 1759s
+[YT2BUILD] vault_loader and the v1 harness were not imported (asserted). No label value or return was printed by this script. total 1759s
+[YT2BUILD] MEMORY end: swap total = 9216.00M  used = 8312.19M  free = 903.81M  (encrypted); free + inactive + purgeable + speculative 3.17 GB; this process's peak RSS so far 3.07 GB; elapsed 1759s
+```
+
+**3. Tests (synthetic proofs; v1 regression)**
+
+```
+PASS real_view: src 3 cells become NaN, src 1 and 2 keep their value
+PASS synthetic mids: they can fire the trigger (k=4) but the exit stamp is the first minute with both REAL mids (k=6), the two synthetic minutes count as gap minutes, and a synthetic entry minute gives no_entry_mid (broken variant 'treat synthetic as real': exit k=4, no gap, entry accepted)
+PASS default: scan_paths without the real view equals the call with Ar = A, Br = B on 3,000 random windows with gaps, every output array
+PASS poison receipt with synthetic mids: on 5,248 windows (10% synthetic cells, gaps) overwriting every mid after k_trig in the path AND the real arrays leaves trigger_k and exit_reason unchanged (inputs untouched)
+PASS poison test has teeth: hiding every mid after k = 3 changes the trigger on some windows
+[YT2TESTS] all proofs passed
+[S2TESTS] sha256 lib d0c94b1dc1b2 build b16c086404f5 tests 39edf4d0a9e4
+PASS fill limit: 5 missing minutes after a real mid are filled, the 6th and 7th are not (broken variant, limit 7, fills them)
+PASS exit price: trigger on the filled path at k=4, exit stamp is the first minute with both REAL mids (k=6); a filled minute never supplies the exit price (broken variant 'exit at the trigger' = 4 differs)
+PASS exit cap: 61 minutes without both real mids after the trigger -> no_exit_mid_cap; exactly 60 -> ok at k=64; entry mid missing -> no_entry_mid
+PASS timeout: no mu in 600 minutes -> trigger 600 (reason timeout); a mid filled at 600 (5th missing minute) still triggers; a 6th missing minute at 600 -> no_exit_mid
+PASS flags: a 1-4 and b 5-8 missing -> per-leg longest 4 (not flagged), union 8 (flagged, sensitivity only); a 6-minute own gap is flagged (broken variant 'flag = union' disagrees on the first event)
+PASS gap scan: a run is counted only up to k_x (run 8..14, k_x = 10 -> 3; k_x = 20 -> 7)
+PASS fuzz (30,000 random windows with gaps; 26,782 ok): every exit stamp has two real mids, exit_k - trigger_k in 0..60, no earlier real minute skipped
+PASS poison receipt on 26,782 windows: with every mid after k_trig overwritten, trigger_k and exit_reason are unchanged
+PASS poison test has teeth: a backward-filled trigger changes on 88 of the same windows when later mids are overwritten
+PASS stops: 1.1% cap drops -> StopBuild; 10.1% per-leg flags -> StopBuild; exactly 1% / 10% pass
+PASS build order: check_stops (per-leg gap_flag, sys.exit(2) on a stop) comes before stage2 (the first y component); no log line prints y_taker or gross_bp
+PASS half-spread lookup: own / earlier neighbour wins a tie / later neighbour / coin-month median with cause crossed and day-absent / none (NaN) for a coin-month without a row
+PASS funding and gross arithmetic: boundaries h1..h2 inclusive, missing hours counted and paid nothing, long leg pays a positive rate, no file -> 0; two-leg gross and exit weights as in rules section 4
+[S2TESTS] all proofs passed
+```
+
+**4. Independent re-walk**
+
+```
+[YT2REWALK] script sha256 d8cedd16a92f; work /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/in; out /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out; events per set 1000; tolerance 1e-09 bp
+[YT2REWALK] shares no code with the build: s2_target_lib, ytaker2_build, vault_loader, harness not in sys.modules (asserted); data libraries in use: ['hashlib', 'math', 'numpy', 'os', 'pandas', 'pyarrow', 'sys']
+[YT2REWALK] v2: 189 of 189 coins of the sampled events have a fundinghist file
+[YT2REWALK] v2: 1,000 ok search events re-walked (train 462, test 538); status, trigger_k, exit_k equal and |y_taker difference| < 1e-09 bp on 1,000; mismatches 0; max |difference| 1.23e-11 bp over 1,000 compared (values not printed)
+[YT2REWALK] v2_b7d: 190 of 190 coins of the sampled events have a fundinghist file
+[YT2REWALK] v2_b7d: 1,000 ok search events re-walked (train 464, test 536); status, trigger_k, exit_k equal and |y_taker difference| < 1e-09 bp on 1,000; mismatches 0; max |difference| 9.49e-12 bp over 1,000 compared (values not printed)
+[YT2REWALK] v2_b14d: 187 of 187 coins of the sampled events have a fundinghist file
+[YT2REWALK] v2_b14d: 1,000 ok search events re-walked (train 441, test 559); status, trigger_k, exit_k equal and |y_taker difference| < 1e-09 bp on 1,000; mismatches 0; max |difference| 8.87e-12 bp over 1,000 compared (values not printed)
+[YT2REWALK] PASS: every re-walked event reproduces the written file. The vault file was never opened. DONE
+```
+
+**5. Readout (search files only)**
+
+```
+[YT2READOUT] script sha256 ee9d6fac6f78; out folder /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out
+
+[YT2READOUT] ===== v2: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/v2/ytaker_search.parquet (sha256 034a8a10a632), 5,374,981 rows =====
+[YT2READOUT] v2 status counts train: 0 2,474,639, 1 233
+[YT2READOUT] v2 status counts test: 0 2,865,920, 3 6, 4 34,183
+[YT2READOUT] v2 status counts train + test: 0 5,340,559, 1 233, 3 6, 4 34,183
+[YT2READOUT] v2 HEADLINE (status ok and finite y_taker; share = y_taker > 0 / ok events)
+                        train + test | ok events  5,340,559 | share y_taker > 0   53.89% | mean    -12.86 bp | median     13.32 bp
+                                test | ok events  2,865,920 | share y_taker > 0   53.63% | mean    -12.72 bp | median     12.84 bp
+                               train | ok events  2,474,639 | share y_taker > 0   54.19% | mean    -13.03 bp | median     13.83 bp
+[YT2READOUT] v2 WITH label_gap == 1 EXCLUDED (as the corner views)
+        train + test, label_gap == 0 | ok events  5,171,369 | share y_taker > 0   53.91% | mean    -12.64 bp | median     13.44 bp
+                test, label_gap == 0 | ok events  2,750,948 | share y_taker > 0   53.70% | mean    -12.15 bp | median     13.16 bp
+               train, label_gap == 0 | ok events  2,420,421 | share y_taker > 0   54.15% | mean    -13.20 bp | median     13.74 bp
+[YT2READOUT] v2 BY |z| BAND (abs_z; train + test; ok events with a finite y_taker)
+                            [0, 2.5) | ok events  2,790,385 | share y_taker > 0   54.03% | mean    -13.57 bp | median     13.34 bp
+                            [2.5, 3) | ok events  1,240,877 | share y_taker > 0   52.63% | mean    -14.61 bp | median      8.35 bp
+                            [3, 3.5) | ok events    689,451 | share y_taker > 0   53.43% | mean    -15.36 bp | median     12.14 bp
+                            [3.5, 4) | ok events    323,436 | share y_taker > 0   54.58% | mean    -14.99 bp | median     18.43 bp
+                            [4, 4.5) | ok events    145,550 | share y_taker > 0   55.90% | mean    -13.84 bp | median     27.35 bp
+                            [4.5, 5) | ok events     67,913 | share y_taker > 0   57.49% | mean     -2.42 bp | median     40.69 bp
+                              [5, 6) | ok events     53,852 | share y_taker > 0   60.04% | mean     23.90 bp | median     62.40 bp
+                              [6, 7) | ok events     17,808 | share y_taker > 0   65.36% | mean     78.68 bp | median    114.68 bp
+                              [7, 8) | ok events      7,497 | share y_taker > 0   69.29% | mean    160.83 bp | median    175.25 bp
+                             [8, 10) | ok events      3,790 | share y_taker > 0   71.37% | mean    267.12 bp | median    274.25 bp
+                           [10, inf) | ok events          0 | share y_taker > 0     nan% | mean       nan bp | median       nan bp
+
+[YT2READOUT] ===== v2_b7d: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/v2_b7d/ytaker_search.parquet (sha256 53c106432155), 5,053,908 rows =====
+[YT2READOUT] v2_b7d status counts train: 0 2,317,898, 1 195
+[YT2READOUT] v2_b7d status counts test: 0 2,708,861, 4 26,954
+[YT2READOUT] v2_b7d status counts train + test: 0 5,026,759, 1 195, 4 26,954
+[YT2READOUT] v2_b7d HEADLINE (status ok and finite y_taker; share = y_taker > 0 / ok events)
+                        train + test | ok events  5,026,759 | share y_taker > 0   52.45% | mean    -13.62 bp | median      7.96 bp
+                                test | ok events  2,708,861 | share y_taker > 0   52.29% | mean    -12.53 bp | median      7.70 bp
+                               train | ok events  2,317,898 | share y_taker > 0   52.64% | mean    -14.89 bp | median      8.23 bp
+[YT2READOUT] v2_b7d WITH label_gap == 1 EXCLUDED (as the corner views)
+        train + test, label_gap == 0 | ok events  4,875,724 | share y_taker > 0   52.45% | mean    -13.43 bp | median      7.97 bp
+                test, label_gap == 0 | ok events  2,605,445 | share y_taker > 0   52.31% | mean    -11.93 bp | median      7.82 bp
+               train, label_gap == 0 | ok events  2,270,279 | share y_taker > 0   52.60% | mean    -15.14 bp | median      8.12 bp
+[YT2READOUT] v2_b7d BY |z| BAND (abs_z; train + test; ok events with a finite y_taker)
+                            [0, 2.5) | ok events  2,491,349 | share y_taker > 0   51.99% | mean    -14.63 bp | median      6.15 bp
+                            [2.5, 3) | ok events  1,248,392 | share y_taker > 0   51.38% | mean    -16.27 bp | median      4.14 bp
+                            [3, 3.5) | ok events    681,325 | share y_taker > 0   52.84% | mean    -16.79 bp | median      9.40 bp
+                            [3.5, 4) | ok events    308,072 | share y_taker > 0   54.69% | mean    -16.37 bp | median     18.53 bp
+                            [4, 4.5) | ok events    138,371 | share y_taker > 0   56.35% | mean    -14.33 bp | median     29.19 bp
+                            [4.5, 5) | ok events     66,750 | share y_taker > 0   57.27% | mean    -10.08 bp | median     39.92 bp
+                              [5, 6) | ok events     56,920 | share y_taker > 0   58.01% | mean      6.76 bp | median     52.03 bp
+                              [6, 7) | ok events     20,686 | share y_taker > 0   60.65% | mean     88.23 bp | median     78.04 bp
+                              [7, 8) | ok events      9,499 | share y_taker > 0   65.35% | mean    285.46 bp | median    140.68 bp
+                             [8, 10) | ok events      5,395 | share y_taker > 0   67.64% | mean    467.05 bp | median    318.15 bp
+                           [10, inf) | ok events          0 | share y_taker > 0     nan% | mean       nan bp | median       nan bp
+
+[YT2READOUT] ===== v2_b14d: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/v2_b14d/ytaker_search.parquet (sha256 2acfec7dba08), 4,761,479 rows =====
+[YT2READOUT] v2_b14d status counts train: 0 2,146,531, 1 94
+[YT2READOUT] v2_b14d status counts test: 0 2,594,096, 3 2, 4 20,756
+[YT2READOUT] v2_b14d status counts train + test: 0 4,740,627, 1 94, 3 2, 4 20,756
+[YT2READOUT] v2_b14d HEADLINE (status ok and finite y_taker; share = y_taker > 0 / ok events)
+                        train + test | ok events  4,740,627 | share y_taker > 0   52.21% | mean    -13.97 bp | median      7.19 bp
+                                test | ok events  2,594,096 | share y_taker > 0   52.35% | mean    -11.40 bp | median      7.94 bp
+                               train | ok events  2,146,531 | share y_taker > 0   52.05% | mean    -17.08 bp | median      6.39 bp
+[YT2READOUT] v2_b14d WITH label_gap == 1 EXCLUDED (as the corner views)
+        train + test, label_gap == 0 | ok events  4,601,818 | share y_taker > 0   52.24% | mean    -13.53 bp | median      7.30 bp
+                test, label_gap == 0 | ok events  2,497,385 | share y_taker > 0   52.40% | mean    -10.44 bp | median      8.15 bp
+               train, label_gap == 0 | ok events  2,104,433 | share y_taker > 0   52.05% | mean    -17.19 bp | median      6.41 bp
+[YT2READOUT] v2_b14d BY |z| BAND (abs_z; train + test; ok events with a finite y_taker)
+                            [0, 2.5) | ok events  2,310,497 | share y_taker > 0   51.71% | mean    -14.95 bp | median      5.29 bp
+                            [2.5, 3) | ok events  1,202,904 | share y_taker > 0   51.26% | mean    -16.50 bp | median      3.79 bp
+                            [3, 3.5) | ok events    647,151 | share y_taker > 0   52.78% | mean    -18.07 bp | median      9.20 bp
+                            [3.5, 4) | ok events    284,640 | share y_taker > 0   54.40% | mean    -16.62 bp | median     17.28 bp
+                            [4, 4.5) | ok events    126,908 | share y_taker > 0   56.07% | mean    -17.54 bp | median     28.04 bp
+                            [4.5, 5) | ok events     63,001 | share y_taker > 0   57.24% | mean     -7.29 bp | median     39.82 bp
+                              [5, 6) | ok events     58,392 | share y_taker > 0   56.15% | mean     -8.64 bp | median     38.16 bp
+                              [6, 7) | ok events     25,549 | share y_taker > 0   56.28% | mean     55.91 bp | median     38.65 bp
+                              [7, 8) | ok events     13,596 | share y_taker > 0   57.73% | mean    172.81 bp | median     52.79 bp
+                             [8, 10) | ok events      7,989 | share y_taker > 0   65.29% | mean    502.14 bp | median    213.82 bp
+                           [10, inf) | ok events          0 | share y_taker > 0     nan% | mean       nan bp | median       nan bp
+
+[YT2READOUT] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/readout.csv (data file, not committed)
+[YT2READOUT] no vault file was opened (every path asserted). DONE
+```
+
+Committed ytaker2_tests.py sha256 (first 12): 7eaa4c7daaed (the tests log was produced by this file; it was not edited after that run)
+
+File sha256 (first 12): ytaker2_pull.log d5145a579f53, ytaker2_build.log b448c6d96ba9, ytaker2_tests.log 6ba8a9d35cb5, s2_target_tests_regression.log 47ad282c16af, ytaker2_rewalk.log 26c0d3984282, ytaker2_readout.log e3f60b8a638c
+

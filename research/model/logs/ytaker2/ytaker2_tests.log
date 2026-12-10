@@ -1,0 +1,6 @@
+PASS real_view: src 3 cells become NaN, src 1 and 2 keep their value
+PASS synthetic mids: they can fire the trigger (k=4) but the exit stamp is the first minute with both REAL mids (k=6), the two synthetic minutes count as gap minutes, and a synthetic entry minute gives no_entry_mid (broken variant 'treat synthetic as real': exit k=4, no gap, entry accepted)
+PASS default: scan_paths without the real view equals the call with Ar = A, Br = B on 3,000 random windows with gaps, every output array
+PASS poison receipt with synthetic mids: on 5,248 windows (10% synthetic cells, gaps) overwriting every mid after k_trig in the path AND the real arrays leaves trigger_k and exit_reason unchanged (inputs untouched)
+PASS poison test has teeth: hiding every mid after k = 3 changes the trigger on some windows
+[YT2TESTS] all proofs passed
