@@ -1,0 +1,10 @@
+[PROB1-RESULT] report start 2026-12-10T17:58:48Z
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/model/prob1_run.py", line 446, in <module>
+    main()
+  File "/root/Pair_Trading/research/model/prob1_run.py", line 442, in main
+    report_stage(a[1], a[2])
+  File "/root/Pair_Trading/research/model/prob1_run.py", line 333, in report_stage
+    assert np.allclose(d.y_taker.to_numpy(), z["y"], rtol=0, atol=1e-4), "y_taker differs between the artefact and ytaker_search"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: y_taker differs between the artefact and ytaker_search

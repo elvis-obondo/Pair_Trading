@@ -15780,3 +15780,231 @@ Scripts: research/model/prob1_matrix.py, research/model/diagnostics/prob1_sizing
 
 File sha256 (first 12): prob1_sizing.json 582322e6a216, prob1_sizing.log 3e4c612fbdf9, prob1-run.log 8b2fab9f6ed2, spot_prices.txt 6a6217d30c24
 
+
+## [HL-PROB1] HL-PROB1 full run: six periods, trees (four settings) and C1 against C2 and |z| >= 5, gate of brief section 9
+
+Fit stage: research/model/prob1_run.py (commit 5fd2e0f, code hash 2c36ce92c06e591a, column-list hash b1bc2c0d802c975e-2c36ce92c06e591a), run on i-005bad5128da3e6e3 (r7i.8xlarge spot, ap-northeast-1d). Report stage: research/model/prob1_report.py (report_stage moved out of prob1_run.py; one change, an exact y check, after the first report run stopped on a float32 tolerance), research/model/diagnostics/prob1_readout_items.py, research/model/diagnostics/prob1_numbers_gen.py (this section). sha256 (first 12): prob1_report.py c95ce55c09b0, prob1_readout_items.py f2e2fd29e0fc, prob1_numbers_gen.py 9e22825c7251. Logs: research/model/logs/prob1/full1/ (out/prob1_fit.log, out/prob1_report.log, out/prob1_readout_items.log, out/run_config.json, out/P*_meta.json, run_logs/). The fit files and test predictions are in out/ (npz, not committed).
+
+```
+[PROB1-GEN] 1. RUN RECEIPTS (verbatim from the run log)
+[PROB1-AWS] instance id: i-005bad5128da3e6e3  Thu Dec 10 16:39:52 UTC 2026
+[PROB1-AWS] payload sha256 422e6fd9f9415b6d74f369e0c8442c4d2be3b9dcb426116fc6f80c58a2d713f1 (expected 422e6fd9f9415b6d74f369e0c8442c4d2be3b9dcb426116fc6f80c58a2d713f1)
+[PROB1-AWS] inputs pulled: 18 files, 15G  Thu Dec 10 16:42:36 UTC 2026
+[PROB1-AWS] checkpoints restored from S3: 0 fit files, 0 finished periods
+[PROB1-AWS] start fit Thu Dec 10 16:42:49 UTC 2026
+[PROB1-AWS] fit exit 0 Thu Dec 10 17:58:48 UTC 2026; last lines:
+[PROB1-AWS] start report Thu Dec 10 17:58:48 UTC 2026
+[PROB1-AWS] report exit 1 Thu Dec 10 17:58:49 UTC 2026; last lines:
+[PROB1-GEN] instance hours between the first and last timestamp of the run log: 1.32 h; cost estimate at the 7-day mean spot price 0.7754 USD/h: 1.02 USD; at the maximum 0.7862 USD/h: 1.03 USD (not billed figures; no relaunch)
+[PROB1-GEN] the first report run failed in 1 s (float32 tolerance in the y check); the report below is from prob1_report.py on the same saved fit files (report start line below)
+
+[PROB1-GEN] 2. PER-PERIOD FIT TIMES AND SETTING CHOICES (verbatim from prob1_fit.log)
+[PROB1-RUN] P1 start: train 1,603,845 (gap before validation 5,418), validation 859,906 (gap before test 5,470), refit 2,469,169, test 640,490
+[PROB1-RUN] P1 setting choice: monthly average bp per pick {(63, 1000): (204.8992156982422, -497.63275146484375), (63, 10000): (nan, nan), (255, 1000): (204.8992156982422, -497.63275146484375), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P1 degenerate on the refit rows (2,469,169): 0 of 540 columns
+[PROB1-RUN] P1 refit on 2,469,169 rows, 1 trees, 53 s; test predictions 640,490; top gain: rank90_idx_abs_ret_7d 2.69e+09, r2 1.7e+09, ret_btc_1h 1.44e+09, slot2_fund_mean_7d 1.35e+09, ret_eth_1h 1.27e+09
+[PROB1-RUN] P1 C1: penalty index 0 (alpha 16.06; largest 16.06), scores [17.352, -118.274, -43.12, -34.821, -7.926, -6.757, -20.441, -23.098, -30.427, -30.023]; refit non-zero weights 4; convergence warnings 1; 222 s
+[PROB1-RUN] P1 done in 6.5 min
+[PROB1-RUN] P2 start: train 2,182,956 (gap before validation 9,479), validation 911,522 (gap before test 11,172), refit 3,103,957, test 436,569
+[PROB1-RUN] P2 setting choice: monthly average bp per pick {(63, 1000): (-17.07748031616211, 209.84120178222656), (63, 10000): (nan, nan), (255, 1000): (-98.86289978027344, 147.34344482421875), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P2 degenerate on the refit rows (3,103,957): 0 of 540 columns
+[PROB1-RUN] P2 refit on 3,103,957 rows, 1 trees, 69 s; test predictions 436,569; top gain: rank90_idx_abs_ret_7d 3.25e+09, ret_eth_6h 2.17e+09, beta 2.09e+09, r2 1.89e+09, ret_eth_1h 9.32e+08
+[PROB1-RUN] P2 C1: penalty index 3 (alpha 1.671; largest 13.27), scores [-88.558, -39.885, -11.692, 0.998, -8.656, -5.529, -4.875, -3.488, -2.827, -0.039]; refit non-zero weights 70; convergence warnings 1; 393 s
+[PROB1-RUN] P2 done in 10.2 min
+[PROB1-RUN] P3 start: train 2,631,241 (gap before validation 11,301), validation 903,497 (gap before test 5,659), refit 3,546,039, test 487,761
+[PROB1-RUN] P3 setting choice: monthly average bp per pick {(63, 1000): (91.03612518310547, 15.852313995361328), (63, 10000): (nan, nan), (255, 1000): (-64.58628845214844, 47.67890548706055), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 3 trees
+[PROB1-RUN] P3 degenerate on the refit rows (3,546,039): 0 of 540 columns
+[PROB1-RUN] P3 refit on 3,546,039 rows, 3 trees, 79 s; test predictions 487,761; top gain: beta 6.05e+09, rank90_idx_abs_ret_7d 5.98e+09, sigma 3.99e+09, global_reach_asof 2.87e+09, ps_efficiency 1.53e+09
+[PROB1-RUN] P3 C1: penalty index 0 (alpha 11.94; largest 11.94), scores [95.606, 21.738, 39.81, 38.477, 23.947, 17.016, 16.117, 9.722, 8.768, 10.028]; refit non-zero weights 4; convergence warnings 1; 389 s
+[PROB1-RUN] P3 done in 10.8 min
+[PROB1-RUN] P4 start: train 3,103,957 (gap before validation 11,172), validation 918,591 (gap before test 5,739), refit 4,033,720, test 468,098
+[PROB1-RUN] P4 setting choice: monthly average bp per pick {(63, 1000): (139.43043518066406, 270.9356994628906), (63, 10000): (59.17014694213867, 20.003416061401367), (255, 1000): (-110.51660919189453, 145.26934814453125), (255, 10000): (24.16388702392578, 21.730735778808594)}; settings beating the default (63, 10000) in both months: [(63, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P4 degenerate on the refit rows (4,033,720): 0 of 540 columns
+[PROB1-RUN] P4 refit on 4,033,720 rows, 1 trees, 86 s; test predictions 468,098; top gain: rank90_idx_abs_ret_7d 3.86e+09, sigma 1.54e+09, sandwich 1.31e+09, ret_eth_6h 1.2e+09, mkt_taker_1h_rel 7.44e+08
+[PROB1-RUN] P4 C1: penalty index 0 (alpha 11; largest 11), scores [350.683, 30.468, 26.332, 29.961, 29.303, 27.745, 26.847, 26.325, 24.22, 23.188]; refit non-zero weights 4; convergence warnings 1; 460 s
+[PROB1-RUN] P4 done in 12.7 min
+[PROB1-RUN] P5 start: train 3,546,039 (gap before validation 5,659), validation 952,162 (gap before test 3,697), refit 4,503,860, test 411,140
+[PROB1-RUN] P5 setting choice: monthly average bp per pick {(63, 1000): (146.63697814941406, 62.858882904052734), (63, 10000): (42.210880279541016, -17.253019332885742), (255, 1000): (95.2567367553711, 7.064428806304932), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P5 degenerate on the refit rows (4,503,860): 0 of 540 columns
+[PROB1-RUN] P5 refit on 4,503,860 rows, 1 trees, 114 s; test predictions 411,140; top gain: rank90_idx_abs_ret_7d 3.75e+09, sigma 1.68e+09, volratio_eth 1.2e+09, sandwich 1.19e+09, ret_eth_6h 1.07e+09
+[PROB1-RUN] P5 C1: penalty index 1 (alpha 5.171; largest 10.32), scores [None, 53.747, 23.401, 27.79, 30.915, 29.96, 24.167, 18.741, 18.55, 17.883]; refit non-zero weights 10; convergence warnings 0; 559 s
+[PROB1-RUN] P5 done in 15.3 min
+[PROB1-RUN] P6 start: train 4,033,720 (gap before validation 5,739), validation 879,238 (gap before test 0), refit 4,918,697, test 421,862
+[PROB1-RUN] P6 setting choice: monthly average bp per pick {(63, 1000): (162.37576293945312, 87.56450653076172), (63, 10000): (nan, nan), (255, 1000): (111.0041275024414, 118.88739013671875), (255, 10000): (nan, nan)}; settings beating the default (63, 10000) in both months: [(63, 1000), (255, 1000)]; CHOSEN (63, 1000) with 1 trees
+[PROB1-RUN] P6 degenerate on the refit rows (4,918,697): 0 of 540 columns
+[PROB1-RUN] P6 refit on 4,918,697 rows, 1 trees, 115 s; test predictions 421,862; top gain: rank90_idx_abs_ret_7d 2.67e+09, sigma 1.66e+09, sandwich 1.33e+09, slot2_coin_reach_shrunk 1.22e+09, volratio_eth 1.17e+09
+[PROB1-RUN] P6 C1: penalty index 1 (alpha 4.811; largest 9.599), scores [49.905, 81.385, 49.765, 37.731, 40.757, 46.428, 48.669, 48.129, 44.318, 43.461]; refit non-zero weights 10; convergence warnings 0; 621 s
+[PROB1-RUN] P6 done in 16.6 min
+
+[PROB1-GEN] 3. REPORT (verbatim from prob1_report.log)
+[PROB1-RESULT] report start 2026-12-10T18:07:27Z
+[PROB1-RESULT] test rows per period: P1 640,490, P2 436,569, P3 487,761, P4 468,098, P5 411,140, P6 421,862
+[PROB1-RESULT] pick counts PROB1 P1: events 640,490, skipped in the first 24 h 16,400, events whose window held < 100 events 0, picks 1,111
+[PROB1-RESULT] pick counts PROB1 P2: events 436,569, skipped in the first 24 h 12,261, events whose window held < 100 events 0, picks 247
+[PROB1-RESULT] pick counts PROB1 P3: events 487,761, skipped in the first 24 h 9,778, events whose window held < 100 events 0, picks 1,596
+[PROB1-RESULT] pick counts PROB1 P4: events 468,098, skipped in the first 24 h 14,029, events whose window held < 100 events 0, picks 626
+[PROB1-RESULT] pick counts PROB1 P5: events 411,140, skipped in the first 24 h 15,607, events whose window held < 100 events 0, picks 143
+[PROB1-RESULT] pick counts PROB1 P6: events 421,862, skipped in the first 24 h 0, events whose window held < 100 events 140, picks 312
+[PROB1-RESULT] pick counts C1 P1: events 640,490, skipped in the first 24 h 16,400, events whose window held < 100 events 0, picks 2,774
+[PROB1-RESULT] pick counts C1 P2: events 436,569, skipped in the first 24 h 12,261, events whose window held < 100 events 0, picks 5,884
+[PROB1-RESULT] pick counts C1 P3: events 487,761, skipped in the first 24 h 9,778, events whose window held < 100 events 0, picks 0
+[PROB1-RESULT] pick counts C1 P4: events 468,098, skipped in the first 24 h 14,029, events whose window held < 100 events 0, picks 85
+[PROB1-RESULT] pick counts C1 P5: events 411,140, skipped in the first 24 h 15,607, events whose window held < 100 events 0, picks 1,155
+[PROB1-RESULT] pick counts C1 P6: events 421,862, skipped in the first 24 h 0, events whose window held < 100 events 140, picks 1,200
+[PROB1-RESULT] pick counts C2 P1: events 640,490, skipped in the first 24 h 16,400, events whose window held < 100 events 0, picks 8,661
+[PROB1-RESULT] pick counts C2 P2: events 436,569, skipped in the first 24 h 12,261, events whose window held < 100 events 0, picks 5,825
+[PROB1-RESULT] pick counts C2 P3: events 487,761, skipped in the first 24 h 9,778, events whose window held < 100 events 0, picks 6,619
+[PROB1-RESULT] pick counts C2 P4: events 468,098, skipped in the first 24 h 14,029, events whose window held < 100 events 0, picks 5,734
+[PROB1-RESULT] pick counts C2 P5: events 411,140, skipped in the first 24 h 15,607, events whose window held < 100 events 0, picks 5,091
+[PROB1-RESULT] pick counts C2 P6: events 421,862, skipped in the first 24 h 0, events whose window held < 100 events 140, picks 5,694
+[PROB1-RESULT] ===== OVERLAP ALLOWED =====
+[PROB1-RESULT] PROB1 P1: picks 1,111, mean 86.044 bp, median 99.710, share > 0 0.664, total $2,867.83
+[PROB1-RESULT] PROB1 P2: picks 247, mean 139.430 bp, median 115.907, share > 0 0.818, total $1,033.18
+[PROB1-RESULT] PROB1 P3: picks 1,596, mean -7.425 bp, median 5.409, share > 0 0.504, total $-355.49
+[PROB1-RESULT] PROB1 P4: picks 626, mean 162.376 bp, median 94.269, share > 0 0.722, total $3,049.42
+[PROB1-RESULT] PROB1 P5: picks 143, mean 393.505 bp, median 386.423, share > 0 0.930, total $1,688.13
+[PROB1-RESULT] PROB1 P6: picks 312, mean 45.247 bp, median 151.940, share > 0 0.683, total $423.51
+[PROB1-RESULT] PROB1 POOLED: picks 4,035, mean 71.926 bp, median 89.779, share > 0 0.630, total $8,706.59
+[PROB1-RESULT] C1 P1: picks 2,774, mean 17.772 bp, median 22.646, share > 0 0.569, total $1,478.96
+[PROB1-RESULT] C1 P2: picks 5,884, mean 20.798 bp, median 47.445, share > 0 0.593, total $3,671.20
+[PROB1-RESULT] C1 P3: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] C1 P4: picks 85, mean 13.107 bp, median 44.145, share > 0 0.776, total $33.42
+[PROB1-RESULT] C1 P5: picks 1,155, mean 158.544 bp, median 92.104, share > 0 0.674, total $5,493.56
+[PROB1-RESULT] C1 P6: picks 1,200, mean 125.116 bp, median 94.434, share > 0 0.632, total $4,504.17
+[PROB1-RESULT] C1 POOLED: picks 11,098, mean 45.598 bp, median 45.196, share > 0 0.601, total $15,181.31
+[PROB1-RESULT] C2 P1: picks 8,661, mean 38.545 bp, median 60.612, share > 0 0.604, total $10,015.17
+[PROB1-RESULT] C2 P2: picks 5,825, mean 47.900 bp, median 71.326, share > 0 0.598, total $8,370.50
+[PROB1-RESULT] C2 P3: picks 6,619, mean 52.231 bp, median 55.883, share > 0 0.579, total $10,371.54
+[PROB1-RESULT] C2 P4: picks 5,734, mean -10.891 bp, median 27.455, share > 0 0.535, total $-1,873.39
+[PROB1-RESULT] C2 P5: picks 5,091, mean 62.069 bp, median 79.229, share > 0 0.634, total $9,479.78
+[PROB1-RESULT] C2 P6: picks 5,694, mean 63.584 bp, median 84.454, share > 0 0.651, total $10,861.35
+[PROB1-RESULT] C2 POOLED: picks 37,624, mean 41.839 bp, median 64.239, share > 0 0.599, total $47,224.95
+[PROB1-RESULT] REF |z| >= 5 P1: picks 10,645, mean 58.143 bp, median 80.369, share > 0 0.635, total $18,567.86
+[PROB1-RESULT] REF |z| >= 5 P2: picks 6,540, mean 44.802 bp, median 85.050, share > 0 0.615, total $8,790.19
+[PROB1-RESULT] REF |z| >= 5 P3: picks 6,728, mean 40.554 bp, median 57.303, share > 0 0.578, total $8,185.32
+[PROB1-RESULT] REF |z| >= 5 P4: picks 6,752, mean -54.731 bp, median 22.579, share > 0 0.525, total $-11,086.26
+[PROB1-RESULT] REF |z| >= 5 P5: picks 5,321, mean 73.542 bp, median 88.352, share > 0 0.653, total $11,739.50
+[PROB1-RESULT] REF |z| >= 5 P6: picks 4,466, mean 77.937 bp, median 104.699, share > 0 0.665, total $10,442.05
+[PROB1-RESULT] REF |z| >= 5 POOLED: picks 40,452, mean 38.431 bp, median 73.576, share > 0 0.610, total $46,638.66
+[PROB1-RESULT] REF all events P1: picks 640,490, mean -8.838 bp, median 16.670, share > 0 0.546, total $-169,815.38
+[PROB1-RESULT] REF all events P2: picks 436,569, mean -17.569 bp, median 15.802, share > 0 0.543, total $-230,100.22
+[PROB1-RESULT] REF all events P3: picks 487,761, mean -11.579 bp, median 8.165, share > 0 0.525, total $-169,434.40
+[PROB1-RESULT] REF all events P4: picks 468,098, mean -19.634 bp, median 8.659, share > 0 0.525, total $-275,712.57
+[PROB1-RESULT] REF all events P5: picks 411,140, mean -16.061 bp, median 8.444, share > 0 0.525, total $-198,100.72
+[PROB1-RESULT] REF all events P6: picks 421,862, mean -3.997 bp, median 19.626, share > 0 0.551, total $-50,584.85
+[PROB1-RESULT] REF all events POOLED: picks 2,865,920, mean -12.721 bp, median 12.841, share > 0 0.536, total $-1,093,748.14
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P1: picks 1,087, mean 87.530 bp, median 99.710, share > 0 0.668, total $2,854.37
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P2: picks 241, mean 149.390 bp, median 115.907, share > 0 0.826, total $1,080.09
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P3: picks 1,564, mean -7.983 bp, median 5.409, share > 0 0.504, total $-374.56
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P4: picks 612, mean 160.478 bp, median 94.269, share > 0 0.727, total $2,946.38
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P5: picks 139, mean 391.003 bp, median 386.423, share > 0 0.942, total $1,630.48
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P6: picks 304, mean 44.585 bp, median 151.940, share > 0 0.688, total $406.61
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) POOLED: picks 3,947, mean 72.151 bp, median 89.779, share > 0 0.633, total $8,543.37
+[PROB1-RESULT] OVERLAP ALLOWED prediction check P1: PROB1 picks predicted mean 8.278 bp, actual mean 86.044 bp
+[PROB1-RESULT] OVERLAP ALLOWED prediction check P2: PROB1 picks predicted mean 12.901 bp, actual mean 139.430 bp
+[PROB1-RESULT] OVERLAP ALLOWED prediction check P3: PROB1 picks predicted mean 14.228 bp, actual mean -7.425 bp
+[PROB1-RESULT] OVERLAP ALLOWED prediction check P4: PROB1 picks predicted mean 7.120 bp, actual mean 162.376 bp
+[PROB1-RESULT] OVERLAP ALLOWED prediction check P5: PROB1 picks predicted mean 13.474 bp, actual mean 393.505 bp
+[PROB1-RESULT] OVERLAP ALLOWED prediction check P6: PROB1 picks predicted mean 4.857 bp, actual mean 45.247 bp
+[PROB1-RESULT] OVERLAP ALLOWED overlap P1: PROB1 picks 1,111; also C1 picks 18; also C2 picks 552
+[PROB1-RESULT] OVERLAP ALLOWED overlap P2: PROB1 picks 247; also C1 picks 27; also C2 picks 201
+[PROB1-RESULT] OVERLAP ALLOWED overlap P3: PROB1 picks 1,596; also C1 picks 0; also C2 picks 1,213
+[PROB1-RESULT] OVERLAP ALLOWED overlap P4: PROB1 picks 626; also C1 picks 1; also C2 picks 161
+[PROB1-RESULT] OVERLAP ALLOWED overlap P5: PROB1 picks 143; also C1 picks 36; also C2 picks 101
+[PROB1-RESULT] OVERLAP ALLOWED overlap P6: PROB1 picks 312; also C1 picks 28; also C2 picks 83
+[PROB1-GATE] OVERLAP ALLOWED per-period average bp (0 when no picks): P1 86.044, P2 139.430, P3 -7.425, P4 162.376, P5 393.505, P6 45.247
+[PROB1-GATE] OVERLAP ALLOWED 1. average over periods 136.530 bp > 0: True; 2. periods > 0: 5 of 6 (need 5): True; 3. day-resampled average, 5th percentile 67.444 bp > 0: True (10000 repeats, seed 12345)
+[PROB1-GATE] OVERLAP ALLOWED 4. vs C1: PROB1 136.530 bp vs 55.889 bp; paired day-resampled difference 5th percentile 16.745 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] OVERLAP ALLOWED 4. vs C2: PROB1 136.530 bp vs 42.240 bp; paired day-resampled difference 5th percentile 22.527 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] OVERLAP ALLOWED VERDICT: PASS (1: True, 2: True, 3: True, 4: True)
+[PROB1-RESULT] P1 chosen setting [63, 1000] (1 trees); settings beating the default in both months: [[63, 1000], [255, 1000]]; C1 alpha 16.06 (index 0), non-zero weights 4
+[PROB1-RESULT] P1 top-20 gain importance: rank90_idx_abs_ret_7d 2.686e+09; r2 1.699e+09; ret_btc_1h 1.442e+09; slot2_fund_mean_7d 1.353e+09; ret_eth_1h 1.271e+09; beta 1.125e+09; mkt_taker_1h_rel 8.44e+08; slot2_rv_7d 6.828e+08; slot2_prem_last 5.435e+08; slot2_rv_24h_rel90 3.447e+08; d_fund_last 3.137e+08; z_sym 3.112e+08; slot2_rel_bid_d25 2.114e+08; slot2_hhi_human_360 2.063e+08; d_chg1h_slip_buy_1k 2.02e+08; net_top1_human_360 1.823e+08; slot2_chg1h_bid_d10 1.797e+08; rank90_idx_rv_24h_seg 1.74e+08; ps_drawdown 1.601e+08; slot2_top3_human_1440 1.55e+08
+[PROB1-RESULT] P2 chosen setting [63, 1000] (1 trees); settings beating the default in both months: [[63, 1000], [255, 1000]]; C1 alpha 1.671 (index 3), non-zero weights 70
+[PROB1-RESULT] P2 top-20 gain importance: rank90_idx_abs_ret_7d 3.246e+09; ret_eth_6h 2.17e+09; beta 2.091e+09; r2 1.889e+09; ret_eth_1h 9.317e+08; slot2_fund_mean_7d 8.698e+08; slot2_rv_24h_rel90 4.569e+08; net_imb_30m_pre_3 4.075e+08; slot2_push_total_all_60 3.851e+08; slot2_coin_reach_shrunk 3.508e+08; slot2_fund_mean_24h 3.418e+08; ret_btc_1h 3.306e+08; mkt_taker_1h_rel 3.059e+08; z_sym 3.022e+08; net_vault_push_share_1440 2.371e+08; volratio_eth 2.128e+08; rank90_idx_rv_24h_seg 1.742e+08; slot2_top3_human_1440 1.434e+08; slot2_volume_ratio_30 1.266e+08; volratio_idx_seg 1.103e+08
+[PROB1-RESULT] P3 chosen setting [63, 1000] (3 trees); settings beating the default in both months: [[63, 1000], [255, 1000]]; C1 alpha 11.94 (index 0), non-zero weights 4
+[PROB1-RESULT] P3 top-20 gain importance: beta 6.05e+09; rank90_idx_abs_ret_7d 5.981e+09; sigma 3.986e+09; global_reach_asof 2.869e+09; ps_efficiency 1.528e+09; rv_eth_1h 1.481e+09; rv_idx_1h 1.371e+09; slot2_coin_n_resolved 1.368e+09; slot2_ctx_basis 1.319e+09; slot2_fund_mean_7d 1.277e+09; sandwich 1.207e+09; slot2_imb_5m_0 1.172e+09; share_up_24h 1.117e+09; rv_idx_24h 1.09e+09; ret_eth_1h 1.052e+09; slot2_g10_rv30_7d 9.963e+08; ret_eth_6h 9.947e+08; rv_btc_7d 9.452e+08; slot2_rv_24h 8.972e+08; slot2_rv_7d 8.933e+08
+[PROB1-RESULT] P4 chosen setting [63, 1000] (1 trees); settings beating the default in both months: [[63, 1000]]; C1 alpha 11 (index 0), non-zero weights 4
+[PROB1-RESULT] P4 top-20 gain importance: rank90_idx_abs_ret_7d 3.856e+09; sigma 1.544e+09; sandwich 1.309e+09; ret_eth_6h 1.204e+09; mkt_taker_1h_rel 7.437e+08; volratio_eth 6.775e+08; slot2_fund_mean_7d 4.105e+08; r2 4.056e+08; beta 3.522e+08; net_imb_30m_pre_3 3.454e+08; z_sym 3.13e+08; slot2_hhi_human_360 3.091e+08; slot2_coin_reach_shrunk 3.084e+08; slot2_prem_last 2.913e+08; slot2_volume_ratio_30 2.89e+08; ret_btc_1h 2.555e+08; slot2_rv_24h_rel90 2.113e+08; slot2_fund_mean_24h 1.811e+08; share_up_24h 1.395e+08; rank90_idx_rv_24h_seg 1.394e+08
+[PROB1-RESULT] P5 chosen setting [63, 1000] (1 trees); settings beating the default in both months: [[63, 1000], [255, 1000]]; C1 alpha 5.171 (index 1), non-zero weights 10
+[PROB1-RESULT] P5 top-20 gain importance: rank90_idx_abs_ret_7d 3.751e+09; sigma 1.676e+09; volratio_eth 1.201e+09; sandwich 1.188e+09; ret_eth_6h 1.065e+09; slot2_fund_mean_7d 8.933e+08; slot2_pers_human_1440 7.301e+08; mkt_taker_1h_rel 7.096e+08; slot2_coin_reach_shrunk 6.044e+08; slot2_rv_7d 5.941e+08; slot2_coin_n_resolved 5.854e+08; beta 4.828e+08; slot2_chg1h_bid_d10 3.989e+08; ret_eth_1h 3.907e+08; rank90_idx_rv_24h_seg 3.838e+08; r2 3.219e+08; slot2_rv_24h_rel90 3.059e+08; slot2_top3_human_1440 2.623e+08; z_sym 2.46e+08; volratio_idx_seg 1.807e+08
+[PROB1-RESULT] P6 chosen setting [63, 1000] (1 trees); settings beating the default in both months: [[63, 1000], [255, 1000]]; C1 alpha 4.811 (index 1), non-zero weights 10
+[PROB1-RESULT] P6 top-20 gain importance: rank90_idx_abs_ret_7d 2.669e+09; sigma 1.663e+09; sandwich 1.329e+09; slot2_coin_reach_shrunk 1.22e+09; volratio_eth 1.169e+09; beta 1.144e+09; share_up_24h 1.064e+09; ret_eth_6h 9.654e+08; slot2_fund_mean_7d 5.825e+08; slot2_rv_24h_rel90 4.474e+08; slot2_ret_7d 4.229e+08; ps_mins_since_big_step 3.44e+08; r2 3.276e+08; z_sym 3.074e+08; rank90_idx_rv_24h_seg 2.396e+08; net_imb_30m_pre_5 2.301e+08; slot2_rel_bid_d25 2.057e+08; slot2_rv_7d 1.994e+08; slot2_volume_ratio_30 1.927e+08; volratio_idx_seg 1.902e+08
+[PROB1-RESULT] CONCENTRATION (PROB1 picks, overlap allowed; each leg held at its ENTRY dollar value 300 x weight x direction from t0 to t0 + exit_k, NO mark to market): peak net exposure in one coin $23,580 (ANIME) at 2026-03-17 00:30:00; minutes with any coin above $1,000: 46,199 of 285,061 (0.1621); episodes 78; coins ever above $1,000: 70
+[PROB1-RESULT] CONCENTRATION profit by coin (each pick's profit split by its entry weights): total $8,706.59; top 5 coins PROVE $821.00, DYM $699.14, NIL $689.80, DOOD $617.12, MAVIA $405.06; share of total from the top 5: 0.371
+[PROB1-RESULT] ===== ONE POSITION PER PAIR =====
+[PROB1-RESULT] PROB1 P1: picks 1,110, mean 86.256 bp, median 100.096, share > 0 0.665, total $2,872.34
+[PROB1-RESULT] PROB1 P2: picks 247, mean 139.430 bp, median 115.907, share > 0 0.818, total $1,033.18
+[PROB1-RESULT] PROB1 P3: picks 1,589, mean -5.800 bp, median 8.300, share > 0 0.506, total $-276.46
+[PROB1-RESULT] PROB1 P4: picks 626, mean 162.376 bp, median 94.269, share > 0 0.722, total $3,049.42
+[PROB1-RESULT] PROB1 P5: picks 143, mean 393.505 bp, median 386.423, share > 0 0.930, total $1,688.13
+[PROB1-RESULT] PROB1 P6: picks 286, mean 16.951 bp, median 133.063, share > 0 0.657, total $145.44
+[PROB1-RESULT] PROB1 POOLED: picks 4,001, mean 70.916 bp, median 88.764, share > 0 0.629, total $8,512.04
+[PROB1-RESULT] C1 P1: picks 2,774, mean 17.772 bp, median 22.646, share > 0 0.569, total $1,478.96
+[PROB1-RESULT] C1 P2: picks 5,516, mean 19.149 bp, median 44.871, share > 0 0.585, total $3,168.84
+[PROB1-RESULT] C1 P3: picks 0, mean nan bp, median nan, share > 0 nan, total $0.00
+[PROB1-RESULT] C1 P4: picks 85, mean 13.107 bp, median 44.145, share > 0 0.776, total $33.42
+[PROB1-RESULT] C1 P5: picks 1,118, mean 161.263 bp, median 92.693, share > 0 0.676, total $5,408.78
+[PROB1-RESULT] C1 P6: picks 1,120, mean 133.752 bp, median 102.751, share > 0 0.650, total $4,494.05
+[PROB1-RESULT] C1 POOLED: picks 10,613, mean 45.806 bp, median 44.232, share > 0 0.599, total $14,584.04
+[PROB1-RESULT] C2 P1: picks 8,394, mean 35.699 bp, median 57.871, share > 0 0.602, total $8,989.63
+[PROB1-RESULT] C2 P2: picks 5,669, mean 49.300 bp, median 72.772, share > 0 0.599, total $8,384.49
+[PROB1-RESULT] C2 P3: picks 6,509, mean 52.995 bp, median 55.445, share > 0 0.578, total $10,348.32
+[PROB1-RESULT] C2 P4: picks 5,513, mean -9.421 bp, median 30.727, share > 0 0.539, total $-1,558.20
+[PROB1-RESULT] C2 P5: picks 4,994, mean 62.585 bp, median 79.187, share > 0 0.632, total $9,376.42
+[PROB1-RESULT] C2 P6: picks 5,419, mean 60.198 bp, median 82.648, share > 0 0.649, total $9,786.38
+[PROB1-RESULT] C2 POOLED: picks 36,498, mean 41.397 bp, median 63.848, share > 0 0.599, total $45,327.04
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P1: picks 1,086, mean 87.749 bp, median 100.096, share > 0 0.669, total $2,858.87
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P2: picks 241, mean 149.390 bp, median 115.907, share > 0 0.826, total $1,080.09
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P3: picks 1,557, mean -6.327 bp, median 8.300, share > 0 0.506, total $-295.54
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P4: picks 612, mean 160.478 bp, median 94.269, share > 0 0.727, total $2,946.38
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P5: picks 139, mean 391.003 bp, median 386.423, share > 0 0.942, total $1,630.48
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) P6: picks 280, mean 15.397 bp, median 133.063, share > 0 0.661, total $129.33
+[PROB1-RESULT] PROB1 trimmed (best 1% and worst 1% of picks removed) POOLED: picks 3,915, mean 71.091 bp, median 88.764, share > 0 0.632, total $8,349.62
+[PROB1-RESULT] ONE POSITION PER PAIR prediction check P1: PROB1 picks predicted mean 8.285 bp, actual mean 86.256 bp
+[PROB1-RESULT] ONE POSITION PER PAIR prediction check P2: PROB1 picks predicted mean 12.901 bp, actual mean 139.430 bp
+[PROB1-RESULT] ONE POSITION PER PAIR prediction check P3: PROB1 picks predicted mean 14.239 bp, actual mean -5.800 bp
+[PROB1-RESULT] ONE POSITION PER PAIR prediction check P4: PROB1 picks predicted mean 7.120 bp, actual mean 162.376 bp
+[PROB1-RESULT] ONE POSITION PER PAIR prediction check P5: PROB1 picks predicted mean 13.474 bp, actual mean 393.505 bp
+[PROB1-RESULT] ONE POSITION PER PAIR prediction check P6: PROB1 picks predicted mean 5.068 bp, actual mean 16.951 bp
+[PROB1-RESULT] ONE POSITION PER PAIR overlap P1: PROB1 picks 1,110; also C1 picks 18; also C2 picks 546
+[PROB1-RESULT] ONE POSITION PER PAIR overlap P2: PROB1 picks 247; also C1 picks 27; also C2 picks 201
+[PROB1-RESULT] ONE POSITION PER PAIR overlap P3: PROB1 picks 1,589; also C1 picks 0; also C2 picks 1,205
+[PROB1-RESULT] ONE POSITION PER PAIR overlap P4: PROB1 picks 626; also C1 picks 1; also C2 picks 161
+[PROB1-RESULT] ONE POSITION PER PAIR overlap P5: PROB1 picks 143; also C1 picks 35; also C2 picks 99
+[PROB1-RESULT] ONE POSITION PER PAIR overlap P6: PROB1 picks 286; also C1 picks 28; also C2 picks 72
+[PROB1-GATE] ONE POSITION PER PAIR per-period average bp (0 when no picks): P1 86.256, P2 139.430, P3 -5.800, P4 162.376, P5 393.505, P6 16.951
+[PROB1-GATE] ONE POSITION PER PAIR 1. average over periods 132.120 bp > 0: True; 2. periods > 0: 5 of 6 (need 5): True; 3. day-resampled average, 5th percentile 66.011 bp > 0: True (10000 repeats, seed 12345)
+[PROB1-GATE] ONE POSITION PER PAIR 4. vs C1: PROB1 132.120 bp vs 57.507 bp; paired day-resampled difference 5th percentile 13.100 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] ONE POSITION PER PAIR 4. vs C2: PROB1 132.120 bp vs 41.892 bp; paired day-resampled difference 5th percentile 21.152 bp; beats and 5th percentile > 0: True
+[PROB1-GATE] ONE POSITION PER PAIR VERDICT: PASS (1: True, 2: True, 3: True, 4: True)
+[PROB1-RESULT] vault_loader was not imported (asserted); report done
+
+[PROB1-GEN] 4. VALIDATION L2 AT THE BEST TREE COUNT VS AFTER THE LAST TREE, AND THE CONSTANT GUESS (verbatim from prob1_readout_items.log)
+[PROB1-READOUT] model rows 5,340,559; first test t0 2025-12-21T00:00:00.000000000
+[PROB1-READOUT] period setting(leaves,min_data) trees_run best_iter l2_best l2_last l2_last/l2_best-1 constant_L2(validation variance) l2_best/constant-1
+[PROB1-READOUT] P1 (63,1000) 201 1 62677.66 66999.88 +0.0690 62745.45 -0.0011
+[PROB1-READOUT] P1 (63,10000) 201 1 62709.35 65897.96 +0.0508 62745.45 -0.0006
+[PROB1-READOUT] P1 (255,1000) 201 1 62664.54 67978.60 +0.0848 62745.45 -0.0013
+[PROB1-READOUT] P1 (255,10000) 201 1 62714.59 66209.53 +0.0557 62745.45 -0.0005
+[PROB1-READOUT] P2 (63,1000) 201 1 38318.84 42552.15 +0.1105 38350.86 -0.0008
+[PROB1-READOUT] P2 (63,10000) 201 1 38343.63 40350.15 +0.0523 38350.86 -0.0002
+[PROB1-READOUT] P2 (255,1000) 201 1 38321.54 42872.93 +0.1188 38350.86 -0.0008
+[PROB1-READOUT] P2 (255,10000) 201 1 38352.01 40700.11 +0.0612 38350.86 +0.0000
+[PROB1-READOUT] P3 (63,1000) 203 3 47226.34 49713.35 +0.0527 47280.50 -0.0011
+[PROB1-READOUT] P3 (63,10000) 202 2 47278.51 48782.95 +0.0318 47280.50 -0.0000
+[PROB1-READOUT] P3 (255,1000) 203 3 47210.94 50294.21 +0.0653 47280.50 -0.0015
+[PROB1-READOUT] P3 (255,10000) 202 2 47268.99 49396.89 +0.0450 47280.50 -0.0002
+[PROB1-READOUT] P4 (63,1000) 201 1 41047.05 43826.84 +0.0677 41070.56 -0.0006
+[PROB1-READOUT] P4 (63,10000) 209 9 41037.99 42402.20 +0.0332 41070.56 -0.0008
+[PROB1-READOUT] P4 (255,1000) 201 1 41060.79 43289.57 +0.0543 41070.56 -0.0002
+[PROB1-READOUT] P4 (255,10000) 209 9 41054.43 42505.46 +0.0353 41070.56 -0.0004
+[PROB1-READOUT] P5 (63,1000) 201 1 36043.30 37535.34 +0.0414 36031.55 +0.0003
+[PROB1-READOUT] P5 (63,10000) 205 5 36038.41 37293.48 +0.0348 36031.55 +0.0002
+[PROB1-READOUT] P5 (255,1000) 201 1 36063.05 37876.91 +0.0503 36031.55 +0.0009
+[PROB1-READOUT] P5 (255,10000) 202 2 36028.27 37484.03 +0.0404 36031.55 -0.0001
+[PROB1-READOUT] P6 (63,1000) 201 1 41808.26 43197.92 +0.0332 41761.24 +0.0011
+[PROB1-READOUT] P6 (63,10000) 201 1 41800.52 42852.11 +0.0252 41761.24 +0.0009
+[PROB1-READOUT] P6 (255,1000) 201 1 41802.17 43041.63 +0.0297 41761.24 +0.0010
+[PROB1-READOUT] P6 (255,10000) 201 1 41812.46 43261.07 +0.0346 41761.24 +0.0012
+[PROB1-READOUT] done
+```
