@@ -1,0 +1,19 @@
+# HL-PROB1 v2 SIZING: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat. Same machine, AMI, profile, network and zone as the full run.
+# Before the launch: commit the checked code, build the payload from the COMMITTED tree: git archive --format=tar.gz HEAD research docs/release_v1/partz_v1_pair.csv > <scratchpad>/prob1_v2s_payload.tar.gz ; shasum -a 256 it;
+#   S3 write (new object): aws s3 cp <tarball> s3://pair-trading-hl-289869684922/prob1/payload/<sha>.tar.gz --region ap-northeast-1 ; substitute __PAYLOAD_SHA__ in aws_prob1_v2_sizing_userdata.sh into aws_prob1_v2_sizing_userdata_run.sh (untracked).
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=prob1-v2sizing},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-PROB1-v2-sizing}]' \
+  --user-data file://research/model/aws_prob1_v2_sizing_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh (Monitor tool). Logs and results: s3://pair-trading-hl-289869684922/prob1/v2sizing/<payload sha>/ (run log, out/: prob1_v2_sizing.log and .json).
+# Reads: the 18 v2 search files and the v2 MANIFEST; no vault file. Writes: one payload object and the results (a few KB). Hard stop 2 h.
+# Cost estimate (not billed figures): setup 3 min + matrix 4 min + Datasets and 25 timing fits and the score timing about 15 to 45 min = 25 to 55 min; at the 7-day mean spot price 0.775 USD/h that is 0.3 to 0.7 USD; the 2 h hard stop caps it at about 1.6 USD at the max price 0.786 USD/h.
