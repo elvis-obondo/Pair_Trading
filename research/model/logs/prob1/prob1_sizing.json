@@ -1,0 +1,1030 @@
+{
+ "threads": 16,
+ "logical_cpus": 32,
+ "lightgbm": "4.7.0",
+ "settings": [
+  [
+   63,
+   1000
+  ],
+  [
+   63,
+   10000
+  ],
+  [
+   255,
+   1000
+  ],
+  [
+   255,
+   10000
+  ]
+ ],
+ "n_timed_a": 30,
+ "n_timed_b": 20,
+ "warmup": 5,
+ "n_inputs_before_relabel": 695,
+ "n_after_relabel": 696,
+ "n_rows": 5340559,
+ "n_near_copy_dropped": 151,
+ "near_copy_rows": 1340372,
+ "near_copy_pairs": [
+  [
+   "bars_into_segment",
+   "seg_bars",
+   1.0
+  ],
+  [
+   "n_prev_triggers",
+   "n_prev_resolved",
+   0.9980951571491862
+  ],
+  [
+   "r2_2d",
+   "r2",
+   1.0
+  ],
+  [
+   "slot1_pers_all_1440",
+   "slot1_pers_human_1440",
+   0.9999716672945023
+  ],
+  [
+   "slot2_pers_all_1440",
+   "slot2_pers_human_1440",
+   0.999990251623946
+  ],
+  [
+   "net_pers_human_1440",
+   "net_pers_all_1440",
+   0.999984080184777
+  ],
+  [
+   "slot1_nw_human_1440",
+   "slot1_nw_all_1440",
+   0.9999999646710043
+  ],
+  [
+   "slot2_nw_human_1440",
+   "slot2_nw_all_1440",
+   0.9999999970694753
+  ],
+  [
+   "slot1_pers_human_360",
+   "slot1_pers_all_360",
+   0.9999561982668459
+  ],
+  [
+   "slot2_pers_human_360",
+   "slot2_pers_all_360",
+   0.9999787977281507
+  ],
+  [
+   "slot1_pers_human_30",
+   "slot1_pers_all_30",
+   0.9999902298219482
+  ],
+  [
+   "slot2_pers_human_30",
+   "slot2_pers_all_30",
+   0.9999797917699921
+  ],
+  [
+   "slot1_top3_all_30",
+   "slot1_top3_human_30",
+   0.9999919753788287
+  ],
+  [
+   "slot2_top3_all_30",
+   "slot2_top3_human_30",
+   0.9999991810588397
+  ],
+  [
+   "slot1_nw_human_60",
+   "slot1_nw_all_60",
+   0.9999999907420156
+  ],
+  [
+   "slot2_nw_human_60",
+   "slot2_nw_all_60",
+   0.9999999881757846
+  ],
+  [
+   "slot1_nw_human_360",
+   "slot1_nw_all_360",
+   0.9999999723991699
+  ],
+  [
+   "slot2_nw_human_360",
+   "slot2_nw_all_360",
+   0.9999999960262638
+  ],
+  [
+   "ret_idx_7d_seg",
+   "ret_idx_7d",
+   0.998281363005721
+  ],
+  [
+   "slot1_pers_human_60",
+   "slot1_pers_all_60",
+   0.9999843730338945
+  ],
+  [
+   "slot2_pers_human_60",
+   "slot2_pers_all_60",
+   0.999985727448848
+  ],
+  [
+   "slot1_nw_human_30",
+   "slot1_nw_all_30",
+   0.9999999921965361
+  ],
+  [
+   "slot2_nw_human_30",
+   "slot2_nw_all_30",
+   0.9999999899204912
+  ],
+  [
+   "slot1_top3_all_1440",
+   "slot1_top3_human_1440",
+   0.9999475330022081
+  ],
+  [
+   "slot2_top3_all_1440",
+   "slot2_top3_human_1440",
+   0.9999981585520014
+  ],
+  [
+   "slot1_hhi_human_1440",
+   "slot1_top3_human_1440",
+   0.9831333252756829
+  ],
+  [
+   "slot2_hhi_human_1440",
+   "slot2_top3_human_1440",
+   0.9838812409109845
+  ],
+  [
+   "slot1_hhi_all_1440",
+   "slot1_top3_human_1440",
+   0.9830563224805288
+  ],
+  [
+   "slot2_hhi_all_1440",
+   "slot2_top3_human_1440",
+   0.9838799283822609
+  ],
+  [
+   "slot1_top3_human_60",
+   "slot1_top3_all_60",
+   0.9999831596346973
+  ],
+  [
+   "slot2_top3_human_60",
+   "slot2_top3_all_60",
+   0.999998620241085
+  ],
+  [
+   "net_pers_human_360",
+   "net_pers_all_360",
+   0.999958541232708
+  ],
+  [
+   "net_top3_human_1440",
+   "net_top3_all_1440",
+   0.9999799945149078
+  ],
+  [
+   "slot1_liq_7d",
+   "slot1_liq_rank_7d",
+   0.9866098397147887
+  ],
+  [
+   "slot2_liq_7d",
+   "slot2_liq_rank_7d",
+   0.9866173941008342
+  ],
+  [
+   "slot1_hhi_all_360",
+   "slot1_hhi_human_360",
+   0.9999058750877107
+  ],
+  [
+   "slot2_hhi_all_360",
+   "slot2_hhi_human_360",
+   0.9999955963656525
+  ],
+  [
+   "slot1_top3_all_360",
+   "slot1_top3_human_360",
+   0.9999519192061485
+  ],
+  [
+   "slot2_top3_all_360",
+   "slot2_top3_human_360",
+   0.999996881269922
+  ],
+  [
+   "slot1_top1_all_1440",
+   "slot1_top1_human_1440",
+   0.999908074687729
+  ],
+  [
+   "slot2_top1_all_1440",
+   "slot2_top1_human_1440",
+   0.9999984971648034
+  ],
+  [
+   "net_hhi_human_1440",
+   "net_hhi_all_1440",
+   0.9999689954106996
+  ],
+  [
+   "slot1_liq_30d",
+   "slot1_liq_rank_30d",
+   0.9898329072743235
+  ],
+  [
+   "slot2_liq_30d",
+   "slot2_liq_rank_30d",
+   0.9902060166989421
+  ],
+  [
+   "slot1_hhi_all_30",
+   "slot1_hhi_human_30",
+   0.9999673703483885
+  ],
+  [
+   "slot2_hhi_all_30",
+   "slot2_hhi_human_30",
+   0.9999972466032672
+  ],
+  [
+   "slot1_top1_all_360",
+   "slot1_top1_human_360",
+   0.9998952386983406
+  ],
+  [
+   "slot2_top1_all_360",
+   "slot2_top1_human_360",
+   0.9999946707797488
+  ],
+  [
+   "slot1_hhi_all_60",
+   "slot1_hhi_human_60",
+   0.9999442152731787
+  ],
+  [
+   "slot2_hhi_all_60",
+   "slot2_hhi_human_60",
+   0.9999965947564005
+  ],
+  [
+   "net_imb_30m_3",
+   "net_imb_30m_pre_5",
+   0.9999997210052489
+  ],
+  [
+   "net_imb_30m_7",
+   "net_imb_30m_pre_9",
+   0.9999999843397834
+  ],
+  [
+   "slot1_mid",
+   "slot1_log_price",
+   0.9999996575794111
+  ],
+  [
+   "slot2_mid",
+   "slot2_log_price",
+   0.9999990009742137
+  ],
+  [
+   "net_top1_all_1440",
+   "net_top1_human_1440",
+   0.9999644595339865
+  ],
+  [
+   "slot1_imb_30",
+   "slot1_imb_30m_11",
+   0.9999999350377391
+  ],
+  [
+   "slot2_imb_30",
+   "slot2_imb_30m_11",
+   0.9999997149864289
+  ],
+  [
+   "ret_idx_6h_seg",
+   "ret_idx_6h",
+   0.9999577287447636
+  ],
+  [
+   "slot1_mins_since_trade_sfx",
+   "slot1_mins_since_trade",
+   1.0
+  ],
+  [
+   "slot2_mins_since_trade_sfx",
+   "slot2_mins_since_trade",
+   1.0
+  ],
+  [
+   "net_pers_human_30",
+   "net_pers_all_30",
+   0.9999657945931321
+  ],
+  [
+   "net_top3_human_30",
+   "net_top3_all_30",
+   0.9999859603162355
+  ],
+  [
+   "net_pers_human_60",
+   "net_pers_all_60",
+   0.9999669269935274
+  ],
+  [
+   "net_imb_30m_pre_8",
+   "net_imb_30m_6",
+   0.9999999254038847
+  ],
+  [
+   "slot1_top1_all_30",
+   "slot1_top1_human_30",
+   0.9999533835738124
+  ],
+  [
+   "slot2_top1_all_30",
+   "slot2_top1_human_30",
+   0.9999952327299448
+  ],
+  [
+   "net_top3_human_360",
+   "net_top3_all_360",
+   0.9999471784770778
+  ],
+  [
+   "slot1_top1_human_60",
+   "slot1_top1_all_60",
+   0.9999309662347884
+  ],
+  [
+   "slot2_top1_human_60",
+   "slot2_top1_all_60",
+   0.9999954081327996
+  ],
+  [
+   "net_hhi_all_360",
+   "net_hhi_human_360",
+   0.999904270202722
+  ],
+  [
+   "net_imb_30m_9",
+   "net_imb_30m_pre_11",
+   0.9999999832339562
+  ],
+  [
+   "net_imb_30m_8",
+   "net_imb_30m_pre_10",
+   0.999999953382973
+  ],
+  [
+   "slot1_tier1_max_leverage",
+   "slot1_max_leverage",
+   0.9999999999939437
+  ],
+  [
+   "slot2_tier1_max_leverage",
+   "slot2_max_leverage",
+   1.0000000000052194
+  ],
+  [
+   "ret_idx_1h_seg",
+   "ret_idx_1h",
+   0.9999582218347208
+  ],
+  [
+   "slot1_push_total_human_30",
+   "slot1_push_total_all_30",
+   0.9999998251627271
+  ],
+  [
+   "slot2_push_total_human_30",
+   "slot2_push_total_all_30",
+   0.9999999056015818
+  ],
+  [
+   "net_top1_all_360",
+   "net_top1_human_360",
+   0.9998946361669568
+  ],
+  [
+   "ret_idx_24h",
+   "share_up_24h",
+   0.9842174334494108
+  ],
+  [
+   "net_imb_30m_4",
+   "net_imb_30m_pre_6",
+   0.9999998036890145
+  ],
+  [
+   "slot1_push_total_human_60",
+   "slot1_push_total_all_60",
+   0.9999996787510962
+  ],
+  [
+   "slot2_push_total_human_60",
+   "slot2_push_total_all_60",
+   0.9999998890879711
+  ],
+  [
+   "net_imb_30m_5",
+   "net_imb_30m_pre_7",
+   0.9999999408426896
+  ],
+  [
+   "slot1_imb_30m_7",
+   "slot1_imb_30m_pre_9",
+   0.9999999877807622
+  ],
+  [
+   "slot2_imb_30m_7",
+   "slot2_imb_30m_pre_9",
+   0.9999999657769748
+  ],
+  [
+   "slot1_imb_30m_4",
+   "slot1_imb_30m_pre_6",
+   0.999999904926913
+  ],
+  [
+   "slot2_imb_30m_4",
+   "slot2_imb_30m_pre_6",
+   0.9999996251627372
+  ],
+  [
+   "net_top3_human_60",
+   "net_top3_all_60",
+   0.9999736681564626
+  ],
+  [
+   "slot1_imb_30m_3",
+   "slot1_imb_30m_pre_5",
+   0.9999999611527857
+  ],
+  [
+   "slot2_imb_30m_3",
+   "slot2_imb_30m_pre_5",
+   0.9999997172439302
+  ],
+  [
+   "slot1_imb_30m_pre_8",
+   "slot1_imb_30m_6",
+   0.9999999862779759
+  ],
+  [
+   "slot2_imb_30m_pre_8",
+   "slot2_imb_30m_6",
+   0.9999998950595779
+  ],
+  [
+   "ret_idx_24h_seg",
+   "share_up_24h",
+   0.9842508225074109
+  ],
+  [
+   "slot1_push_total_all_360",
+   "slot1_push_total_human_360",
+   0.9999989182505001
+  ],
+  [
+   "slot2_push_total_all_360",
+   "slot2_push_total_human_360",
+   0.9999998757491386
+  ],
+  [
+   "slot1_imb_30m_8",
+   "slot1_imb_30m_pre_10",
+   0.999999969236258
+  ],
+  [
+   "slot2_imb_30m_8",
+   "slot2_imb_30m_pre_10",
+   0.9999999740850837
+  ],
+  [
+   "net_vault_absorb_ratio_360",
+   "net_vault_absorb_share_360",
+   0.9999999999680186
+  ],
+  [
+   "net_vault_absorb_ratio_1440",
+   "net_vault_absorb_share_1440",
+   0.9999999999529067
+  ],
+  [
+   "slot1_push_total_human_1440",
+   "slot1_push_total_all_1440",
+   0.9999988116518441
+  ],
+  [
+   "slot2_push_total_human_1440",
+   "slot2_push_total_all_1440",
+   0.9999998189947179
+  ],
+  [
+   "net_imb_30m_1",
+   "net_imb_30m_pre_3",
+   0.9999999311426535
+  ],
+  [
+   "net_vault_absorb_ratio_60",
+   "net_vault_absorb_share_60",
+   0.9999999999967147
+  ],
+  [
+   "net_vault_push_share_360",
+   "net_vault_absorb_share_360",
+   0.986927781183531
+  ],
+  [
+   "net_vault_push_share_60",
+   "net_vault_absorb_share_60",
+   0.9878960273743942
+  ],
+  [
+   "net_imb_30m_2",
+   "net_imb_30m_pre_4",
+   0.999999969072365
+  ],
+  [
+   "slot1_imb_30m_1",
+   "slot1_imb_30m_pre_3",
+   0.9999999197869635
+  ],
+  [
+   "slot2_imb_30m_1",
+   "slot2_imb_30m_pre_3",
+   0.9999999655774909
+  ],
+  [
+   "halflife_h",
+   "phi_7d",
+   0.9999999999980471
+  ],
+  [
+   "slot1_vault_absorb_share_360",
+   "slot1_vault_absorb_ratio_360",
+   1.0
+  ],
+  [
+   "slot2_vault_absorb_share_360",
+   "slot2_vault_absorb_ratio_360",
+   1.0
+  ],
+  [
+   "slot1_vault_absorb_ratio_1440",
+   "slot1_vault_absorb_share_1440",
+   1.0
+  ],
+  [
+   "slot2_vault_absorb_ratio_1440",
+   "slot2_vault_absorb_share_1440",
+   1.0
+  ],
+  [
+   "slot1_imb_30m_pre_2",
+   "slot1_imb_30m_0",
+   0.9999999603836747
+  ],
+  [
+   "slot2_imb_30m_pre_2",
+   "slot2_imb_30m_0",
+   0.9999999600174106
+  ],
+  [
+   "net_vault_absorb_share_30",
+   "net_vault_absorb_share_60",
+   0.9840779633003633
+  ],
+  [
+   "net_vault_absorb_ratio_30",
+   "net_vault_absorb_share_60",
+   0.9840779632877894
+  ],
+  [
+   "slot1_imb_30m_pre_11",
+   "slot1_imb_30m_9",
+   0.9999999459284076
+  ],
+  [
+   "slot2_imb_30m_pre_11",
+   "slot2_imb_30m_9",
+   0.9999999753829235
+  ],
+  [
+   "slot1_vault_absorb_ratio_60",
+   "slot1_vault_absorb_share_60",
+   1.0
+  ],
+  [
+   "slot2_vault_absorb_ratio_60",
+   "slot2_vault_absorb_share_60",
+   1.0
+  ],
+  [
+   "slot2_vault_push_share_360",
+   "slot2_vault_absorb_ratio_360",
+   0.9986671056690851
+  ],
+  [
+   "slot2_vault_push_share_1440",
+   "slot2_vault_absorb_share_1440",
+   0.9964895032964864
+  ],
+  [
+   "slot1_imb_30m_5",
+   "slot1_imb_30m_pre_7",
+   0.9999999794413735
+  ],
+  [
+   "slot2_imb_30m_5",
+   "slot2_imb_30m_pre_7",
+   0.9999999532564868
+  ],
+  [
+   "slot1_imb_30m_2",
+   "slot1_imb_30m_pre_4",
+   0.999999915430417
+  ],
+  [
+   "slot2_imb_30m_2",
+   "slot2_imb_30m_pre_4",
+   0.9999999772305221
+  ],
+  [
+   "slot1_vault_push_share_60",
+   "slot1_vault_absorb_share_60",
+   0.9804629117215833
+  ],
+  [
+   "slot2_vault_push_share_60",
+   "slot2_vault_absorb_share_60",
+   0.9980371432648848
+  ],
+  [
+   "slot2_vault_absorb_share_30",
+   "slot2_vault_absorb_share_60",
+   0.9901500975076447
+  ],
+  [
+   "slot1_vault_absorb_ratio_30",
+   "slot1_vault_absorb_share_30",
+   1.0
+  ],
+  [
+   "slot2_vault_absorb_ratio_30",
+   "slot2_vault_absorb_share_60",
+   0.9901500975076447
+  ],
+  [
+   "net_imb_30m_pre_2",
+   "net_imb_30m_0",
+   0.9999999733869613
+  ],
+  [
+   "net_hhi_human_30",
+   "net_hhi_all_30",
+   0.9999562360716784
+  ],
+  [
+   "slot1_vault_push_share_30",
+   "slot1_vault_absorb_share_30",
+   0.9865559016867
+  ],
+  [
+   "slot2_vault_push_share_30",
+   "slot2_vault_absorb_share_60",
+   0.9881677038055205
+  ],
+  [
+   "net_hhi_human_60",
+   "net_hhi_all_60",
+   0.9999306924156305
+  ],
+  [
+   "slot1_fund_age_h",
+   "mins_since_top_hour",
+   -0.9998651076591731
+  ],
+  [
+   "slot2_fund_age_h",
+   "mins_since_top_hour",
+   -0.9998651076591731
+  ],
+  [
+   "net_top1_all_60",
+   "net_top1_human_60",
+   0.9999236004895273
+  ],
+  [
+   "net_top1_all_30",
+   "net_top1_human_30",
+   0.9999469379600903
+  ],
+  [
+   "net_imb_30m_11",
+   "net_imb_30",
+   0.9999999386817484
+  ],
+  [
+   "slot1_g10_vol24_usd",
+   "slot1_wallets_raw_1440",
+   -0.9843967410557468
+  ],
+  [
+   "slot2_g10_vol24_usd",
+   "slot2_wallets_raw_1440",
+   -0.9843908740652012
+  ],
+  [
+   "slot1_g10_oi_rank",
+   "slot1_oi_obs_usd",
+   0.9924139994654189
+  ],
+  [
+   "slot2_g10_oi_rank",
+   "slot2_oi_obs_usd",
+   0.9924213977210009
+  ],
+  [
+   "slot1_g10_fund_range_24h",
+   "slot1_g10_fund_sd_24h",
+   0.9970781968604167
+  ],
+  [
+   "slot2_g10_fund_range_24h",
+   "slot2_g10_fund_sd_24h",
+   0.996952995564303
+  ],
+  [
+   "g10_beta_96",
+   "beta",
+   1.0
+  ],
+  [
+   "g10_beta_range",
+   "g10_beta_std",
+   0.999079560698683
+  ],
+  [
+   "roles_same_dir",
+   "sign_beta",
+   -0.9999999999993714
+  ]
+ ],
+ "periods": [
+  {
+   "S": "2025-12-21 00:00:00",
+   "Vs": "2025-10-21 00:00:00",
+   "n_train": 1603845,
+   "n_train_gap": 5418,
+   "n_val": 859906,
+   "n_val_gap": 5470,
+   "n_refit": 2469169,
+   "n_test": 640490,
+   "name": "P1"
+  },
+  {
+   "S": "2026-02-01 00:00:00",
+   "Vs": "2025-12-01 00:00:00",
+   "n_train": 2182956,
+   "n_train_gap": 9479,
+   "n_val": 911522,
+   "n_val_gap": 11172,
+   "n_refit": 3103957,
+   "n_test": 436569,
+   "name": "P2"
+  },
+  {
+   "S": "2026-03-01 00:00:00",
+   "Vs": "2026-01-01 00:00:00",
+   "n_train": 2631241,
+   "n_train_gap": 11301,
+   "n_val": 903497,
+   "n_val_gap": 5659,
+   "n_refit": 3546039,
+   "n_test": 487761,
+   "name": "P3"
+  },
+  {
+   "S": "2026-04-01 00:00:00",
+   "Vs": "2026-02-01 00:00:00",
+   "n_train": 3103957,
+   "n_train_gap": 11172,
+   "n_val": 918591,
+   "n_val_gap": 5739,
+   "n_refit": 4033720,
+   "n_test": 468098,
+   "name": "P4"
+  },
+  {
+   "S": "2026-05-01 00:00:00",
+   "Vs": "2026-03-01 00:00:00",
+   "n_train": 3546039,
+   "n_train_gap": 5659,
+   "n_val": 952162,
+   "n_val_gap": 3697,
+   "n_refit": 4503860,
+   "n_test": 411140,
+   "name": "P5"
+  },
+  {
+   "S": "2026-06-01 00:00:00",
+   "Vs": "2026-04-01 00:00:00",
+   "n_train": 4033720,
+   "n_train_gap": 5739,
+   "n_val": 879238,
+   "n_val_gap": 0,
+   "n_refit": 4918697,
+   "n_test": 421862,
+   "name": "P6"
+  }
+ ],
+ "n_degenerate_p6_train": 5,
+ "n_degenerate_p6_refit": 5,
+ "n_features": 540,
+ "matrix_gb": 11.53560744,
+ "matrix_seconds": 222.20237374305725,
+ "matrix_peak_gb": 86.366984,
+ "a_dataset_s": 51.54927349090576,
+ "a_dataset_peak_gb": 56.939024,
+ "a_bin_sample_cnt": 4033720,
+ "phase_a": [
+  {
+   "tag": "A num_leaves 63 min_data 1000",
+   "trees": 30,
+   "first_tree_s": 1.3986065739999844,
+   "total_s": 5.522842147000006,
+   "s_per_tree_median": 0.14335658100003457,
+   "s_per_tree_mean": 0.14260925103999852,
+   "s_per_tree_max": 0.1639515260000053,
+   "leaves_mean": 63.0,
+   "leaves_min": 63,
+   "peak_gb": 44.587136,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.271072 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 63,
+   "min_data_in_leaf": 1000
+  },
+  {
+   "tag": "A num_leaves 63 min_data 10000",
+   "trees": 30,
+   "first_tree_s": 1.4398768709999672,
+   "total_s": 6.694735820000005,
+   "s_per_tree_median": 0.17399907400005077,
+   "s_per_tree_mean": 0.1826043818800008,
+   "s_per_tree_max": 0.26673007599998755,
+   "leaves_mean": 63.0,
+   "leaves_min": 63,
+   "peak_gb": 44.587372,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.274425 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 63,
+   "min_data_in_leaf": 10000
+  },
+  {
+   "tag": "A num_leaves 255 min_data 1000",
+   "trees": 30,
+   "first_tree_s": 1.46114603999996,
+   "total_s": 7.551685040999985,
+   "s_per_tree_median": 0.2123318150000273,
+   "s_per_tree_mean": 0.21030425576000197,
+   "s_per_tree_max": 0.24022149699999318,
+   "leaves_mean": 255.0,
+   "leaves_min": 255,
+   "peak_gb": 44.64414,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing col-wise multi-threading, the overhead of testing was 0.968965 seconds. You can set `force_col_wise=true` to remove the overhead."
+   ],
+   "num_leaves": 255,
+   "min_data_in_leaf": 1000
+  },
+  {
+   "tag": "A num_leaves 255 min_data 10000",
+   "trees": 30,
+   "first_tree_s": 1.5662462290000008,
+   "total_s": 9.796004732999961,
+   "s_per_tree_median": 0.2783780259999844,
+   "s_per_tree_mean": 0.2843660279599999,
+   "s_per_tree_max": 0.3372894620000011,
+   "leaves_mean": 255.0,
+   "leaves_min": 255,
+   "peak_gb": 44.695268,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.295395 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 255,
+   "min_data_in_leaf": 10000
+  }
+ ],
+ "a_rows": 4033720,
+ "a_val_rows": 879238,
+ "b_dataset_s": 65.04711532592773,
+ "b_dataset_peak_gb": 67.258904,
+ "b_bin_sample_cnt": 4918697,
+ "phase_b": [
+  {
+   "tag": "B num_leaves 63 min_data 1000",
+   "trees": 20,
+   "first_tree_s": 2.412110675000008,
+   "total_s": 5.839863546999936,
+   "s_per_tree_median": 0.16911244200002784,
+   "s_per_tree_mean": 0.17184780019999835,
+   "s_per_tree_max": 0.19466171499993834,
+   "leaves_mean": 63.0,
+   "leaves_min": 63,
+   "peak_gb": 48.3285,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.384818 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 63,
+   "min_data_in_leaf": 1000
+  },
+  {
+   "tag": "B num_leaves 63 min_data 10000",
+   "trees": 20,
+   "first_tree_s": 2.3944627829999945,
+   "total_s": 6.419157736999978,
+   "s_per_tree_median": 0.20429834499998378,
+   "s_per_tree_mean": 0.20443846066666538,
+   "s_per_tree_max": 0.24576440300006652,
+   "leaves_mean": 63.0,
+   "leaves_min": 63,
+   "peak_gb": 48.240836,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.344698 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 63,
+   "min_data_in_leaf": 10000
+  },
+  {
+   "tag": "B num_leaves 255 min_data 1000",
+   "trees": 20,
+   "first_tree_s": 2.629036658000018,
+   "total_s": 8.082566111000006,
+   "s_per_tree_median": 0.27900516400006836,
+   "s_per_tree_mean": 0.2790439988666625,
+   "s_per_tree_max": 0.3187410819999741,
+   "leaves_mean": 255.0,
+   "leaves_min": 255,
+   "peak_gb": 48.28632,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.476019 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 255,
+   "min_data_in_leaf": 1000
+  },
+  {
+   "tag": "B num_leaves 255 min_data 10000",
+   "trees": 20,
+   "first_tree_s": 2.6444613920000393,
+   "total_s": 8.911044494000066,
+   "s_per_tree_median": 0.31880076000004465,
+   "s_per_tree_mean": 0.3221741379333328,
+   "s_per_tree_max": 0.3765955070000473,
+   "leaves_mean": 255.0,
+   "leaves_min": 255,
+   "peak_gb": 48.295824,
+   "sampled_peak_gb": 0.0,
+   "mode_lines": [
+    "[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.456471 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`."
+   ],
+   "num_leaves": 255,
+   "min_data_in_leaf": 10000
+  }
+ ],
+ "b_rows": 4918697,
+ "c1": {
+  "rows": 4918697,
+  "prep_s": 121.1935293674469,
+  "gram_s": 3.5368804931640625,
+  "path_s": 366.6771216392517,
+  "total_s": 491.4076042175293,
+  "peak_gb": 107.106296,
+  "n_penalties": 10,
+  "failed": null
+ },
+ "wall_s": 889.7181220054626
+}

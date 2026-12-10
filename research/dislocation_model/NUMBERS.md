@@ -15671,3 +15671,112 @@ PASS  the code lists the coin-based swaps exactly as the classification says
 
 File sha256 (first 12): g10-run.log 2b9168bae393, master_g10.log 0b62317f2e4c, master_tests_g10.log c3d544382cbb, test_status.json ac94d5c2f108, role_relabel_test.log 473123ec0b56
 
+
+## [HL-PROB1-SIZING] HL-PROB1 sizing on the largest fold (P6), full data, no sampling (r7i.8xlarge, 16 threads); no score was read
+
+Scripts: research/model/prob1_matrix.py, research/model/diagnostics/prob1_sizing.py, prob1_sizing_numbers_gen.py (this section), launch files research/model/aws_prob1_sizing_userdata.sh and aws_prob1_sizing_launch_cmd.txt. Logs: research/model/logs/prob1/ (prob1_sizing.log, prob1_sizing.json, prob1-run.log, spot_prices.txt).
+
+```
+[PROB1-SIZING-GEN] 1. INPUT COUNT AT EACH STEP (verbatim from prob1_sizing.log)
+[PROB1-MATRIX] step 1 rows: ytaker_search 5,374,981 events (split train 2,474,872, test 2,900,109); status ok 5,340,559; statuses {'ok': 5340559, 'no_entry_mid': 233, 'no_exit_mid_cap': 6, 'no_spread': 34183}
+[PROB1-MATRIX] step 1 rows: status ok and t0 >= 2025-06-01: 5,340,559 (ok rows before 2025-06-01 dropped: 0)
+[PROB1-MATRIX] step 1 rows: model rows 5,340,559 (train 2,474,639, test 2,865,920); t0 2025-06-01 15:00:00 .. 2026-07-07 13:30:00; first test t0 2025-12-21 00:00:00
+[PROB1-MATRIX] step 2 columns: LIVE (file, column) rows 678; distinct names 676; G10 columns 19
+[PROB1-MATRIX] step 2 columns: inputs before relabel and near-copy rule 695 (= 676 + 19)
+[PROB1-MATRIX] read events: 13 columns
+[PROB1-MATRIX] read g2: 22 columns
+[PROB1-MATRIX] read g2b: 5 columns
+[PROB1-MATRIX] read g5_shape: 9 columns
+[PROB1-MATRIX] read g9a: 43 columns
+[PROB1-MATRIX] read g3: 21 columns
+[PROB1-MATRIX] read g8: 112 columns
+[PROB1-MATRIX] read g5_net: 61 columns
+[PROB1-MATRIX] read g4: 53 columns
+[PROB1-MATRIX] read g5_b: 61 columns
+[PROB1-MATRIX] read g5_a: 61 columns
+[PROB1-MATRIX] read g6_b: 60 columns
+[PROB1-MATRIX] read g6_net: 44 columns
+[PROB1-MATRIX] read g7: 51 columns
+[PROB1-MATRIX] read g6_a: 60 columns
+[PROB1-MATRIX] read g10: 19 columns
+[PROB1-MATRIX] step 3 role relabel: 695 inputs -> 696 columns (roles_same_dir added; leg pairs merged; share of rows with both legs in the same direction 0.1196)
+[PROB1-MATRIX] D6 Spearman definition: each column is ranked ONCE over its own finite rows (average ties); Pearson is then taken on those ranks over the rows where BOTH columns are finite (planner ruling 2026-12-10)
+[PROB1-MATRIX] step 4 near-copy rule on rows t0 2025-06-01 .. 2025-09-30 (1,340,372 rows): constant columns skipped 5; pairs with |rho| > 0.98: dropped 151 of 696 -> 545 kept
+[PROB1-MATRIX] step 5 degenerate rule: on P6 train rows 5 of 545 dropped; on P6 refit rows 5 dropped; the sizing matrix keeps the 540 columns that are not degenerate on the refit rows (dropped on refit rows: ['g2_nan_1m', 'net_max_abs_imb_5m_bin', 'd_fund_age_h', 'slot1_crossed', 'slot2_crossed'])
+[PROB1-MATRIX] INPUT COUNT: 695 before relabel -> 696 after relabel -> 545 after the near-copy rule -> 540 after the degenerate rule
+[PROB1-SIZING-GEN]   near-copy pairs dropped: 151 (each listed in prob1_sizing.log as 'near-copy dropped X (kept Y, rho)')
+
+[PROB1-SIZING-GEN] 2. FOLD ROWS (all six periods; from the JSON)
+  P1: S 2025-12-21 00:00:00  train 1,603,845  validation 859,906  refit 2,469,169  test 640,490  gap-excluded 10,888 (train->validation 5,418, validation->test 5,470)
+  P2: S 2026-02-01 00:00:00  train 2,182,956  validation 911,522  refit 3,103,957  test 436,569  gap-excluded 20,651 (train->validation 9,479, validation->test 11,172)
+  P3: S 2026-03-01 00:00:00  train 2,631,241  validation 903,497  refit 3,546,039  test 487,761  gap-excluded 16,960 (train->validation 11,301, validation->test 5,659)
+  P4: S 2026-04-01 00:00:00  train 3,103,957  validation 918,591  refit 4,033,720  test 468,098  gap-excluded 16,911 (train->validation 11,172, validation->test 5,739)
+  P5: S 2026-05-01 00:00:00  train 3,546,039  validation 952,162  refit 4,503,860  test 411,140  gap-excluded 9,356 (train->validation 5,659, validation->test 3,697)
+  P6: S 2026-06-01 00:00:00  train 4,033,720  validation 879,238  refit 4,918,697  test 421,862  gap-excluded 5,739 (train->validation 5,739, validation->test 0)
+  measured fold P6: train 4,033,720 rows, validation 879,238, refit 4,918,697; 540 features after every drop; matrix 11.5 GB float32
+
+[PROB1-SIZING-GEN] 3. MEMORY (peak resident set of the whole process; the matrix stays resident in every phase)
+  bin_construct_sample_cnt = fit rows: phase A 4,033,720, phase B 4,918,697 (planner ruling 2026-12-10)
+  matrix build                                86.4 GB
+  phase A Datasets                            56.9 GB
+  phase B Dataset                             67.3 GB
+  C1                                         107.1 GB
+  A num_leaves 63 min_data 1000               44.6 GB
+  A num_leaves 63 min_data 10000              44.6 GB
+  A num_leaves 255 min_data 1000              44.6 GB
+  A num_leaves 255 min_data 10000             44.7 GB
+  B num_leaves 63 min_data 1000               48.3 GB
+  B num_leaves 63 min_data 10000              48.2 GB
+  B num_leaves 255 min_data 1000              48.3 GB
+  B num_leaves 255 min_data 10000             48.3 GB
+  PEAK 107.1 GB (the machine needs at least this; a 25% margin is 134 GB)
+
+[PROB1-SIZING-GEN] 4. SECONDS PER TREE (measured)
+  A num_leaves 63 min_data 1000        trees 30  median 0.14  mean 0.14  max 0.16 s  leaves per tree 63.0 (min 63)  first tree incl. setup 1.4 s
+  A num_leaves 63 min_data 10000       trees 30  median 0.17  mean 0.18  max 0.27 s  leaves per tree 63.0 (min 63)  first tree incl. setup 1.4 s
+  A num_leaves 255 min_data 1000       trees 30  median 0.21  mean 0.21  max 0.24 s  leaves per tree 255.0 (min 255)  first tree incl. setup 1.5 s
+  A num_leaves 255 min_data 10000      trees 30  median 0.28  mean 0.28  max 0.34 s  leaves per tree 255.0 (min 255)  first tree incl. setup 1.6 s
+  B num_leaves 63 min_data 1000        trees 20  median 0.17  mean 0.17  max 0.19 s  leaves per tree 63.0 (min 63)
+  B num_leaves 63 min_data 10000       trees 20  median 0.20  mean 0.20  max 0.25 s  leaves per tree 63.0 (min 63)
+  B num_leaves 255 min_data 1000       trees 20  median 0.28  mean 0.28  max 0.32 s  leaves per tree 255.0 (min 255)
+  B num_leaves 255 min_data 10000      trees 20  median 0.32  mean 0.32  max 0.38 s  leaves per tree 255.0 (min 255)
+  Datasets: phase A 52 s, phase B 65 s; matrix build 222 s
+  LightGBM threading choice (first line of each setting): ['[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.271072 seconds. You can set `force_row_wise=true` to remove the overhead. And if memory is not enough, you can set `force_col_wise=true`.']
+  C1 on the refit rows: prep 121 s, Gram 4 s, 10-penalty path 367 s, total 491 s
+
+[PROB1-SIZING-GEN] 5. PROJECTION (rules in this script's docstring; r7i.8xlarge spot price in zone ap-northeast-1d, the launch subnet's zone: mean 0.775, max 0.786 USD/h over 29 price points)
+  refit setting used for the bound: (255, 10000) (the slowest measured in phase B)
+  SCENARIO train fit 400 trees x 4 settings per period, refit 200 trees:
+    per period hours (4 train fits | refit | C1 | Dataset builds): P1 0.0 | 0.0 | 0.11 | 0.02; P2 0.0 | 0.0 | 0.15 | 0.02; P3 0.1 | 0.0 | 0.17 | 0.02; P4 0.1 | 0.0 | 0.20 | 0.03; P5 0.1 | 0.0 | 0.22 | 0.03; P6 0.1 | 0.0 | 0.25 | 0.03
+    1 machine :    1.78 h wall = 0.07 days; cost    1.38 USD at the mean price,    1.40 USD at the max
+    2 machines:    0.94 h wall = 0.04 days; machine-hours 1.84; cost    1.43 USD at the mean price,    1.45 USD at the max (periods ['P1', 'P4', 'P6'] | ['P2', 'P3', 'P5'])
+  SCENARIO train fit 1,000 trees x 4 settings per period, refit 800 trees:
+    per period hours (4 train fits | refit | C1 | Dataset builds): P1 0.1 | 0.0 | 0.11 | 0.02; P2 0.1 | 0.0 | 0.15 | 0.02; P3 0.1 | 0.1 | 0.17 | 0.02; P4 0.2 | 0.1 | 0.20 | 0.03; P5 0.2 | 0.1 | 0.22 | 0.03; P6 0.2 | 0.1 | 0.25 | 0.03
+    1 machine :    2.61 h wall = 0.11 days; cost    2.02 USD at the mean price,    2.05 USD at the max
+    2 machines:    1.36 h wall = 0.06 days; machine-hours 2.67; cost    2.07 USD at the mean price,    2.10 USD at the max (periods ['P1', 'P4', 'P6'] | ['P2', 'P3', 'P5'])
+  SCENARIO train fit 2,000 trees x 4 settings per period, refit 2,000 trees:
+    per period hours (4 train fits | refit | C1 | Dataset builds): P1 0.2 | 0.1 | 0.11 | 0.02; P2 0.2 | 0.1 | 0.15 | 0.02; P3 0.3 | 0.1 | 0.17 | 0.02; P4 0.4 | 0.1 | 0.20 | 0.03; P5 0.4 | 0.2 | 0.22 | 0.03; P6 0.5 | 0.2 | 0.25 | 0.03
+    1 machine :    4.06 h wall = 0.17 days; cost    3.15 USD at the mean price,    3.20 USD at the max
+    2 machines:    2.10 h wall = 0.09 days; machine-hours 4.13; cost    3.20 USD at the mean price,    3.24 USD at the max (periods ['P1', 'P4', 'P6'] | ['P2', 'P3', 'P5'])
+
+[PROB1-SIZING-GEN] 6. INSTANCE RUN LOG (verbatim lines of prob1-run.log)
+[PROB1-AWS] python/numpy/pandas/pyarrow/lightgbm: 3.12.16 2.4.6 2.3.3 24.0.0 4.7.0
+[PROB1-AWS] cpus: 32 logical; Model name: Intel(R) Xeon(R) Platinum 8488C;Thread(s) per core: 2;Core(s) per socket: 16;  memory: 247 GB
+[PROB1-AWS] payload sha256 8d7e59c68ab894e4fb10999f315af531f3e390516857f49960db5bab13301c33 (expected 8d7e59c68ab894e4fb10999f315af531f3e390516857f49960db5bab13301c33)
+[PROB1-AWS] sha256 research/model/prob1_matrix.py: 84753a3d810546049c855163d3a3eec26825e6f4ed74328e7b4032a08e9b20f8
+[PROB1-AWS] sha256 research/model/diagnostics/prob1_sizing.py: 42ba49c43729ff46fb80666e12ed34c655badf9ed13a59152c84294f0e019c7a
+[PROB1-AWS] sha256 research/model/diagnostics/prob1_matrix_test.py: 44f93d417dcea8dd293abd3cdd8f0b861aa6571e2e834f73f216b2ead3cae7fa
+[PROB1-AWS] sha256 research/model/role_relabel.py: ef01450169f7dbf8ef2549b9ab27abe63967a57a460c6883c048df60de200c68
+[PROB1-AWS] sha256 research/model/diagnostics/live_source_check.py: c1cb2d6be1c2adf1a28d7b67f2cfcf5a20cc3c09047a3ae08e1c22210a81e002
+[PROB1-AWS] sha256 docs/release_v1/partz_v1_pair.csv: eeffab37e253b89b83edccf536a332e1bfaa97a65292578e771e68459101d398
+[PROB1-AWS] inputs pulled: 18 files, 15G  Thu Dec 10 15:43:10 UTC 2026
+[PROB1-PREFLIGHT] 16 v2 files equal the v2 MANIFEST sha256
+[PROB1-PREFLIGHT] ytaker_search and g10 equal the sha256 and size recorded at their builds
+[PROB1T] ALL PASS
+[PROB1-AWS] sizing exit 0 Thu Dec 10 15:58:13 UTC 2026; last lines:
+[PROB1-SIZE] vault_loader was not imported (asserted); no vault path was given or read
+[PROB1-AWS] finalize: exit_code=0 Thu Dec 10 15:58:13 UTC 2026
+```
+
+File sha256 (first 12): prob1_sizing.json 582322e6a216, prob1_sizing.log 3e4c612fbdf9, prob1-run.log 8b2fab9f6ed2, spot_prices.txt 6a6217d30c24
+
