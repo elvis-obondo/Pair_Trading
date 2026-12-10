@@ -1,0 +1,503 @@
+[VIEW A] script corner_viewA.py sha256 da43ce872023
+[VIEW A] v2: input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[VIEW A] v2: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+[VIEW A] v2_b7d: input s3://pair-trading-hl-289869684922/master/versions/v2_b7d/pair/events_summary.parquet
+[VIEW A] v2_b7d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b7d/events_summary.parquet  size 98,867,939 bytes  sha256 68cbf45a2041
+[VIEW A] v2_b14d: input s3://pair-trading-hl-289869684922/master/versions/v2_b14d/pair/events_summary.parquet
+[VIEW A] v2_b14d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b14d/events_summary.parquet  size 93,316,056 bytes  sha256 276e2a4eadad
+
+[VIEW A] TOTALS per dataset and split (events used = rows in file minus label_gap == 1 drops)
+ dataset       split | rows in file  gap drops  events used   reached    share
+      v2       train |    2,474,872     54,451    2,420,421   761,255 31.4513%
+      v2        test |    2,900,109    116,968    2,783,141   868,025 31.1887%
+      v2  train+test |    5,374,981    171,419    5,203,562 1,629,280 31.3109%
+  v2_b7d       train |    2,318,093     47,814    2,270,279   546,196 24.0585%
+  v2_b7d        test |    2,735,815    105,018    2,630,797   622,647 23.6676%
+  v2_b7d  train+test |    5,053,908    152,832    4,901,076 1,168,843 23.8487%
+ v2_b14d       train |    2,146,625     42,192    2,104,433   480,523 22.8338%
+ v2_b14d        test |    2,614,854     97,834    2,517,020   572,432 22.7424%
+ v2_b14d  train+test |    4,761,479    140,026    4,621,453 1,052,955 22.7841%
+
+[VIEW A] ===== v2: train + test, 5,203,562 events, 1,629,280 reached (31.3109%) =====
+[VIEW A] v2: 18,138 pairs with at least one event; 191 coins with at least one event
+[VIEW A] v2: coin events total 10,407,124 = 2 x pair events 5,203,562 (a pair event counts once for each of its two coins; do not add coin rows to pair rows)
+[VIEW A] v2: full tables written to /Users/elvisobondo/Pair_Trading/research/model/logs/cornerA/v2_pairs.csv and v2_coins.csv (data files, not committed); no minimum-event cut anywhere, counts shown on every row
+
+[VIEW A] v2 PAIRS: top 30 by reached count
+    ticker_a     ticker_b  n_events  n_reach    share
+       HMSTR          UMA       382      170   44.50%
+       HMSTR        SUSHI       366      164   44.81%
+        HYPE         PURR       357      163   45.66%
+        GALA        HMSTR       364      158   43.41%
+        COMP          NIL       360      153   42.50%
+        BABY          FTT       332      151   45.48%
+       HMSTR          TIA       363      150   41.32%
+         GAS        HMSTR       381      149   39.11%
+        BABY         PAXG       361      149   41.27%
+      BANANA          NIL       355      149   41.97%
+        DYDX          FTT       322      149   46.27%
+        IOTA          XLM       385      148   38.44%
+          IO        POLYX       336      148   44.05%
+     BIGTIME         ZETA       327      148   45.26%
+          ME        kPEPE       372      147   39.52%
+        COMP          LTC       363      147   40.50%
+       HMSTR          XRP       360      147   40.83%
+      POPCAT          TON       354      147   41.53%
+        AVAX          FTT       305      147   48.20%
+    FARTCOIN         PAXG       397      146   36.78%
+         ADA         ZETA       358      146   40.78%
+        ONDO          UMA       357      146   40.90%
+     BIGTIME        kPEPE       356      146   41.01%
+         WIF        kPEPE       354      146   41.24%
+         FTT         NEAR       314      146   46.50%
+        HBAR          WIF       381      145   38.06%
+         ADA      MOODENG       368      145   39.40%
+         GAS         PAXG       359      145   40.39%
+       HMSTR         MEME       358      145   40.50%
+          IO          XAI       338      145   42.90%
+
+[VIEW A] v2 PAIRS: top 30 by share (no minimum events; see the event count)
+    ticker_a     ticker_b  n_events  n_reach    share
+        CHIP          YZY         6        5   83.33%
+        CHIP          TST        19       10   52.63%
+        MEGA          YZY       179       94   52.51%
+          CC          FXS        56       29   51.79%
+        CHIP          UMA        60       31   51.67%
+         MNT          YZY       235      118   50.21%
+      RENDER          YZY       228      113   49.56%
+         XMR          YZY        89       44   49.44%
+          CC          YZY       164       80   48.78%
+         BNB         CHIP        41       20   48.78%
+         YZY          ZEN       214      104   48.60%
+     BIGTIME        MAVIA       289      140   48.44%
+         FTT          LIT       118       57   48.31%
+      BANANA         CHIP        56       27   48.21%
+        AVAX          FTT       305      147   48.20%
+         MAV          YZY       218      104   47.71%
+         AXS          NEO       130       62   47.69%
+          OM        kSHIB       206       98   47.57%
+         ALT          YZY       221      105   47.51%
+       AZTEC          MAV        59       28   47.46%
+       MAVIA         PNUT       277      130   46.93%
+         YZY        kLUNC       241      113   46.89%
+        NEAR          YZY       220      103   46.82%
+         YZY          ZRO       203       95   46.80%
+         KAS          YZY       212       99   46.70%
+        MEGA      VIRTUAL       212       99   46.70%
+         FTT         MINA       300      140   46.67%
+         FTT         NEAR       314      146   46.50%
+         FTT        MAVIA       283      131   46.29%
+        DYDX          FTT       322      149   46.27%
+
+[VIEW A] v2 COINS: top 30 by reached count
+        coin  n_events  n_reach    share
+       HMSTR    60,964   21,097   34.61%
+       kPEPE    59,655   20,362   34.13%
+         FTT    53,443   20,348   38.07%
+        PAXG    60,390   20,303   33.62%
+         ADA    58,797   19,571   33.29%
+        ZETA    58,438   19,541   33.44%
+         UMA    58,094   19,499   33.56%
+      BANANA    59,355   19,486   32.83%
+         WIF    58,930   19,434   32.98%
+     MOODENG    57,957   19,387   33.45%
+        COMP    58,446   19,340   33.09%
+         NIL    58,744   19,306   32.86%
+        HBAR    59,785   19,287   32.26%
+        GOAT    58,596   19,232   32.82%
+         LTC    58,615   19,225   32.80%
+          ME    59,292   19,190   32.37%
+     BIGTIME    57,587   19,173   33.29%
+          IP    57,616   19,142   33.22%
+         SUI    59,219   19,138   32.32%
+        ONDO    59,196   19,119   32.30%
+        TNSR    58,475   19,100   32.66%
+         ACE    59,691   19,092   31.98%
+         ALT    58,590   19,091   32.58%
+        VINE    61,224   19,040   31.10%
+        IOTA    59,804   19,035   31.83%
+        GALA    58,553   19,013   32.47%
+       kSHIB    58,577   19,011   32.45%
+         ARK    56,259   19,010   33.79%
+     MELANIA    59,053   19,005   32.18%
+         REZ    58,229   18,990   32.61%
+
+[VIEW A] v2 COINS: top 30 by share (no minimum events; see the event count)
+        coin  n_events  n_reach    share
+         YZY    40,861   16,556   40.52%
+         FTT    53,443   20,348   38.07%
+       BLAST    51,829   18,893   36.45%
+        MEGA    38,703   14,073   36.36%
+       MAVIA    51,417   18,270   35.53%
+        USTC    51,516   17,961   34.86%
+       HMSTR    60,964   21,097   34.61%
+       kPEPE    59,655   20,362   34.13%
+          OM    37,363   12,746   34.11%
+         ARK    56,259   19,010   33.79%
+        PAXG    60,390   20,303   33.62%
+         XMR    24,930    8,379   33.61%
+      PROMPT    49,664   16,677   33.58%
+         UMA    58,094   19,499   33.56%
+     MOODENG    57,957   19,387   33.45%
+        ZETA    58,438   19,541   33.44%
+     BIGTIME    57,587   19,173   33.29%
+         ADA    58,797   19,571   33.29%
+          IP    57,616   19,142   33.22%
+        MERL    57,220   18,957   33.13%
+        COMP    58,446   19,340   33.09%
+         ICP    36,697   12,132   33.06%
+         WIF    58,930   19,434   32.98%
+         NIL    58,744   19,306   32.86%
+      BANANA    59,355   19,486   32.83%
+        GOAT    58,596   19,232   32.82%
+         LTC    58,615   19,225   32.80%
+         MEW    50,305   16,461   32.72%
+        TNSR    58,475   19,100   32.66%
+         REZ    58,229   18,990   32.61%
+
+[VIEW A] ===== v2_b7d: train + test, 4,901,076 events, 1,168,843 reached (23.8487%) =====
+[VIEW A] v2_b7d: 18,136 pairs with at least one event; 191 coins with at least one event
+[VIEW A] v2_b7d: coin events total 9,802,152 = 2 x pair events 4,901,076 (a pair event counts once for each of its two coins; do not add coin rows to pair rows)
+[VIEW A] v2_b7d: full tables written to /Users/elvisobondo/Pair_Trading/research/model/logs/cornerA/v2_b7d_pairs.csv and v2_b7d_coins.csv (data files, not committed); no minimum-event cut anywhere, counts shown on every row
+
+[VIEW A] v2_b7d PAIRS: top 30 by reached count
+    ticker_a     ticker_b  n_events  n_reach    share
+       HMSTR          UMA       339      129   38.05%
+         ARK          FTT       315      129   40.95%
+         FTT      MELANIA       322      127   39.44%
+         NIL          NOT       355      126   35.49%
+     BIGTIME         RUNE       307      126   41.04%
+        SAND          UMA       353      121   34.28%
+        MEME          UMA       345      121   35.07%
+        BOME         VINE       339      121   35.69%
+         ALT          FTT       303      121   39.93%
+         ACE         VINE       368      120   32.61%
+       kBONK        kPEPE       344      120   34.88%
+         SPX        kPEPE       343      120   34.99%
+        ONDO        PENGU       342      120   35.09%
+        HYPE         PURR       311      120   38.59%
+       BRETT         GOAT       345      119   34.49%
+         ADA        kBONK       344      119   34.59%
+        MEME          TRB       364      118   32.42%
+        HBAR        kSHIB       362      118   32.60%
+       PENGU        kBONK       335      118   35.22%
+         ENS        kPEPE       326      118   36.20%
+        PNUT          TRB       349      117   33.52%
+        ONDO          WLD       347      117   33.72%
+        AVAX         VINE       344      117   34.01%
+         LDO          TAO       341      117   34.31%
+        BLUR        HMSTR       346      116   33.53%
+         GAS        HMSTR       343      116   33.82%
+        GOAT         PNUT       328      116   35.37%
+        GALA         VINE       367      115   31.34%
+         SEI         VINE       347      115   33.14%
+        BOME       kFLOKI       345      115   33.33%
+
+[VIEW A] v2_b7d PAIRS: top 30 by share (no minimum events; see the event count)
+    ticker_a     ticker_b  n_events  n_reach    share
+        CHIP          YZY         5        5  100.00%
+        CHIP          MEW         4        3   75.00%
+         XMR          YZY        80       41   51.25%
+        CHIP       PROMPT         2        1   50.00%
+          CC          YZY       135       60   44.44%
+       AZTEC          UMA       103       45   43.69%
+         FTT          YZY       202       88   43.56%
+         MNT          YZY       209       91   43.54%
+      STABLE          YZY       125       54   43.20%
+        DASH           OM        31       13   41.94%
+        PURR          YZY       211       87   41.23%
+     BIGTIME         RUNE       307      126   41.04%
+       AZTEC         USTC        61       25   40.98%
+         ARK          FTT       315      129   40.95%
+        DASH         DOOD        98       40   40.82%
+         DYM          FTT       275      112   40.73%
+        BOME         USTC       283      115   40.64%
+         YZY          ZRO       232       94   40.52%
+        CHIP          SKR        42       17   40.48%
+         FTT          STX       280      113   40.36%
+         FTT         ONDO       278      112   40.29%
+          2Z          FTT       195       78   40.00%
+        CHIP         DOGE        40       16   40.00%
+        CHIP          SCR         5        2   40.00%
+         ALT          FTT       303      121   39.93%
+         FTT         GALA       253      101   39.92%
+        COMP          YZY       213       85   39.91%
+         VVV          YZY       208       83   39.90%
+      PENDLE          YZY       211       84   39.81%
+           W          YZY       196       78   39.80%
+
+[VIEW A] v2_b7d COINS: top 30 by reached count
+        coin  n_events  n_reach    share
+         FTT    49,648   15,890   32.01%
+       HMSTR    57,364   15,407   26.86%
+       kPEPE    56,369   15,365   27.26%
+        VINE    58,255   15,011   25.77%
+         UMA    55,866   14,855   26.59%
+       kBONK    56,347   14,587   25.89%
+     MOODENG    55,447   14,498   26.15%
+         ADA    56,280   14,437   25.65%
+     MELANIA    57,037   14,429   25.30%
+         ALT    55,958   14,305   25.56%
+         WIF    55,792   14,288   25.61%
+     BIGTIME    55,131   14,221   25.79%
+        ZETA    55,383   14,220   25.68%
+        HBAR    57,086   14,175   24.83%
+      POPCAT    56,210   14,131   25.14%
+          IP    54,872   14,118   25.73%
+        ONDO    56,546   14,079   24.90%
+          ME    56,452   14,048   24.88%
+         LTC    55,343   14,037   25.36%
+         SUI    56,321   13,997   24.85%
+        GOAT    55,617   13,994   25.16%
+        PNUT    55,304   13,990   25.30%
+         REZ    54,824   13,976   25.49%
+      BANANA    55,487   13,963   25.16%
+       LAYER    56,097   13,905   24.79%
+       kSHIB    55,575   13,850   24.92%
+         ACE    57,056   13,829   24.24%
+         XAI    55,069   13,816   25.09%
+        LINK    56,442   13,716   24.30%
+        TNSR    55,256   13,714   24.82%
+
+[VIEW A] v2_b7d COINS: top 30 by share (no minimum events; see the event count)
+        coin  n_events  n_reach    share
+         YZY    36,822   12,183   33.09%
+         FTT    49,648   15,890   32.01%
+        USTC    48,180   13,696   28.43%
+       kPEPE    56,369   15,365   27.26%
+        MEGA    35,596    9,594   26.95%
+       HMSTR    57,364   15,407   26.86%
+       BLAST    49,767   13,257   26.64%
+         UMA    55,866   14,855   26.59%
+       MAVIA    49,936   13,108   26.25%
+     MOODENG    55,447   14,498   26.15%
+         MAV    48,193   12,499   25.94%
+     ZEREBRO    48,607   12,594   25.91%
+       kBONK    56,347   14,587   25.89%
+    CHILLGUY    51,045   13,174   25.81%
+     BIGTIME    55,131   14,221   25.79%
+        VINE    58,255   15,011   25.77%
+         ICP    34,065    8,773   25.75%
+          IP    54,872   14,118   25.73%
+        ZETA    55,383   14,220   25.68%
+         ADA    56,280   14,437   25.65%
+         WIF    55,792   14,288   25.61%
+      PROMPT    48,634   12,444   25.59%
+         ALT    55,958   14,305   25.56%
+         REZ    54,824   13,976   25.49%
+          OM    36,453    9,285   25.47%
+         ARK    52,141   13,275   25.46%
+         LTC    55,343   14,037   25.36%
+         MEW    48,911   12,403   25.36%
+     MELANIA    57,037   14,429   25.30%
+        PNUT    55,304   13,990   25.30%
+
+[VIEW A] ===== v2_b14d: train + test, 4,621,453 events, 1,052,955 reached (22.7841%) =====
+[VIEW A] v2_b14d: 18,128 pairs with at least one event; 191 coins with at least one event
+[VIEW A] v2_b14d: coin events total 9,242,906 = 2 x pair events 4,621,453 (a pair event counts once for each of its two coins; do not add coin rows to pair rows)
+[VIEW A] v2_b14d: full tables written to /Users/elvisobondo/Pair_Trading/research/model/logs/cornerA/v2_b14d_pairs.csv and v2_b14d_coins.csv (data files, not committed); no minimum-event cut anywhere, counts shown on every row
+
+[VIEW A] v2_b14d PAIRS: top 30 by reached count
+    ticker_a     ticker_b  n_events  n_reach    share
+        HBAR         ONDO       378      117   30.95%
+       HMSTR          SUI       319      116   36.36%
+      PEOPLE        kPEPE       324      114   35.19%
+         ARK          FTT       286      113   39.51%
+         LTC       PEOPLE       329      112   34.04%
+         FTT           ME       285      112   39.30%
+         FTT           OP       259      112   43.24%
+     MELANIA        kLUNC       343      111   32.36%
+        GALA        HMSTR       331      111   33.53%
+        GALA      MOODENG       339      110   32.45%
+         ADA          SOL       325      110   33.85%
+         ALT        HMSTR       330      109   33.03%
+       HMSTR         TNSR       314      109   34.71%
+         DOT          FTT       297      109   36.70%
+       MAVIA         MOVE       294      109   37.07%
+      BANANA         ONDO       323      108   33.44%
+      BANANA          REZ       320      108   33.75%
+         ENS        kPEPE       331      107   32.33%
+          ME         ZETA       301      107   35.55%
+         ACE         USTC       275      107   38.91%
+        HBAR        kBONK       334      106   31.74%
+      BANANA        HMSTR       328      106   32.32%
+      BANANA        kSHIB       275      106   38.55%
+       HMSTR          INJ       351      105   29.91%
+       HMSTR      MOODENG       313      105   33.55%
+         SPX        kPEPE       333      104   31.23%
+         INJ          NEO       329      104   31.61%
+       HMSTR          TIA       325      104   32.00%
+       GRASS        kPEPE       322      104   32.30%
+         APE        kSHIB       318      104   32.70%
+
+[VIEW A] v2_b14d PAIRS: top 30 by share (no minimum events; see the event count)
+    ticker_a     ticker_b  n_events  n_reach    share
+      STABLE          YZY       101       52   51.49%
+         LIT          YZY        91       45   49.45%
+        CHIP          SEI        30       14   46.67%
+     MELANIA          YZY       184       83   45.11%
+    GRIFFAIN          YZY       229      103   44.98%
+         MET          YZY       177       79   44.63%
+         AXS          YZY        70       31   44.29%
+         YZY      ZEREBRO       177       78   44.07%
+    CHILLGUY          YZY       196       86   43.88%
+         FTT           OP       259      112   43.24%
+        MINA          YZY       196       84   42.86%
+        CHIP          REZ        35       15   42.86%
+       AZTEC         USTC        54       23   42.59%
+         TON          YZY       193       82   42.49%
+         SEI          YZY       215       90   41.86%
+         MNT          YZY       192       80   41.67%
+         VVV          YZY       191       79   41.36%
+       PROVE          YZY       184       76   41.30%
+         SKY          YZY       155       64   41.29%
+       MANTA          YZY       197       81   41.12%
+         SKR          YZY        73       30   41.10%
+        LINK          YZY       188       77   40.96%
+       AZTEC        BLAST        71       29   40.85%
+          IP          YZY       184       75   40.76%
+        PYTH          YZY       190       77   40.53%
+         XMR          YZY        79       32   40.51%
+          AR          YZY       187       75   40.11%
+         REZ          YZY       210       84   40.00%
+         MON          YZY       160       64   40.00%
+         APE          YZY       193       77   39.90%
+
+[VIEW A] v2_b14d COINS: top 30 by reached count
+        coin  n_events  n_reach    share
+       HMSTR    54,526   14,265   26.16%
+         FTT    48,078   14,002   29.12%
+       kPEPE    53,401   13,688   25.63%
+     MELANIA    53,253   13,268   24.92%
+         ALT    53,467   13,177   24.65%
+     MOODENG    53,238   13,069   24.55%
+        USTC    46,437   12,997   27.99%
+      BANANA    52,345   12,920   24.68%
+         LTC    53,069   12,862   24.24%
+        HBAR    54,017   12,860   23.81%
+       kSHIB    52,395   12,848   24.52%
+        VINE    54,258   12,846   23.68%
+         UMA    52,096   12,824   24.62%
+        PNUT    52,066   12,820   24.62%
+        GOAT    53,199   12,819   24.10%
+         ADA    52,922   12,788   24.16%
+         ACE    54,555   12,777   23.42%
+     BIGTIME    51,862   12,748   24.58%
+         WIF    52,810   12,736   24.12%
+        ONDO    53,789   12,732   23.67%
+      POPCAT    53,823   12,728   23.65%
+       kBONK    53,546   12,701   23.72%
+        AVAX    52,609   12,693   24.13%
+         SUI    53,652   12,671   23.62%
+         TRB    54,153   12,651   23.36%
+        LINK    53,257   12,606   23.67%
+         GMX    51,569   12,606   24.44%
+        TNSR    51,666   12,597   24.38%
+        DOGE    52,963   12,590   23.77%
+         APE    52,482   12,577   23.96%
+
+[VIEW A] v2_b14d COINS: top 30 by share (no minimum events; see the event count)
+        coin  n_events  n_reach    share
+         YZY    34,785   12,108   34.81%
+         FTT    48,078   14,002   29.12%
+        USTC    46,437   12,997   27.99%
+        MEGA    33,306    8,922   26.79%
+       HMSTR    54,526   14,265   26.16%
+      PROMPT    46,234   12,079   26.13%
+       MAVIA    47,876   12,375   25.85%
+       BLAST    47,418   12,218   25.77%
+       kPEPE    53,401   13,688   25.63%
+     MELANIA    53,253   13,268   24.92%
+         ARK    48,898   12,112   24.77%
+      BANANA    52,345   12,920   24.68%
+         ALT    53,467   13,177   24.65%
+        PNUT    52,066   12,820   24.62%
+         UMA    52,096   12,824   24.62%
+     BIGTIME    51,862   12,748   24.58%
+     MOODENG    53,238   13,069   24.55%
+       kSHIB    52,395   12,848   24.52%
+         GMX    51,569   12,606   24.44%
+         MEW    47,096   11,499   24.42%
+        TNSR    51,666   12,597   24.38%
+    CHILLGUY    47,937   11,652   24.31%
+         LTC    53,069   12,862   24.24%
+        ZETA    51,889   12,561   24.21%
+    GRIFFAIN    49,621   11,994   24.17%
+         ADA    52,922   12,788   24.16%
+        AVAX    52,609   12,693   24.13%
+         WIF    52,810   12,736   24.12%
+         XAI    51,661   12,454   24.11%
+        GOAT    53,199   12,819   24.10%
+
+[VIEW A] SIDE BY SIDE PAIRS: the 30 with the most reached events in v2, then the same rows in v2_b7d and v2_b14d (NaN = no events there)
+    ticker_a     ticker_b |             v2             |           v2_b7d           |          v2_b14d          
+                          |    events  reached   share |    events  reached   share |    events  reached   share
+       HMSTR          UMA |       382      170  44.50% |       339      129  38.05% |       313       97  30.99%
+       HMSTR        SUSHI |       366      164  44.81% |       324       82  25.31% |       307       78  25.41%
+        HYPE         PURR |       357      163  45.66% |       311      120  38.59% |       296       97  32.77%
+        GALA        HMSTR |       364      158  43.41% |       322       97  30.12% |       331      111  33.53%
+        COMP          NIL |       360      153  42.50% |       326       95  29.14% |       288       67  23.26%
+        BABY          FTT |       332      151  45.48% |       309      102  33.01% |       270       81  30.00%
+       HMSTR          TIA |       363      150  41.32% |       347       85  24.50% |       325      104  32.00%
+         GAS        HMSTR |       381      149  39.11% |       343      116  33.82% |       325       66  20.31%
+        BABY         PAXG |       361      149  41.27% |       317       76  23.97% |       268       62  23.13%
+      BANANA          NIL |       355      149  41.97% |       345       95  27.54% |       307       95  30.94%
+        DYDX          FTT |       322      149  46.27% |       295       94  31.86% |       278       87  31.29%
+        IOTA          XLM |       385      148  38.44% |       301       85  28.24% |       298       87  29.19%
+          IO        POLYX |       336      148  44.05% |       305       77  25.25% |       294       88  29.93%
+     BIGTIME         ZETA |       327      148  45.26% |       321       96  29.91% |       289       75  25.95%
+          ME        kPEPE |       372      147  39.52% |       337       89  26.41% |       322       78  24.22%
+        COMP          LTC |       363      147  40.50% |       328      106  32.32% |       302       77  25.50%
+       HMSTR          XRP |       360      147  40.83% |       325       78  24.00% |       320       80  25.00%
+      POPCAT          TON |       354      147  41.53% |       310       70  22.58% |       287       81  28.22%
+        AVAX          FTT |       305      147  48.20% |       292      101  34.59% |       273       86  31.50%
+    FARTCOIN         PAXG |       397      146  36.78% |       335       93  27.76% |       294       82  27.89%
+         ADA         ZETA |       358      146  40.78% |       326       98  30.06% |       303       78  25.74%
+        ONDO          UMA |       357      146  40.90% |       333      105  31.53% |       298       63  21.14%
+     BIGTIME        kPEPE |       356      146  41.01% |       345      103  29.86% |       300       99  33.00%
+         WIF        kPEPE |       354      146  41.24% |       337       89  26.41% |       316       81  25.63%
+         FTT         NEAR |       314      146  46.50% |       267       85  31.84% |       276       93  33.70%
+        HBAR          WIF |       381      145  38.06% |       345      101  29.28% |       333       80  24.02%
+         ADA      MOODENG |       368      145  39.40% |       349       99  28.37% |       345      100  28.99%
+         GAS         PAXG |       359      145  40.39% |       330       75  22.73% |       272       52  19.12%
+       HMSTR         MEME |       358      145  40.50% |       364       93  25.55% |       327       76  23.24%
+          IO          XAI |       338      145  42.90% |       308       96  31.17% |       286       81  28.32%
+
+[VIEW A] SIDE BY SIDE COINS: the 30 with the most reached events in v2, then the same rows in v2_b7d and v2_b14d (NaN = no events there)
+        coin |             v2             |           v2_b7d           |          v2_b14d          
+             |    events  reached   share |    events  reached   share |    events  reached   share
+       HMSTR |    60,964   21,097  34.61% |    57,364   15,407  26.86% |    54,526   14,265  26.16%
+       kPEPE |    59,655   20,362  34.13% |    56,369   15,365  27.26% |    53,401   13,688  25.63%
+         FTT |    53,443   20,348  38.07% |    49,648   15,890  32.01% |    48,078   14,002  29.12%
+        PAXG |    60,390   20,303  33.62% |    55,390   12,430  22.44% |    50,892   11,465  22.53%
+         ADA |    58,797   19,571  33.29% |    56,280   14,437  25.65% |    52,922   12,788  24.16%
+        ZETA |    58,438   19,541  33.44% |    55,383   14,220  25.68% |    51,889   12,561  24.21%
+         UMA |    58,094   19,499  33.56% |    55,866   14,855  26.59% |    52,096   12,824  24.62%
+      BANANA |    59,355   19,486  32.83% |    55,487   13,963  25.16% |    52,345   12,920  24.68%
+         WIF |    58,930   19,434  32.98% |    55,792   14,288  25.61% |    52,810   12,736  24.12%
+     MOODENG |    57,957   19,387  33.45% |    55,447   14,498  26.15% |    53,238   13,069  24.55%
+        COMP |    58,446   19,340  33.09% |    55,139   13,542  24.56% |    51,681   12,275  23.75%
+         NIL |    58,744   19,306  32.86% |    55,783   13,648  24.47% |    52,585   12,515  23.80%
+        HBAR |    59,785   19,287  32.26% |    57,086   14,175  24.83% |    54,017   12,860  23.81%
+        GOAT |    58,596   19,232  32.82% |    55,617   13,994  25.16% |    53,199   12,819  24.10%
+         LTC |    58,615   19,225  32.80% |    55,343   14,037  25.36% |    53,069   12,862  24.24%
+          ME |    59,292   19,190  32.37% |    56,452   14,048  24.88% |    53,731   12,178  22.66%
+     BIGTIME |    57,587   19,173  33.29% |    55,131   14,221  25.79% |    51,862   12,748  24.58%
+          IP |    57,616   19,142  33.22% |    54,872   14,118  25.73% |    51,643   11,998  23.23%
+         SUI |    59,219   19,138  32.32% |    56,321   13,997  24.85% |    53,652   12,671  23.62%
+        ONDO |    59,196   19,119  32.30% |    56,546   14,079  24.90% |    53,789   12,732  23.67%
+        TNSR |    58,475   19,100  32.66% |    55,256   13,714  24.82% |    51,666   12,597  24.38%
+         ACE |    59,691   19,092  31.98% |    57,056   13,829  24.24% |    54,555   12,777  23.42%
+         ALT |    58,590   19,091  32.58% |    55,958   14,305  25.56% |    53,467   13,177  24.65%
+        VINE |    61,224   19,040  31.10% |    58,255   15,011  25.77% |    54,258   12,846  23.68%
+        IOTA |    59,804   19,035  31.83% |    56,636   13,480  23.80% |    53,374   12,060  22.60%
+        GALA |    58,553   19,013  32.47% |    55,295   13,634  24.66% |    51,684   12,244  23.69%
+       kSHIB |    58,577   19,011  32.45% |    55,575   13,850  24.92% |    52,395   12,848  24.52%
+         ARK |    56,259   19,010  33.79% |    52,141   13,275  25.46% |    48,898   12,112  24.77%
+     MELANIA |    59,053   19,005  32.18% |    57,037   14,429  25.30% |    53,253   13,268  24.92%
+         REZ |    58,229   18,990  32.61% |    54,824   13,976  25.49% |    51,655   12,246  23.71%
+
+[VIEW A] key check v2_b7d vs v2: pairs 18,136; in v2 as stored 18,136; only in v2 as a swapped pair 0; not in v2 at all 0; v2 top-30 pairs with no events here 0
+[VIEW A] key check v2_b14d vs v2: pairs 18,128; in v2 as stored 18,128; only in v2 as a swapped pair 0; not in v2 at all 0; v2 top-30 pairs with no events here 0
+
+[VIEW A] vault_loader not imported (asserted). DONE
