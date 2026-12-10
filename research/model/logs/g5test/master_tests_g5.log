@@ -1,0 +1,23 @@
+   pair a_backstop_ratio_30: max 4.233, share above 1: 0.0103%
+   pair a_adl_ratio_30: max 4.511, share above 1: 0.0105%
+   pair a_backstop_ratio_60: max 3.746, share above 1: 0.0119%
+   pair a_adl_ratio_60: max 3.991, share above 1: 0.0121%
+   pair a_backstop_ratio_360: max 2.615, share above 1: 0.0051%
+   pair a_adl_ratio_360: max 2.786, share above 1: 0.0046%
+   pair a_backstop_ratio_1440: max 2.215, share above 1: 0.0030%
+   pair a_adl_ratio_1440: max 2.263, share above 1: 0.0027%
+   coin a_backstop_ratio_30: max 4.233, share above 1: 0.0134%
+   coin a_adl_ratio_30: max 4.511, share above 1: 0.0134%
+   coin a_backstop_ratio_60: max 3.746, share above 1: 0.0117%
+   coin a_adl_ratio_60: max 3.991, share above 1: 0.0100%
+   coin a_backstop_ratio_360: max 2.615, share above 1: 0.0050%
+   coin a_adl_ratio_360: max 2.786, share above 1: 0.0033%
+   coin a_backstop_ratio_1440: max 2.215, share above 1: 0.0034%
+   coin a_adl_ratio_1440: max 2.263, share above 1: 0.0017%
+[G5 INVARIANTS] PASS (shares in [0,1], imb in [-1,1], net weights in [0,1], the twelve 5-minute bins add up to the 60-minute window)
+[G5 SWAP] PASS on the building blocks (d held fixed): net(x_A, x_B, wA) = net(x_B, x_A, 1 - wA) and equals the stored net columns on 100,000 events; the leg block is a function of (coin, cutoff, push sign) only
+[G5 INDEP] 2000 legs: 278,000 comparisons; mismatches 0; worst error / tolerance 0.001 [105s]
+[G5 INDEP] PASS
+[G5 POISON] 1000 pair legs + 300 coin legs (all raw flow minutes at or after o replaced), 139 columns each: changed in 0 cases [299s]
+[G5 POISON] PASS
+[TESTS G5] ALL PASS [437s]
