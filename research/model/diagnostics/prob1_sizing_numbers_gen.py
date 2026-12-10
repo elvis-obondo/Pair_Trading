@@ -101,8 +101,8 @@ for T, Tr in SCEN:
     h2_mach = best[1] + best[2] + 2 * over_s / 3600
     print(f"  SCENARIO train fit {T:,} trees x 4 settings per period, refit {Tr:,} trees:")
     print("    per period hours (4 train fits | refit | C1 | Dataset builds): " + "; ".join(f"{p['name']} {r[0]:.1f} | {r[1]:.1f} | {r[2]:.2f} | {r[3]:.2f}" for p, r in zip(per, rows)))
-    print(f"    1 machine : {h1:7.1f} h wall = {h1 / 24:.1f} days; cost {h1 * p_mean:7.0f} USD at the mean price, {h1 * p_max:7.0f} USD at the max")
-    print(f"    2 machines: {h2_wall:7.1f} h wall = {h2_wall / 24:.1f} days; machine-hours {h2_mach:.1f}; cost {h2_mach * p_mean:7.0f} USD at the mean price, {h2_mach * p_max:7.0f} USD at the max (periods {[p['name'] for p, m in zip(per, best[3]) if m == 0]} | {[p['name'] for p, m in zip(per, best[3]) if m == 1]})")
+    print(f"    1 machine : {h1:7.2f} h wall = {h1 / 24:.2f} days; cost {h1 * p_mean:7.2f} USD at the mean price, {h1 * p_max:7.2f} USD at the max")
+    print(f"    2 machines: {h2_wall:7.2f} h wall = {h2_wall / 24:.2f} days; machine-hours {h2_mach:.2f}; cost {h2_mach * p_mean:7.2f} USD at the mean price, {h2_mach * p_max:7.2f} USD at the max (periods {[p['name'] for p, m in zip(per, best[3]) if m == 0]} | {[p['name'] for p, m in zip(per, best[3]) if m == 1]})")
 print("\n[PROB1-SIZING-GEN] 6. INSTANCE RUN LOG (verbatim lines of prob1-run.log)")
 keys = ["[PROB1-AWS] payload sha256", "[PROB1-AWS] sha256 ", "[PROB1-AWS] python/numpy", "[PROB1-AWS] cpus:", "inputs pulled", "[PROB1-PREFLIGHT]", "[PROB1T] ALL PASS", "[PROB1T] FAIL", "sizing exit", "[PROB1-SIZE] vault_loader", "finalize"]
 for l in rd(os.path.join(L, "prob1-run.log")):
