@@ -41,6 +41,12 @@ chk("roles_same_dir = 0, 0, 1, 1, 0", o.roles_same_dir.tolist() == [0., 0., 1., 
 chk("pair column unchanged", o.pair_c.tolist() == df.pair_c.tolist())
 chk("no a_ / b_ columns left", not [c for c in o.columns if c.startswith(("a_", "b_"))])
 chk("suffix-form pair swaps like the prefix form: slot1_mins_since_trade = 6, 2, 3, 4, 10", o.slot1_mins_since_trade.tolist() == [6., 2., 3., 4., 10.])
+df2 = df.assign(a_mins_since_trade=[100., 101., 102., 103., 104.], b_mins_since_trade=[200., 201., 202., 203., 204.])
+o2 = R.relabel_roles(df2)
+chk("a stem in BOTH forms keeps both pairs (a_/b_mins_since_trade and mins_since_trade_a/_b): 4 columns, none overwritten",
+    o2.slot1_mins_since_trade.tolist() == [200., 101., 102., 103., 204.] and o2.slot2_mins_since_trade.tolist() == [100., 201., 202., 203., 104.]
+    and o2.slot1_mins_since_trade_sfx.tolist() == [6., 2., 3., 4., 10.] and o2.slot2_mins_since_trade_sfx.tolist() == [1., 7., 8., 9., 5.])
+chk("one output column per input column (a/b pairs merge two into two), nothing lost: output count = input count + 1 (roles_same_dir)", o2.shape[1] == df2.shape[1] + 1)
 chk("w_a becomes the slot-1 leg's weight: slot1_w = 0.6, 0.4, 0.55, 0.55, 0.5 (1 - w_a where slot 1 is B)", np.allclose(o.slot1_w, [0.6, 0.4, 0.55, 0.55, 0.5]) and "slot2_w" not in o.columns)
 chk("no w_a or *_a / *_b suffix column left", not [c for c in o.columns if c == "w_a" or c.endswith(("_a", "_b"))])
 da, db = R.directions(df.z, df.beta)

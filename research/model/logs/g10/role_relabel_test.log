@@ -7,6 +7,8 @@ PASS  roles_same_dir = 0, 0, 1, 1, 0
 PASS  pair column unchanged
 PASS  no a_ / b_ columns left
 PASS  suffix-form pair swaps like the prefix form: slot1_mins_since_trade = 6, 2, 3, 4, 10
+PASS  a stem in BOTH forms keeps both pairs (a_/b_mins_since_trade and mins_since_trade_a/_b): 4 columns, none overwritten
+PASS  one output column per input column (a/b pairs merge two into two), nothing lost: output count = input count + 1 (roles_same_dir)
 PASS  w_a becomes the slot-1 leg's weight: slot1_w = 0.6, 0.4, 0.55, 0.55, 0.5 (1 - w_a where slot 1 is B)
 PASS  no w_a or *_a / *_b suffix column left
 PASS  coin-based vol_ratio_2d: reciprocal on swapped rows 0 and 4 only
