@@ -1,0 +1,28 @@
+[G10] v2: 5,374,981 events, event_id sha256 d1aca6abb21a
+[G10] v2_vault: 1,226,005 events, event_id sha256 c40527e49b5f
+[G10] panel 24,305 bars x 197 columns; 18,915 pairs; 195 tradeable coins
+[G10] l2: 496 day files [17s]
+[G10] flow [23s]
+[G10] open interest and 1-minute closes [134s]
+[G10] funding: 195 of 195 coins have a fundinghist file; coins without: []
+[G10] per-coin series built [221s]
+[G10]   betas: 4000 pairs
+[G10]   betas: 8000 pairs
+[G10]   betas: 12000 pairs
+[G10]   betas: 16000 pairs
+[G10] R1 on 5,374,981 search events: beta_96 != events.beta 0; alpha_96 != events.alpha 0; max |dbeta| 0, max |dalpha| 0
+[G10] v2: columns built [488s]
+[G10]   betas: 4000 pairs
+[G10]   betas: 8000 pairs
+[G10]   betas: 12000 pairs
+[G10] v2_vault: columns built [554s]
+[G10] funding guard: a_g10_fund_sd_24h NaN share on 2,900,109 search test events = 0.000% (limit 10%)
+[G10] funding guard: b_g10_fund_sd_24h NaN share on 2,900,109 search test events = 0.000% (limit 10%)
+[G10] funding guard: a_g10_fund_sd_7d NaN share on 2,900,109 search test events = 0.000% (limit 10%)
+[G10] funding guard: b_g10_fund_sd_7d NaN share on 2,900,109 search test events = 0.000% (limit 10%)
+[G10] funding guard: a_g10_fund_range_24h NaN share on 2,900,109 search test events = 0.000% (limit 10%)
+[G10] funding guard: b_g10_fund_range_24h NaN share on 2,900,109 search test events = 0.000% (limit 10%)
+[G10] v2: wrote /data/g10/out/v2/pair/g10.parquet: 5,374,981 rows x 19 columns + event_id, sha256 1c12dd9fa855
+[G10] v2_vault: wrote /data/g10/out/v2_vault/pair/g10.parquet: 1,226,005 rows x 19 columns + event_id, sha256 89d8a58a9178
+[G10] vault_loader was not imported (asserted); the vault file holds only its row count and sha256 in this log
+[G10] [DONE] [561s]

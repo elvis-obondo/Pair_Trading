@@ -1,0 +1,164 @@
+[G10T] PASS  event_id equals the events file (5,374,981 rows)
+[G10T] PASS  columns are the 19 + event_id 
+[G10] l2: 496 day files [16s]
+[G10] flow [23s]
+[G10] open interest and 1-minute closes [133s]
+[G10] funding: 195 of 195 coins have a fundinghist file; coins without: []
+[G10T] inputs loaded [217s]
+[G10T] 1. POISON
+[G10T] PASS  poison rv30 event 268956 (anchor bar 18100; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 268956 (anchor cutoff 18101; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 268956 (anchor minute 543058; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 268956 (anchor minute 543058; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 268956 (anchor minute 543058, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 3967581 (anchor bar 5949; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 3967581 (anchor cutoff 5950; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 3967581 (anchor minute 178528; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 3967581 (anchor minute 178528; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 3967581 (anchor minute 178528, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 836101 (anchor bar 13334; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 836101 (anchor cutoff 13335; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 836101 (anchor minute 400078; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 836101 (anchor minute 400078; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 836101 (anchor minute 400078, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 4875004 (anchor bar 15109; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 4875004 (anchor cutoff 15110; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 4875004 (anchor minute 453328; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 4875004 (anchor minute 453328; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 4875004 (anchor minute 453328, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 2298913 (anchor bar 12516; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 2298913 (anchor cutoff 12517; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 2298913 (anchor minute 375538; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 2298913 (anchor minute 375538; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 2298913 (anchor minute 375538, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 3546116 (anchor bar 402; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 3546116 (anchor cutoff 403; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 3546116 (anchor minute 12118; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 3546116 (anchor minute 12118; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 3546116 (anchor minute 12118, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 1106831 (anchor bar 14971; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 1106831 (anchor cutoff 14972; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 1106831 (anchor minute 449188; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 1106831 (anchor minute 449188; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 1106831 (anchor minute 449188, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 1047118 (anchor bar 15100; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 1047118 (anchor cutoff 15101; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 1047118 (anchor minute 453058; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 1047118 (anchor minute 453058; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 1047118 (anchor minute 453058, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 93502 (anchor bar 16017; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 93502 (anchor cutoff 16018; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 93502 (anchor minute 480568; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 93502 (anchor minute 480568; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 93502 (anchor minute 480568, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 3890663 (anchor bar 12889; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 3890663 (anchor cutoff 12890; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 3890663 (anchor minute 386728; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 3890663 (anchor minute 386728; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 3890663 (anchor minute 386728, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 533720 (anchor bar 829; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 533720 (anchor cutoff 830; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 533720 (anchor minute 24928; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 533720 (anchor minute 24928; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 533720 (anchor minute 24928, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison rv30 event 503898 (anchor bar 8202; 25 coins unchanged: True; control caught: True)
+[G10T] PASS  poison spread_med event 503898 (anchor cutoff 8203; unchanged: True; control (current row included) caught: True)
+[G10T] PASS  poison vol24 event 503898 (anchor minute 246118; unchanged: True; control caught: True)
+[G10T] PASS  poison funding event 503898 (anchor minute 246118; 25 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison oi usd + rank event 503898 (anchor minute 246118, 195 coins; unchanged: True; control caught: True)
+[G10T] PASS  poison betas 96/336/672 (40 pairs) (unchanged on all 40: True; control caught on 40 pairs)
+[G10T] 2. INDEPENDENT RECOMPUTATION
+[G10T] PASS  independent a_g10_rv30_7d (2000 events, 2000 finite)
+[G10T] PASS  independent a_g10_spread_med_7d (2000 events, 1915 finite)
+[G10T] PASS  independent a_g10_vol24_usd (2000 events, 1957 finite)
+[G10T] PASS  independent a_g10_oi_rank (400 events, 400 finite)
+[G10T] PASS  independent a_g10_fund_sd_24h (2000 events, 2000 finite)
+[G10T] PASS  independent a_g10_fund_sd_7d (2000 events, 2000 finite)
+[G10T] PASS  independent a_g10_fund_range_24h (2000 events, 2000 finite)
+[G10T] PASS  independent b_g10_rv30_7d (2000 events, 2000 finite)
+[G10T] PASS  independent b_g10_spread_med_7d (2000 events, 1928 finite)
+[G10T] PASS  independent b_g10_vol24_usd (2000 events, 1957 finite)
+[G10T] PASS  independent b_g10_oi_rank (400 events, 400 finite)
+[G10T] PASS  independent b_g10_fund_sd_24h (2000 events, 2000 finite)
+[G10T] PASS  independent b_g10_fund_sd_7d (2000 events, 2000 finite)
+[G10T] PASS  independent b_g10_fund_range_24h (2000 events, 2000 finite)
+[G10T] PASS  independent g10_beta_96 (2000 events, 2000 finite)
+[G10T] PASS  independent g10_beta_336 (2000 events, 2000 finite)
+[G10T] PASS  independent g10_beta_672 (2000 events, 1891 finite)
+[G10T] PASS  independent g10_beta_std (2000 events, 1891 finite)
+[G10T] PASS  independent g10_beta_range (2000 events, 1891 finite)
+[G10T] 3. RECEIPTS against the delivered v2 G7 / G8
+[G10T] PASS  receipt G8 a_spread_bp at the cutoff row equals the stored column (20,000 events)
+[G10T] PASS  receipt G7 a_oi_obs_usd equals the stored column (20,000 events)
+[G10T] PASS  receipt G8 b_spread_bp at the cutoff row equals the stored column (20,000 events)
+[G10T] PASS  receipt G7 b_oi_obs_usd equals the stored column (20,000 events)
+[G10T] 4. INVARIANTS
+[G10T] PASS  a_g10_oi_rank in [0, 1] 
+[G10T] PASS  a_g10_rv30_7d >= 0 
+[G10T] PASS  a_g10_vol24_usd >= 0 
+[G10T] PASS  a_g10_fund_sd_24h >= 0 
+[G10T] PASS  a_g10_fund_sd_7d >= 0 
+[G10T] PASS  a_g10_fund_range_24h >= 0 
+[G10T] PASS  b_g10_oi_rank in [0, 1] 
+[G10T] PASS  b_g10_rv30_7d >= 0 
+[G10T] PASS  b_g10_vol24_usd >= 0 
+[G10T] PASS  b_g10_fund_sd_24h >= 0 
+[G10T] PASS  b_g10_fund_sd_7d >= 0 
+[G10T] PASS  b_g10_fund_range_24h >= 0 
+[G10T] PASS  g10_beta_std >= 0 
+[G10T] PASS  g10_beta_range >= 0 
+[G10T] PASS  g10_beta_96 equals events.beta (float32) 
+[G10T] 5. COVERAGE: NaN share by column and month (search events, t0 month)
+[G10T] rows = month; one block per column family
+         a_g10_rv30_7d  a_g10_spread_med_7d  a_g10_vol24_usd  a_g10_oi_rank  a_g10_fund_sd_24h  a_g10_fund_sd_7d  a_g10_fund_range_24h
+2025-06            0.0               0.0000           0.0371         0.0003                0.0               0.0                   0.0
+2025-07            0.0               0.0000           0.0461         0.0005                0.0               0.0                   0.0
+2025-08            0.0               0.0000           0.1258         0.0000                0.0               0.0                   0.0
+2025-09            0.0               0.0000           0.1497         0.0000                0.0               0.0                   0.0
+2025-10            0.0               0.1758           0.0000         0.0000                0.0               0.0                   0.0
+2025-11            0.0               0.2726           0.0000         0.0000                0.0               0.0                   0.0
+2025-12            0.0               0.0000           0.0000         0.0000                0.0               0.0                   0.0
+2026-01            0.0               0.0048           0.0000         0.0000                0.0               0.0                   0.0
+2026-02            0.0               0.0140           0.0000         0.0000                0.0               0.0                   0.0
+2026-03            0.0               0.0102           0.0000         0.0000                0.0               0.0                   0.0
+2026-04            0.0               0.0099           0.0000         0.0000                0.0               0.0                   0.0
+2026-05            0.0               0.0181           0.0000         0.0000                0.0               0.0                   0.0
+2026-06            0.0               0.0189           0.0000         0.0000                0.0               0.0                   0.0
+2026-07            0.0               0.0227           0.0000         0.0000                0.0               0.0                   0.0
+         g10_beta_96  g10_beta_336  g10_beta_672  g10_beta_std  g10_beta_range
+2025-06          0.0           0.0        0.2304        0.2304          0.2304
+2025-07          0.0           0.0        0.0724        0.0724          0.0724
+2025-08          0.0           0.0        0.1565        0.1565          0.1565
+2025-09          0.0           0.0        0.0167        0.0167          0.0167
+2025-10          0.0           0.0        0.0242        0.0242          0.0242
+2025-11          0.0           0.0        0.0091        0.0091          0.0091
+2025-12          0.0           0.0        0.0059        0.0059          0.0059
+2026-01          0.0           0.0        0.0108        0.0108          0.0108
+2026-02          0.0           0.0        0.0039        0.0039          0.0039
+2026-03          0.0           0.0        0.0000        0.0000          0.0000
+2026-04          0.0           0.0        0.0009        0.0009          0.0009
+2026-05          0.0           0.0        0.0023        0.0023          0.0023
+2026-06          0.0           0.0        0.2952        0.2952          0.2952
+2026-07          0.0           0.0        0.0000        0.0000          0.0000
+overall NaN share:
+a_g10_rv30_7d           0.0000
+a_g10_spread_med_7d     0.0420
+a_g10_vol24_usd         0.0234
+a_g10_oi_rank           0.0000
+a_g10_fund_sd_24h       0.0000
+a_g10_fund_sd_7d        0.0000
+a_g10_fund_range_24h    0.0000
+b_g10_rv30_7d           0.0000
+b_g10_spread_med_7d     0.0378
+b_g10_vol24_usd         0.0234
+b_g10_oi_rank           0.0000
+b_g10_fund_sd_24h       0.0000
+b_g10_fund_sd_7d        0.0000
+b_g10_fund_range_24h    0.0000
+g10_beta_96             0.0000
+g10_beta_336            0.0000
+g10_beta_672            0.0528
+g10_beta_std            0.0528
+g10_beta_range          0.0528
+[G10T] vault_loader was not imported (asserted)
+[G10T] ALL PASSED  [588s]
