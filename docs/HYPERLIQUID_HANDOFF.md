@@ -601,6 +601,43 @@ control across hypotheses.
   [8,10) +267.12). Checker notes: test no_spread 1.2% in a few coin-months (AZTEC, CHIP, ...); vault entries on G8
   mids 21.9% (66.5% in 2026-10) vs 0% in search; single-event funding up to ~615-700 bp.
 - User 2026-12-09: "yes i confirm v2" -> PROB1 dataset = v2. G5 fix, live-source check and G10 work on v2 only.
+- 2026-12-09 G5 poison-test fix (checker PASS pre-run): cause confirmed, poison put 1..100 into top3_taker_share
+  (0..1), overflowing master_g5.ccum's int64 micro-USD sum on big coins. Fix in master_tests_g5.py only (poison_raw:
+  shares stay in [0,1], counts integer, USD as before). User: "yes run it on AWS" (one small instance; launch yes in
+  the builder's chat).
+  RESULT (checker PASS): t_g5 on v2 CLEARED: poison 0 changes over 1,300 legs x 139 columns; independent recompute 0
+  of 278k mismatches; pre-flight matched the v2 MANIFEST. G5 has its look-ahead proof on v2. Instance
+  i-0808366c1e4520e18 STOPPED, not terminated (terminate needs the user's yes).
+  2026-12-10: user typed "yes terminate it" in the builder's chat. Instance i-0808366c1e4520e18 (g5test,
+  r6i.2xlarge, Tokyo) TERMINATED; its 100 GB disk vol-095a11e9ba32bc386 is gone (AWS: does not exist). The g5test
+  logs and NUMBERS.md section were already committed in 92af2eb.
+- User 2026-12-10: "yes approve all three" (step 0, live_source_check.log, commit 9dae4b5): (1) DROP the 393 NODE
+  columns from PROB1 (no self-run node); (2) DROP the 53 CHANGED columns; (3) BUILD G10 as proposed (per leg rv30_7d,
+  spread_med_7d, vol24_usd, oi_rank, fund_sd_24h / fund_sd_7d / fund_range_24h; per pair beta_96/336/672 + std +
+  range) and apply the per-row long/short role relabel. PROB1 inputs = 678 LIVE columns + G10, then near-copy rule.
+  Brief HL_PROB1_TREES.md D4/D5 updated. Next: G10 build on v2 (search + vault files, vault unread), its sizing,
+  poison test, independent recompute; then PROB1 sizing.
+- Planner rulings 2026-12-10 (HL-G10 pre-run review, checker FIX FIRST): (1) beta < 0 rows (both legs trade the
+  same direction): keep A, B in slots 1, 2 and add roles_same_dir = 1; accepted. (2) Every leg column among the 678
+  LIVE is relabelled by role whatever its naming form (prefix a_/b_ or suffix _a/_b, incl. mins_since_trade_*,
+  contrib_*). A one-sided column such as w_a becomes the long leg's value, derived from the other leg's value only if
+  the dictionary defines that leg as its exact complement; otherwise it is dropped. The builder lists every leg column
+  by form in the log.
+- Planner ruling 2026-12-10 (HL-G10, builder's open point): the 13 pair columns that depend on which coin is A
+  (abs_beta, beta, beta_chg_24h, beta_chg_7d, beta_stab, sign_beta, vol_ratio_2d, vol_ratio_7d, g10_beta_96/336/672,
+  g10_beta_std, g10_beta_range) are put in ROLE order (slot 1 over slot 2), as D5 requires; A = alphabetical first
+  would otherwise leak coin order. Rule as for w_a: re-expressed only where the definition gives the swapped value
+  EXACTLY (e.g. the vol-matched beta and the vol ratio become their reciprocals; the beta std / range are recomputed
+  from the swapped betas); any column that cannot be derived exactly is dropped. On roles_same_dir rows nothing moves.
+- Planner ruling 2026-12-10, REPLACES the one above (checker: the drop rule would also remove z and every
+  spread-based column). Two classes, decided by each column's definition (builder lists all, citing the code line):
+  (1) COIN-BASED: built from per-coin quantities (a_/b_, d_, suffix _a/_b, w_a, and ratios / log-ratios /
+  differences of two coin quantities: vol_ratio_2d/7d, liq_logratio_7d/30d, coin_reach_shrunk_diff, ...) -> role
+  order, exact swap only (reciprocal, -x, 1 - x), else dropped. (2) SPREAD-BASED: anything built from the traded
+  spread ln A - beta ln B (beta, abs_beta, sign_beta, alpha, mu, sigma, threshold, z and every z / spread-shape
+  column, beta_chg_*, beta_stab, g10_beta_96/336/672/std/range) -> KEPT in stored A/B order. Reason: they describe
+  the trade itself, which is defined with A first; the live system defines it the same way, so there is no live
+  mismatch; removing the A-order fully would need role-neutral events (a new event set; not in the plan).
 
 - User decisions 2026-10-26: (1) MOVE `pt-research` to AWS before the GCP trial ends
   ~2026-11-08 (not upgrade GCP). Includes the OI collector and live paper book. Deactivate
