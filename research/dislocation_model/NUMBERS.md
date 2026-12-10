@@ -14777,3 +14777,112 @@ Script: research/model/diagnostics/corner_viewC.py. Log: research/model/diagnost
 [VIEW C] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/cornerC/viewC.csv (data file, not committed)
 [VIEW C] vault_loader not imported (asserted). DONE
 ```
+
+
+## [CORNER view D] Gross prize in bp of notional (spread bp secondary), v2 vs v2_b7d vs v2_b14d (train + test)
+
+Script: research/model/diagnostics/corner_viewD.py. Log: research/model/diagnostics/corner_viewD.log (script and input sha256 are in its first lines). Inputs: the pair-unit events_summary.parquet of view A, and the columns event_id, ticker_a, ticker_b, entry_time, z, mu, sigma and (second read) event_id, beta of s3://pair-trading-hl-289869684922/master/versions/{v2,v2_b7d,v2_b14d}/pair/events.parquet, read column-only on the user's own yes (vault not read). Rows: split train and test, label_gap == 1 dropped, events as stored; reached = reach_10h. Main measure = prize bp of the position notional = wa x |z| x sigma x 1e4 with wa = 1/(1+|beta|) (SIZE1's formula, same basis as its taker cost); the spread bp |z| x sigma x 1e4 (per unit of leg A, (1+|beta|) x the prize) is secondary. "Gross prize if reached" = sum of prize over reached events / all events: gross, before costs, failures counted as zero. Joins to events_summary are asserted 1:1 on event_id; each dataset's events and reached equal view A's totals. The CSV is in research/model/logs/cornerD/ (data, not committed). Everything below is the log, verbatim.
+
+```
+[VIEW D] script corner_viewD.py sha256 ea00bc4a83a0
+[VIEW D] receipt file /Users/elvisobondo/Pair_Trading/research/model/logs/cornerA/totals.csv sha256 37370f42268a
+[VIEW D] v2: summary input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events_summary.parquet
+[VIEW D] v2: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2/events_summary.parquet  size 106,215,424 bytes  sha256 20660258d244
+[VIEW D] v2: gap inputs s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet (columns event_id, ticker_a, ticker_b, entry_time, z, mu, sigma)
+[VIEW D] v2: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewD_in/v2/events_cols.parquet  size 167,905,308 bytes  sha256 e24f99749c13
+[VIEW D] v2: beta input s3://pair-trading-hl-289869684922/master/versions/v2/pair/events.parquet (columns event_id, beta)
+[VIEW D] v2: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewD_in/v2/events_beta.parquet  size 67,792,811 bytes  sha256 5899553d5e0d
+[VIEW D] v2: summary 5,374,981 rows joined to events.parquet 5,374,981 rows on event_id: 1:1, same events, tickers and entry_time equal on every row (asserted)
+[VIEW D] v2: sigma and beta finite, sigma > 0; |z| (events.parquet) vs abs_z (summary): largest relative difference 0; spread bp = |z| x sigma x 1e4 vs abs_z x sigma x 1e4: largest relative difference 0 (asserted <= 1e-6)
+[VIEW D] v2: wa = 1 / (1 + |beta|): mean 0.4900, median 0.4920, min 0.0026; prize bp = wa x spread bp (mean 173.48 vs spread 402.18)
+[VIEW D] v2: rows in file 5,374,981; label_gap == 1 dropped 171,419; events used 5,203,562; reached 1,629,280 (31.3109%)
+[VIEW D] v2: events and reached for train+test, train and test equal view A's totals (asserted)
+
+[VIEW D] v2_b7d: summary input s3://pair-trading-hl-289869684922/master/versions/v2_b7d/pair/events_summary.parquet
+[VIEW D] v2_b7d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b7d/events_summary.parquet  size 98,867,939 bytes  sha256 68cbf45a2041
+[VIEW D] v2_b7d: gap inputs s3://pair-trading-hl-289869684922/master/versions/v2_b7d/pair/events.parquet (columns event_id, ticker_a, ticker_b, entry_time, z, mu, sigma)
+[VIEW D] v2_b7d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewD_in/v2_b7d/events_cols.parquet  size 157,115,096 bytes  sha256 5ad813937083
+[VIEW D] v2_b7d: beta input s3://pair-trading-hl-289869684922/master/versions/v2_b7d/pair/events.parquet (columns event_id, beta)
+[VIEW D] v2_b7d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewD_in/v2_b7d/events_beta.parquet  size 63,398,460 bytes  sha256 132fdd2ffc13
+[VIEW D] v2_b7d: summary 5,053,908 rows joined to events.parquet 5,053,908 rows on event_id: 1:1, same events, tickers and entry_time equal on every row (asserted)
+[VIEW D] v2_b7d: sigma and beta finite, sigma > 0; |z| (events.parquet) vs abs_z (summary): largest relative difference 0; spread bp = |z| x sigma x 1e4 vs abs_z x sigma x 1e4: largest relative difference 0 (asserted <= 1e-6)
+[VIEW D] v2_b7d: wa = 1 / (1 + |beta|): mean 0.5043, median 0.5047, min 0.0069; prize bp = wa x spread bp (mean 218.88 vs spread 494.36)
+[VIEW D] v2_b7d: rows in file 5,053,908; label_gap == 1 dropped 152,832; events used 4,901,076; reached 1,168,843 (23.8487%)
+[VIEW D] v2_b7d: events and reached for train+test, train and test equal view A's totals (asserted)
+
+[VIEW D] v2_b14d: summary input s3://pair-trading-hl-289869684922/master/versions/v2_b14d/pair/events_summary.parquet
+[VIEW D] v2_b14d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewA_in/v2_b14d/events_summary.parquet  size 93,316,056 bytes  sha256 276e2a4eadad
+[VIEW D] v2_b14d: gap inputs s3://pair-trading-hl-289869684922/master/versions/v2_b14d/pair/events.parquet (columns event_id, ticker_a, ticker_b, entry_time, z, mu, sigma)
+[VIEW D] v2_b14d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewD_in/v2_b14d/events_cols.parquet  size 148,332,827 bytes  sha256 8430281a226c
+[VIEW D] v2_b14d: beta input s3://pair-trading-hl-289869684922/master/versions/v2_b14d/pair/events.parquet (columns event_id, beta)
+[VIEW D] v2_b14d: local copy /private/tmp/claude-501/s/919093261669/scratchpad/viewD_in/v2_b14d/events_beta.parquet  size 59,886,092 bytes  sha256 8f5f17a88c4f
+[VIEW D] v2_b14d: summary 4,761,479 rows joined to events.parquet 4,761,479 rows on event_id: 1:1, same events, tickers and entry_time equal on every row (asserted)
+[VIEW D] v2_b14d: sigma and beta finite, sigma > 0; |z| (events.parquet) vs abs_z (summary): largest relative difference 0; spread bp = |z| x sigma x 1e4 vs abs_z x sigma x 1e4: largest relative difference 0 (asserted <= 1e-6)
+[VIEW D] v2_b14d: wa = 1 / (1 + |beta|): mean 0.5034, median 0.5039, min 0.0065; prize bp = wa x spread bp (mean 232.17 vs spread 521.46)
+[VIEW D] v2_b14d: rows in file 4,761,479; label_gap == 1 dropped 140,026; events used 4,621,453; reached 1,052,955 (22.7841%)
+[VIEW D] v2_b14d: events and reached for train+test, train and test equal view A's totals (asserted)
+
+[VIEW D] 1. PRIZE SUMMARY in bp of the position notional (MAIN; prize = wa x |z| x sigma x 1e4, wa = 1/(1+|beta|), as SIZE1; gross, before costs); percentiles by numpy linear interpolation
+ dataset    group |     events      mean       p10    median       p90       p99
+      v2      all |  5,203,562    173.48     61.32    136.52    325.05    674.14
+      v2  reached |  1,629,280    138.62     51.61    110.19    255.17    528.16
+      v2   failed |  3,574,282    189.37     68.40    150.43    351.73    721.22
+  v2_b7d      all |  4,901,076    218.88     70.78    163.53    421.50    965.57
+  v2_b7d  reached |  1,168,843    153.30     56.09    120.00    282.23    608.94
+  v2_b7d   failed |  3,732,233    239.42     79.03    180.52    458.86   1031.34
+ v2_b14d      all |  4,621,453    232.17     72.52    168.52    446.91   1122.35
+ v2_b14d  reached |  1,052,955    156.97     57.01    121.72    288.53    638.14
+ v2_b14d   failed |  3,568,498    254.35     80.84    185.95    488.90   1207.59
+
+[VIEW D] 1b. SPREAD bp (SECONDARY; |z| x sigma x 1e4 = |spread - mu| in log-spread units of ln a - beta ln b, per unit of leg A, NOT bp of notional; it is (1 + |beta|) x the prize)
+ dataset    group |     events      mean       p10    median       p90       p99
+      v2      all |  5,203,562    402.18    121.97    288.90    784.47   1947.76
+      v2  reached |  1,629,280    329.11    103.02    235.76    638.92   1610.05
+      v2   failed |  3,574,282    435.48    135.26    316.28    842.52   2073.66
+  v2_b7d      all |  4,901,076    494.36    137.17    334.76    978.37   2715.05
+  v2_b7d  reached |  1,168,843    348.57    108.46    246.40    670.81   1788.42
+  v2_b7d   failed |  3,732,233    540.02    152.81    368.54   1065.11   2921.63
+ v2_b14d      all |  4,621,453    521.46    140.14    346.48   1036.61   2968.56
+ v2_b14d  reached |  1,052,955    354.03    109.96    249.92    683.01   1790.01
+ v2_b14d   failed |  3,568,498    570.87    155.95    381.66   1133.46   3218.56
+
+[VIEW D] 2. BY |z| BAND (view C's bands, by abs_z): events, median and mean PRIZE bp of notional (main) | median and mean SPREAD bp (secondary)
+        band |                       v2                        |                     v2_b7d                      |                     v2_b14d                    
+             |     events prize med prize mean sprd med sprd mean |     events prize med prize mean sprd med sprd mean |     events prize med prize mean sprd med sprd mean
+    [0, 2.5) |  2,712,548    107.02     131.62   217.99    281.10 |  2,424,962    126.09     159.99   252.29    344.84 |  2,248,825    128.57     163.53   260.86    358.46
+    [2.5, 3) |  1,211,312    147.09     176.78   318.79    405.04 |  1,218,347    172.46     214.81   356.29    486.89 |  1,174,255    177.68     221.49   365.66    498.30
+    [3, 3.5) |    674,051    181.26     215.04   412.05    521.46 |    665,812    214.93     266.23   455.07    622.40 |    632,243    222.67     278.34   463.29    636.22
+    [3.5, 4) |    316,460    218.62     256.93   518.66    658.97 |    301,340    265.28     328.43   570.17    780.29 |    278,280    274.66     345.64   575.81    797.50
+    [4, 4.5) |    142,208    255.29     301.42   622.84    805.94 |    135,281    320.92     399.37   694.21    952.24 |    123,997    337.30     434.42   711.92   1006.52
+    [4.5, 5) |     66,333    292.90     350.45   722.36    948.10 |     65,241    382.43     476.60   828.63   1131.81 |     61,377    417.16     539.44   880.64   1239.52
+      [5, 6) |     52,413    345.96     422.14   847.67   1137.15 |     55,438    464.00     582.84   998.81   1370.00 |     56,657    556.19     696.64  1147.36   1576.82
+      [6, 7) |     17,254    445.33     528.67  1026.22   1332.03 |     20,204    573.99     707.98  1214.48   1620.90 |     24,848    719.70     874.85  1469.91   1992.95
+      [7, 8) |      7,256    563.29     663.08  1275.30   1585.16 |      9,189    725.18     922.27  1509.34   2002.90 |     13,202    857.94    1061.63  1774.36   2392.70
+     [8, 10) |      3,727    687.36     845.07  1657.56   2150.89 |      5,262    988.26    1259.61  2061.50   2695.96 |      7,769   1117.14    1383.31  2289.41   2981.19
+   [10, inf) |          0       n/a        n/a      n/a       n/a |          0       n/a        n/a      n/a       n/a |          0       n/a        n/a      n/a       n/a
+
+[VIEW D] 3. GROSS PRIZE IF REACHED = sum of prize bp over REACHED events / ALL events (bp of notional, GROSS, BEFORE COSTS, failures counted as zero): the average bp of notional a revert pays per event taken; the spread-bp version (secondary) beside it
+        band |                  v2                  |                v2_b7d                |               v2_b14d               
+             |     events  reached prize/ev  sprd/ev |     events  reached prize/ev  sprd/ev |     events  reached prize/ev  sprd/ev
+    [0, 2.5) |  2,712,548  997,988    40.55    88.65 |  2,424,962  720,889    36.40    79.55 |  2,248,825  654,680    36.38    80.81
+    [2.5, 3) |  1,211,312  332,632    41.33    99.25 |  1,218,347  248,058    33.50    77.63 |  1,174,255  226,642    32.54    74.10
+    [3, 3.5) |    674,051  164,323    44.72   114.95 |    665,812  113,505    34.46    82.32 |    632,243   99,037    32.74    75.26
+    [3.5, 4) |    316,460   71,556    50.06   136.48 |    301,340   45,616    37.76    92.17 |    278,280   38,292    35.55    81.91
+    [4, 4.5) |    142,208   30,865    56.66   159.64 |    135,281   19,197    42.20   101.93 |    123,997   15,678    39.17    91.75
+    [4.5, 5) |     66,333   14,357    66.01   186.25 |     65,241    8,844    46.44   111.11 |     61,377    7,314    43.66   100.29
+      [5, 6) |     52,413   11,376    79.03   214.62 |     55,438    7,318    54.21   128.31 |     56,657    6,125    45.34   104.05
+      [6, 7) |     17,254    3,894   102.01   265.17 |     20,204    2,869    80.92   182.36 |     24,848    2,546    63.12   143.64
+      [7, 8) |      7,256    1,530   120.52   315.02 |      9,189    1,525   138.60   316.69 |     13,202    1,371    96.12   205.13
+     [8, 10) |      3,727      759   162.90   453.48 |      5,262    1,022   216.87   495.64 |      7,769    1,270   222.76   509.53
+   [10, inf) |          0        0      n/a      n/a |          0        0      n/a      n/a |          0        0      n/a      n/a
+  ALL EVENTS |  5,203,562 1,629,280    43.40   103.05 |  4,901,076 1,168,843    36.56    83.13 |  4,621,453 1,052,955    35.76    80.66
+
+[VIEW D] 4. SCALE ONLY: SIZE1's taker cost reference (bp of notional, the same basis as the prize above), read from the log (printed verbatim)
+  source: research/model/diagnostics/size1_dislocation.log (sha256 13780c347b37)
+  [SIZE1] --- ALL: n 3,042,993
+  [SIZE1]   measure                 mean      median         p10         p90
+  [SIZE1]   taker cost bp         17.626      15.478      11.669      24.136
+
+[VIEW D] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/cornerD/viewD.csv (data file, not committed)
+[VIEW D] vault_loader not imported (asserted). DONE
+```
