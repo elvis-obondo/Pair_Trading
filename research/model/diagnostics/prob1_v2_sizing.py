@@ -4,7 +4,8 @@
 
 STEPS (every step logged; prob1_v2_sizing.json is rewritten after every step, so a crash keeps what was measured):
  1. The PROB1 model matrix by prob1_matrix.assemble (same rows, columns, role relabel, near-copy list and degenerate rule as the full run). Seconds, size, peak memory.
- 2. REGIME PRE-CHECK (brief section 3): the input rank90_idx_abs_ret_7d, its NaN share by calendar month of t0, 2025-06 .. 2026-07, over all model rows. Counts only.
+ 2. BLANK (NaN) SHARE BY MONTH (brief section 3, user ruling 2026-12-10: no regime rule): for EVERY input of the matrix, its NaN share by calendar month of t0 over all model rows -> nan_share_by_month.csv. A receipt: nothing is chosen from it.
+    Also logs how many of the four dropped inputs (ret_idx_7d, ret_idx_7d_seg, rank90_idx_abs_ret_7d, rank90_idx_abs_ret_7d_seg) are in the matrix and the input count after dropping them.
  3. Row counts of every window the plan uses: the search window (train t0 <= 2025-09-01 00:00 - 10 h; validation 2025-09-01 <= t0 <= 2025-11-01 00:00 - 10 h), the confirm fits and the six walk-forward folds.
  4. Target set-up time for a (clip at the fit rows' 1st / 99th percentiles), b (y / (wa x sigma x 1e4); the count of rows whose denominator is not finite or not > 0 is printed, they get 0 for timing only), c (lambdarank: relevance 0..4 = the fit rows'
     quintile of y, one group per t0, group sizes), d (percentile rank of y among the events with the same t0), e (y > 0). Labels are placed on Datasets with set_label / set_group.
@@ -120,16 +121,30 @@ def main():
     J["n_rows"], J["n_features"] = len(y), len(names)
     log(f"[V2-SIZE] 1. MATRIX built: {len(y):,} rows x {len(names)} columns float32 = {J['matrix_gb']:.1f} GB; {J['matrix_seconds']:.0f} s; peak {J['matrix_peak_gb']:.1f} GB")
     save_json(jp, J)
-    # ---------------------------------------------------------------- 2 regime pre-check
-    j = names.index("rank90_idx_abs_ret_7d")
-    col = X[:, j]
+    # ---------------------------------------------------------------- 2 blank (NaN) share by month, every input (receipt only; nothing is chosen from it)
+    assert bool(np.all(np.diff(t_ns) >= 0)), "t0 is not sorted: the month blocks below would be wrong"
     mon = pd.Series(t0).dt.strftime("%Y-%m").to_numpy()
-    pre = {}
-    for m in sorted(set(mon)):
-        k = mon == m
-        pre[m] = [int(k.sum()), int(np.isnan(col[k]).sum()), float(np.isnan(col[k]).mean())]
-        log(f"[V2-SIZE] 2. PRE-CHECK rank90_idx_abs_ret_7d {m}: rows {pre[m][0]:,}, NaN {pre[m][1]:,}, NaN share {pre[m][2]:.4f}")
-    J["precheck"] = {"column": "rank90_idx_abs_ret_7d", "by_month": pre}
+    months = sorted(set(mon))
+    bounds = {m: (int(np.searchsorted(mon, m, side="left")), int(np.searchsorted(mon, m, side="right"))) for m in months}
+    nan_ct = np.zeros((len(months), len(names)), np.int64)
+    rows_m = np.zeros(len(months), np.int64)
+    for i, m in enumerate(months):
+        lo_, hi_ = bounds[m]
+        assert hi_ - lo_ == int((mon == m).sum()), "month block is not contiguous"
+        rows_m[i] = hi_ - lo_
+        for c0 in range(lo_, hi_, 100_000):
+            nan_ct[i] += np.isnan(X[c0:min(c0 + 100_000, hi_)]).sum(axis=0)
+        log(f"[V2-SIZE] 2. NAN-SHARE month {m}: rows {rows_m[i]:,}")
+    with open(os.path.join(out_dir, "nan_share_by_month.csv"), "w") as fh:
+        fh.write("input," + ",".join(months) + "\n")
+        fh.write("rows," + ",".join(str(int(v)) for v in rows_m) + "\n")
+        for j, nm in enumerate(names):
+            fh.write(nm + "," + ",".join(f"{nan_ct[i, j] / rows_m[i]:.6f}" for i in range(len(months))) + "\n")
+    DROP4 = ["ret_idx_7d", "ret_idx_7d_seg", "rank90_idx_abs_ret_7d", "rank90_idx_abs_ret_7d_seg"]
+    present = [c for c in DROP4 if c in names]
+    J["nan_share"] = {"file": "nan_share_by_month.csv", "months": months, "rows": [int(v) for v in rows_m], "n_inputs": len(names)}
+    J["drop4"] = {"listed": DROP4, "present_in_matrix": present, "inputs_before": len(names), "inputs_after_drop": len(names) - len(present)}
+    log(f"[V2-SIZE] 2. INPUTS: {len(names)} in the matrix; of the four strict-7-day-index inputs {present} are present; {len(names) - len(present)} inputs remain after dropping them (timing below still uses all {len(names)}: 4 extra columns change a tree's time by well under 1%)")
     save_json(jp, J)
     # ---------------------------------------------------------------- 3 windows
     ss = lambda ts, side: int(np.searchsorted(t0.astype("datetime64[ns]"), np.datetime64(pd.Timestamp(ts).to_datetime64(), "ns"), side=side))
