@@ -1,0 +1,24 @@
+# HL-PROB1 FULL RUN: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat (AWS spend, S3 reads of the 18 v2 SEARCH files = 14.73 GiB, S3 writes: payload, checkpoints and results under prob1/full1/).
+# Budget approved by the user through the planner (2026-12-10): up to about 3.15 USD, one r7i.8xlarge spot machine, about 4 h. This is the cost decision only, not the launch yes.
+# Before the launch: commit the checked code, build the payload from the COMMITTED tree and sha256 it:
+#     git archive --format=tar.gz HEAD research docs/release_v1/partz_v1_pair.csv > <scratchpad>/prob1_run_payload.tar.gz ; shasum -a 256 <scratchpad>/prob1_run_payload.tar.gz
+#   S3 write (new object): aws s3 cp <scratchpad>/prob1_run_payload.tar.gz s3://pair-trading-hl-289869684922/prob1/payload/<sha>.tar.gz --region ap-northeast-1
+#   Substitute __PAYLOAD_SHA__ in aws_prob1_run_userdata.sh into aws_prob1_run_userdata_run.sh (untracked).
+# Same machine, AMI, profile, network and zone as the sizing run (r7i.8xlarge, one-time spot, Tokyo 1d, 100 GB gp3, terminate at the end).
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=prob1-full},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-PROB1-full-run}]' \
+  --user-data file://research/model/aws_prob1_run_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh (Monitor tool; read-only; wakes the builder when the instance is gone). Logs: s3://pair-trading-hl-289869684922/prob1/full1/<payload sha>/run_logs/<id>/prob1-full-run.log; results and checkpoints: s3://.../prob1/full1/<payload sha>/out/.
+# SPOT RECLAIM: the instance terminates; launching the SAME command again restores out/ from S3 and skips every finished fit and period (a reclaim costs at most the fit in progress, about 1 to 10 minutes of work). Each relaunch needs the user's yes.
+# Reads: the 18 v2 search files listed in the userdata plus the v2 MANIFEST; no vault file. Writes: prob1/payload (one object), prob1/full1/<payload sha>/ (run logs, fits, P1..P6 test predictions, metas, logs, the report).
+# Cost (sizing projection, spot 1d mean 0.775, max 0.786 USD/h): 400-tree fits 1.38 USD / 1.8 h; 1,000-tree 2.02 USD / 2.6 h; 2,000-tree cap on every fit 3.15 USD / 4.1 h (one machine). The 5 h hard stop caps the instance at about 3.9 USD at the max price. Not in the projection: the validation/test scoring code (timed at 1.8 min, logs/prob1/prob1_eval_timing.log).

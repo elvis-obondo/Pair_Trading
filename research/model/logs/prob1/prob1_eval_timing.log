@@ -1,0 +1,8 @@
+[PROB1-TIMING] events per day 29,000 (upper bound), numpy 2.4.6
+[PROB1-TIMING] pick_mask on one 31-day segment of 899,000 events: 0.6 s, picks 8,742
+[PROB1-TIMING] month_avgs on a 61-day validation window of 1,769,000 events (two segments): 1.1 s
+[PROB1-TIMING] validation scorings per run: 6 periods x (4 settings + 10 penalties) = 84; time at this rate 1.6 min
+[PROB1-TIMING] one_per_pair on 30,000 picks: 0.02 s
+[PROB1-TIMING] concentration on 30,000 picks, 197 coins, 288,545 minutes: 0.63 s
+[PROB1-TIMING] day_bootstrap, 6 periods x 10,000 repeats with a comparison: 0.3 s (the gate calls it 3 times per verdict, 2 verdicts)
+[PROB1-TIMING] ESTIMATED scoring/readout time for the whole run: 1.8 min on this machine (single thread)
