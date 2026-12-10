@@ -1,0 +1,18 @@
+[YT2PULL] work folder /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/in
+[YT2PULL] laptop/research/model/logs/fill1/mids/ -> fill1_mids: 412 files, 0.615 GB
+[YT2PULL] rebuild1/mids_ext/ -> mids_ext: 506 files, 0.147 GB
+[YT2PULL] laptop/research/model/logs/s2/g8_slim/ -> g8_slim: 496 files, 1.301 GB
+[YT2PULL] laptop/research/model/logs/profit1/fundinghist_cache/ -> fundinghist: 0 files, 0.000 GB
+[YT2PULL] master/versions/v2/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 5,374,981 rows -> 257 MB, sha256 69a03da7e382
+[YT2PULL] master/versions/v2/pair/events_summary.parquet columns ['event_id', 'build_event_id', 'ticker_a', 'ticker_b', 'entry_time', 'abs_z', 'split', 'label_gap']: 5,374,981 rows -> 102 MB, sha256 705c3236caea
+[YT2PULL] master/versions/v2_b7d/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 5,053,908 rows -> 241 MB, sha256 be8f6d07e87e
+[YT2PULL] master/versions/v2_b7d/pair/events_summary.parquet columns ['event_id', 'build_event_id', 'ticker_a', 'ticker_b', 'entry_time', 'abs_z', 'split', 'label_gap']: 5,053,908 rows -> 96 MB, sha256 859a1b0c0805
+[YT2PULL] master/versions/v2_b14d/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 4,761,479 rows -> 227 MB, sha256 cc18cac059d6
+[YT2PULL] master/versions/v2_b14d/pair/events_summary.parquet columns ['event_id', 'build_event_id', 'ticker_a', 'ticker_b', 'entry_time', 'abs_z', 'split', 'label_gap']: 4,761,479 rows -> 90 MB, sha256 148ca0ced925
+[YT2PULL] master/versions/v2_vault/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 1,226,005 rows -> 59 MB, sha256 e46efa1d685d
+[YT2PULL] master/versions/v2_vault/pair/events_summary.parquet columns ['event_id', 'build_event_id', 'ticker_a', 'ticker_b', 'entry_time', 'abs_z', 'split', 'label_gap']: 1,226,005 rows -> 23 MB, sha256 2283c858181b
+[YT2PULL] master/versions/v2_b7d_vault/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 1,116,752 rows -> 54 MB, sha256 b0ebd06b153a
+[YT2PULL] master/versions/v2_b7d_vault/pair/events_summary.parquet columns ['event_id', 'build_event_id', 'ticker_a', 'ticker_b', 'entry_time', 'abs_z', 'split', 'label_gap']: 1,116,752 rows -> 21 MB, sha256 6ad68f70d9e9
+[YT2PULL] master/versions/v2_b14d_vault/pair/events.parquet columns ['event_id', 'ticker_a', 'ticker_b', 'entry_time', 'z', 'beta', 'alpha', 'mu', 'sigma']: 1,012,512 rows -> 48 MB, sha256 245af076e5d2
+[YT2PULL] master/versions/v2_b14d_vault/pair/events_summary.parquet columns ['event_id', 'build_event_id', 'ticker_a', 'ticker_b', 'entry_time', 'abs_z', 'split', 'label_gap']: 1,012,512 rows -> 19 MB, sha256 b0282f69ad36
+[YT2PULL] DONE (reads only)

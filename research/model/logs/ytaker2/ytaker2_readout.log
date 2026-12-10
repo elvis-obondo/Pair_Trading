@@ -1,0 +1,79 @@
+[YT2READOUT] script sha256 ee9d6fac6f78; out folder /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out
+
+[YT2READOUT] ===== v2: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/v2/ytaker_search.parquet (sha256 034a8a10a632), 5,374,981 rows =====
+[YT2READOUT] v2 status counts train: 0 2,474,639, 1 233
+[YT2READOUT] v2 status counts test: 0 2,865,920, 3 6, 4 34,183
+[YT2READOUT] v2 status counts train + test: 0 5,340,559, 1 233, 3 6, 4 34,183
+[YT2READOUT] v2 HEADLINE (status ok and finite y_taker; share = y_taker > 0 / ok events)
+                        train + test | ok events  5,340,559 | share y_taker > 0   53.89% | mean    -12.86 bp | median     13.32 bp
+                                test | ok events  2,865,920 | share y_taker > 0   53.63% | mean    -12.72 bp | median     12.84 bp
+                               train | ok events  2,474,639 | share y_taker > 0   54.19% | mean    -13.03 bp | median     13.83 bp
+[YT2READOUT] v2 WITH label_gap == 1 EXCLUDED (as the corner views)
+        train + test, label_gap == 0 | ok events  5,171,369 | share y_taker > 0   53.91% | mean    -12.64 bp | median     13.44 bp
+                test, label_gap == 0 | ok events  2,750,948 | share y_taker > 0   53.70% | mean    -12.15 bp | median     13.16 bp
+               train, label_gap == 0 | ok events  2,420,421 | share y_taker > 0   54.15% | mean    -13.20 bp | median     13.74 bp
+[YT2READOUT] v2 BY |z| BAND (abs_z; train + test; ok events with a finite y_taker)
+                            [0, 2.5) | ok events  2,790,385 | share y_taker > 0   54.03% | mean    -13.57 bp | median     13.34 bp
+                            [2.5, 3) | ok events  1,240,877 | share y_taker > 0   52.63% | mean    -14.61 bp | median      8.35 bp
+                            [3, 3.5) | ok events    689,451 | share y_taker > 0   53.43% | mean    -15.36 bp | median     12.14 bp
+                            [3.5, 4) | ok events    323,436 | share y_taker > 0   54.58% | mean    -14.99 bp | median     18.43 bp
+                            [4, 4.5) | ok events    145,550 | share y_taker > 0   55.90% | mean    -13.84 bp | median     27.35 bp
+                            [4.5, 5) | ok events     67,913 | share y_taker > 0   57.49% | mean     -2.42 bp | median     40.69 bp
+                              [5, 6) | ok events     53,852 | share y_taker > 0   60.04% | mean     23.90 bp | median     62.40 bp
+                              [6, 7) | ok events     17,808 | share y_taker > 0   65.36% | mean     78.68 bp | median    114.68 bp
+                              [7, 8) | ok events      7,497 | share y_taker > 0   69.29% | mean    160.83 bp | median    175.25 bp
+                             [8, 10) | ok events      3,790 | share y_taker > 0   71.37% | mean    267.12 bp | median    274.25 bp
+                           [10, inf) | ok events          0 | share y_taker > 0     nan% | mean       nan bp | median       nan bp
+
+[YT2READOUT] ===== v2_b7d: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/v2_b7d/ytaker_search.parquet (sha256 53c106432155), 5,053,908 rows =====
+[YT2READOUT] v2_b7d status counts train: 0 2,317,898, 1 195
+[YT2READOUT] v2_b7d status counts test: 0 2,708,861, 4 26,954
+[YT2READOUT] v2_b7d status counts train + test: 0 5,026,759, 1 195, 4 26,954
+[YT2READOUT] v2_b7d HEADLINE (status ok and finite y_taker; share = y_taker > 0 / ok events)
+                        train + test | ok events  5,026,759 | share y_taker > 0   52.45% | mean    -13.62 bp | median      7.96 bp
+                                test | ok events  2,708,861 | share y_taker > 0   52.29% | mean    -12.53 bp | median      7.70 bp
+                               train | ok events  2,317,898 | share y_taker > 0   52.64% | mean    -14.89 bp | median      8.23 bp
+[YT2READOUT] v2_b7d WITH label_gap == 1 EXCLUDED (as the corner views)
+        train + test, label_gap == 0 | ok events  4,875,724 | share y_taker > 0   52.45% | mean    -13.43 bp | median      7.97 bp
+                test, label_gap == 0 | ok events  2,605,445 | share y_taker > 0   52.31% | mean    -11.93 bp | median      7.82 bp
+               train, label_gap == 0 | ok events  2,270,279 | share y_taker > 0   52.60% | mean    -15.14 bp | median      8.12 bp
+[YT2READOUT] v2_b7d BY |z| BAND (abs_z; train + test; ok events with a finite y_taker)
+                            [0, 2.5) | ok events  2,491,349 | share y_taker > 0   51.99% | mean    -14.63 bp | median      6.15 bp
+                            [2.5, 3) | ok events  1,248,392 | share y_taker > 0   51.38% | mean    -16.27 bp | median      4.14 bp
+                            [3, 3.5) | ok events    681,325 | share y_taker > 0   52.84% | mean    -16.79 bp | median      9.40 bp
+                            [3.5, 4) | ok events    308,072 | share y_taker > 0   54.69% | mean    -16.37 bp | median     18.53 bp
+                            [4, 4.5) | ok events    138,371 | share y_taker > 0   56.35% | mean    -14.33 bp | median     29.19 bp
+                            [4.5, 5) | ok events     66,750 | share y_taker > 0   57.27% | mean    -10.08 bp | median     39.92 bp
+                              [5, 6) | ok events     56,920 | share y_taker > 0   58.01% | mean      6.76 bp | median     52.03 bp
+                              [6, 7) | ok events     20,686 | share y_taker > 0   60.65% | mean     88.23 bp | median     78.04 bp
+                              [7, 8) | ok events      9,499 | share y_taker > 0   65.35% | mean    285.46 bp | median    140.68 bp
+                             [8, 10) | ok events      5,395 | share y_taker > 0   67.64% | mean    467.05 bp | median    318.15 bp
+                           [10, inf) | ok events          0 | share y_taker > 0     nan% | mean       nan bp | median       nan bp
+
+[YT2READOUT] ===== v2_b14d: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/v2_b14d/ytaker_search.parquet (sha256 2acfec7dba08), 4,761,479 rows =====
+[YT2READOUT] v2_b14d status counts train: 0 2,146,531, 1 94
+[YT2READOUT] v2_b14d status counts test: 0 2,594,096, 3 2, 4 20,756
+[YT2READOUT] v2_b14d status counts train + test: 0 4,740,627, 1 94, 3 2, 4 20,756
+[YT2READOUT] v2_b14d HEADLINE (status ok and finite y_taker; share = y_taker > 0 / ok events)
+                        train + test | ok events  4,740,627 | share y_taker > 0   52.21% | mean    -13.97 bp | median      7.19 bp
+                                test | ok events  2,594,096 | share y_taker > 0   52.35% | mean    -11.40 bp | median      7.94 bp
+                               train | ok events  2,146,531 | share y_taker > 0   52.05% | mean    -17.08 bp | median      6.39 bp
+[YT2READOUT] v2_b14d WITH label_gap == 1 EXCLUDED (as the corner views)
+        train + test, label_gap == 0 | ok events  4,601,818 | share y_taker > 0   52.24% | mean    -13.53 bp | median      7.30 bp
+                test, label_gap == 0 | ok events  2,497,385 | share y_taker > 0   52.40% | mean    -10.44 bp | median      8.15 bp
+               train, label_gap == 0 | ok events  2,104,433 | share y_taker > 0   52.05% | mean    -17.19 bp | median      6.41 bp
+[YT2READOUT] v2_b14d BY |z| BAND (abs_z; train + test; ok events with a finite y_taker)
+                            [0, 2.5) | ok events  2,310,497 | share y_taker > 0   51.71% | mean    -14.95 bp | median      5.29 bp
+                            [2.5, 3) | ok events  1,202,904 | share y_taker > 0   51.26% | mean    -16.50 bp | median      3.79 bp
+                            [3, 3.5) | ok events    647,151 | share y_taker > 0   52.78% | mean    -18.07 bp | median      9.20 bp
+                            [3.5, 4) | ok events    284,640 | share y_taker > 0   54.40% | mean    -16.62 bp | median     17.28 bp
+                            [4, 4.5) | ok events    126,908 | share y_taker > 0   56.07% | mean    -17.54 bp | median     28.04 bp
+                            [4.5, 5) | ok events     63,001 | share y_taker > 0   57.24% | mean     -7.29 bp | median     39.82 bp
+                              [5, 6) | ok events     58,392 | share y_taker > 0   56.15% | mean     -8.64 bp | median     38.16 bp
+                              [6, 7) | ok events     25,549 | share y_taker > 0   56.28% | mean     55.91 bp | median     38.65 bp
+                              [7, 8) | ok events     13,596 | share y_taker > 0   57.73% | mean    172.81 bp | median     52.79 bp
+                             [8, 10) | ok events      7,989 | share y_taker > 0   65.29% | mean    502.14 bp | median    213.82 bp
+                           [10, inf) | ok events          0 | share y_taker > 0     nan% | mean       nan bp | median       nan bp
+
+[YT2READOUT] CSV written: /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out/readout.csv (data file, not committed)
+[YT2READOUT] no vault file was opened (every path asserted). DONE

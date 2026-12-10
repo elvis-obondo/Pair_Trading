@@ -1,0 +1,9 @@
+[YT2REWALK] script sha256 d8cedd16a92f; work /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/in; out /Users/elvisobondo/Pair_Trading/research/model/logs/ytaker2/out; events per set 1000; tolerance 1e-09 bp
+[YT2REWALK] shares no code with the build: s2_target_lib, ytaker2_build, vault_loader, harness not in sys.modules (asserted); data libraries in use: ['hashlib', 'math', 'numpy', 'os', 'pandas', 'pyarrow', 'sys']
+[YT2REWALK] v2: 189 of 189 coins of the sampled events have a fundinghist file
+[YT2REWALK] v2: 1,000 ok search events re-walked (train 462, test 538); status, trigger_k, exit_k equal and |y_taker difference| < 1e-09 bp on 1,000; mismatches 0; max |difference| 1.23e-11 bp over 1,000 compared (values not printed)
+[YT2REWALK] v2_b7d: 190 of 190 coins of the sampled events have a fundinghist file
+[YT2REWALK] v2_b7d: 1,000 ok search events re-walked (train 464, test 536); status, trigger_k, exit_k equal and |y_taker difference| < 1e-09 bp on 1,000; mismatches 0; max |difference| 9.49e-12 bp over 1,000 compared (values not printed)
+[YT2REWALK] v2_b14d: 187 of 187 coins of the sampled events have a fundinghist file
+[YT2REWALK] v2_b14d: 1,000 ok search events re-walked (train 441, test 559); status, trigger_k, exit_k equal and |y_taker difference| < 1e-09 bp on 1,000; mismatches 0; max |difference| 8.87e-12 bp over 1,000 compared (values not printed)
+[YT2REWALK] PASS: every re-walked event reproduces the written file. The vault file was never opened. DONE
