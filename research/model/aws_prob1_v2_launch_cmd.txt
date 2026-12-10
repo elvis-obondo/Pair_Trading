@@ -1,0 +1,22 @@
+# HL-PROB1 v2 PIPELINE: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat. Same machine, AMI, profile, network and zone as the full run and the sizing.
+# Before the launch: commit the checked code, build the payload from the COMMITTED tree: git archive --format=tar.gz HEAD research docs/release_v1/partz_v1_pair.csv > <scratchpad>/prob1_v2_payload.tar.gz ; shasum -a 256 it;
+#   S3 write (new object): aws s3 cp <tarball> s3://pair-trading-hl-289869684922/prob1/payload/<sha>.tar.gz --region ap-northeast-1 ; substitute __PAYLOAD_SHA__ in aws_prob1_v2_userdata.sh into aws_prob1_v2_userdata_run.sh (untracked).
+
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=prob1-v2},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-PROB1-v2-pipeline}]' \
+  --user-data file://research/model/aws_prob1_v2_userdata_run.sh \
+  --count 1
+
+# Then at once: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh (Monitor tool; 30-minute expiry, re-arm). Logs and results: s3://pair-trading-hl-289869684922/prob1/v2run/<payload sha>/ (run log, out/ synced every 60 s: prob1_v2.log, search/<target>.jsonl, select.json, confirm.json, P<k>_test.npz, prob1_v2_report.log).
+# Reads: the 18 v2 search files and the v2 MANIFEST; no vault file. Writes: one payload object and the results (about 200 MB at most: the six test-prediction files). Hard stop 16 h (12.6 USD at the 7-day maximum spot price 0.786 USD/h).
+# Cost estimate (not billed figures), from the sizing [HL-PROB1-V2-SIZING]: search 4.2 h (T 400) to 7.0 h (T 1,000) with 50% pruned and a Dataset per trial (the pipeline reuses the Datasets: less), confirm + walk-forward about 2 h at 1,000 trees; whole pipeline about 5.5 to 9 h = 4.3 to 7.1 USD at 0.775 USD/h. 3,000 trees per trial with no pruning would be about 26 h: the hard stop would end the run first and a relaunch (a new user yes) resumes.
+
