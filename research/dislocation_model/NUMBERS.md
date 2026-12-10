@@ -15150,3 +15150,32 @@ Committed ytaker2_tests.py sha256 (first 12): 7eaa4c7daaed (the tests log was pr
 
 File sha256 (first 12): ytaker2_pull.log d5145a579f53, ytaker2_build.log b448c6d96ba9, ytaker2_tests.log 6ba8a9d35cb5, s2_target_tests_regression.log 47ad282c16af, ytaker2_rewalk.log 26c0d3984282, ytaker2_readout.log e3f60b8a638c
 
+
+## [G5 TEST v2] t_g5 on the delivered v2 search files, with the fixed poison test (AWS r6i.2xlarge)
+
+Scripts: research/dataset/master_tests_g5.py (poison_raw: poison values stay in each column's range; commit ba1b6cb), launch files research/model/aws_g5test_userdata.sh and aws_g5test_launch_cmd.txt, section generator research/model/diagnostics/g5test_numbers_gen.py. Logs: research/model/logs/g5test/ (instance log, the test's own log, test_status.json). Inputs: master/versions/v2 pair and coin events and G5 tables (search only; the v2_vault prefix was not read) and build2/d3/asm/flow/. The earlier crash of this test (rebuild1_v2/stage_logs/master_tests_g5.log) was the int64 guard in master_g5.ccum on poison values outside the share's range.
+
+```
+[G5T-AWS] python/numpy/pandas/pyarrow: 3.12.16 2.4.6 2.3.3 24.0.0
+[G5T-AWS] payload sha256 a0326b79c3255d83a7c80f505e458f7e91d0c6a25a44bdf4bf68ed004a1672b7 (expected a0326b79c3255d83a7c80f505e458f7e91d0c6a25a44bdf4bf68ed004a1672b7)
+[G5T-AWS] sha256 research/dataset/master_tests_g5.py: 006f50dceeb50960a718a99c64733c0b3a4c1ae52c525cbae428415c869bdd67
+[G5T-AWS] inputs pulled: flow files 206, 5.7G; work files 9, 4.9G  Thu Dec 10 04:44:43 UTC 2026
+[G5T-PREFLIGHT] pair: 5,374,981 events; every file's sha256 equals the v2 MANIFEST and every G5 table has the events' event_id in the same order
+[G5T-PREFLIGHT] coin: 60,205 events; every file's sha256 equals the v2 MANIFEST and every G5 table has the events' event_id in the same order
+[G5T-AWS] start t_g5 Thu Dec 10 04:44:49 UTC 2026
+[G5T-AWS] t_g5 exit 0  Thu Dec 10 04:52:09 UTC 2026; last lines:
+[G5T-AWS] test status t_g5: CLEARED (exit 0)
+
+[G5 INVARIANTS] PASS (shares in [0,1], imb in [-1,1], net weights in [0,1], the twelve 5-minute bins add up to the 60-minute window)
+[G5 SWAP] PASS on the building blocks (d held fixed): net(x_A, x_B, wA) = net(x_B, x_A, 1 - wA) and equals the stored net columns on 100,000 events; the leg block is a function of (coin, cutoff, push sign) only
+[G5 INDEP] 2000 legs: 278,000 comparisons; mismatches 0; worst error / tolerance 0.001 [105s]
+[G5 INDEP] PASS
+[G5 POISON] 1000 pair legs + 300 coin legs (all raw flow minutes at or after o replaced), 139 columns each: changed in 0 cases [299s]
+[G5 POISON] PASS
+[TESTS G5] ALL PASS [437s]
+
+[test_status.json] t_g5: CLEARED (exit 0) at 2026-12-10T04:52:09Z
+```
+
+File sha256 (first 12): g5test-run.log a3e59b6d8fc0, master_tests_g5.log a852e3e77e8b, test_status.json e0777e16ad1e
+
