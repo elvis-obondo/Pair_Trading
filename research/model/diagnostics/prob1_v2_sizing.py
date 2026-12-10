@@ -31,7 +31,7 @@ sys.path.insert(0, HERE)
 import lightgbm as lgb  # noqa: E402
 import prob1_matrix as PM  # noqa: E402
 import prob1_run as R  # noqa: E402
-from prob1_sizing import LGBLog, Sampler, clear_peak, rss_gb  # noqa: E402
+from prob1_sizing import LGBLog, clear_peak, rss_gb  # noqa: E402
 
 TARGETS = ["a", "b", "d", "e", "c"]      # c last: set_group stays on the shared Datasets afterwards
 # five settings spanning the brief's ranges: num_leaves 15..255, min_data_in_leaf 500..20,000, feature_fraction 0.1..0.6, lambda_l2 0.1..100, learning_rate 0.02..0.1, max_bin {63, 127, 255}
@@ -109,16 +109,14 @@ def main():
     log(f"[V2-SIZE] start {time.strftime('%FT%TZ', time.gmtime())}; lightgbm {lgb.__version__}; logical cpus {os.cpu_count()}, threads used {nphys}; settings {[s['name'] for s in SETS]}; timed trees {N_TIMED} after {WARMUP} warm-up")
     J = {"threads": nphys, "lightgbm": lgb.__version__, "sets": SETS, "n_timed": N_TIMED, "warmup": WARMUP}
     # ---------------------------------------------------------------- 1 matrix
-    samp = Sampler(every=5)
-    samp.start()
-    clear_peak()
+    clear_peak()      # /proc/self/clear_refs: the kernel's peak counter (VmHWM) restarts here; every phase below resets it again and reads it at the end, so a phase's peak is its own
     t = time.time()
     M = PM.assemble(sets_dir, log)
     X, y, t0 = M["X"], M["y"], M["t0"]
     names = M["names"]
     t_ns = t0.astype("datetime64[ns]").astype(np.int64)
     J["matrix_seconds"], J["matrix_gb"] = time.time() - t, X.nbytes / 1e9
-    J["matrix_peak_gb"] = max(rss_gb()[1], samp.peak)
+    J["matrix_peak_gb"] = rss_gb()[1]
     J["n_rows"], J["n_features"] = len(y), len(names)
     log(f"[V2-SIZE] 1. MATRIX built: {len(y):,} rows x {len(names)} columns float32 = {J['matrix_gb']:.1f} GB; {J['matrix_seconds']:.0f} s; peak {J['matrix_peak_gb']:.1f} GB")
     save_json(jp, J)
@@ -200,8 +198,8 @@ def main():
         dva = lgb.Dataset(R.view(X, i_vs, i_ve, cols), lab["a"][1], reference=dtr, params=prm, free_raw_data=False).construct()
         t_va = time.time() - t
         DS[mb] = (dtr, dva)
-        J["dataset_build"][str(mb)] = {"train_s": t_tr, "val_s": t_va, "peak_gb": max(rss_gb()[1], samp.peak)}
-        log(f"[V2-SIZE] 5. DATASETS max_bin {mb}: train {t_tr:.1f} s, validation {t_va:.1f} s, peak {J['dataset_build'][str(mb)]['peak_gb']:.1f} GB (process peak since the last reset; the sampler peak is the larger of the two)")
+        J["dataset_build"][str(mb)] = {"train_s": t_tr, "val_s": t_va, "peak_gb": rss_gb()[1], "rss_after_gb": rss_gb()[0]}
+        log(f"[V2-SIZE] 5. DATASETS max_bin {mb}: train {t_tr:.1f} s, validation {t_va:.1f} s, peak {J['dataset_build'][str(mb)]['peak_gb']:.1f} GB (the process peak since this build began), resident after {J['dataset_build'][str(mb)]['rss_after_gb']:.1f} GB")
         save_json(jp, J)
     # ---------------------------------------------------------------- 7 score function (set up first: the timing fits hand it their predictions)
     sl, yr, week = section5_prep(t_ns[i_vs:i_ve], yv)
@@ -239,7 +237,7 @@ def main():
             d = np.diff([t1] + marks)
             leaves = float(np.mean([ti["num_leaves"] for ti in bst.dump_model()["tree_info"]]))
             rec = {"target": tg, "setting": s["name"], "first_tree_s": float(d[0]), "total_s": total, "s_per_tree_mean": float(d[WARMUP:].mean()), "s_per_tree_median": float(np.median(d[WARMUP:])), "s_per_tree_max": float(d[WARMUP:].max()),
-                   "leaves_mean": leaves, "trees": len(d), "peak_gb": max(rss_gb()[1], samp.peak)}
+                   "leaves_mean": leaves, "trees": len(d), "peak_gb": rss_gb()[1]}
             if len(J["score_eval_s"]) < 3 and tg in ("a", "c") and s["name"] == SETS[0]["name"]:
                 p = np.array(last["p"], dtype=np.float64)
                 for _ in range(5):
@@ -259,9 +257,8 @@ def main():
             save_json(jp, J)
     J["score_eval_median_s"] = float(np.median(J["score_eval_s"]))
     log(f"[V2-SIZE] 7. SECTION 5 SCORE: {J['score_days']} validation days, {J['score_weeks']} weeks; evaluation median {J['score_eval_median_s']:.2f} s of {len(J['score_eval_s'])} timed (values discarded); weekly standard error (2,000 draws) {J['se_s']:.3f} s")
-    J["peak_gb_end"] = max(rss_gb()[1], samp.peak)
-    samp.stop_ev.set()
-    log(f"[V2-SIZE] 8. MEMORY peaks: matrix {J['matrix_peak_gb']:.1f} GB; Datasets " + ", ".join(f"max_bin {k} {v['peak_gb']:.1f}" for k, v in J["dataset_build"].items()) + f"; whole process at the end {J['peak_gb_end']:.1f} GB")
+    J["peak_gb_end"] = rss_gb()[1]      # the peak of the last timing fit (the counter was reset before it)
+    log(f"[V2-SIZE] 8. MEMORY peaks: matrix {J['matrix_peak_gb']:.1f} GB; Datasets " + ", ".join(f"max_bin {k} {v['peak_gb']:.1f}" for k, v in J["dataset_build"].items()) + f"; the last timing fit {J['peak_gb_end']:.1f} GB; the largest peak of the 25 timing fits {max(f['peak_gb'] for f in fits):.1f} GB (each read after its own reset)")
     assert "vault_loader" not in sys.modules
     save_json(jp, J)
     log(f"[V2-SIZE] vault_loader was not imported (asserted); done {time.strftime('%FT%TZ', time.gmtime())}; JSON written. No score was read.")
