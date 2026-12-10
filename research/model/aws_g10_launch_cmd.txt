@@ -1,0 +1,22 @@
+# HL-G10: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat (AWS spend, S3 reads of about 36 GiB, S3 writes: the payload, the run logs and the two output files).
+# Before the launch (each needs the user's yes, stated with size and cost):
+#   1. Commit the checked code, then build the payload from the COMMITTED tree and sha256 it:
+#        git archive --format=tar.gz HEAD research > /tmp/g10_payload.tar.gz ; shasum -a 256 /tmp/g10_payload.tar.gz
+#      S3 write (new object): aws s3 cp /tmp/g10_payload.tar.gz s3://pair-trading-hl-289869684922/g10/payload/<sha>.tar.gz --region ap-northeast-1
+#   2. Substitute __PAYLOAD_SHA__ in aws_g10_userdata.sh into aws_g10_userdata_run.sh (untracked).
+# One machine: r6i.2xlarge (8 vCPU, 64 GiB), ON-DEMAND, Tokyo, same AMI / profile / network as the G5 test; 120 GB gp3 root volume (inputs about 36 GiB + outputs + environment). Shutdown behaviour: STOP.
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r6i.2xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-initiated-shutdown-behavior stop \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":120,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=g10},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-G10-coin-traits-v2}]' \
+  --user-data file://research/model/aws_g10_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh > <scratchpad>/watcher_g10.out &   (read-only; wakes the builder when the instance stops). The real log is s3://pair-trading-hl-289869684922/g10/run_logs/<id>/g10-run.log
+# Reads from S3 (same region, no transfer cost): see research/model/diagnostics/g10_sizing.log. Writes: g10/payload, g10/run_logs, and (only if the tests CLEAR) master/versions/v2/pair/g10.parquet and master/versions/v2_vault/pair/g10.parquet (new objects, nothing overwritten).
+# Cost (rates ASSUMED, typed, not looked up: r6i.2xlarge about 0.67 USD/h, gp3 about 0.096 USD per GB-month): estimate 1.5 h = about 1 USD; the 4 h hard stop caps the instance at about 2.7 USD. The 120 GB volume is about 0.4 USD a day while it exists.
