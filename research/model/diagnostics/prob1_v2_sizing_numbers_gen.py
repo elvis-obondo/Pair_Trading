@@ -172,6 +172,6 @@ for T, Tr in T_SCEN:
     print(f"[V2-GEN] T {T:,}: 1 machine {h1:.2f} h, {cost(h1)[0]:.2f} - {cost(h1)[1]:.2f} USD; 2 machines wall {h2:.2f} h, machine-hours {mh2:.2f}, {cost(mh2)[0]:.2f} - {cost(mh2)[1]:.2f} USD")
 print()
 print("[V2-GEN] 7. MEMORY (GB, peak resident)")
-print(f"[V2-GEN] matrix build peak {J['matrix_peak_gb']:.1f}; matrix {J['matrix_gb']:.1f}; search-window Datasets: " + "; ".join(f"max_bin {k} peak {v['peak_gb']:.1f}" for k, v in J["dataset_build"].items()) + f"; whole process at the end of the timing fits {J['peak_gb_end']:.1f}; the largest single timed fit {max(f['peak_gb'] for f in fits):.1f}")
+print(f"[V2-GEN] matrix build peak {J['matrix_peak_gb']:.1f}; matrix {J['matrix_gb']:.1f}; search-window Datasets: " + "; ".join(f"max_bin {k} peak {v['peak_gb']:.1f}" for k, v in J["dataset_build"].items()) + f"; the largest peak of the 25 timing fits {max(f['peak_gb'] for f in fits):.1f}; the peak of the last timing fit {J['peak_gb_end']:.1f} (each phase's peak counter is reset before it and read after it)")
 print(f"[V2-GEN] largest walk-forward fold (P6, from the FULL RUN's sizing, same code and rows): train + validation Datasets peak {JF['a_dataset_peak_gb']:.1f}; refit Dataset peak {JF['b_dataset_peak_gb']:.1f}; C1 peak {JF['c1']['peak_gb']:.1f}; matrix build peak {JF['matrix_peak_gb']:.1f}")
 print("```")
