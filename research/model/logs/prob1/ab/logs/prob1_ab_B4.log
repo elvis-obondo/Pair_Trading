@@ -1,0 +1,7 @@
+[PROB1-AB] B4 as-coded picks, overlap allowed; calendar weeks Monday to Sunday (UTC, by t0)
+[PROB1-AB] B4 PER PERIOD (average over the six periods): PROB1 average 136.530 bp; 3. week-resampled average, 5th percentile 75.089 bp > 0: True (10000 draws, seed 12345; weeks drawn per period: 6, 3, 5, 5, 5, 5)
+[PROB1-AB] B4 PER PERIOD (average over the six periods): 4. vs C1: PROB1 136.530 bp vs 55.889 bp; paired week-resampled difference 5th percentile 11.014 bp; beats and 5th percentile > 0: True
+[PROB1-AB] B4 PER PERIOD (average over the six periods): 4. vs C2: PROB1 136.530 bp vs 42.240 bp; paired week-resampled difference 5th percentile 28.470 bp; beats and 5th percentile > 0: True
+[PROB1-AB] B4 POOLED (all picks of the test span as one period): PROB1 average 71.926 bp; 3. week-resampled average, 5th percentile -15.015 bp > 0: False (10000 draws, seed 12345; weeks drawn per period: 27)
+[PROB1-AB] B4 POOLED (all picks of the test span as one period): 4. vs C1: PROB1 71.926 bp vs 45.598 bp; paired week-resampled difference 5th percentile -73.115 bp; beats and 5th percentile > 0: False
+[PROB1-AB] B4 POOLED (all picks of the test span as one period): 4. vs C2: PROB1 71.926 bp vs 41.839 bp; paired week-resampled difference 5th percentile -47.030 bp; beats and 5th percentile > 0: False

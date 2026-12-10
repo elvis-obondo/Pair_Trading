@@ -1,0 +1,1259 @@
+[PROB1-AB] B1 chosen trees of the as-coded run (re-fit with the saved tree count; predictions equal the saved ones, see the DETERMINISM lines)
+[PROB1-AB] B1 P1 coded setting (63, 1000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P1 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 2.10185e+09, count 2469169, left 0-S2, right 0-S1
+[PROB1-AB] B1 P1 tree 0 node 0-S2 depth 2: split ret_eth_1h <= -0.0332214 (missing -> right), gain 1.27134e+09, count 2465042, left 0-S3, right 0-S7
+[PROB1-AB] B1 P1 tree 0 node 0-S3 depth 3: split slot2_fund_mean_7d <= 2.48531e-05 (missing -> left), gain 1.26496e+09, count 30269, left 0-S4, right 0-S6
+[PROB1-AB] B1 P1 tree 0 node 0-S4 depth 4: split beta <= 0.148116 (missing -> left), gain 6.94851e+08, count 26758, left 0-S5, right 0-S16
+[PROB1-AB] B1 P1 tree 0 node 0-S5 depth 5: split ret_btc_1h <= -0.0225365 (missing -> left), gain 9.61955e+08, count 4486, left 0-L0, right 0-L6
+[PROB1-AB] B1 P1 tree 0 leaf 0-L0 depth 6: value -21.3559, count 3012
+[PROB1-AB] B1 P1 tree 0 leaf 0-L6 depth 6: value -70.6429, count 1474
+[PROB1-AB] B1 P1 tree 0 node 0-S16 depth 5: split mu <= -0.0258217 (missing -> left), gain 1.15249e+08, count 22272, left 0-L5, right 0-S58
+[PROB1-AB] B1 P1 tree 0 leaf 0-L5 depth 6: value -32.4524, count 1014
+[PROB1-AB] B1 P1 tree 0 node 0-S58 depth 6: split slot1_ret_30d <= -0.357229 (missing -> left), gain 5.41957e+07, count 21258, left 0-L17, right 0-S59
+[PROB1-AB] B1 P1 tree 0 leaf 0-L17 depth 7: value -12.7143, count 10767
+[PROB1-AB] B1 P1 tree 0 node 0-S59 depth 7: split ret_btc_1h <= -0.0225365 (missing -> left), gain 6.7875e+07, count 10491, left 0-L59, right 0-S60
+[PROB1-AB] B1 P1 tree 0 leaf 0-L59 depth 8: value -13.739, count 5242
+[PROB1-AB] B1 P1 tree 0 node 0-S60 depth 8: split vol_ratio_2d <= 1.07037 (missing -> left), gain 9.68004e+07, count 5249, left 0-S61, right 0-L61
+[PROB1-AB] B1 P1 tree 0 node 0-S61 depth 9: split r2 <= 0.783514 (missing -> left), gain 5.86159e+07, count 3139, left 0-L60, right 0-L62
+[PROB1-AB] B1 P1 tree 0 leaf 0-L60 depth 10: value -34.815, count 1430
+[PROB1-AB] B1 P1 tree 0 leaf 0-L62 depth 10: value -21.0905, count 1709
+[PROB1-AB] B1 P1 tree 0 leaf 0-L61 depth 9: value -13.4997, count 2110
+[PROB1-AB] B1 P1 tree 0 node 0-S6 depth 4: split slot2_rv_7d <= 0.00217842 (missing -> left), gain 2.68749e+08, count 3511, left 0-L4, right 0-L7
+[PROB1-AB] B1 P1 tree 0 leaf 0-L4 depth 5: value -36.7445, count 1642
+[PROB1-AB] B1 P1 tree 0 leaf 0-L7 depth 5: value -64.4918, count 1869
+[PROB1-AB] B1 P1 tree 0 node 0-S7 depth 3: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.66574e+08, count 2434773, left 0-S8, right 0-S43
+[PROB1-AB] B1 P1 tree 0 node 0-S8 depth 4: split ps_drawdown <= 7.08869 (missing -> left), gain 1.6009e+08, count 2428551, left 0-S10, right 0-S9
+[PROB1-AB] B1 P1 tree 0 node 0-S10 depth 5: split z_sym <= 5.88045 (missing -> left), gain 1.88536e+08, count 2426115, left 0-S12, right 0-S11
+[PROB1-AB] B1 P1 tree 0 node 0-S12 depth 6: split slot2_rv_24h_rel90 <= 12.6035 (missing -> left), gain 1.31272e+08, count 2417710, left 0-S14, right 0-S13
+[PROB1-AB] B1 P1 tree 0 node 0-S14 depth 7: split z_sym <= -5.96085 (missing -> left), gain 1.22637e+08, count 2414490, left 0-S15, right 0-S17
+[PROB1-AB] B1 P1 tree 0 node 0-S15 depth 8: split slot2_rel_bid_d25 <= 0.330805 (missing -> left), gain 1.24127e+08, count 8062, left 0-S29, right 0-S53
+[PROB1-AB] B1 P1 tree 0 node 0-S29 depth 9: split slot2_fund_mean_7d <= 3.48873e-06 (missing -> left), gain 8.85384e+07, count 4637, left 0-L3, right 0-S31
+[PROB1-AB] B1 P1 tree 0 leaf 0-L3 depth 10: value -8.29221, count 2373
+[PROB1-AB] B1 P1 tree 0 node 0-S31 depth 10: split slot2_rv_24h_rel90 <= 1.74716 (missing -> left), gain 8.56951e+07, count 2264, left 0-L30, right 0-L32
+[PROB1-AB] B1 P1 tree 0 leaf 0-L30 depth 11: value -4.65697, count 1081
+[PROB1-AB] B1 P1 tree 0 leaf 0-L32 depth 11: value 14.8253, count 1183
+[PROB1-AB] B1 P1 tree 0 node 0-S53 depth 9: split r2 <= 0.488052 (missing -> left), gain 5.64493e+07, count 3425, left 0-L16, right 0-L54
+[PROB1-AB] B1 P1 tree 0 leaf 0-L16 depth 10: value -24.0524, count 1004
+[PROB1-AB] B1 P1 tree 0 leaf 0-L54 depth 10: value -9.95668, count 2421
+[PROB1-AB] B1 P1 tree 0 node 0-S17 depth 8: split slot2_ctx_impact_spread_bp <= 57.1482 (missing -> left), gain 1.14063e+08, count 2406428, left 0-S22, right 0-S18
+[PROB1-AB] B1 P1 tree 0 node 0-S22 depth 9: split mkt_taker_1h_rel <= 2.78144 (missing -> left), gain 1.11568e+08, count 2365517, left 0-S39, right 0-S23
+[PROB1-AB] B1 P1 tree 0 node 0-S39 depth 10: split slot2_rv_7d <= 0.00483363 (missing -> left), gain 7.21944e+07, count 2032079, left 0-S41, right 0-S40
+[PROB1-AB] B1 P1 tree 0 node 0-S41 depth 11: split slot2_volume_ratio_30 <= 247.515 (missing -> left), gain 7.0156e+07, count 1969718, left 0-S47, right 0-S42
+[PROB1-AB] B1 P1 tree 0 node 0-S47 depth 12: split rank90_idx_abs_ret_7d <= 0.111227 (missing -> right), gain 6.02927e+07, count 1966251, left 0-S48, right 0-S56
+[PROB1-AB] B1 P1 tree 0 node 0-S48 depth 13: split ret_btc_1h <= -0.00624588 (missing -> left), gain 4.1262e+08, count 88394, left 0-S49, right 0-L49
+[PROB1-AB] B1 P1 tree 0 node 0-S49 depth 14: split volratio_idx_seg <= 0.881932 (missing -> left), gain 1.3348e+08, count 5175, left 0-S50, right 0-L50
+[PROB1-AB] B1 P1 tree 0 node 0-S50 depth 15: split beta <= 0.233479 (missing -> left), gain 1.34507e+08, count 3581, left 0-L15, right 0-L51
+[PROB1-AB] B1 P1 tree 0 leaf 0-L15 depth 16: value -45.5564, count 1368
+[PROB1-AB] B1 P1 tree 0 leaf 0-L51 depth 16: value -25.6066, count 2213
+[PROB1-AB] B1 P1 tree 0 leaf 0-L50 depth 15: value -15.84, count 1594
+[PROB1-AB] B1 P1 tree 0 leaf 0-L49 depth 14: value -13.3288, count 83219
+[PROB1-AB] B1 P1 tree 0 node 0-S56 depth 13: split slot2_ask_d25 <= 695.032 (missing -> right), gain 5.49949e+07, count 1877857, left 0-S57, right 0-L57
+[PROB1-AB] B1 P1 tree 0 node 0-S57 depth 14: split ps_mins_since_big_step <= 2.5 (missing -> right), gain 6.28649e+07, count 2631, left 0-L48, right 0-L58
+[PROB1-AB] B1 P1 tree 0 leaf 0-L48 depth 15: value 3.93855, count 1039
+[PROB1-AB] B1 P1 tree 0 leaf 0-L58 depth 15: value -11.8685, count 1592
+[PROB1-AB] B1 P1 tree 0 leaf 0-L57 depth 14: value -12.8547, count 1875226
+[PROB1-AB] B1 P1 tree 0 node 0-S42 depth 12: split net_top1_human_360 <= 0.349896 (missing -> right), gain 1.82298e+08, count 3467, left 0-L42, right 0-L43
+[PROB1-AB] B1 P1 tree 0 leaf 0-L42 depth 13: value -9.26626, count 1844
+[PROB1-AB] B1 P1 tree 0 leaf 0-L43 depth 13: value -32.238, count 1623
+[PROB1-AB] B1 P1 tree 0 node 0-S40 depth 11: split ps_mins_since_big_step <= 1.5 (missing -> right), gain 7.30816e+07, count 62361, left 0-L40, right 0-L41
+[PROB1-AB] B1 P1 tree 0 leaf 0-L40 depth 12: value -5.75097, count 5620
+[PROB1-AB] B1 P1 tree 0 leaf 0-L41 depth 12: value -11.728, count 56741
+[PROB1-AB] B1 P1 tree 0 node 0-S23 depth 10: split slot2_top3_human_1440 <= 0.147832 (missing -> left), gain 1.54975e+08, count 333438, left 0-S24, right 0-S32
+[PROB1-AB] B1 P1 tree 0 node 0-S24 depth 11: split beta <= 0.390272 (missing -> left), gain 1.97262e+08, count 14190, left 0-L23, right 0-L25
+[PROB1-AB] B1 P1 tree 0 leaf 0-L23 depth 12: value -28.8431, count 3725
+[PROB1-AB] B1 P1 tree 0 leaf 0-L25 depth 12: value -15.4458, count 10465
+[PROB1-AB] B1 P1 tree 0 node 0-S32 depth 11: split slot2_coin_n_resolved <= 145.5 (missing -> left), gain 7.36967e+07, count 319248, left 0-S33, right 0-L33
+[PROB1-AB] B1 P1 tree 0 node 0-S33 depth 12: split beta <= 0.286437 (missing -> left), gain 9.79612e+07, count 267134, left 0-S34, right 0-L34
+[PROB1-AB] B1 P1 tree 0 node 0-S34 depth 13: split rank90_idx_rv_24h_seg <= 0.785069 (missing -> right), gain 1.7403e+08, count 37488, left 0-S38, right 0-S35
+[PROB1-AB] B1 P1 tree 0 node 0-S38 depth 14: split net_imb_30m_pre_6 <= -0.62612 (missing -> right), gain 8.44014e+07, count 14447, left 0-L24, right 0-S46
+[PROB1-AB] B1 P1 tree 0 leaf 0-L24 depth 15: value -26.0186, count 1002
+[PROB1-AB] B1 P1 tree 0 node 0-S46 depth 15: split ret_eth_6h <= 0.0378692 (missing -> left), gain 6.04726e+07, count 13445, left 0-L39, right 0-L47
+[PROB1-AB] B1 P1 tree 0 leaf 0-L39 depth 16: value -11.9726, count 12369
+[PROB1-AB] B1 P1 tree 0 leaf 0-L47 depth 16: value 0.380457, count 1076
+[PROB1-AB] B1 P1 tree 0 node 0-S35 depth 14: split rank90_idx_abs_ret_7d <= 0.737279 (missing -> right), gain 1.91888e+08, count 23041, left 0-S36, right 0-S37
+[PROB1-AB] B1 P1 tree 0 node 0-S36 depth 15: split mkt_taker_1h_rel <= 4.41921 (missing -> left), gain 1.69601e+08, count 4107, left 0-S44, right 0-L37
+[PROB1-AB] B1 P1 tree 0 node 0-S44 depth 16: split rank90_idx_abs_ret_7d <= 0.162276 (missing -> left), gain 6.50405e+07, count 2431, left 0-L35, right 0-L45
+[PROB1-AB] B1 P1 tree 0 leaf 0-L35 depth 17: value -28.5388, count 1141
+[PROB1-AB] B1 P1 tree 0 leaf 0-L45 depth 17: value -44.9491, count 1290
+[PROB1-AB] B1 P1 tree 0 leaf 0-L37 depth 16: value -16.582, count 1676
+[PROB1-AB] B1 P1 tree 0 node 0-S37 depth 15: split mkt_taker_1h_rel <= 9.18777 (missing -> left), gain 1.1999e+08, count 18934, left 0-L36, right 0-L38
+[PROB1-AB] B1 P1 tree 0 leaf 0-L36 depth 16: value -15.7722, count 17526
+[PROB1-AB] B1 P1 tree 0 leaf 0-L38 depth 16: value -30.9387, count 1408
+[PROB1-AB] B1 P1 tree 0 leaf 0-L34 depth 13: value -13.5723, count 229646
+[PROB1-AB] B1 P1 tree 0 leaf 0-L33 depth 12: value -11.9037, count 52114
+[PROB1-AB] B1 P1 tree 0 node 0-S18 depth 9: split d_fund_last <= 0.00047242 (missing -> left), gain 3.13707e+08, count 40911, left 0-S19, right 0-L19
+[PROB1-AB] B1 P1 tree 0 node 0-S19 depth 10: split slot2_hhi_human_360 <= 0.116764 (missing -> right), gain 2.06293e+08, count 39776, left 0-S20, right 0-S27
+[PROB1-AB] B1 P1 tree 0 node 0-S20 depth 11: split mkt_taker_1h_rel <= 0.479676 (missing -> left), gain 4.42799e+08, count 11654, left 0-L18, right 0-S21
+[PROB1-AB] B1 P1 tree 0 leaf 0-L18 depth 12: value -52.2451, count 1004
+[PROB1-AB] B1 P1 tree 0 node 0-S21 depth 12: split slot2_chg1h_bid_d10 <= -3658.04 (missing -> right), gain 1.7974e+08, count 10650, left 0-L21, right 0-S26
+[PROB1-AB] B1 P1 tree 0 leaf 0-L21 depth 13: value -35.0376, count 1287
+[PROB1-AB] B1 P1 tree 0 node 0-S26 depth 13: split slot2_push_total_all_60 <= 102530 (missing -> left), gain 1.02548e+08, count 9363, left 0-S30, right 0-L27
+[PROB1-AB] B1 P1 tree 0 node 0-S30 depth 14: split slot2_rel_bid_d25 <= 0.0351577 (missing -> left), gain 8.72971e+07, count 6340, left 0-L22, right 0-S54
+[PROB1-AB] B1 P1 tree 0 leaf 0-L22 depth 15: value -12.7642, count 3118
+[PROB1-AB] B1 P1 tree 0 node 0-S54 depth 15: split slot2_imb_30m_pre_9 <= 0.0769155 (missing -> left), gain 5.627e+07, count 3222, left 0-L31, right 0-L55
+[PROB1-AB] B1 P1 tree 0 leaf 0-L31 depth 16: value -17.3172, count 1478
+[PROB1-AB] B1 P1 tree 0 leaf 0-L55 depth 16: value -30.5797, count 1744
+[PROB1-AB] B1 P1 tree 0 leaf 0-L27 depth 14: value -7.53898, count 3023
+[PROB1-AB] B1 P1 tree 0 node 0-S27 depth 11: split slot2_fund_mean_24h <= -4.0204e-05 (missing -> left), gain 9.1233e+07, count 28122, left 0-S28, right 0-S55
+[PROB1-AB] B1 P1 tree 0 node 0-S28 depth 12: split d_oi_obs_chg_6h <= -0.066038 (missing -> left), gain 1.07556e+08, count 2724, left 0-L20, right 0-L29
+[PROB1-AB] B1 P1 tree 0 leaf 0-L20 depth 13: value -32.6858, count 1177
+[PROB1-AB] B1 P1 tree 0 leaf 0-L29 depth 13: value -12.6343, count 1547
+[PROB1-AB] B1 P1 tree 0 node 0-S55 depth 12: split slot2_rv_24h_rel90 <= 2.571 (missing -> left), gain 5.50039e+07, count 25398, left 0-L28, right 0-L56
+[PROB1-AB] B1 P1 tree 0 leaf 0-L28 depth 13: value -12.1801, count 24257
+[PROB1-AB] B1 P1 tree 0 leaf 0-L56 depth 13: value -0.951516, count 1141
+[PROB1-AB] B1 P1 tree 0 leaf 0-L19 depth 10: value -41.5737, count 1135
+[PROB1-AB] B1 P1 tree 0 node 0-S13 depth 7: split slot2_prem_last <= -0.000191257 (missing -> left), gain 5.43524e+08, count 3220, left 0-L13, right 0-L14
+[PROB1-AB] B1 P1 tree 0 leaf 0-L13 depth 8: value -9.33822, count 2220
+[PROB1-AB] B1 P1 tree 0 leaf 0-L14 depth 8: value -53.7161, count 1000
+[PROB1-AB] B1 P1 tree 0 node 0-S11 depth 6: split d_chg1h_slip_buy_1k <= -10.6449 (missing -> right), gain 2.0198e+08, count 8405, left 0-L11, right 0-S51
+[PROB1-AB] B1 P1 tree 0 leaf 0-L11 depth 7: value 10.1965, count 1640
+[PROB1-AB] B1 P1 tree 0 node 0-S51 depth 7: split net_pers_all_360 <= 0.32999 (missing -> left), gain 5.7924e+07, count 6765, left 0-S52, right 0-L52
+[PROB1-AB] B1 P1 tree 0 node 0-S52 depth 8: split slot2_rv_24h_rel90 <= 2.22441 (missing -> right), gain 7.27661e+07, count 3232, left 0-L12, right 0-L53
+[PROB1-AB] B1 P1 tree 0 leaf 0-L12 depth 9: value -8.98361, count 2180
+[PROB1-AB] B1 P1 tree 0 leaf 0-L53 depth 9: value -24.9889, count 1052
+[PROB1-AB] B1 P1 tree 0 leaf 0-L52 depth 8: value -4.93382, count 3533
+[PROB1-AB] B1 P1 tree 0 node 0-S9 depth 5: split slot2_rv_7d <= 0.00220493 (missing -> left), gain 3.41859e+08, count 2436, left 0-L9, right 0-L10
+[PROB1-AB] B1 P1 tree 0 leaf 0-L9 depth 6: value -9.99076, count 1420
+[PROB1-AB] B1 P1 tree 0 leaf 0-L10 depth 6: value -47.9654, count 1016
+[PROB1-AB] B1 P1 tree 0 node 0-S43 depth 4: split slot1_listing_age_days <= 297.635 (missing -> left), gain 6.64549e+07, count 6222, left 0-L8, right 0-S45
+[PROB1-AB] B1 P1 tree 0 leaf 0-L8 depth 5: value -14.1144, count 1053
+[PROB1-AB] B1 P1 tree 0 node 0-S45 depth 5: split sigma <= 0.0236065 (missing -> left), gain 6.28082e+07, count 5169, left 0-L44, right 0-L46
+[PROB1-AB] B1 P1 tree 0 leaf 0-L44 depth 6: value -3.08, count 4144
+[PROB1-AB] B1 P1 tree 0 leaf 0-L46 depth 6: value 10.7446, count 1025
+[PROB1-AB] B1 P1 tree 0 node 0-S1 depth 2: split r2 <= 0.651439 (missing -> left), gain 1.47298e+09, count 4127, left 0-L1, right 0-S25
+[PROB1-AB] B1 P1 tree 0 leaf 0-L1 depth 3: value 74.1474, count 1036
+[PROB1-AB] B1 P1 tree 0 node 0-S25 depth 3: split r2 <= 0.886026 (missing -> left), gain 1.10985e+08, count 3091, left 0-L2, right 0-L26
+[PROB1-AB] B1 P1 tree 0 leaf 0-L2 depth 4: value 18.345, count 1064
+[PROB1-AB] B1 P1 tree 0 leaf 0-L26 depth 4: value -1.60051, count 2027
+[PROB1-AB] B1 P2 coded setting (63, 1000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P2 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 2.09559e+09, count 3103957, left 0-S2, right 0-S1
+[PROB1-AB] B1 P2 tree 0 node 0-S2 depth 2: split ret_eth_6h <= -0.0903794 (missing -> right), gain 1.32557e+09, count 3099830, left 0-S3, right 0-S4
+[PROB1-AB] B1 P2 tree 0 node 0-S3 depth 3: split beta <= 0.354548 (missing -> left), gain 1.30615e+09, count 8568, left 0-L0, right 0-S9
+[PROB1-AB] B1 P2 tree 0 leaf 0-L0 depth 4: value -71.2118, count 1688
+[PROB1-AB] B1 P2 tree 0 node 0-S9 depth 4: split slot2_fund_mean_7d <= 2.56852e-05 (missing -> left), gain 2.25798e+08, count 6880, left 0-S26, right 0-L10
+[PROB1-AB] B1 P2 tree 0 node 0-S26 depth 5: split slot2_coin_reach_shrunk <= 0.348413 (missing -> left), gain 9.5636e+07, count 5697, left 0-S42, right 0-L27
+[PROB1-AB] B1 P2 tree 0 node 0-S42 depth 6: split r2 <= 0.675624 (missing -> left), gain 7.9579e+07, count 4640, left 0-L4, right 0-L43
+[PROB1-AB] B1 P2 tree 0 leaf 0-L4 depth 7: value -31.9204, count 1243
+[PROB1-AB] B1 P2 tree 0 leaf 0-L43 depth 7: value -17.1365, count 3397
+[PROB1-AB] B1 P2 tree 0 leaf 0-L27 depth 6: value -4.44079, count 1057
+[PROB1-AB] B1 P2 tree 0 leaf 0-L10 depth 5: value -42.0073, count 1183
+[PROB1-AB] B1 P2 tree 0 node 0-S4 depth 3: split ret_eth_1h <= -0.0375498 (missing -> right), gain 3.6323e+08, count 3091262, left 0-S5, right 0-S6
+[PROB1-AB] B1 P2 tree 0 node 0-S5 depth 4: split slot2_fund_mean_7d <= 2.47983e-05 (missing -> left), gain 5.30326e+08, count 22500, left 0-S7, right 0-L6
+[PROB1-AB] B1 P2 tree 0 node 0-S7 depth 5: split beta <= -0.1876 (missing -> left), gain 2.41874e+08, count 21013, left 0-S8, right 0-S61
+[PROB1-AB] B1 P2 tree 0 node 0-S8 depth 6: split rank90_idx_abs_ret_7d <= 0.53234 (missing -> left), gain 3.56163e+08, count 3720, left 0-L3, right 0-L9
+[PROB1-AB] B1 P2 tree 0 leaf 0-L3 depth 7: value -15.1427, count 2205
+[PROB1-AB] B1 P2 tree 0 leaf 0-L9 depth 7: value -46.6268, count 1515
+[PROB1-AB] B1 P2 tree 0 node 0-S61 depth 6: split rank90_idx_abs_ret_7d <= 0.75771 (missing -> right), gain 5.92505e+07, count 17293, left 0-L8, right 0-L62
+[PROB1-AB] B1 P2 tree 0 leaf 0-L8 depth 7: value -16.8409, count 8657
+[PROB1-AB] B1 P2 tree 0 leaf 0-L62 depth 7: value -10.9877, count 8636
+[PROB1-AB] B1 P2 tree 0 leaf 0-L6 depth 5: value -47.2953, count 1487
+[PROB1-AB] B1 P2 tree 0 node 0-S6 depth 4: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.64703e+08, count 3068762, left 0-S10, right 0-S54
+[PROB1-AB] B1 P2 tree 0 node 0-S10 depth 5: split slot2_rv_24h_rel90 <= 10.5259 (missing -> left), gain 1.79058e+08, count 3062540, left 0-S12, right 0-S11
+[PROB1-AB] B1 P2 tree 0 node 0-S12 depth 6: split z_sym <= 5.88086 (missing -> left), gain 1.6759e+08, count 3058296, left 0-S14, right 0-S13
+[PROB1-AB] B1 P2 tree 0 node 0-S14 depth 7: split z_sym <= -5.93807 (missing -> left), gain 1.34644e+08, count 3047006, left 0-S24, right 0-S16
+[PROB1-AB] B1 P2 tree 0 node 0-S24 depth 8: split slot2_rel_bid_d25 <= 0.336846 (missing -> left), gain 9.8078e+07, count 10521, left 0-S25, right 0-L25
+[PROB1-AB] B1 P2 tree 0 node 0-S25 depth 9: split slot2_fund_mean_7d <= 3.87007e-06 (missing -> left), gain 1.1367e+08, count 5873, left 0-L5, right 0-S34
+[PROB1-AB] B1 P2 tree 0 leaf 0-L5 depth 10: value -8.90653, count 3028
+[PROB1-AB] B1 P2 tree 0 node 0-S34 depth 10: split slot2_rv_24h_rel90 <= 1.75718 (missing -> right), gain 8.19167e+07, count 2845, left 0-L26, right 0-L35
+[PROB1-AB] B1 P2 tree 0 leaf 0-L26 depth 11: value -4.54604, count 1255
+[PROB1-AB] B1 P2 tree 0 leaf 0-L35 depth 11: value 12.5475, count 1590
+[PROB1-AB] B1 P2 tree 0 leaf 0-L25 depth 9: value -11.8831, count 4648
+[PROB1-AB] B1 P2 tree 0 node 0-S16 depth 8: split volratio_idx_seg <= 0.802729 (missing -> left), gain 1.10345e+08, count 3036485, left 0-S20, right 0-S17
+[PROB1-AB] B1 P2 tree 0 node 0-S20 depth 9: split share_up_24h <= 0.0976935 (missing -> right), gain 1.08724e+08, count 1011921, left 0-S43, right 0-S50
+[PROB1-AB] B1 P2 tree 0 node 0-S43 depth 10: split beta <= 0.194201 (missing -> left), gain 7.57316e+07, count 116275, left 0-L15, right 0-L44
+[PROB1-AB] B1 P2 tree 0 leaf 0-L15 depth 11: value -7.21398, count 17384
+[PROB1-AB] B1 P2 tree 0 leaf 0-L44 depth 11: value -10.7924, count 98891
+[PROB1-AB] B1 P2 tree 0 node 0-S50 depth 10: split rank90_idx_abs_ret_7d <= 0.14534 (missing -> right), gain 7.233e+07, count 895646, left 0-S51, right 0-L51
+[PROB1-AB] B1 P2 tree 0 node 0-S51 depth 11: split ret_btc_1h <= -0.00614291 (missing -> left), gain 2.37769e+08, count 93045, left 0-S57, right 0-S52
+[PROB1-AB] B1 P2 tree 0 node 0-S57 depth 12: split r2 <= 0.228046 (missing -> left), gain 6.00395e+07, count 2516, left 0-L21, right 0-L58
+[PROB1-AB] B1 P2 tree 0 leaf 0-L21 depth 13: value -37.5211, count 1045
+[PROB1-AB] B1 P2 tree 0 leaf 0-L58 depth 13: value -21.84, count 1471
+[PROB1-AB] B1 P2 tree 0 node 0-S52 depth 12: split d_chg1h_slip_buy_1k <= -15.4697 (missing -> right), gain 6.99024e+07, count 90529, left 0-L52, right 0-L53
+[PROB1-AB] B1 P2 tree 0 leaf 0-L52 depth 13: value -25.437, count 1077
+[PROB1-AB] B1 P2 tree 0 leaf 0-L53 depth 13: value -12.6282, count 89452
+[PROB1-AB] B1 P2 tree 0 leaf 0-L51 depth 11: value -11.7295, count 802601
+[PROB1-AB] B1 P2 tree 0 node 0-S17 depth 9: split volratio_eth <= 0.668124 (missing -> left), gain 2.12839e+08, count 2024564, left 0-S18, right 0-S27
+[PROB1-AB] B1 P2 tree 0 node 0-S18 depth 10: split ret_eth_1h <= -0.00997469 (missing -> left), gain 5.68472e+08, count 62028, left 0-S19, right 0-S21
+[PROB1-AB] B1 P2 tree 0 node 0-S19 depth 11: split beta <= 0.256383 (missing -> left), gain 2.10916e+08, count 8985, left 0-L17, right 0-L20
+[PROB1-AB] B1 P2 tree 0 leaf 0-L17 depth 12: value -36.0259, count 3689
+[PROB1-AB] B1 P2 tree 0 leaf 0-L20 depth 12: value -20.4522, count 5296
+[PROB1-AB] B1 P2 tree 0 node 0-S21 depth 11: split net_volume_ratio_1440 <= 1.13152 (missing -> right), gain 1.05111e+08, count 53043, left 0-L19, right 0-S22
+[PROB1-AB] B1 P2 tree 0 leaf 0-L19 depth 12: value -11.5573, count 33625
+[PROB1-AB] B1 P2 tree 0 node 0-S22 depth 12: split beta <= -0.275978 (missing -> left), gain 1.76247e+08, count 19418, left 0-S23, right 0-L23
+[PROB1-AB] B1 P2 tree 0 node 0-S23 depth 13: split slot2_top3_human_1440 <= 0.22408 (missing -> left), gain 1.43406e+08, count 3554, left 0-L22, right 0-L24
+[PROB1-AB] B1 P2 tree 0 leaf 0-L22 depth 14: value -39.3238, count 1317
+[PROB1-AB] B1 P2 tree 0 leaf 0-L24 depth 14: value -18.5284, count 2237
+[PROB1-AB] B1 P2 tree 0 leaf 0-L23 depth 13: value -13.9225, count 15864
+[PROB1-AB] B1 P2 tree 0 node 0-S27 depth 10: split slot2_ctx_impact_spread_bp <= 54.1129 (missing -> left), gain 9.24513e+07, count 1962536, left 0-S36, right 0-S28
+[PROB1-AB] B1 P2 tree 0 node 0-S36 depth 11: split beta <= 0.256383 (missing -> left), gain 8.02387e+07, count 1909556, left 0-S37, right 0-L37
+[PROB1-AB] B1 P2 tree 0 node 0-S37 depth 12: split slot2_volume_ratio_30 <= 45.9282 (missing -> left), gain 1.26594e+08, count 206092, left 0-S39, right 0-S38
+[PROB1-AB] B1 P2 tree 0 node 0-S39 depth 13: split mkt_taker_1h_rel <= 8.02561 (missing -> left), gain 9.61916e+07, count 200709, left 0-S40, right 0-S41
+[PROB1-AB] B1 P2 tree 0 node 0-S40 depth 14: split ret_btc_1h <= 0.0137529 (missing -> right), gain 9.27999e+07, count 195572, left 0-S44, right 0-L41
+[PROB1-AB] B1 P2 tree 0 node 0-S44 depth 15: split mkt_taker_1h_rel <= 2.7534 (missing -> left), gain 7.25619e+07, count 191229, left 0-S49, right 0-S45
+[PROB1-AB] B1 P2 tree 0 node 0-S49 depth 16: split slot2_rv_24h_rel90 <= 1.35732 (missing -> left), gain 7.5862e+07, count 142245, left 0-L18, right 0-L50
+[PROB1-AB] B1 P2 tree 0 leaf 0-L18 depth 17: value -12.9177, count 113049
+[PROB1-AB] B1 P2 tree 0 leaf 0-L50 depth 17: value -10.0588, count 29196
+[PROB1-AB] B1 P2 tree 0 node 0-S45 depth 16: split net_vault_push_share_1440 <= 0.0341987 (missing -> right), gain 2.37082e+08, count 48984, left 0-S46, right 0-L46
+[PROB1-AB] B1 P2 tree 0 node 0-S46 depth 17: split rank90_idx_rv_24h_seg <= 0.783912 (missing -> right), gain 1.74245e+08, count 47100, left 0-S53, right 0-S47
+[PROB1-AB] B1 P2 tree 0 node 0-S53 depth 18: split rank90_idx_abs_ret_7d <= 0.53234 (missing -> left), gain 6.46932e+07, count 28136, left 0-L45, right 0-L54
+[PROB1-AB] B1 P2 tree 0 leaf 0-L45 depth 19: value -10.1844, count 22611
+[PROB1-AB] B1 P2 tree 0 leaf 0-L54 depth 19: value -16.2193, count 5525
+[PROB1-AB] B1 P2 tree 0 node 0-S47 depth 18: split rank90_idx_abs_ret_7d <= 0.736571 (missing -> right), gain 2.22933e+08, count 18964, left 0-S48, right 0-L48
+[PROB1-AB] B1 P2 tree 0 node 0-S48 depth 19: split rank90_idx_abs_ret_7d <= 0.405426 (missing -> left), gain 1.10256e+08, count 4247, left 0-L47, right 0-L49
+[PROB1-AB] B1 P2 tree 0 leaf 0-L47 depth 20: value -22.549, count 3030
+[PROB1-AB] B1 P2 tree 0 leaf 0-L49 depth 20: value -40.3682, count 1217
+[PROB1-AB] B1 P2 tree 0 leaf 0-L48 depth 19: value -14.6578, count 14717
+[PROB1-AB] B1 P2 tree 0 leaf 0-L46 depth 17: value -31.95, count 1884
+[PROB1-AB] B1 P2 tree 0 leaf 0-L41 depth 15: value -5.51193, count 4343
+[PROB1-AB] B1 P2 tree 0 node 0-S41 depth 14: split ret_eth_6h <= -0.00654424 (missing -> left), gain 8.45878e+07, count 5137, left 0-L40, right 0-L42
+[PROB1-AB] B1 P2 tree 0 leaf 0-L40 depth 15: value -12.7949, count 2392
+[PROB1-AB] B1 P2 tree 0 leaf 0-L42 depth 15: value -25.6566, count 2745
+[PROB1-AB] B1 P2 tree 0 node 0-S38 depth 13: split slot2_coin_reach_shrunk <= 0.261881 (missing -> left), gain 2.55122e+08, count 5383, left 0-L38, right 0-L39
+[PROB1-AB] B1 P2 tree 0 leaf 0-L38 depth 14: value -37.9514, count 1530
+[PROB1-AB] B1 P2 tree 0 leaf 0-L39 depth 14: value -13.8236, count 3853
+[PROB1-AB] B1 P2 tree 0 leaf 0-L37 depth 12: value -12.0742, count 1703464
+[PROB1-AB] B1 P2 tree 0 node 0-S28 depth 11: split slot2_fund_mean_24h <= -4.57694e-06 (missing -> left), gain 3.41802e+08, count 52980, left 0-S29, right 0-S32
+[PROB1-AB] B1 P2 tree 0 node 0-S29 depth 12: split net_imb_30m_pre_3 <= 0.796593 (missing -> left), gain 4.07453e+08, count 13180, left 0-S30, right 0-L30
+[PROB1-AB] B1 P2 tree 0 node 0-S30 depth 13: split mkt_taker_1h_rel <= 0.684648 (missing -> left), gain 1.3715e+08, count 12011, left 0-S31, right 0-S33
+[PROB1-AB] B1 P2 tree 0 node 0-S31 depth 14: split slot2_push_total_all_60 <= 18532.4 (missing -> left), gain 3.85107e+08, count 2362, left 0-L28, right 0-L32
+[PROB1-AB] B1 P2 tree 0 leaf 0-L28 depth 15: value -10.5147, count 1264
+[PROB1-AB] B1 P2 tree 0 leaf 0-L32 depth 15: value -50.9823, count 1098
+[PROB1-AB] B1 P2 tree 0 node 0-S33 depth 14: split slot2_spread_bp <= 37.4681 (missing -> left), gain 8.5215e+07, count 9649, left 0-L31, right 0-L34
+[PROB1-AB] B1 P2 tree 0 leaf 0-L31 depth 15: value -13.5759, count 7761
+[PROB1-AB] B1 P2 tree 0 leaf 0-L34 depth 15: value -25.418, count 1888
+[PROB1-AB] B1 P2 tree 0 leaf 0-L30 depth 13: value -49.4498, count 1169
+[PROB1-AB] B1 P2 tree 0 node 0-S32 depth 12: split slot2_volume_ratio_1440 <= 6.43713 (missing -> left), gain 1.00807e+08, count 39800, left 0-S35, right 0-L33
+[PROB1-AB] B1 P2 tree 0 node 0-S35 depth 13: split slot2_oi_obs_chg_24h <= 0.411052 (missing -> left), gain 8.15058e+07, count 37879, left 0-S58, right 0-L36
+[PROB1-AB] B1 P2 tree 0 node 0-S58 depth 14: split net_volume_ratio_60 <= 3.8028 (missing -> left), gain 5.97438e+07, count 36806, left 0-S59, right 0-L59
+[PROB1-AB] B1 P2 tree 0 node 0-S59 depth 15: split slot2_hhi_human_360 <= 0.115517 (missing -> right), gain 7.05881e+07, count 23967, left 0-S60, right 0-L60
+[PROB1-AB] B1 P2 tree 0 node 0-S60 depth 16: split slot2_rv_24h_rel90 <= 1.01779 (missing -> left), gain 1.20018e+08, count 4483, left 0-L29, right 0-L61
+[PROB1-AB] B1 P2 tree 0 leaf 0-L29 depth 17: value -13.7595, count 3076
+[PROB1-AB] B1 P2 tree 0 leaf 0-L61 depth 17: value -31.3852, count 1407
+[PROB1-AB] B1 P2 tree 0 leaf 0-L60 depth 16: value -12.3365, count 19484
+[PROB1-AB] B1 P2 tree 0 leaf 0-L59 depth 15: value -9.4116, count 12839
+[PROB1-AB] B1 P2 tree 0 leaf 0-L36 depth 14: value -26.1374, count 1073
+[PROB1-AB] B1 P2 tree 0 leaf 0-L33 depth 13: value -0.822176, count 1921
+[PROB1-AB] B1 P2 tree 0 node 0-S13 depth 7: split r2 <= 0.0510307 (missing -> left), gain 1.63897e+08, count 11290, left 0-L13, right 0-S56
+[PROB1-AB] B1 P2 tree 0 leaf 0-L13 depth 8: value 13.0961, count 1021
+[PROB1-AB] B1 P2 tree 0 node 0-S56 depth 8: split ps_drawdown <= 3.21774 (missing -> left), gain 6.26192e+07, count 10269, left 0-L14, right 0-L57
+[PROB1-AB] B1 P2 tree 0 leaf 0-L14 depth 9: value -6.42065, count 8979
+[PROB1-AB] B1 P2 tree 0 leaf 0-L57 depth 9: value -18.1982, count 1290
+[PROB1-AB] B1 P2 tree 0 node 0-S11 depth 6: split ret_eth_6h <= -0.00112717 (missing -> left), gain 7.60177e+08, count 4244, left 0-L11, right 0-L12
+[PROB1-AB] B1 P2 tree 0 leaf 0-L11 depth 7: value -10.4957, count 3230
+[PROB1-AB] B1 P2 tree 0 leaf 0-L12 depth 7: value -60.1009, count 1014
+[PROB1-AB] B1 P2 tree 0 node 0-S54 depth 5: split slot1_listing_age_days <= 298.677 (missing -> left), gain 6.32454e+07, count 6222, left 0-L7, right 0-S55
+[PROB1-AB] B1 P2 tree 0 leaf 0-L7 depth 6: value -12.7831, count 1078
+[PROB1-AB] B1 P2 tree 0 node 0-S55 depth 6: split sigma <= 0.0236339 (missing -> left), gain 6.27804e+07, count 5144, left 0-L55, right 0-L56
+[PROB1-AB] B1 P2 tree 0 leaf 0-L55 depth 7: value -2.20737, count 4129
+[PROB1-AB] B1 P2 tree 0 leaf 0-L56 depth 7: value 11.6735, count 1015
+[PROB1-AB] B1 P2 tree 0 node 0-S1 depth 2: split r2 <= 0.651221 (missing -> left), gain 1.47291e+09, count 4127, left 0-L1, right 0-S15
+[PROB1-AB] B1 P2 tree 0 leaf 0-L1 depth 3: value 75.0741, count 1035
+[PROB1-AB] B1 P2 tree 0 node 0-S15 depth 3: split r2 <= 0.883148 (missing -> left), gain 1.12189e+08, count 3092, left 0-L2, right 0-L16
+[PROB1-AB] B1 P2 tree 0 leaf 0-L2 depth 4: value 19.4944, count 1046
+[PROB1-AB] B1 P2 tree 0 leaf 0-L16 depth 4: value -0.639678, count 2046
+[PROB1-AB] B1 P3 coded setting (63, 1000): 3 tree(s), 375 nodes
+[PROB1-AB] B1 P3 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 2.09895e+09, count 3546039, left 0-S2, right 0-S1
+[PROB1-AB] B1 P3 tree 0 node 0-S2 depth 2: split ret_eth_6h <= -0.0997467 (missing -> right), gain 5.77042e+08, count 3541912, left 0-S3, right 0-S4
+[PROB1-AB] B1 P3 tree 0 node 0-S3 depth 3: split sandwich <= 0.310982 (missing -> left), gain 8.40345e+08, count 11171, left 0-L0, right 0-S13
+[PROB1-AB] B1 P3 tree 0 leaf 0-L0 depth 4: value -60.1977, count 1411
+[PROB1-AB] B1 P3 tree 0 node 0-S13 depth 4: split slot2_rv_7d <= 0.00261514 (missing -> left), gain 1.51525e+08, count 9760, left 0-L4, right 0-L14
+[PROB1-AB] B1 P3 tree 0 leaf 0-L4 depth 5: value -16.2938, count 8281
+[PROB1-AB] B1 P3 tree 0 leaf 0-L14 depth 5: value -33.664, count 1479
+[PROB1-AB] B1 P3 tree 0 node 0-S4 depth 3: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.69308e+08, count 3530741, left 0-S5, right 0-S55
+[PROB1-AB] B1 P3 tree 0 node 0-S5 depth 4: split ret_eth_1h <= -0.0326474 (missing -> right), gain 2.09393e+08, count 3524519, left 0-S6, right 0-S11
+[PROB1-AB] B1 P3 tree 0 node 0-S6 depth 5: split slot2_fund_mean_7d <= 2.48441e-05 (missing -> left), gain 1.08545e+09, count 48786, left 0-S7, right 0-S10
+[PROB1-AB] B1 P3 tree 0 node 0-S7 depth 6: split rank90_idx_abs_ret_7d <= 0.845005 (missing -> right), gain 5.20204e+08, count 46553, left 0-S8, right 0-L8
+[PROB1-AB] B1 P3 tree 0 node 0-S8 depth 7: split ret_btc_1h <= -0.0169252 (missing -> left), gain 8.40182e+08, count 13155, left 0-L3, right 0-S9
+[PROB1-AB] B1 P3 tree 0 leaf 0-L3 depth 8: value -15.7644, count 10028
+[PROB1-AB] B1 P3 tree 0 node 0-S9 depth 8: split sigma <= 0.0188126 (missing -> left), gain 9.06307e+08, count 3127, left 0-S51, right 0-L10
+[PROB1-AB] B1 P3 tree 0 node 0-S51 depth 9: split vol_ratio_2d <= 0.965582 (missing -> left), gain 8.37642e+07, count 2108, left 0-L9, right 0-L52
+[PROB1-AB] B1 P3 tree 0 leaf 0-L9 depth 10: value -36.2336, count 1102
+[PROB1-AB] B1 P3 tree 0 leaf 0-L52 depth 10: value -16.2791, count 1006
+[PROB1-AB] B1 P3 tree 0 leaf 0-L10 depth 9: value -84.1384, count 1019
+[PROB1-AB] B1 P3 tree 0 leaf 0-L8 depth 7: value -11.0833, count 33398
+[PROB1-AB] B1 P3 tree 0 node 0-S10 depth 6: split slot2_rv_7d <= 0.00231903 (missing -> left), gain 2.70135e+08, count 2233, left 0-L7, right 0-L11
+[PROB1-AB] B1 P3 tree 0 leaf 0-L7 depth 7: value -32.9477, count 1135
+[PROB1-AB] B1 P3 tree 0 leaf 0-L11 depth 7: value -67.754, count 1098
+[PROB1-AB] B1 P3 tree 0 node 0-S11 depth 5: split z_sym <= 5.87582 (missing -> left), gain 1.78613e+08, count 3475733, left 0-S15, right 0-S12
+[PROB1-AB] B1 P3 tree 0 node 0-S15 depth 6: split z_sym <= -5.93451 (missing -> left), gain 1.15525e+08, count 3462777, left 0-S16, right 0-S17
+[PROB1-AB] B1 P3 tree 0 node 0-S16 depth 7: split slot2_ask_d25 <= 2650.43 (missing -> right), gain 1.09354e+08, count 12135, left 0-S53, right 0-L17
+[PROB1-AB] B1 P3 tree 0 node 0-S53 depth 8: split net_pers_all_30 <= 0.434815 (missing -> right), gain 7.93174e+07, count 3250, left 0-L6, right 0-L54
+[PROB1-AB] B1 P3 tree 0 leaf 0-L6 depth 9: value -5.27353, count 2245
+[PROB1-AB] B1 P3 tree 0 leaf 0-L54 depth 9: value 11.6271, count 1005
+[PROB1-AB] B1 P3 tree 0 leaf 0-L17 depth 8: value -10.7591, count 8885
+[PROB1-AB] B1 P3 tree 0 node 0-S17 depth 7: split slot2_ask_d25 <= 13692.7 (missing -> right), gain 1.0113e+08, count 3450642, left 0-S18, right 0-S27
+[PROB1-AB] B1 P3 tree 0 node 0-S18 depth 8: split slot2_fund_mean_7d <= -0.000170289 (missing -> left), gain 1.91997e+08, count 767695, left 0-S19, right 0-S20
+[PROB1-AB] B1 P3 tree 0 node 0-S19 depth 9: split slot2_coin_n_resolved <= 227.5 (missing -> left), gain 4.77074e+08, count 41930, left 0-S22, right 0-L20
+[PROB1-AB] B1 P3 tree 0 node 0-S22 depth 10: split volratio_eth <= 0.793376 (missing -> left), gain 1.0766e+08, count 40310, left 0-S23, right 0-L23
+[PROB1-AB] B1 P3 tree 0 node 0-S23 depth 11: split net_pers_all_360 <= 0.830613 (missing -> left), gain 2.13134e+08, count 12879, left 0-L16, right 0-L24
+[PROB1-AB] B1 P3 tree 0 leaf 0-L16 depth 12: value -17.3892, count 11864
+[PROB1-AB] B1 P3 tree 0 leaf 0-L24 depth 12: value -41.2513, count 1015
+[PROB1-AB] B1 P3 tree 0 leaf 0-L23 depth 11: value -13.7303, count 27431
+[PROB1-AB] B1 P3 tree 0 leaf 0-L20 depth 10: value -43.1662, count 1620
+[PROB1-AB] B1 P3 tree 0 node 0-S20 depth 9: split slot2_rv_24h_rel90 <= 9.44831 (missing -> left), gain 1.50901e+08, count 725765, left 0-S24, right 0-S21
+[PROB1-AB] B1 P3 tree 0 node 0-S24 depth 10: split d_oi_obs_chg_1h <= -0.440514 (missing -> left), gain 1.04025e+08, count 722649, left 0-S25, right 0-S57
+[PROB1-AB] B1 P3 tree 0 node 0-S25 depth 11: split slot2_rv_7d <= 0.00115362 (missing -> left), gain 1.96543e+08, count 5304, left 0-L19, right 0-S26
+[PROB1-AB] B1 P3 tree 0 leaf 0-L19 depth 12: value -38.333, count 1147
+[PROB1-AB] B1 P3 tree 0 node 0-S26 depth 12: split slot2_pers_human_1440 <= 0.569029 (missing -> right), gain 1.11814e+08, count 4157, left 0-L26, right 0-L27
+[PROB1-AB] B1 P3 tree 0 leaf 0-L26 depth 13: value -10.263, count 3130
+[PROB1-AB] B1 P3 tree 0 leaf 0-L27 depth 13: value -29.2685, count 1027
+[PROB1-AB] B1 P3 tree 0 node 0-S57 depth 11: split slot2_rv_24h_rel90 <= 3.94567 (missing -> left), gain 6.61009e+07, count 717345, left 0-L25, right 0-S58
+[PROB1-AB] B1 P3 tree 0 leaf 0-L25 depth 12: value -13.0226, count 714410
+[PROB1-AB] B1 P3 tree 0 node 0-S58 depth 12: split net_volume_ratio_60 <= 33.6321 (missing -> right), gain 7.00084e+07, count 2935, left 0-L58, right 0-L59
+[PROB1-AB] B1 P3 tree 0 leaf 0-L58 depth 13: value -11.8615, count 1750
+[PROB1-AB] B1 P3 tree 0 leaf 0-L59 depth 13: value 3.87389, count 1185
+[PROB1-AB] B1 P3 tree 0 node 0-S21 depth 10: split slot2_oi_obs_chg_24h <= -0.0231342 (missing -> left), gain 5.76609e+08, count 3116, left 0-L21, right 0-L22
+[PROB1-AB] B1 P3 tree 0 leaf 0-L21 depth 11: value -9.27895, count 2116
+[PROB1-AB] B1 P3 tree 0 leaf 0-L22 depth 11: value -55.3354, count 1000
+[PROB1-AB] B1 P3 tree 0 node 0-S27 depth 8: split slot2_ctx_impact_spread_bp <= 78.0996 (missing -> left), gain 9.46214e+07, count 2682947, left 0-S31, right 0-S28
+[PROB1-AB] B1 P3 tree 0 node 0-S31 depth 9: split rank90_idx_abs_ret_7d <= 0.110178 (missing -> right), gain 8.41435e+07, count 2676834, left 0-S32, right 0-S35
+[PROB1-AB] B1 P3 tree 0 node 0-S32 depth 10: split volratio_eth <= 0.881747 (missing -> left), gain 9.56302e+07, count 154618, left 0-S33, right 0-L33
+[PROB1-AB] B1 P3 tree 0 node 0-S33 depth 11: split ret_eth_1h <= -0.00595397 (missing -> left), gain 3.03715e+08, count 75163, left 0-S34, right 0-S61
+[PROB1-AB] B1 P3 tree 0 node 0-S34 depth 12: split beta <= 0.262131 (missing -> left), gain 1.18312e+08, count 2856, left 0-L18, right 0-L35
+[PROB1-AB] B1 P3 tree 0 leaf 0-L18 depth 13: value -43.6987, count 1118
+[PROB1-AB] B1 P3 tree 0 leaf 0-L35 depth 13: value -22.8444, count 1738
+[PROB1-AB] B1 P3 tree 0 node 0-S61 depth 12: split volratio_idx_seg <= 0.976076 (missing -> left), gain 6.38244e+07, count 72307, left 0-L34, right 0-L62
+[PROB1-AB] B1 P3 tree 0 leaf 0-L34 depth 13: value -13.8894, count 64810
+[PROB1-AB] B1 P3 tree 0 leaf 0-L62 depth 13: value -18.7621, count 7497
+[PROB1-AB] B1 P3 tree 0 leaf 0-L33 depth 11: value -12.5386, count 79455
+[PROB1-AB] B1 P3 tree 0 node 0-S35 depth 10: split volratio_idx_seg <= 0.856571 (missing -> left), gain 8.40666e+07, count 2522216, left 0-S49, right 0-S36
+[PROB1-AB] B1 P3 tree 0 node 0-S49 depth 11: split rank90_idx_abs_ret_7d <= 0.695304 (missing -> left), gain 8.56661e+07, count 1040956, left 0-L32, right 0-S54
+[PROB1-AB] B1 P3 tree 0 leaf 0-L32 depth 12: value -12.386, count 893886
+[PROB1-AB] B1 P3 tree 0 node 0-S54 depth 12: split beta <= 0.15069 (missing -> left), gain 7.37034e+07, count 147070, left 0-L50, right 0-L55
+[PROB1-AB] B1 P3 tree 0 leaf 0-L50 depth 13: value -7.7695, count 15056
+[PROB1-AB] B1 P3 tree 0 leaf 0-L55 depth 13: value -11.4618, count 132014
+[PROB1-AB] B1 P3 tree 0 node 0-S36 depth 11: split volratio_eth <= 0.672078 (missing -> left), gain 1.27517e+08, count 1481260, left 0-S37, right 0-S39
+[PROB1-AB] B1 P3 tree 0 node 0-S37 depth 12: split beta <= 1e-35 (missing -> left), gain 2.68029e+08, count 29896, left 0-S38, right 0-L38
+[PROB1-AB] B1 P3 tree 0 node 0-S38 depth 13: split share_up_24h <= 0.223214 (missing -> left), gain 1.81578e+08, count 5416, left 0-L36, right 0-S52
+[PROB1-AB] B1 P3 tree 0 leaf 0-L36 depth 14: value -35.2883, count 2693
+[PROB1-AB] B1 P3 tree 0 node 0-S52 depth 14: split mkt_taker_1h_rel <= 1.29091 (missing -> left), gain 8.11174e+07, count 2723, left 0-L39, right 0-L53
+[PROB1-AB] B1 P3 tree 0 leaf 0-L39 depth 15: value -25.0599, count 1450
+[PROB1-AB] B1 P3 tree 0 leaf 0-L53 depth 15: value -7.76926, count 1273
+[PROB1-AB] B1 P3 tree 0 leaf 0-L38 depth 13: value -13.7936, count 24480
+[PROB1-AB] B1 P3 tree 0 node 0-S39 depth 12: split volratio_idx_seg <= 1.31675 (missing -> left), gain 1.01076e+08, count 1451364, left 0-S40, right 0-L40
+[PROB1-AB] B1 P3 tree 0 node 0-S40 depth 13: split rank90_idx_rv_24h_seg <= 0.668403 (missing -> left), gain 1.15121e+08, count 1228706, left 0-S48, right 0-S41
+[PROB1-AB] B1 P3 tree 0 node 0-S48 depth 14: split rank90_idx_rv_24h_seg <= 0.0515046 (missing -> right), gain 1.01895e+08, count 981925, left 0-L37, right 0-L49
+[PROB1-AB] B1 P3 tree 0 leaf 0-L37 depth 15: value -26.4455, count 1337
+[PROB1-AB] B1 P3 tree 0 leaf 0-L49 depth 15: value -12.638, count 980588
+[PROB1-AB] B1 P3 tree 0 node 0-S41 depth 14: split slot2_coin_n_resolved <= 3.5 (missing -> left), gain 2.83198e+08, count 246781, left 0-L41, right 0-S42
+[PROB1-AB] B1 P3 tree 0 leaf 0-L41 depth 15: value -36.6858, count 1351
+[PROB1-AB] B1 P3 tree 0 node 0-S42 depth 15: split slot2_coin_reach_shrunk <= 0.394207 (missing -> left), gain 1.44506e+08, count 245430, left 0-S44, right 0-S43
+[PROB1-AB] B1 P3 tree 0 node 0-S44 depth 16: split volratio_idx_seg <= 1.19365 (missing -> left), gain 1.57921e+08, count 238243, left 0-L42, right 0-S45
+[PROB1-AB] B1 P3 tree 0 leaf 0-L42 depth 17: value -12.8241, count 183365
+[PROB1-AB] B1 P3 tree 0 node 0-S45 depth 17: split ret_eth_6h <= -0.0521051 (missing -> left), gain 4.17613e+08, count 54878, left 0-S46, right 0-S47
+[PROB1-AB] B1 P3 tree 0 node 0-S46 depth 18: split sandwich <= 0.543488 (missing -> left), gain 3.6712e+08, count 2778, left 0-L45, right 0-L47
+[PROB1-AB] B1 P3 tree 0 leaf 0-L45 depth 19: value -58.9692, count 1001
+[PROB1-AB] B1 P3 tree 0 leaf 0-L47 depth 19: value -21.1153, count 1777
+[PROB1-AB] B1 P3 tree 0 node 0-S47 depth 18: split slot2_rv_24h_rel90 <= 2.37575 (missing -> left), gain 1.61804e+08, count 52100, left 0-S50, right 0-L48
+[PROB1-AB] B1 P3 tree 0 node 0-S50 depth 19: split share_up_24h <= 0.945553 (missing -> left), gain 8.54698e+07, count 51080, left 0-L46, right 0-S59
+[PROB1-AB] B1 P3 tree 0 leaf 0-L46 depth 20: value -13.8135, count 46177
+[PROB1-AB] B1 P3 tree 0 node 0-S59 depth 20: split mkt_taker_1h_rel <= 1.01464 (missing -> left), gain 6.49276e+07, count 4903, left 0-L51, right 0-L60
+[PROB1-AB] B1 P3 tree 0 leaf 0-L51 depth 21: value -28.2032, count 1832
+[PROB1-AB] B1 P3 tree 0 leaf 0-L60 depth 21: value -16.31, count 3071
+[PROB1-AB] B1 P3 tree 0 leaf 0-L48 depth 19: value -34.5826, count 1020
+[PROB1-AB] B1 P3 tree 0 node 0-S43 depth 16: split slot2_coin_n_resolved <= 149.5 (missing -> left), gain 6.08091e+08, count 7187, left 0-L43, right 0-L44
+[PROB1-AB] B1 P3 tree 0 leaf 0-L43 depth 17: value -13.1896, count 5667
+[PROB1-AB] B1 P3 tree 0 leaf 0-L44 depth 17: value -48.7952, count 1520
+[PROB1-AB] B1 P3 tree 0 leaf 0-L40 depth 13: value -11.7416, count 222658
+[PROB1-AB] B1 P3 tree 0 node 0-S28 depth 9: split d_prem_chg_1h <= 0.000493042 (missing -> left), gain 6.02657e+08, count 6113, left 0-L28, right 0-L29
+[PROB1-AB] B1 P3 tree 0 leaf 0-L28 depth 10: value -11.8105, count 5092
+[PROB1-AB] B1 P3 tree 0 leaf 0-L29 depth 10: value -53.8828, count 1021
+[PROB1-AB] B1 P3 tree 0 node 0-S12 depth 6: split r2 <= 0.0395517 (missing -> left), gain 1.75378e+08, count 12956, left 0-L12, right 0-S29
+[PROB1-AB] B1 P3 tree 0 leaf 0-L12 depth 7: value 12.8774, count 1033
+[PROB1-AB] B1 P3 tree 0 node 0-S29 depth 7: split net_imb_30m_0 <= 0.0869858 (missing -> left), gain 9.23765e+07, count 11923, left 0-S56, right 0-S30
+[PROB1-AB] B1 P3 tree 0 node 0-S56 depth 8: split net_volume_ratio_1440 <= 1.69085 (missing -> left), gain 6.61829e+07, count 6952, left 0-L13, right 0-L57
+[PROB1-AB] B1 P3 tree 0 leaf 0-L13 depth 9: value -9.91975, count 3356
+[PROB1-AB] B1 P3 tree 0 leaf 0-L57 depth 9: value -0.156459, count 3596
+[PROB1-AB] B1 P3 tree 0 node 0-S30 depth 8: split slot2_rv_24h_rel90 <= 2.37575 (missing -> left), gain 1.42802e+08, count 4971, left 0-L30, right 0-L31
+[PROB1-AB] B1 P3 tree 0 leaf 0-L30 depth 9: value -9.17591, count 3833
+[PROB1-AB] B1 P3 tree 0 leaf 0-L31 depth 9: value -29.3391, count 1138
+[PROB1-AB] B1 P3 tree 0 node 0-S55 depth 4: split slot1_listing_age_days <= 295.49 (missing -> left), gain 6.67183e+07, count 6222, left 0-L5, right 0-S60
+[PROB1-AB] B1 P3 tree 0 leaf 0-L5 depth 5: value -13.8874, count 1046
+[PROB1-AB] B1 P3 tree 0 node 0-S60 depth 5: split sigma <= 0.0235947 (missing -> left), gain 6.41758e+07, count 5176, left 0-L56, right 0-L61
+[PROB1-AB] B1 P3 tree 0 leaf 0-L56 depth 6: value -2.8179, count 4149
+[PROB1-AB] B1 P3 tree 0 leaf 0-L61 depth 6: value 11.1437, count 1027
+[PROB1-AB] B1 P3 tree 0 node 0-S1 depth 2: split sigma <= 0.0365834 (missing -> left), gain 1.48028e+09, count 4127, left 0-S14, right 0-L2
+[PROB1-AB] B1 P3 tree 0 node 0-S14 depth 3: split r2 <= 0.88439 (missing -> left), gain 1.16197e+08, count 3123, left 0-L1, right 0-L15
+[PROB1-AB] B1 P3 tree 0 leaf 0-L1 depth 4: value 18.9759, count 1098
+[PROB1-AB] B1 P3 tree 0 leaf 0-L15 depth 4: value -1.22786, count 2025
+[PROB1-AB] B1 P3 tree 0 leaf 0-L2 depth 3: value 75.6583, count 1004
+[PROB1-AB] B1 P3 tree 1 node 1-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 1.89448e+09, count 3546039, left 1-S2, right 1-S1
+[PROB1-AB] B1 P3 tree 1 node 1-S2 depth 2: split rv_btc_7d <= 0.00032787 (missing -> left), gain 2.86922e+08, count 3541912, left 1-S3, right 1-S5
+[PROB1-AB] B1 P3 tree 1 node 1-S3 depth 3: split beta <= -0.191977 (missing -> left), gain 3.14476e+08, count 42150, left 1-S4, right 1-S45
+[PROB1-AB] B1 P3 tree 1 node 1-S4 depth 4: split rank90_idx_rv_24h_seg <= 0.185764 (missing -> left), gain 3.14883e+08, count 7448, left 1-L0, right 1-L5
+[PROB1-AB] B1 P3 tree 1 leaf 1-L0 depth 5: value -5.6096, count 4705
+[PROB1-AB] B1 P3 tree 1 leaf 1-L5 depth 5: value -26.9231, count 2743
+[PROB1-AB] B1 P3 tree 1 node 1-S45 depth 4: split slot2_g10_rv30_7d <= 0.00993632 (missing -> left), gain 8.58641e+07, count 34702, left 1-S54, right 1-L46
+[PROB1-AB] B1 P3 tree 1 node 1-S54 depth 5: split d_oi_obs_chg_6h <= 0.115317 (missing -> left), gain 6.88599e+07, count 32163, left 1-L4, right 1-L55
+[PROB1-AB] B1 P3 tree 1 leaf 1-L4 depth 6: value -1.01111, count 31095
+[PROB1-AB] B1 P3 tree 1 leaf 1-L55 depth 6: value -13.9175, count 1068
+[PROB1-AB] B1 P3 tree 1 leaf 1-L46 depth 5: value -10.9893, count 2539
+[PROB1-AB] B1 P3 tree 1 node 1-S5 depth 3: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.42315e+08, count 3499762, left 1-S6, right 1-L6
+[PROB1-AB] B1 P3 tree 1 node 1-S6 depth 4: split rank90_idx_abs_ret_7d <= 0.986556 (missing -> left), gain 4.49919e+08, count 3493540, left 1-S10, right 1-S7
+[PROB1-AB] B1 P3 tree 1 node 1-S10 depth 5: split rv_eth_7d <= 0.00053866 (missing -> left), gain 1.88037e+08, count 3480903, left 1-S22, right 1-S11
+[PROB1-AB] B1 P3 tree 1 node 1-S22 depth 6: split ret_btc_6h <= -0.00148826 (missing -> left), gain 1.10585e+08, count 29572, left 1-L3, right 1-S50
+[PROB1-AB] B1 P3 tree 1 leaf 1-L3 depth 7: value 1.91104, count 6337
+[PROB1-AB] B1 P3 tree 1 node 1-S50 depth 7: split beta <= 0.327267 (missing -> left), gain 7.79422e+07, count 23235, left 1-L23, right 1-L51
+[PROB1-AB] B1 P3 tree 1 leaf 1-L23 depth 8: value -9.99428, count 6903
+[PROB1-AB] B1 P3 tree 1 leaf 1-L51 depth 8: value -3.65709, count 16332
+[PROB1-AB] B1 P3 tree 1 node 1-S11 depth 6: split z_sym <= 5.87582 (missing -> left), gain 1.76763e+08, count 3451331, left 1-S14, right 1-S12
+[PROB1-AB] B1 P3 tree 1 node 1-S14 depth 7: split slot2_ctx_basis <= -0.0158602 (missing -> left), gain 1.42165e+08, count 3438250, left 1-S15, right 1-S18
+[PROB1-AB] B1 P3 tree 1 node 1-S15 depth 8: split slot2_imb_5m_0 <= 0.922513 (missing -> left), gain 4.8306e+08, count 22383, left 1-S17, right 1-S16
+[PROB1-AB] B1 P3 tree 1 node 1-S17 depth 9: split share_up_24h <= 0.900538 (missing -> right), gain 1.46002e+08, count 19872, left 1-S20, right 1-L18
+[PROB1-AB] B1 P3 tree 1 node 1-S20 depth 10: split slot2_imb_30m_0 <= 0.598702 (missing -> left), gain 1.11521e+08, count 17887, left 1-S23, right 1-S21
+[PROB1-AB] B1 P3 tree 1 node 1-S23 depth 11: split rv_eth_7d <= 0.000955216 (missing -> left), gain 9.38684e+07, count 15054, left 1-S24, right 1-L24
+[PROB1-AB] B1 P3 tree 1 node 1-S24 depth 12: split rv_eth_7d <= 0.00090638 (missing -> left), gain 1.02197e+08, count 8211, left 1-L11, right 1-L25
+[PROB1-AB] B1 P3 tree 1 leaf 1-L11 depth 13: value 0.662453, count 6886
+[PROB1-AB] B1 P3 tree 1 leaf 1-L25 depth 13: value -14.496, count 1325
+[PROB1-AB] B1 P3 tree 1 leaf 1-L24 depth 12: value 6.14369, count 6843
+[PROB1-AB] B1 P3 tree 1 node 1-S21 depth 11: split slot2_imb_5m_0 <= 0.145716 (missing -> left), gain 2.17817e+08, count 2833, left 1-L21, right 1-L22
+[PROB1-AB] B1 P3 tree 1 leaf 1-L21 depth 12: value 2.04667, count 1734
+[PROB1-AB] B1 P3 tree 1 leaf 1-L22 depth 12: value -26.3965, count 1099
+[PROB1-AB] B1 P3 tree 1 leaf 1-L18 depth 10: value -14.1833, count 1985
+[PROB1-AB] B1 P3 tree 1 node 1-S16 depth 9: split slot2_book_reach_ask_bp <= 140.285 (missing -> left), gain 5.37415e+08, count 2511, left 1-L16, right 1-L17
+[PROB1-AB] B1 P3 tree 1 leaf 1-L16 depth 10: value -51.0935, count 1085
+[PROB1-AB] B1 P3 tree 1 leaf 1-L17 depth 10: value -4.40688, count 1426
+[PROB1-AB] B1 P3 tree 1 node 1-S18 depth 8: split z_sym <= -5.93451 (missing -> left), gain 1.37514e+08, count 3415867, left 1-S19, right 1-S26
+[PROB1-AB] B1 P3 tree 1 node 1-S19 depth 9: split slot2_contrib <= 0.134937 (missing -> left), gain 1.33255e+08, count 10597, left 1-L15, right 1-S55
+[PROB1-AB] B1 P3 tree 1 leaf 1-L15 depth 10: value 2.836, count 8343
+[PROB1-AB] B1 P3 tree 1 node 1-S55 depth 10: split slot2_chg6h_slip_buy_1k <= 9.21393 (missing -> right), gain 6.80878e+07, count 2254, left 1-L20, right 1-L56
+[PROB1-AB] B1 P3 tree 1 leaf 1-L20 depth 11: value 8.42385, count 1206
+[PROB1-AB] B1 P3 tree 1 leaf 1-L56 depth 11: value 25.8532, count 1048
+[PROB1-AB] B1 P3 tree 1 node 1-S26 depth 9: split rv_eth_7d <= 0.000893189 (missing -> left), gain 8.78076e+07, count 3405270, left 1-S27, right 1-S35
+[PROB1-AB] B1 P3 tree 1 node 1-S27 depth 10: split rank90_idx_abs_ret_7d <= 0.53234 (missing -> left), gain 2.60856e+08, count 1753865, left 1-S37, right 1-S28
+[PROB1-AB] B1 P3 tree 1 node 1-S37 depth 11: split rv_btc_7d <= 0.0005569 (missing -> left), gain 1.1819e+08, count 1596353, left 1-S49, right 1-S38
+[PROB1-AB] B1 P3 tree 1 node 1-S49 depth 12: split d_ctx_basis <= -0.0392157 (missing -> left), gain 8.1115e+07, count 1251720, left 1-L19, right 1-L50
+[PROB1-AB] B1 P3 tree 1 leaf 1-L19 depth 13: value 6.69965, count 4807
+[PROB1-AB] B1 P3 tree 1 leaf 1-L50 depth 13: value 0.192756, count 1246913
+[PROB1-AB] B1 P3 tree 1 node 1-S38 depth 12: split d_ctx_impact_spread_bp <= -184.099 (missing -> left), gain 1.63407e+08, count 344633, left 1-L38, right 1-S51
+[PROB1-AB] B1 P3 tree 1 leaf 1-L38 depth 13: value -18.4265, count 1313
+[PROB1-AB] B1 P3 tree 1 node 1-S51 depth 13: split rank90_idx_abs_ret_7d <= 0.110178 (missing -> right), gain 7.49086e+07, count 343320, left 1-S52, right 1-S58
+[PROB1-AB] B1 P3 tree 1 node 1-S52 depth 14: split rv_btc_7d <= 0.000560772 (missing -> left), gain 4.35923e+08, count 34146, left 1-S53, right 1-L53
+[PROB1-AB] B1 P3 tree 1 node 1-S53 depth 15: split beta <= 0.15069 (missing -> left), gain 1.2352e+08, count 3613, left 1-L39, right 1-L54
+[PROB1-AB] B1 P3 tree 1 leaf 1-L39 depth 16: value -31.7318, count 1300
+[PROB1-AB] B1 P3 tree 1 leaf 1-L54 depth 16: value -12.4638, count 2313
+[PROB1-AB] B1 P3 tree 1 leaf 1-L53 depth 15: value -1.03926, count 30533
+[PROB1-AB] B1 P3 tree 1 node 1-S58 depth 14: split ret_btc_7d <= -0.085274 (missing -> left), gain 6.3233e+07, count 309174, left 1-L52, right 1-S60
+[PROB1-AB] B1 P3 tree 1 leaf 1-L52 depth 15: value 4.12564, count 7169
+[PROB1-AB] B1 P3 tree 1 node 1-S60 depth 15: split slot2_ctx_impact_spread_bp <= 53.3351 (missing -> left), gain 6.07304e+07, count 302005, left 1-L59, right 1-S61
+[PROB1-AB] B1 P3 tree 1 leaf 1-L59 depth 16: value -0.468025, count 287847
+[PROB1-AB] B1 P3 tree 1 node 1-S61 depth 16: split slot2_rel_ask_d10 <= 0.115844 (missing -> left), gain 1.55606e+08, count 14158, left 1-L61, right 1-L62
+[PROB1-AB] B1 P3 tree 1 leaf 1-L61 depth 17: value -1.21272, count 11347
+[PROB1-AB] B1 P3 tree 1 leaf 1-L62 depth 17: value -14.3515, count 2811
+[PROB1-AB] B1 P3 tree 1 node 1-S28 depth 11: split rv_eth_1h <= 0.00191612 (missing -> left), gain 1.41496e+09, count 157512, left 1-S31, right 1-S29
+[PROB1-AB] B1 P3 tree 1 node 1-S31 depth 12: split ret_btc_6h <= -0.0265744 (missing -> left), gain 4.14561e+08, count 149251, left 1-S32, right 1-S33
+[PROB1-AB] B1 P3 tree 1 node 1-S32 depth 13: split slot2_g10_rv30_7d <= 0.0101781 (missing -> left), gain 3.95188e+08, count 4197, left 1-L28, right 1-L33
+[PROB1-AB] B1 P3 tree 1 leaf 1-L28 depth 14: value -6.85844, count 3007
+[PROB1-AB] B1 P3 tree 1 leaf 1-L33 depth 14: value -40.8922, count 1190
+[PROB1-AB] B1 P3 tree 1 node 1-S33 depth 13: split slot2_ret_30d <= 0.304072 (missing -> left), gain 1.47995e+08, count 145054, left 1-L32, right 1-S34
+[PROB1-AB] B1 P3 tree 1 leaf 1-L32 depth 14: value -0.152604, count 135467
+[PROB1-AB] B1 P3 tree 1 node 1-S34 depth 14: split slot2_bid_d25 <= 11984.6 (missing -> left), gain 1.39922e+08, count 9587, left 1-L34, right 1-S44
+[PROB1-AB] B1 P3 tree 1 leaf 1-L34 depth 15: value -23.7867, count 1051
+[PROB1-AB] B1 P3 tree 1 node 1-S44 depth 15: split rv_btc_7d <= 0.000424368 (missing -> left), gain 1.04185e+08, count 8536, left 1-L35, right 1-L45
+[PROB1-AB] B1 P3 tree 1 leaf 1-L35 depth 16: value 0.344822, count 4860
+[PROB1-AB] B1 P3 tree 1 leaf 1-L45 depth 16: value -10.8099, count 3676
+[PROB1-AB] B1 P3 tree 1 node 1-S29 depth 12: split beta <= 0.361556 (missing -> left), gain 1.34136e+09, count 8261, left 1-L29, right 1-S30
+[PROB1-AB] B1 P3 tree 1 leaf 1-L29 depth 13: value -65.3397, count 1483
+[PROB1-AB] B1 P3 tree 1 node 1-S30 depth 13: split neutrality <= 0.303094 (missing -> left), gain 4.4478e+08, count 6778, left 1-L30, right 1-L31
+[PROB1-AB] B1 P3 tree 1 leaf 1-L30 depth 14: value -4.82814, count 4868
+[PROB1-AB] B1 P3 tree 1 leaf 1-L31 depth 14: value -33.295, count 1910
+[PROB1-AB] B1 P3 tree 1 node 1-S35 depth 10: split slot2_prem_chg_1h <= -0.00122297 (missing -> right), gain 1.35518e+08, count 1651405, left 1-S36, right 1-S39
+[PROB1-AB] B1 P3 tree 1 node 1-S36 depth 11: split slot2_imb_5m_0 <= 0.805947 (missing -> left), gain 2.11377e+08, count 11230, left 1-S48, right 1-L37
+[PROB1-AB] B1 P3 tree 1 node 1-S48 depth 12: split slot2_imb_30m_0 <= 0.688295 (missing -> right), gain 8.24062e+07, count 9709, left 1-L27, right 1-L49
+[PROB1-AB] B1 P3 tree 1 leaf 1-L27 depth 13: value -0.88558, count 8707
+[PROB1-AB] B1 P3 tree 1 leaf 1-L49 depth 13: value -16.0204, count 1002
+[PROB1-AB] B1 P3 tree 1 leaf 1-L37 depth 12: value -22.4901, count 1521
+[PROB1-AB] B1 P3 tree 1 node 1-S39 depth 11: split slot2_g10_rv30_7d <= 0.0115556 (missing -> left), gain 1.11275e+08, count 1640175, left 1-S40, right 1-S41
+[PROB1-AB] B1 P3 tree 1 node 1-S40 depth 12: split slot2_rv_7d <= 0.00291695 (missing -> left), gain 2.75098e+08, count 1367833, left 1-L36, right 1-L41
+[PROB1-AB] B1 P3 tree 1 leaf 1-L36 depth 13: value 0.181439, count 1366828
+[PROB1-AB] B1 P3 tree 1 leaf 1-L41 depth 13: value -25.9747, count 1005
+[PROB1-AB] B1 P3 tree 1 node 1-S41 depth 12: split slot2_contrib <= 0.0642706 (missing -> left), gain 1.7885e+08, count 272342, left 1-S42, right 1-L42
+[PROB1-AB] B1 P3 tree 1 node 1-S42 depth 13: split ret_btc_7d <= -0.183788 (missing -> right), gain 1.78484e+08, count 255807, left 1-S43, right 1-L43
+[PROB1-AB] B1 P3 tree 1 node 1-S43 depth 14: split slot2_g10_rv30_7d <= 0.0177157 (missing -> left), gain 4.03994e+08, count 10601, left 1-S56, right 1-L44
+[PROB1-AB] B1 P3 tree 1 node 1-S56 depth 15: split slot2_pers_human_1440 <= 0.37927 (missing -> left), gain 6.80789e+07, count 8931, left 1-L40, right 1-L57
+[PROB1-AB] B1 P3 tree 1 leaf 1-L40 depth 16: value -10.058, count 1740
+[PROB1-AB] B1 P3 tree 1 leaf 1-L57 depth 16: value 0.961238, count 7191
+[PROB1-AB] B1 P3 tree 1 leaf 1-L44 depth 15: value -27.973, count 1670
+[PROB1-AB] B1 P3 tree 1 leaf 1-L43 depth 14: value 1.21777, count 245206
+[PROB1-AB] B1 P3 tree 1 leaf 1-L42 depth 13: value 6.30854, count 16535
+[PROB1-AB] B1 P3 tree 1 node 1-S12 depth 7: split slot2_oi_obs_chg_7d <= 1.07635 (missing -> left), gain 2.27919e+08, count 13081, left 1-S13, right 1-L13
+[PROB1-AB] B1 P3 tree 1 node 1-S13 depth 8: split ps_efficiency <= 0.214236 (missing -> left), gain 1.46962e+08, count 12081, left 1-L12, right 1-S46
+[PROB1-AB] B1 P3 tree 1 leaf 1-L12 depth 9: value -14.3072, count 1008
+[PROB1-AB] B1 P3 tree 1 node 1-S46 depth 9: split slot2_chg6h_slip_buy_1k <= 10.1495 (missing -> left), gain 8.50346e+07, count 11073, left 1-S47, right 1-L47
+[PROB1-AB] B1 P3 tree 1 node 1-S47 depth 10: split d_ctx_funding_inst <= 0.000733765 (missing -> left), gain 1.14398e+08, count 8562, left 1-L14, right 1-L48
+[PROB1-AB] B1 P3 tree 1 leaf 1-L14 depth 11: value 5.59015, count 7358
+[PROB1-AB] B1 P3 tree 1 leaf 1-L48 depth 11: value -11.0296, count 1204
+[PROB1-AB] B1 P3 tree 1 leaf 1-L47 depth 10: value 13.7149, count 2511
+[PROB1-AB] B1 P3 tree 1 leaf 1-L13 depth 8: value 28.7895, count 1000
+[PROB1-AB] B1 P3 tree 1 node 1-S7 depth 5: split slot2_ctx_basis <= 0.00169027 (missing -> left), gain 1.17709e+09, count 12637, left 1-S8, right 1-L8
+[PROB1-AB] B1 P3 tree 1 node 1-S8 depth 6: split beta <= 0.391164 (missing -> left), gain 5.15196e+08, count 11602, left 1-L7, right 1-S9
+[PROB1-AB] B1 P3 tree 1 leaf 1-L7 depth 7: value -37.6015, count 1088
+[PROB1-AB] B1 P3 tree 1 node 1-S9 depth 7: split slot1_g10_rv30_7d <= 0.0137473 (missing -> left), gain 2.00608e+08, count 10514, left 1-S57, right 1-L10
+[PROB1-AB] B1 P3 tree 1 node 1-S57 depth 8: split vol_ratio_2d <= 1.23272 (missing -> left), gain 6.71105e+07, count 3514, left 1-S59, right 1-L58
+[PROB1-AB] B1 P3 tree 1 node 1-S59 depth 9: split neutrality <= 0.26361 (missing -> left), gain 6.11405e+07, count 2503, left 1-L9, right 1-L60
+[PROB1-AB] B1 P3 tree 1 leaf 1-L9 depth 10: value -9.19888, count 1498
+[PROB1-AB] B1 P3 tree 1 leaf 1-L60 depth 10: value -25.1461, count 1005
+[PROB1-AB] B1 P3 tree 1 leaf 1-L58 depth 9: value -0.346268, count 1011
+[PROB1-AB] B1 P3 tree 1 leaf 1-L10 depth 8: value 3.42007, count 7000
+[PROB1-AB] B1 P3 tree 1 leaf 1-L8 depth 6: value -60.4898, count 1035
+[PROB1-AB] B1 P3 tree 1 leaf 1-L6 depth 4: value 9.86759, count 6222
+[PROB1-AB] B1 P3 tree 1 node 1-S1 depth 2: split ps_efficiency <= 0.125996 (missing -> left), gain 1.28962e+09, count 4127, left 1-S25, right 1-L2
+[PROB1-AB] B1 P3 tree 1 node 1-S25 depth 3: split ps_efficiency <= 0.0600874 (missing -> left), gain 9.16099e+07, count 3121, left 1-L1, right 1-L26
+[PROB1-AB] B1 P3 tree 1 leaf 1-L1 depth 4: value 11.8275, count 2063
+[PROB1-AB] B1 P3 tree 1 leaf 1-L26 depth 4: value 29.9297, count 1058
+[PROB1-AB] B1 P3 tree 1 leaf 1-L2 depth 3: value 83.0548, count 1006
+[PROB1-AB] B1 P3 tree 2 node 2-S0 depth 1: split global_reach_asof <= 0.308911 (missing -> right), gain 2.40542e+09, count 3546039, left 2-S1, right 2-S2
+[PROB1-AB] B1 P3 tree 2 node 2-S1 depth 2: split beta <= 0.286364 (missing -> left), gain 2.87033e+09, count 18564, left 2-S5, right 2-S4
+[PROB1-AB] B1 P3 tree 2 node 2-S5 depth 3: split z <= -2.66288 (missing -> left), gain 4.3291e+08, count 2658, left 2-L0, right 2-L6
+[PROB1-AB] B1 P3 tree 2 leaf 2-L0 depth 4: value -81.7109, count 1658
+[PROB1-AB] B1 P3 tree 2 leaf 2-L6 depth 4: value -39.9911, count 1000
+[PROB1-AB] B1 P3 tree 2 node 2-S4 depth 3: split slot2_rv_24h <= 0.00179064 (missing -> left), gain 8.23426e+08, count 15906, left 2-S8, right 2-S6
+[PROB1-AB] B1 P3 tree 2 node 2-S8 depth 4: split liq_logratio_30d <= -0.983424 (missing -> right), gain 1.57248e+08, count 11884, left 2-L2, right 2-L9
+[PROB1-AB] B1 P3 tree 2 leaf 2-L2 depth 5: value -11.1675, count 4133
+[PROB1-AB] B1 P3 tree 2 leaf 2-L9 depth 5: value 0.907668, count 7751
+[PROB1-AB] B1 P3 tree 2 node 2-S6 depth 4: split slot2_listing_age_days <= 51.3438 (missing -> left), gain 3.50252e+08, count 4022, left 2-L5, right 2-S12
+[PROB1-AB] B1 P3 tree 2 leaf 2-L5 depth 5: value -50.2856, count 1344
+[PROB1-AB] B1 P3 tree 2 node 2-S12 depth 5: split r2_7d <= 0.45661 (missing -> left), gain 1.07914e+08, count 2678, left 2-L7, right 2-L13
+[PROB1-AB] B1 P3 tree 2 leaf 2-L7 depth 6: value -28.7658, count 1375
+[PROB1-AB] B1 P3 tree 2 leaf 2-L13 depth 6: value -8.6786, count 1303
+[PROB1-AB] B1 P3 tree 2 node 2-S2 depth 2: split rv_idx_1h <= 0.00949889 (missing -> left), gain 1.3714e+09, count 3527475, left 2-S9, right 2-S3
+[PROB1-AB] B1 P3 tree 2 node 2-S9 depth 3: split z <= 5.76255 (missing -> left), gain 1.50128e+08, count 3516921, left 2-S13, right 2-S10
+[PROB1-AB] B1 P3 tree 2 node 2-S13 depth 4: split d_ctx_funding_inst <= 0.000980163 (missing -> left), gain 1.03605e+08, count 3503956, left 2-S17, right 2-S14
+[PROB1-AB] B1 P3 tree 2 node 2-S17 depth 5: split ret_btc_6h <= -0.0188842 (missing -> right), gain 1.17127e+08, count 3482724, left 2-S19, right 2-S18
+[PROB1-AB] B1 P3 tree 2 node 2-S19 depth 6: split volratio_idx <= 0.851586 (missing -> left), gain 1.38777e+08, count 259987, left 2-S20, right 2-S52
+[PROB1-AB] B1 P3 tree 2 node 2-S20 depth 7: split beta <= 0.15069 (missing -> left), gain 2.24443e+08, count 47119, left 2-L1, right 2-L21
+[PROB1-AB] B1 P3 tree 2 leaf 2-L1 depth 8: value 11.1089, count 8069
+[PROB1-AB] B1 P3 tree 2 leaf 2-L21 depth 8: value 1.94921, count 39050
+[PROB1-AB] B1 P3 tree 2 node 2-S52 depth 7: split coherence_7d <= 0.631066 (missing -> left), gain 7.17969e+07, count 212868, left 2-L20, right 2-L53
+[PROB1-AB] B1 P3 tree 2 leaf 2-L20 depth 8: value 9.45991, count 2221
+[PROB1-AB] B1 P3 tree 2 leaf 2-L53 depth 8: value 0.424875, count 210647
+[PROB1-AB] B1 P3 tree 2 node 2-S18 depth 6: split volratio_idx <= 2.59429 (missing -> left), gain 2.48438e+08, count 3222737, left 2-S21, right 2-L19
+[PROB1-AB] B1 P3 tree 2 node 2-S21 depth 7: split beta <= 1e-35 (missing -> left), gain 1.22771e+08, count 3220981, left 2-S22, right 2-S42
+[PROB1-AB] B1 P3 tree 2 node 2-S22 depth 8: split mkt_taker_1h_rel <= 7.46203 (missing -> left), gain 2.39912e+08, count 324458, left 2-S23, right 2-S35
+[PROB1-AB] B1 P3 tree 2 node 2-S23 depth 9: split ret_btc_24h <= -0.0015899 (missing -> left), gain 1.50022e+08, count 318559, left 2-S24, right 2-S41
+[PROB1-AB] B1 P3 tree 2 node 2-S24 depth 10: split net_wallets_per_musd_1440 <= 0.186504 (missing -> left), gain 2.23967e+08, count 137056, left 2-S25, right 2-S26
+[PROB1-AB] B1 P3 tree 2 node 2-S25 depth 11: split share_up_24h <= 0.16139 (missing -> left), gain 2.91435e+08, count 7789, left 2-S30, right 2-L26
+[PROB1-AB] B1 P3 tree 2 node 2-S30 depth 12: split global_reach_asof <= 0.312863 (missing -> left), gain 1.74599e+08, count 4207, left 2-L18, right 2-L31
+[PROB1-AB] B1 P3 tree 2 leaf 2-L18 depth 13: value -30.1912, count 1938
+[PROB1-AB] B1 P3 tree 2 leaf 2-L31 depth 13: value -9.75208, count 2269
+[PROB1-AB] B1 P3 tree 2 leaf 2-L26 depth 12: value 0.23222, count 3582
+[PROB1-AB] B1 P3 tree 2 node 2-S26 depth 11: split share_up_24h <= 0.911845 (missing -> left), gain 1.83692e+08, count 129267, left 2-S27, right 2-L27
+[PROB1-AB] B1 P3 tree 2 node 2-S27 depth 12: split rank90_idx_abs_ret_7d_seg <= 0.111921 (missing -> right), gain 1.75238e+08, count 128250, left 2-S28, right 2-S31
+[PROB1-AB] B1 P3 tree 2 node 2-S28 depth 13: split ret_eth_1h <= -0.00623571 (missing -> left), gain 3.33369e+08, count 19902, left 2-S29, right 2-S36
+[PROB1-AB] B1 P3 tree 2 node 2-S29 depth 14: split rv_idx_24h <= 0.000697461 (missing -> left), gain 2.54167e+08, count 5038, left 2-L25, right 2-L30
+[PROB1-AB] B1 P3 tree 2 leaf 2-L25 depth 15: value -27.8246, count 2560
+[PROB1-AB] B1 P3 tree 2 leaf 2-L30 depth 15: value -5.36001, count 2478
+[PROB1-AB] B1 P3 tree 2 node 2-S36 depth 14: split share_up_24h <= 0.34771 (missing -> left), gain 1.08499e+08, count 14864, left 2-L29, right 2-L37
+[PROB1-AB] B1 P3 tree 2 leaf 2-L29 depth 15: value 1.02568, count 10126
+[PROB1-AB] B1 P3 tree 2 leaf 2-L37 depth 15: value -8.14072, count 4738
+[PROB1-AB] B1 P3 tree 2 node 2-S31 depth 13: split global_reach_asof <= 0.315287 (missing -> left), gain 1.35808e+08, count 108348, left 2-S53, right 2-S32
+[PROB1-AB] B1 P3 tree 2 node 2-S53 depth 14: split volratio_idx <= 1.00021 (missing -> left), gain 6.8768e+07, count 63285, left 2-S55, right 2-L54
+[PROB1-AB] B1 P3 tree 2 node 2-S55 depth 15: split rv_eth_1h <= 0.00220303 (missing -> left), gain 6.60168e+07, count 40311, left 2-L28, right 2-L56
+[PROB1-AB] B1 P3 tree 2 leaf 2-L28 depth 16: value 1.80762, count 39005
+[PROB1-AB] B1 P3 tree 2 leaf 2-L56 depth 16: value 13.2317, count 1306
+[PROB1-AB] B1 P3 tree 2 leaf 2-L54 depth 15: value -1.24943, count 22974
+[PROB1-AB] B1 P3 tree 2 node 2-S32 depth 14: split global_reach_asof <= 0.315623 (missing -> left), gain 1.5337e+08, count 45063, left 2-S50, right 2-S33
+[PROB1-AB] B1 P3 tree 2 node 2-S50 depth 15: split rank90_idx_abs_ret_7d_seg <= 0.80081 (missing -> left), gain 8.32075e+07, count 12844, left 2-L32, right 2-L51
+[PROB1-AB] B1 P3 tree 2 leaf 2-L32 depth 16: value -5.55273, count 10853
+[PROB1-AB] B1 P3 tree 2 leaf 2-L51 depth 16: value -16.6713, count 1991
+[PROB1-AB] B1 P3 tree 2 node 2-S33 depth 15: split rv_idx_24h <= 0.00131982 (missing -> left), gain 1.29092e+08, count 32219, left 2-S34, right 2-L34
+[PROB1-AB] B1 P3 tree 2 node 2-S34 depth 16: split rv_idx_24h <= 0.000854244 (missing -> left), gain 1.52114e+08, count 27927, left 2-L33, right 2-S40
+[PROB1-AB] B1 P3 tree 2 leaf 2-L33 depth 17: value 1.53724, count 14332
+[PROB1-AB] B1 P3 tree 2 node 2-S40 depth 17: split slot1_g10_rv30_7d <= 0.016998 (missing -> left), gain 1.03078e+08, count 13595, left 2-L35, right 2-L41
+[PROB1-AB] B1 P3 tree 2 leaf 2-L35 depth 18: value -4.50033, count 12412
+[PROB1-AB] B1 P3 tree 2 leaf 2-L41 depth 18: value -19.9418, count 1183
+[PROB1-AB] B1 P3 tree 2 leaf 2-L34 depth 16: value 7.25625, count 4292
+[PROB1-AB] B1 P3 tree 2 leaf 2-L27 depth 12: value -22.6756, count 1017
+[PROB1-AB] B1 P3 tree 2 node 2-S41 depth 10: split rv_idx_24h <= 0.00156035 (missing -> left), gain 9.16078e+07, count 181503, left 2-S48, right 2-L42
+[PROB1-AB] B1 P3 tree 2 node 2-S48 depth 11: split volratio_idx <= 0.733237 (missing -> left), gain 8.36602e+07, count 179608, left 2-L24, right 2-S49
+[PROB1-AB] B1 P3 tree 2 leaf 2-L24 depth 12: value 1.63976, count 57137
+[PROB1-AB] B1 P3 tree 2 node 2-S49 depth 12: split ret_btc_6h <= 0.0321009 (missing -> left), gain 8.89635e+07, count 122471, left 2-S58, right 2-L50
+[PROB1-AB] B1 P3 tree 2 node 2-S58 depth 13: split z <= -1.10145 (missing -> left), gain 6.42698e+07, count 120268, left 2-S59, right 2-S61
+[PROB1-AB] B1 P3 tree 2 node 2-S59 depth 14: split rv_idx_24h <= 0.0010494 (missing -> left), gain 2.40122e+08, count 38471, left 2-L49, right 2-S60
+[PROB1-AB] B1 P3 tree 2 leaf 2-L49 depth 15: value -1.15305, count 34223
+[PROB1-AB] B1 P3 tree 2 node 2-S60 depth 15: split volratio_eth <= 1.0896 (missing -> left), gain 2.08636e+08, count 4248, left 2-L60, right 2-L61
+[PROB1-AB] B1 P3 tree 2 leaf 2-L60 depth 16: value -3.06155, count 2200
+[PROB1-AB] B1 P3 tree 2 leaf 2-L61 depth 16: value -25.2362, count 2048
+[PROB1-AB] B1 P3 tree 2 node 2-S61 depth 14: split rv_idx_24h <= 0.000859256 (missing -> left), gain 1.14899e+08, count 81797, left 2-L59, right 2-L62
+[PROB1-AB] B1 P3 tree 2 leaf 2-L59 depth 15: value -1.56403, count 49929
+[PROB1-AB] B1 P3 tree 2 leaf 2-L62 depth 15: value 2.27867, count 31868
+[PROB1-AB] B1 P3 tree 2 leaf 2-L50 depth 13: value 9.27751, count 2203
+[PROB1-AB] B1 P3 tree 2 leaf 2-L42 depth 11: value 11.1082, count 1895
+[PROB1-AB] B1 P3 tree 2 node 2-S35 depth 9: split rank90_idx_abs_ret_7d_seg <= 0.316782 (missing -> right), gain 1.23646e+08, count 5899, left 2-L23, right 2-L36
+[PROB1-AB] B1 P3 tree 2 leaf 2-L23 depth 10: value 5.04623, count 1003
+[PROB1-AB] B1 P3 tree 2 leaf 2-L36 depth 10: value -14.219, count 4896
+[PROB1-AB] B1 P3 tree 2 node 2-S42 depth 8: split z <= -5.04569 (missing -> left), gain 8.88454e+07, count 2896523, left 2-S43, right 2-S46
+[PROB1-AB] B1 P3 tree 2 node 2-S43 depth 9: split slot2_rel_ask_d25 <= 0.0526686 (missing -> left), gain 9.39931e+07, count 17767, left 2-S44, right 2-L44
+[PROB1-AB] B1 P3 tree 2 node 2-S44 depth 10: split slot2_pers_all_30 <= 0.45499 (missing -> left), gain 9.54796e+07, count 3276, left 2-L22, right 2-L45
+[PROB1-AB] B1 P3 tree 2 leaf 2-L22 depth 11: value 4.89114, count 2109
+[PROB1-AB] B1 P3 tree 2 leaf 2-L45 depth 11: value 22.7142, count 1167
+[PROB1-AB] B1 P3 tree 2 leaf 2-L44 depth 10: value 1.86829, count 14491
+[PROB1-AB] B1 P3 tree 2 node 2-S46 depth 9: split slot2_ctx_premium_inst <= -0.00815144 (missing -> left), gain 8.3662e+07, count 2878756, left 2-S47, right 2-S56
+[PROB1-AB] B1 P3 tree 2 node 2-S47 depth 10: split ret_eth_1h <= 0.00519974 (missing -> left), gain 2.05273e+08, count 9414, left 2-L43, right 2-L48
+[PROB1-AB] B1 P3 tree 2 leaf 2-L43 depth 11: value -1.80549, count 8195
+[PROB1-AB] B1 P3 tree 2 leaf 2-L48 depth 11: value -23.789, count 1219
+[PROB1-AB] B1 P3 tree 2 node 2-S56 depth 10: split ret_btc_24h <= -0.0589679 (missing -> right), gain 6.59875e+07, count 2869342, left 2-S57, right 2-L57
+[PROB1-AB] B1 P3 tree 2 node 2-S57 depth 11: split slot2_listing_age_days <= 61.5104 (missing -> left), gain 1.7018e+08, count 26951, left 2-L47, right 2-L58
+[PROB1-AB] B1 P3 tree 2 leaf 2-L47 depth 12: value -20.9883, count 1176
+[PROB1-AB] B1 P3 tree 2 leaf 2-L58 depth 12: value -1.5466, count 25775
+[PROB1-AB] B1 P3 tree 2 leaf 2-L57 depth 11: value 0.090053, count 2842391
+[PROB1-AB] B1 P3 tree 2 leaf 2-L19 depth 7: value -18.8369, count 1756
+[PROB1-AB] B1 P3 tree 2 node 2-S14 depth 5: split slot2_imb_5m_0 <= 0.922513 (missing -> right), gain 2.59417e+08, count 21232, left 2-S16, right 2-S15
+[PROB1-AB] B1 P3 tree 2 node 2-S16 depth 6: split share_up_24h <= 0.900538 (missing -> left), gain 1.20333e+08, count 18421, left 2-S37, right 2-L17
+[PROB1-AB] B1 P3 tree 2 node 2-S37 depth 7: split rv_idx_24h <= 0.000895004 (missing -> left), gain 1.07978e+08, count 16675, left 2-S38, right 2-L38
+[PROB1-AB] B1 P3 tree 2 node 2-S38 depth 8: split slot2_imb_30m_pre_9 <= -0.0367684 (missing -> right), gain 1.03404e+08, count 8723, left 2-S39, right 2-L39
+[PROB1-AB] B1 P3 tree 2 node 2-S39 depth 9: split slot2_imb_5m_10 <= -0.328286 (missing -> right), gain 1.38026e+08, count 3381, left 2-L14, right 2-L40
+[PROB1-AB] B1 P3 tree 2 leaf 2-L14 depth 10: value -26.0052, count 1023
+[PROB1-AB] B1 P3 tree 2 leaf 2-L40 depth 10: value -4.01855, count 2358
+[PROB1-AB] B1 P3 tree 2 leaf 2-L39 depth 9: value 0.495722, count 5342
+[PROB1-AB] B1 P3 tree 2 leaf 2-L38 depth 8: value 4.21968, count 7952
+[PROB1-AB] B1 P3 tree 2 leaf 2-L17 depth 7: value -13.7868, count 1746
+[PROB1-AB] B1 P3 tree 2 node 2-S15 depth 6: split slot2_imb_30m_pre_5 <= -0.327537 (missing -> right), gain 5.04569e+08, count 2811, left 2-L15, right 2-L16
+[PROB1-AB] B1 P3 tree 2 leaf 2-L15 depth 7: value -46.0509, count 1002
+[PROB1-AB] B1 P3 tree 2 leaf 2-L16 depth 7: value -1.83495, count 1809
+[PROB1-AB] B1 P3 tree 2 node 2-S10 depth 4: split d_ctx_funding_inst <= 0.00254844 (missing -> left), gain 2.62866e+08, count 12965, left 2-S11, right 2-L11
+[PROB1-AB] B1 P3 tree 2 node 2-S11 depth 5: split r2 <= 0.0250626 (missing -> left), gain 1.56952e+08, count 11674, left 2-L10, right 2-S45
+[PROB1-AB] B1 P3 tree 2 leaf 2-L10 depth 6: value 26.2305, count 1048
+[PROB1-AB] B1 P3 tree 2 node 2-S45 depth 6: split net_imb_5m_0 <= 0.20258 (missing -> left), gain 8.77678e+07, count 10626, left 2-S51, right 2-S54
+[PROB1-AB] B1 P3 tree 2 node 2-S51 depth 7: split slot2_rv_24h <= 0.00272917 (missing -> left), gain 7.37591e+07, count 6111, left 2-L12, right 2-L52
+[PROB1-AB] B1 P3 tree 2 leaf 2-L12 depth 8: value 5.9135, count 4031
+[PROB1-AB] B1 P3 tree 2 leaf 2-L52 depth 8: value 17.5072, count 2080
+[PROB1-AB] B1 P3 tree 2 node 2-S54 depth 7: split net_pers_all_30 <= 0.137372 (missing -> right), gain 6.76689e+07, count 4515, left 2-L46, right 2-L55
+[PROB1-AB] B1 P3 tree 2 leaf 2-L46 depth 8: value -10.6479, count 1021
+[PROB1-AB] B1 P3 tree 2 leaf 2-L55 depth 8: value 3.97865, count 3494
+[PROB1-AB] B1 P3 tree 2 leaf 2-L11 depth 5: value -15.9902, count 1291
+[PROB1-AB] B1 P3 tree 2 node 2-S3 depth 3: split sigma <= 0.0435336 (missing -> left), gain 1.53505e+09, count 10554, left 2-S7, right 2-L4
+[PROB1-AB] B1 P3 tree 2 node 2-S7 depth 4: split r2 <= 0.829825 (missing -> left), gain 1.62983e+08, count 9423, left 2-L3, right 2-L8
+[PROB1-AB] B1 P3 tree 2 leaf 2-L3 depth 5: value 28.2345, count 1257
+[PROB1-AB] B1 P3 tree 2 leaf 2-L8 depth 5: value 8.89786, count 8166
+[PROB1-AB] B1 P3 tree 2 leaf 2-L4 depth 4: value 73.1053, count 1131
+[PROB1-AB] B1 P4 coded setting (63, 1000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P4 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 2.0983e+09, count 4033720, left 0-S2, right 0-S1
+[PROB1-AB] B1 P4 tree 0 node 0-S2 depth 2: split ret_eth_6h <= -0.0987492 (missing -> right), gain 1.14612e+09, count 4029593, left 0-S3, right 0-S4
+[PROB1-AB] B1 P4 tree 0 node 0-S3 depth 3: split sandwich <= 0.318406 (missing -> left), gain 1.30882e+09, count 12795, left 0-L0, right 0-S5
+[PROB1-AB] B1 P4 tree 0 leaf 0-L0 depth 4: value -65.7806, count 1915
+[PROB1-AB] B1 P4 tree 0 node 0-S5 depth 4: split slot2_fund_mean_7d <= 2.53662e-05 (missing -> left), gain 2.31666e+08, count 10880, left 0-S42, right 0-L6
+[PROB1-AB] B1 P4 tree 0 node 0-S42 depth 5: split r2 <= 0.674847 (missing -> left), gain 7.49418e+07, count 9714, left 0-L4, right 0-L43
+[PROB1-AB] B1 P4 tree 0 leaf 0-L4 depth 6: value -25.7158, count 2590
+[PROB1-AB] B1 P4 tree 0 leaf 0-L43 depth 6: value -15.7849, count 7124
+[PROB1-AB] B1 P4 tree 0 leaf 0-L6 depth 5: value -42.0127, count 1166
+[PROB1-AB] B1 P4 tree 0 node 0-S4 depth 3: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.6823e+08, count 4016798, left 0-S6, right 0-S46
+[PROB1-AB] B1 P4 tree 0 node 0-S6 depth 4: split z_sym <= 5.87201 (missing -> left), gain 1.83817e+08, count 4010576, left 0-S8, right 0-S7
+[PROB1-AB] B1 P4 tree 0 node 0-S8 depth 5: split mkt_taker_1h_rel <= 6.93807 (missing -> left), gain 1.58221e+08, count 3995423, left 0-S12, right 0-S9
+[PROB1-AB] B1 P4 tree 0 node 0-S12 depth 6: split z_sym <= -5.91396 (missing -> left), gain 1.29175e+08, count 3908642, left 0-S29, right 0-S15
+[PROB1-AB] B1 P4 tree 0 node 0-S29 depth 7: split slot2_ask_d25 <= 2897.33 (missing -> right), gain 8.7119e+07, count 14390, left 0-S30, right 0-S55
+[PROB1-AB] B1 P4 tree 0 node 0-S30 depth 8: split slot2_prem_last <= -0.00028767 (missing -> left), gain 8.63861e+07, count 4177, left 0-L3, right 0-S51
+[PROB1-AB] B1 P4 tree 0 leaf 0-L3 depth 9: value -9.72873, count 1903
+[PROB1-AB] B1 P4 tree 0 node 0-S51 depth 9: split net_accel_share <= 0.642393 (missing -> right), gain 6.23452e+07, count 2274, left 0-L31, right 0-L52
+[PROB1-AB] B1 P4 tree 0 leaf 0-L31 depth 10: value -3.81755, count 1105
+[PROB1-AB] B1 P4 tree 0 leaf 0-L52 depth 10: value 12.7557, count 1169
+[PROB1-AB] B1 P4 tree 0 node 0-S55 depth 8: split ret_eth_6h <= -0.0311931 (missing -> left), gain 5.82325e+07, count 10213, left 0-L30, right 0-L56
+[PROB1-AB] B1 P4 tree 0 leaf 0-L30 depth 9: value -21.2006, count 1118
+[PROB1-AB] B1 P4 tree 0 leaf 0-L56 depth 9: value -9.11299, count 9095
+[PROB1-AB] B1 P4 tree 0 node 0-S15 depth 7: split rank90_idx_abs_ret_7d <= 0.153302 (missing -> right), gain 1.06698e+08, count 3894252, left 0-S16, right 0-S19
+[PROB1-AB] B1 P4 tree 0 node 0-S16 depth 8: split ret_btc_1h <= -0.00607395 (missing -> left), gain 1.59158e+08, count 267379, left 0-S17, right 0-S36
+[PROB1-AB] B1 P4 tree 0 node 0-S17 depth 9: split volratio_eth <= 0.782187 (missing -> left), gain 4.2033e+08, count 20906, left 0-S18, right 0-L18
+[PROB1-AB] B1 P4 tree 0 node 0-S18 depth 10: split beta <= 0.23645 (missing -> left), gain 1.32796e+08, count 3725, left 0-L13, right 0-L19
+[PROB1-AB] B1 P4 tree 0 leaf 0-L13 depth 11: value -45.0956, count 1420
+[PROB1-AB] B1 P4 tree 0 leaf 0-L19 depth 11: value -25.6516, count 2305
+[PROB1-AB] B1 P4 tree 0 leaf 0-L18 depth 10: value -14.5451, count 17181
+[PROB1-AB] B1 P4 tree 0 node 0-S36 depth 9: split slot2_fund_mean_7d <= -0.000736394 (missing -> left), gain 8.20592e+07, count 246473, left 0-L17, right 0-S48
+[PROB1-AB] B1 P4 tree 0 leaf 0-L17 depth 10: value -24.0027, count 1778
+[PROB1-AB] B1 P4 tree 0 node 0-S48 depth 10: split slot2_volume_ratio_30 <= 242.426 (missing -> left), gain 6.27946e+07, count 244695, left 0-S56, right 0-L49
+[PROB1-AB] B1 P4 tree 0 node 0-S56 depth 11: split share_up_24h <= 0.182069 (missing -> left), gain 5.40167e+07, count 243655, left 0-L37, right 0-S57
+[PROB1-AB] B1 P4 tree 0 leaf 0-L37 depth 12: value -11.6055, count 44856
+[PROB1-AB] B1 P4 tree 0 node 0-S57 depth 12: split slot2_rv_7d <= 0.00107913 (missing -> left), gain 5.46291e+07, count 198799, left 0-L57, right 0-S58
+[PROB1-AB] B1 P4 tree 0 leaf 0-L57 depth 13: value -14.7124, count 65235
+[PROB1-AB] B1 P4 tree 0 node 0-S58 depth 13: split slot2_coin_reach_shrunk <= 0.188235 (missing -> left), gain 5.83887e+07, count 133564, left 0-L58, right 0-L59
+[PROB1-AB] B1 P4 tree 0 leaf 0-L58 depth 14: value -21.8169, count 1829
+[PROB1-AB] B1 P4 tree 0 leaf 0-L59 depth 14: value -12.8239, count 131735
+[PROB1-AB] B1 P4 tree 0 leaf 0-L49 depth 11: value -25.4792, count 1040
+[PROB1-AB] B1 P4 tree 0 node 0-S19 depth 8: split ret_eth_1h <= -0.0390588 (missing -> right), gain 1.0002e+08, count 3626873, left 0-S49, right 0-S20
+[PROB1-AB] B1 P4 tree 0 node 0-S49 depth 9: split beta <= -0.197252 (missing -> left), gain 6.27686e+07, count 10129, left 0-L16, right 0-L50
+[PROB1-AB] B1 P4 tree 0 leaf 0-L16 depth 10: value 1.94501, count 1455
+[PROB1-AB] B1 P4 tree 0 leaf 0-L50 depth 10: value -9.27485, count 8674
+[PROB1-AB] B1 P4 tree 0 node 0-S20 depth 9: split slot2_ctx_impact_spread_bp <= 59.0071 (missing -> left), gain 9.91015e+07, count 3616744, left 0-S43, right 0-S21
+[PROB1-AB] B1 P4 tree 0 node 0-S43 depth 10: split volratio_idx_seg <= 0.318565 (missing -> left), gain 7.44231e+07, count 3506470, left 0-L20, right 0-S44
+[PROB1-AB] B1 P4 tree 0 leaf 0-L20 depth 11: value -11.0583, count 77484
+[PROB1-AB] B1 P4 tree 0 node 0-S44 depth 11: split slot2_rv_7d <= 0.00949495 (missing -> left), gain 7.02295e+07, count 3428986, left 0-S60, right 0-L45
+[PROB1-AB] B1 P4 tree 0 node 0-S60 depth 12: split slot2_coin_reach_shrunk <= 0.329996 (missing -> left), gain 5.03736e+07, count 3427538, left 0-S61, right 0-L61
+[PROB1-AB] B1 P4 tree 0 node 0-S61 depth 13: split slot2_volume_ratio_30 <= 242.426 (missing -> left), gain 1.06479e+08, count 2391307, left 0-L44, right 0-L62
+[PROB1-AB] B1 P4 tree 0 leaf 0-L44 depth 14: value -12.7337, count 2387596
+[PROB1-AB] B1 P4 tree 0 leaf 0-L62 depth 14: value -21.2086, count 3711
+[PROB1-AB] B1 P4 tree 0 leaf 0-L61 depth 13: value -12.3295, count 1036231
+[PROB1-AB] B1 P4 tree 0 leaf 0-L45 depth 12: value -23.6307, count 1448
+[PROB1-AB] B1 P4 tree 0 node 0-S21 depth 10: split slot2_rv_24h_rel90 <= 2.54184 (missing -> left), gain 2.11339e+08, count 110274, left 0-S25, right 0-S22
+[PROB1-AB] B1 P4 tree 0 node 0-S25 depth 11: split slot2_fund_mean_24h <= -2.66329e-05 (missing -> left), gain 1.12757e+08, count 102472, left 0-S26, right 0-S27
+[PROB1-AB] B1 P4 tree 0 node 0-S26 depth 12: split rank90_idx_abs_ret_7d <= 0.367219 (missing -> right), gain 2.28471e+08, count 21511, left 0-L21, right 0-S31
+[PROB1-AB] B1 P4 tree 0 leaf 0-L21 depth 13: value -34.801, count 1616
+[PROB1-AB] B1 P4 tree 0 node 0-S31 depth 13: split share_up_24h <= 0.406239 (missing -> left), gain 8.54915e+07, count 19895, left 0-S59, right 0-S32
+[PROB1-AB] B1 P4 tree 0 node 0-S59 depth 14: split slot2_coin_reach_shrunk <= 0.383376 (missing -> left), gain 5.13787e+07, count 11096, left 0-L27, right 0-L60
+[PROB1-AB] B1 P4 tree 0 leaf 0-L27 depth 15: value -9.71094, count 6950
+[PROB1-AB] B1 P4 tree 0 leaf 0-L60 depth 15: value -16.7432, count 4146
+[PROB1-AB] B1 P4 tree 0 node 0-S32 depth 14: split slot2_coin_reach_shrunk <= 0.284577 (missing -> left), gain 1.48213e+08, count 8799, left 0-L32, right 0-S45
+[PROB1-AB] B1 P4 tree 0 leaf 0-L32 depth 15: value -31.4253, count 1870
+[PROB1-AB] B1 P4 tree 0 node 0-S45 depth 15: split slot2_fund_mean_24h <= -3.54792e-05 (missing -> left), gain 6.83363e+07, count 6929, left 0-L33, right 0-L46
+[PROB1-AB] B1 P4 tree 0 leaf 0-L33 depth 16: value -13.1919, count 5641
+[PROB1-AB] B1 P4 tree 0 leaf 0-L46 depth 16: value -25.9522, count 1288
+[PROB1-AB] B1 P4 tree 0 node 0-S27 depth 12: split volratio_eth <= 0.500863 (missing -> left), gain 1.30242e+08, count 80961, left 0-S28, right 0-S40
+[PROB1-AB] B1 P4 tree 0 node 0-S28 depth 13: split slot2_hhi_human_360 <= 0.143756 (missing -> left), gain 3.091e+08, count 3179, left 0-L26, right 0-L29
+[PROB1-AB] B1 P4 tree 0 leaf 0-L26 depth 14: value -45.5549, count 1001
+[PROB1-AB] B1 P4 tree 0 leaf 0-L29 depth 14: value -11.9992, count 2178
+[PROB1-AB] B1 P4 tree 0 node 0-S40 depth 13: split net_volume_ratio_60 <= 3.66886 (missing -> left), gain 7.7739e+07, count 77782, left 0-L28, right 0-S41
+[PROB1-AB] B1 P4 tree 0 leaf 0-L28 depth 14: value -13.3889, count 51158
+[PROB1-AB] B1 P4 tree 0 node 0-S41 depth 14: split slot2_top3_all_60 <= 0.813123 (missing -> right), gain 7.83269e+07, count 26624, left 0-S50, right 0-L42
+[PROB1-AB] B1 P4 tree 0 node 0-S50 depth 15: split slot2_spread_bp <= 65.5944 (missing -> left), gain 6.26385e+07, count 14005, left 0-L41, right 0-L51
+[PROB1-AB] B1 P4 tree 0 leaf 0-L41 depth 16: value -8.66321, count 12456
+[PROB1-AB] B1 P4 tree 0 leaf 0-L51 depth 16: value 1.99608, count 1549
+[PROB1-AB] B1 P4 tree 0 leaf 0-L42 depth 15: value -12.9145, count 12619
+[PROB1-AB] B1 P4 tree 0 node 0-S22 depth 11: split net_imb_30m_pre_3 <= 0.592789 (missing -> left), gain 3.45351e+08, count 7802, left 0-S23, right 0-L23
+[PROB1-AB] B1 P4 tree 0 node 0-S23 depth 12: split slot2_prem_last <= 5.6184e-05 (missing -> left), gain 2.04902e+08, count 6790, left 0-S24, right 0-L24
+[PROB1-AB] B1 P4 tree 0 node 0-S24 depth 13: split net_hhi_all_60 <= 0.2586 (missing -> right), gain 1.32292e+08, count 5768, left 0-S52, right 0-L25
+[PROB1-AB] B1 P4 tree 0 node 0-S52 depth 14: split slot2_imb_30m_pre_9 <= -0.102765 (missing -> left), gain 6.20765e+07, count 4164, left 0-L22, right 0-L53
+[PROB1-AB] B1 P4 tree 0 leaf 0-L22 depth 15: value -15.5973, count 2127
+[PROB1-AB] B1 P4 tree 0 leaf 0-L53 depth 15: value -3.38719, count 2037
+[PROB1-AB] B1 P4 tree 0 leaf 0-L25 depth 14: value -26.5193, count 1604
+[PROB1-AB] B1 P4 tree 0 leaf 0-L24 depth 13: value -38.6044, count 1022
+[PROB1-AB] B1 P4 tree 0 leaf 0-L23 depth 12: value -49.2789, count 1012
+[PROB1-AB] B1 P4 tree 0 node 0-S9 depth 6: split rank90_idx_abs_ret_7d <= 0.505621 (missing -> left), gain 4.24794e+08, count 86781, left 0-S13, right 0-S10
+[PROB1-AB] B1 P4 tree 0 node 0-S13 depth 7: split volratio_eth <= 0.831309 (missing -> left), gain 1.26941e+08, count 68817, left 0-L9, right 0-S37
+[PROB1-AB] B1 P4 tree 0 leaf 0-L9 depth 8: value -23.3966, count 2840
+[PROB1-AB] B1 P4 tree 0 node 0-S37 depth 8: split rank90_idx_rv_24h_seg <= 0.948495 (missing -> right), gain 7.88502e+07, count 65977, left 0-L14, right 0-S38
+[PROB1-AB] B1 P4 tree 0 leaf 0-L14 depth 9: value -11.4484, count 45637
+[PROB1-AB] B1 P4 tree 0 node 0-S38 depth 9: split beta <= -0.197252 (missing -> left), gain 9.81701e+07, count 20340, left 0-S39, right 0-L39
+[PROB1-AB] B1 P4 tree 0 node 0-S39 depth 10: split ret_btc_1h <= 0.0157742 (missing -> left), gain 9.6379e+07, count 2408, left 0-L38, right 0-L40
+[PROB1-AB] B1 P4 tree 0 leaf 0-L38 depth 11: value -15.6051, count 1323
+[PROB1-AB] B1 P4 tree 0 leaf 0-L40 depth 11: value -35.7071, count 1085
+[PROB1-AB] B1 P4 tree 0 leaf 0-L39 depth 10: value -13.9182, count 17932
+[PROB1-AB] B1 P4 tree 0 node 0-S10 depth 7: split rank90_idx_abs_ret_7d <= 0.55279 (missing -> left), gain 7.2907e+08, count 17964, left 0-L10, right 0-S11
+[PROB1-AB] B1 P4 tree 0 leaf 0-L10 depth 8: value -51.7192, count 1815
+[PROB1-AB] B1 P4 tree 0 node 0-S11 depth 8: split mkt_taker_1h_rel <= 11.1693 (missing -> left), gain 5.85523e+08, count 16149, left 0-S54, right 0-L12
+[PROB1-AB] B1 P4 tree 0 node 0-S54 depth 9: split beta <= 0.154154 (missing -> left), gain 5.85049e+07, count 14796, left 0-L11, right 0-L55
+[PROB1-AB] B1 P4 tree 0 leaf 0-L11 depth 10: value -22.2733, count 2574
+[PROB1-AB] B1 P4 tree 0 leaf 0-L55 depth 10: value -13.9805, count 12222
+[PROB1-AB] B1 P4 tree 0 leaf 0-L12 depth 9: value -49.7755, count 1353
+[PROB1-AB] B1 P4 tree 0 node 0-S7 depth 5: split r2 <= 0.0262691 (missing -> left), gain 2.14141e+08, count 15153, left 0-L7, right 0-S33
+[PROB1-AB] B1 P4 tree 0 leaf 0-L7 depth 6: value 15.1073, count 1003
+[PROB1-AB] B1 P4 tree 0 node 0-S33 depth 6: split slot2_imb_5m_8 <= 0.317386 (missing -> right), gain 8.2268e+07, count 14150, left 0-S34, right 0-L34
+[PROB1-AB] B1 P4 tree 0 node 0-S34 depth 7: split slot2_fund_mean_7d <= -1.14178e-05 (missing -> left), gain 9.673e+07, count 8493, left 0-S35, right 0-S53
+[PROB1-AB] B1 P4 tree 0 node 0-S35 depth 8: split slot2_volume_ratio_30 <= 75.813 (missing -> left), gain 1.19685e+08, count 3150, left 0-L8, right 0-L36
+[PROB1-AB] B1 P4 tree 0 leaf 0-L8 depth 9: value -10.7327, count 1860
+[PROB1-AB] B1 P4 tree 0 leaf 0-L36 depth 9: value -30.5468, count 1290
+[PROB1-AB] B1 P4 tree 0 node 0-S53 depth 8: split rank90_idx_rv_24h_seg <= 0.657523 (missing -> left), gain 6.05693e+07, count 5343, left 0-L35, right 0-L54
+[PROB1-AB] B1 P4 tree 0 leaf 0-L35 depth 9: value -10.383, count 4329
+[PROB1-AB] B1 P4 tree 0 leaf 0-L54 depth 9: value 3.18848, count 1014
+[PROB1-AB] B1 P4 tree 0 leaf 0-L34 depth 7: value -4.1192, count 5657
+[PROB1-AB] B1 P4 tree 0 node 0-S46 depth 4: split slot1_listing_age_days <= 297.469 (missing -> left), gain 6.64549e+07, count 6222, left 0-L5, right 0-S47
+[PROB1-AB] B1 P4 tree 0 leaf 0-L5 depth 5: value -13.7621, count 1053
+[PROB1-AB] B1 P4 tree 0 node 0-S47 depth 5: split sigma <= 0.0237138 (missing -> left), gain 6.33851e+07, count 5169, left 0-L47, right 0-L48
+[PROB1-AB] B1 P4 tree 0 leaf 0-L47 depth 6: value -2.71852, count 4157
+[PROB1-AB] B1 P4 tree 0 leaf 0-L48 depth 6: value 11.2363, count 1012
+[PROB1-AB] B1 P4 tree 0 node 0-S1 depth 2: split sigma <= 0.0366294 (missing -> left), gain 1.48028e+09, count 4127, left 0-S14, right 0-L2
+[PROB1-AB] B1 P4 tree 0 node 0-S14 depth 3: split r2 <= 0.883558 (missing -> left), gain 1.16515e+08, count 3123, left 0-L1, right 0-L15
+[PROB1-AB] B1 P4 tree 0 leaf 0-L1 depth 4: value 19.0966, count 1093
+[PROB1-AB] B1 P4 tree 0 leaf 0-L15 depth 4: value -1.15605, count 2030
+[PROB1-AB] B1 P4 tree 0 leaf 0-L2 depth 3: value 75.7149, count 1004
+[PROB1-AB] B1 P5 coded setting (63, 1000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P5 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 2.10231e+09, count 4503860, left 0-S2, right 0-S1
+[PROB1-AB] B1 P5 tree 0 node 0-S2 depth 2: split ret_eth_6h <= -0.0942426 (missing -> right), gain 9.72779e+08, count 4499733, left 0-S3, right 0-S4
+[PROB1-AB] B1 P5 tree 0 node 0-S3 depth 3: split sandwich <= 0.340241 (missing -> left), gain 1.1884e+09, count 13977, left 0-S6, right 0-S5
+[PROB1-AB] B1 P5 tree 0 node 0-S6 depth 4: split beta <= 0.196915 (missing -> left), gain 1.82551e+08, count 2292, left 0-L0, right 0-L7
+[PROB1-AB] B1 P5 tree 0 leaf 0-L0 depth 5: value -72.205, count 1269
+[PROB1-AB] B1 P5 tree 0 leaf 0-L7 depth 5: value -43.7659, count 1023
+[PROB1-AB] B1 P5 tree 0 node 0-S5 depth 4: split slot2_fund_mean_7d <= 2.60963e-05 (missing -> left), gain 2.02073e+08, count 11685, left 0-S60, right 0-L6
+[PROB1-AB] B1 P5 tree 0 node 0-S60 depth 5: split slot2_pers_human_1440 <= 0.348382 (missing -> left), gain 7.01303e+07, count 10675, left 0-L4, right 0-L61
+[PROB1-AB] B1 P5 tree 0 leaf 0-L4 depth 6: value -25.9742, count 2251
+[PROB1-AB] B1 P5 tree 0 leaf 0-L61 depth 6: value -16.0406, count 8424
+[PROB1-AB] B1 P5 tree 0 leaf 0-L6 depth 5: value -41.5255, count 1010
+[PROB1-AB] B1 P5 tree 0 node 0-S4 depth 3: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.70192e+08, count 4485756, left 0-S7, right 0-L5
+[PROB1-AB] B1 P5 tree 0 node 0-S7 depth 4: split z_sym <= 5.85807 (missing -> left), gain 1.45192e+08, count 4479534, left 0-S9, right 0-S8
+[PROB1-AB] B1 P5 tree 0 node 0-S9 depth 5: split mkt_taker_1h_rel <= 6.88436 (missing -> left), gain 1.24095e+08, count 4462472, left 0-S14, right 0-S10
+[PROB1-AB] B1 P5 tree 0 node 0-S14 depth 6: split slot2_ask_d25 <= 10661.5 (missing -> right), gain 1.24078e+08, count 4368555, left 0-S15, right 0-S26
+[PROB1-AB] B1 P5 tree 0 node 0-S15 depth 7: split slot2_fund_mean_7d <= -0.000167285 (missing -> left), gain 1.31897e+08, count 975896, left 0-S16, right 0-S18
+[PROB1-AB] B1 P5 tree 0 node 0-S16 depth 8: split slot2_coin_reach_shrunk <= 0.251182 (missing -> left), gain 4.15733e+08, count 51398, left 0-S17, right 0-S20
+[PROB1-AB] B1 P5 tree 0 node 0-S17 depth 9: split volratio_eth <= 0.848728 (missing -> left), gain 7.38583e+08, count 2204, left 0-L3, right 0-L18
+[PROB1-AB] B1 P5 tree 0 leaf 0-L3 depth 10: value -69.1956, count 1005
+[PROB1-AB] B1 P5 tree 0 leaf 0-L18 depth 10: value -11.0989, count 1199
+[PROB1-AB] B1 P5 tree 0 node 0-S20 depth 9: split slot2_coin_n_resolved <= 103.5 (missing -> left), gain 1.25103e+08, count 49194, left 0-S21, right 0-S29
+[PROB1-AB] B1 P5 tree 0 node 0-S21 depth 10: split slot2_coin_n_resolved <= 99.5 (missing -> left), gain 2.59001e+08, count 5622, left 0-L17, right 0-L22
+[PROB1-AB] B1 P5 tree 0 leaf 0-L17 depth 11: value -17.2635, count 4565
+[PROB1-AB] B1 P5 tree 0 leaf 0-L22 depth 11: value -44.7209, count 1057
+[PROB1-AB] B1 P5 tree 0 node 0-S29 depth 10: split slot2_wallets_raw_360 <= 1076.31 (missing -> left), gain 9.87237e+07, count 43572, left 0-L21, right 0-S31
+[PROB1-AB] B1 P5 tree 0 leaf 0-L21 depth 11: value -22.8737, count 3260
+[PROB1-AB] B1 P5 tree 0 node 0-S31 depth 11: split slot2_top3_human_1440 <= 0.714361 (missing -> left), gain 9.48317e+07, count 40312, left 0-L30, right 0-S32
+[PROB1-AB] B1 P5 tree 0 leaf 0-L30 depth 12: value -13.1602, count 37464
+[PROB1-AB] B1 P5 tree 0 node 0-S32 depth 12: split slot2_coin_reach_shrunk <= 0.303749 (missing -> left), gain 1.88662e+08, count 2848, left 0-L32, right 0-L33
+[PROB1-AB] B1 P5 tree 0 leaf 0-L32 depth 13: value -39.9316, count 1013
+[PROB1-AB] B1 P5 tree 0 leaf 0-L33 depth 13: value -13.0585, count 1835
+[PROB1-AB] B1 P5 tree 0 node 0-S18 depth 8: split slot2_rv_7d <= 0.00928865 (missing -> left), gain 1.26436e+08, count 924498, left 0-S23, right 0-S19
+[PROB1-AB] B1 P5 tree 0 node 0-S23 depth 9: split z_sym <= -5.89077 (missing -> left), gain 1.00845e+08, count 921266, left 0-S24, right 0-S27
+[PROB1-AB] B1 P5 tree 0 node 0-S24 depth 10: split slot2_imb_30m_pre_9 <= 0.288237 (missing -> left), gain 1.44478e+08, count 8749, left 0-S30, right 0-S25
+[PROB1-AB] B1 P5 tree 0 node 0-S30 depth 11: split net_imb_1440 <= 0.0782611 (missing -> right), gain 9.57481e+07, count 5863, left 0-L16, right 0-S33
+[PROB1-AB] B1 P5 tree 0 leaf 0-L16 depth 12: value -8.22771, count 3824
+[PROB1-AB] B1 P5 tree 0 node 0-S33 depth 12: split d_oi_obs_chg_1h <= -0.0669087 (missing -> left), gain 9.21581e+07, count 2039, left 0-L31, right 0-L34
+[PROB1-AB] B1 P5 tree 0 leaf 0-L31 depth 13: value -32.2685, count 1019
+[PROB1-AB] B1 P5 tree 0 leaf 0-L34 depth 13: value -11.0161, count 1020
+[PROB1-AB] B1 P5 tree 0 node 0-S25 depth 11: split sigma <= 0.021446 (missing -> left), gain 1.18901e+08, count 2886, left 0-L25, right 0-L26
+[PROB1-AB] B1 P5 tree 0 leaf 0-L25 depth 12: value -6.80122, count 1855
+[PROB1-AB] B1 P5 tree 0 leaf 0-L26 depth 12: value 14.3766, count 1031
+[PROB1-AB] B1 P5 tree 0 node 0-S27 depth 10: split slot2_oi_obs_chg_24h <= 0.990476 (missing -> left), gain 9.91427e+07, count 912517, left 0-S53, right 0-S28
+[PROB1-AB] B1 P5 tree 0 node 0-S53 depth 11: split ret_eth_1h <= -0.0431113 (missing -> right), gain 7.55965e+07, count 906923, left 0-L24, right 0-S59
+[PROB1-AB] B1 P5 tree 0 leaf 0-L24 depth 12: value -4.74241, count 2329
+[PROB1-AB] B1 P5 tree 0 node 0-S59 depth 12: split slot2_rv_7d <= 0.00494102 (missing -> left), gain 7.19012e+07, count 904594, left 0-L54, right 0-L60
+[PROB1-AB] B1 P5 tree 0 leaf 0-L54 depth 13: value -13.8065, count 894962
+[PROB1-AB] B1 P5 tree 0 leaf 0-L60 depth 13: value -9.46355, count 9632
+[PROB1-AB] B1 P5 tree 0 node 0-S28 depth 11: split slot2_chg1h_bid_d10 <= -2724.55 (missing -> left), gain 3.20632e+08, count 5594, left 0-L28, right 0-L29
+[PROB1-AB] B1 P5 tree 0 leaf 0-L28 depth 12: value -38.2517, count 1736
+[PROB1-AB] B1 P5 tree 0 leaf 0-L29 depth 12: value -12.3822, count 3858
+[PROB1-AB] B1 P5 tree 0 node 0-S19 depth 9: split slot2_fund_mean_7d <= 5.8905e-05 (missing -> left), gain 5.59289e+08, count 3232, left 0-L19, right 0-L20
+[PROB1-AB] B1 P5 tree 0 leaf 0-L19 depth 10: value -8.82293, count 2145
+[PROB1-AB] B1 P5 tree 0 leaf 0-L20 depth 10: value -52.8323, count 1087
+[PROB1-AB] B1 P5 tree 0 node 0-S26 depth 7: split rank90_idx_abs_ret_7d <= 0.110178 (missing -> right), gain 1.00578e+08, count 3392659, left 0-S34, right 0-S41
+[PROB1-AB] B1 P5 tree 0 node 0-S34 depth 8: split volratio_eth <= 0.884137 (missing -> left), gain 9.2125e+07, count 160152, left 0-S35, right 0-L35
+[PROB1-AB] B1 P5 tree 0 node 0-S35 depth 9: split ret_eth_1h <= -0.00651319 (missing -> right), gain 3.15125e+08, count 80309, left 0-S36, right 0-L36
+[PROB1-AB] B1 P5 tree 0 node 0-S36 depth 10: split beta <= 0.258596 (missing -> left), gain 1.24971e+08, count 3130, left 0-L15, right 0-L37
+[PROB1-AB] B1 P5 tree 0 leaf 0-L15 depth 11: value -44.1006, count 1176
+[PROB1-AB] B1 P5 tree 0 leaf 0-L37 depth 11: value -23.4685, count 1954
+[PROB1-AB] B1 P5 tree 0 leaf 0-L36 depth 10: value -15.0466, count 77179
+[PROB1-AB] B1 P5 tree 0 leaf 0-L35 depth 9: value -13.2791, count 79843
+[PROB1-AB] B1 P5 tree 0 node 0-S41 depth 8: split volratio_idx_seg <= 1.31344 (missing -> left), gain 8.16711e+07, count 3232507, left 0-S42, right 0-S54
+[PROB1-AB] B1 P5 tree 0 node 0-S42 depth 9: split volratio_idx_seg <= 0.855842 (missing -> left), gain 9.90236e+07, count 2953577, left 0-S50, right 0-S43
+[PROB1-AB] B1 P5 tree 0 node 0-S50 depth 10: split rank90_idx_abs_ret_7d <= 0.702487 (missing -> left), gain 9.73256e+07, count 1316084, left 0-L27, right 0-S58
+[PROB1-AB] B1 P5 tree 0 leaf 0-L27 depth 11: value -13.107, count 1165448
+[PROB1-AB] B1 P5 tree 0 node 0-S58 depth 11: split beta <= 0.149995 (missing -> left), gain 7.24766e+07, count 150636, left 0-L51, right 0-L59
+[PROB1-AB] B1 P5 tree 0 leaf 0-L51 depth 12: value -8.50708, count 15405
+[PROB1-AB] B1 P5 tree 0 leaf 0-L59 depth 12: value -12.1266, count 135231
+[PROB1-AB] B1 P5 tree 0 node 0-S43 depth 10: split slot2_rv_24h_rel90 <= 3.56685 (missing -> left), gain 3.05858e+08, count 1637493, left 0-S45, right 0-S44
+[PROB1-AB] B1 P5 tree 0 node 0-S45 depth 11: split beta <= 0.258596 (missing -> left), gain 1.02755e+08, count 1634019, left 0-S46, right 0-S55
+[PROB1-AB] B1 P5 tree 0 node 0-S46 depth 12: split volratio_eth <= 0.639395 (missing -> left), gain 2.39577e+08, count 184512, left 0-S47, right 0-S48
+[PROB1-AB] B1 P5 tree 0 node 0-S47 depth 13: split slot2_volume_ratio_1440 <= 1.76441 (missing -> right), gain 1.6867e+08, count 5647, left 0-S51, right 0-L48
+[PROB1-AB] B1 P5 tree 0 node 0-S51 depth 14: split ret_eth_6h <= -0.00782784 (missing -> left), gain 9.24804e+07, count 4428, left 0-L43, right 0-L52
+[PROB1-AB] B1 P5 tree 0 leaf 0-L43 depth 15: value -12.5214, count 2075
+[PROB1-AB] B1 P5 tree 0 leaf 0-L52 depth 15: value -26.9999, count 2353
+[PROB1-AB] B1 P5 tree 0 leaf 0-L48 depth 14: value -41.216, count 1219
+[PROB1-AB] B1 P5 tree 0 node 0-S48 depth 13: split slot2_top3_human_1440 <= 0.14248 (missing -> left), gain 9.77921e+07, count 178865, left 0-S49, right 0-L49
+[PROB1-AB] B1 P5 tree 0 node 0-S49 depth 14: split rank90_idx_rv_24h_seg <= 0.460301 (missing -> left), gain 2.99235e+08, count 8037, left 0-L47, right 0-L50
+[PROB1-AB] B1 P5 tree 0 leaf 0-L47 depth 15: value -12.6696, count 5258
+[PROB1-AB] B1 P5 tree 0 leaf 0-L50 depth 15: value -32.9518, count 2779
+[PROB1-AB] B1 P5 tree 0 leaf 0-L49 depth 14: value -14.0409, count 170828
+[PROB1-AB] B1 P5 tree 0 node 0-S55 depth 12: split slot2_rv_7d <= 0.0029929 (missing -> left), gain 7.36364e+07, count 1449507, left 0-L46, right 0-S56
+[PROB1-AB] B1 P5 tree 0 leaf 0-L46 depth 13: value -13.3169, count 1426759
+[PROB1-AB] B1 P5 tree 0 node 0-S56 depth 13: split slot2_coin_n_resolved <= 4.5 (missing -> left), gain 2.01311e+08, count 22748, left 0-S57, right 0-L57
+[PROB1-AB] B1 P5 tree 0 node 0-S57 depth 14: split slot2_rv_7d <= 0.00328423 (missing -> left), gain 3.22087e+08, count 2219, left 0-L56, right 0-L58
+[PROB1-AB] B1 P5 tree 0 leaf 0-L56 depth 15: value -50.9026, count 1032
+[PROB1-AB] B1 P5 tree 0 leaf 0-L58 depth 15: value -12.7213, count 1187
+[PROB1-AB] B1 P5 tree 0 leaf 0-L57 depth 14: value -14.6374, count 20529
+[PROB1-AB] B1 P5 tree 0 node 0-S44 depth 11: split slot2_pers_human_1440 <= 0.578512 (missing -> right), gain 6.60006e+08, count 3474, left 0-L44, right 0-L45
+[PROB1-AB] B1 P5 tree 0 leaf 0-L44 depth 12: value -14.2193, count 2446
+[PROB1-AB] B1 P5 tree 0 leaf 0-L45 depth 12: value -61.9489, count 1028
+[PROB1-AB] B1 P5 tree 0 node 0-S54 depth 9: split sigma <= 0.0315551 (missing -> left), gain 7.41405e+07, count 278930, left 0-L42, right 0-L55
+[PROB1-AB] B1 P5 tree 0 leaf 0-L42 depth 10: value -12.6253, count 255824
+[PROB1-AB] B1 P5 tree 0 leaf 0-L55 depth 10: value -9.66792, count 23106
+[PROB1-AB] B1 P5 tree 0 node 0-S10 depth 6: split rank90_idx_abs_ret_7d <= 0.505621 (missing -> left), gain 4.51262e+08, count 93917, left 0-S13, right 0-S11
+[PROB1-AB] B1 P5 tree 0 node 0-S13 depth 7: split volratio_eth <= 0.82955 (missing -> left), gain 1.30625e+08, count 75956, left 0-L10, right 0-S37
+[PROB1-AB] B1 P5 tree 0 leaf 0-L10 depth 8: value -24.074, count 2839
+[PROB1-AB] B1 P5 tree 0 node 0-S37 depth 8: split rank90_idx_rv_24h_seg <= 0.822801 (missing -> right), gain 8.4607e+07, count 73117, left 0-L14, right 0-L38
+[PROB1-AB] B1 P5 tree 0 leaf 0-L14 depth 9: value -11.3544, count 34690
+[PROB1-AB] B1 P5 tree 0 leaf 0-L38 depth 9: value -14.7605, count 38427
+[PROB1-AB] B1 P5 tree 0 node 0-S11 depth 7: split rank90_idx_abs_ret_7d <= 0.55279 (missing -> left), gain 7.2904e+08, count 17961, left 0-L11, right 0-S12
+[PROB1-AB] B1 P5 tree 0 leaf 0-L11 depth 8: value -52.402, count 1815
+[PROB1-AB] B1 P5 tree 0 node 0-S12 depth 8: split mkt_taker_1h_rel <= 10.9034 (missing -> left), gain 5.85519e+08, count 16146, left 0-L12, right 0-L13
+[PROB1-AB] B1 P5 tree 0 leaf 0-L12 depth 9: value -16.1063, count 14793
+[PROB1-AB] B1 P5 tree 0 leaf 0-L13 depth 9: value -50.4583, count 1353
+[PROB1-AB] B1 P5 tree 0 node 0-S8 depth 5: split r2 <= 0.0203806 (missing -> left), gain 2.05264e+08, count 17062, left 0-L8, right 0-S38
+[PROB1-AB] B1 P5 tree 0 leaf 0-L8 depth 6: value 12.4785, count 1060
+[PROB1-AB] B1 P5 tree 0 node 0-S38 depth 6: split slot2_fund_mean_24h <= -8.71592e-06 (missing -> left), gain 8.25575e+07, count 16002, left 0-S39, right 0-S40
+[PROB1-AB] B1 P5 tree 0 node 0-S39 depth 7: split share_up_24h <= 0.88795 (missing -> left), gain 1.45073e+08, count 5448, left 0-S52, right 0-L40
+[PROB1-AB] B1 P5 tree 0 node 0-S52 depth 8: split slot2_chg1h_bid_d10 <= -2269 (missing -> left), gain 7.82628e+07, count 4445, left 0-S61, right 0-L53
+[PROB1-AB] B1 P5 tree 0 node 0-S61 depth 9: split slot2_top3_human_1440 <= 0.383277 (missing -> left), gain 6.96727e+07, count 2746, left 0-L9, right 0-L62
+[PROB1-AB] B1 P5 tree 0 leaf 0-L9 depth 10: value -27.0555, count 1004
+[PROB1-AB] B1 P5 tree 0 leaf 0-L62 depth 10: value -10.5249, count 1742
+[PROB1-AB] B1 P5 tree 0 leaf 0-L53 depth 9: value -2.92164, count 1699
+[PROB1-AB] B1 P5 tree 0 leaf 0-L40 depth 8: value -32.3963, count 1003
+[PROB1-AB] B1 P5 tree 0 node 0-S40 depth 7: split d_chg1h_slip_buy_1k <= -9.71059 (missing -> left), gain 8.40871e+07, count 10554, left 0-L39, right 0-L41
+[PROB1-AB] B1 P5 tree 0 leaf 0-L39 depth 8: value -1.15621, count 3384
+[PROB1-AB] B1 P5 tree 0 leaf 0-L41 depth 8: value -10.7182, count 7170
+[PROB1-AB] B1 P5 tree 0 leaf 0-L5 depth 4: value -2.99693, count 6222
+[PROB1-AB] B1 P5 tree 0 node 0-S1 depth 2: split sigma <= 0.0366528 (missing -> left), gain 1.48277e+09, count 4127, left 0-S22, right 0-L2
+[PROB1-AB] B1 P5 tree 0 node 0-S22 depth 3: split r2 <= 0.883038 (missing -> left), gain 1.16607e+08, count 3124, left 0-L1, right 0-L23
+[PROB1-AB] B1 P5 tree 0 leaf 0-L1 depth 4: value 18.4542, count 1089
+[PROB1-AB] B1 P5 tree 0 leaf 0-L23 depth 4: value -1.82193, count 2035
+[PROB1-AB] B1 P5 tree 0 leaf 0-L2 depth 3: value 75.1113, count 1003
+[PROB1-AB] B1 P6 coded setting (63, 1000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P6 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.999849 (missing -> left), gain 2.10338e+09, count 4918697, left 0-S2, right 0-S1
+[PROB1-AB] B1 P6 tree 0 node 0-S2 depth 2: split ret_eth_6h <= -0.0886911 (missing -> right), gain 7.84862e+08, count 4914570, left 0-S3, right 0-S5
+[PROB1-AB] B1 P6 tree 0 node 0-S3 depth 3: split sandwich <= 0.287934 (missing -> left), gain 1.05267e+09, count 17225, left 0-L0, right 0-S4
+[PROB1-AB] B1 P6 tree 0 leaf 0-L0 depth 4: value -60.1935, count 1826
+[PROB1-AB] B1 P6 tree 0 node 0-S4 depth 4: split slot2_fund_mean_7d <= 2.61163e-05 (missing -> left), gain 3.79805e+08, count 15399, left 0-S41, right 0-L5
+[PROB1-AB] B1 P6 tree 0 node 0-S41 depth 5: split slot2_pers_human_1440 <= 0.320348 (missing -> left), gain 7.64728e+07, count 14088, left 0-L4, right 0-S43
+[PROB1-AB] B1 P6 tree 0 leaf 0-L4 depth 6: value -25.4038, count 2596
+[PROB1-AB] B1 P6 tree 0 node 0-S43 depth 6: split slot2_fund_mean_24h <= -4.21699e-05 (missing -> left), gain 7.41998e+07, count 11492, left 0-L42, right 0-L44
+[PROB1-AB] B1 P6 tree 0 leaf 0-L42 depth 7: value -28.0458, count 1133
+[PROB1-AB] B1 P6 tree 0 leaf 0-L44 depth 7: value -14.574, count 10359
+[PROB1-AB] B1 P6 tree 0 leaf 0-L5 depth 5: value -45.7819, count 1311
+[PROB1-AB] B1 P6 tree 0 node 0-S5 depth 3: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 2.70744e+08, count 4897345, left 0-S6, right 0-S49
+[PROB1-AB] B1 P6 tree 0 node 0-S6 depth 4: split z_sym <= 5.85334 (missing -> left), gain 1.89157e+08, count 4891123, left 0-S8, right 0-S7
+[PROB1-AB] B1 P6 tree 0 node 0-S8 depth 5: split ret_eth_1h <= -0.0380588 (missing -> right), gain 1.37188e+08, count 4872532, left 0-S9, right 0-S13
+[PROB1-AB] B1 P6 tree 0 node 0-S9 depth 6: split share_up_24h <= 0.152786 (missing -> left), gain 1.00339e+09, count 30964, left 0-S12, right 0-S10
+[PROB1-AB] B1 P6 tree 0 node 0-S12 depth 7: split rank90_idx_abs_ret_7d <= 0.15089 (missing -> left), gain 1.5125e+08, count 26499, left 0-S44, right 0-L13
+[PROB1-AB] B1 P6 tree 0 node 0-S44 depth 8: split beta <= -0.185521 (missing -> left), gain 7.24714e+07, count 14391, left 0-L3, right 0-L45
+[PROB1-AB] B1 P6 tree 0 leaf 0-L3 depth 9: value -0.494138, count 1823
+[PROB1-AB] B1 P6 tree 0 leaf 0-L45 depth 9: value -11.1597, count 12568
+[PROB1-AB] B1 P6 tree 0 leaf 0-L13 depth 8: value -17.3907, count 12108
+[PROB1-AB] B1 P6 tree 0 node 0-S10 depth 7: split beta <= 0.523044 (missing -> left), gain 9.73525e+08, count 4465, left 0-L10, right 0-S11
+[PROB1-AB] B1 P6 tree 0 leaf 0-L10 depth 8: value -82.2425, count 1003
+[PROB1-AB] B1 P6 tree 0 node 0-S11 depth 8: split slot2_ret_7d <= -0.128038 (missing -> left), gain 2.84257e+08, count 3462, left 0-L11, right 0-L12
+[PROB1-AB] B1 P6 tree 0 leaf 0-L11 depth 9: value -48.5945, count 1012
+[PROB1-AB] B1 P6 tree 0 leaf 0-L12 depth 9: value -17.1035, count 2450
+[PROB1-AB] B1 P6 tree 0 node 0-S13 depth 6: split z_sym <= -5.86333 (missing -> left), gain 1.1824e+08, count 4841568, left 0-S16, right 0-S14
+[PROB1-AB] B1 P6 tree 0 node 0-S16 depth 7: split slot2_imb_30m_pre_9 <= 0.287657 (missing -> left), gain 1.12256e+08, count 17749, left 0-S31, right 0-S17
+[PROB1-AB] B1 P6 tree 0 node 0-S31 depth 8: split slot2_top3_human_1440 <= 0.365426 (missing -> left), gain 8.45724e+07, count 11944, left 0-S39, right 0-L32
+[PROB1-AB] B1 P6 tree 0 node 0-S39 depth 9: split ret_btc_1h <= 0.000560239 (missing -> left), gain 7.66091e+07, count 4180, left 0-S40, right 0-L40
+[PROB1-AB] B1 P6 tree 0 node 0-S40 depth 10: split d_oi_obs_chg_1h <= -0.0443389 (missing -> left), gain 9.27007e+07, count 2473, left 0-L9, right 0-L41
+[PROB1-AB] B1 P6 tree 0 leaf 0-L9 depth 11: value -32.0842, count 1410
+[PROB1-AB] B1 P6 tree 0 leaf 0-L41 depth 11: value -12.5336, count 1063
+[PROB1-AB] B1 P6 tree 0 leaf 0-L40 depth 10: value -9.91518, count 1707
+[PROB1-AB] B1 P6 tree 0 leaf 0-L32 depth 9: value -9.24098, count 7764
+[PROB1-AB] B1 P6 tree 0 node 0-S17 depth 8: split sigma <= 0.0226826 (missing -> left), gain 1.15735e+08, count 5805, left 0-L17, right 0-L18
+[PROB1-AB] B1 P6 tree 0 leaf 0-L17 depth 9: value -8.63926, count 3978
+[PROB1-AB] B1 P6 tree 0 leaf 0-L18 depth 9: value 6.56182, count 1827
+[PROB1-AB] B1 P6 tree 0 node 0-S14 depth 7: split slot2_ask_d25 <= 13825.9 (missing -> right), gain 1.28999e+08, count 4823819, left 0-S18, right 0-S25
+[PROB1-AB] B1 P6 tree 0 node 0-S18 depth 8: split slot2_fund_mean_7d <= -0.000176313 (missing -> left), gain 1.01479e+08, count 1435216, left 0-S19, right 0-S24
+[PROB1-AB] B1 P6 tree 0 node 0-S19 depth 9: split volratio_eth <= 0.790714 (missing -> left), gain 3.04762e+08, count 61732, left 0-S20, right 0-S37
+[PROB1-AB] B1 P6 tree 0 node 0-S20 depth 10: split slot2_coin_reach_shrunk <= 0.252922 (missing -> left), gain 9.91832e+08, count 16986, left 0-L14, right 0-S21
+[PROB1-AB] B1 P6 tree 0 leaf 0-L14 depth 11: value -65.4892, count 1202
+[PROB1-AB] B1 P6 tree 0 node 0-S21 depth 11: split rank90_idx_rv_24h_seg <= 0.703588 (missing -> left), gain 2.39606e+08, count 15784, left 0-S54, right 0-L22
+[PROB1-AB] B1 P6 tree 0 node 0-S54 depth 12: split slot2_rv_7d <= 0.0033767 (missing -> left), gain 6.2453e+07, count 14226, left 0-L21, right 0-L55
+[PROB1-AB] B1 P6 tree 0 leaf 0-L21 depth 13: value -15.3833, count 13109
+[PROB1-AB] B1 P6 tree 0 leaf 0-L55 depth 13: value -27.6946, count 1117
+[PROB1-AB] B1 P6 tree 0 leaf 0-L22 depth 12: value -36.9991, count 1558
+[PROB1-AB] B1 P6 tree 0 node 0-S37 depth 10: split slot2_rel_bid_d25 <= 2.71457 (missing -> left), gain 7.92309e+07, count 44746, left 0-L20, right 0-L38
+[PROB1-AB] B1 P6 tree 0 leaf 0-L20 depth 11: value -13.4839, count 43363
+[PROB1-AB] B1 P6 tree 0 leaf 0-L38 depth 11: value -25.6365, count 1383
+[PROB1-AB] B1 P6 tree 0 node 0-S24 depth 9: split net_vault_push_share_1440 <= 0.000412249 (missing -> left), gain 9.03153e+07, count 1373484, left 0-S45, right 0-L25
+[PROB1-AB] B1 P6 tree 0 node 0-S45 depth 10: split d_oi_obs_chg_1h <= -0.405032 (missing -> left), gain 7.11208e+07, count 1371611, left 0-S46, right 0-S56
+[PROB1-AB] B1 P6 tree 0 node 0-S46 depth 11: split net_imb_30m_pre_5 <= -0.670269 (missing -> right), gain 2.30077e+08, count 7945, left 0-L19, right 0-S48
+[PROB1-AB] B1 P6 tree 0 leaf 0-L19 depth 12: value -39.4105, count 1142
+[PROB1-AB] B1 P6 tree 0 node 0-S48 depth 12: split slot2_hhi_human_360 <= 0.463108 (missing -> left), gain 7.06681e+07, count 6803, left 0-L47, right 0-L49
+[PROB1-AB] B1 P6 tree 0 leaf 0-L47 depth 13: value -12.7939, count 5592
+[PROB1-AB] B1 P6 tree 0 leaf 0-L49 depth 13: value -26.1115, count 1211
+[PROB1-AB] B1 P6 tree 0 node 0-S56 depth 11: split slot2_ret_7d <= 0.137842 (missing -> right), gain 5.99701e+07, count 1363666, left 0-L46, right 0-S57
+[PROB1-AB] B1 P6 tree 0 leaf 0-L46 depth 12: value -14.021, count 1225269
+[PROB1-AB] B1 P6 tree 0 node 0-S57 depth 12: split slot2_coin_reach_shrunk <= 0.229026 (missing -> left), gain 2.27947e+08, count 138397, left 0-S58, right 0-S59
+[PROB1-AB] B1 P6 tree 0 node 0-S58 depth 13: split ps_mins_since_big_step <= 1.5 (missing -> right), gain 3.44026e+08, count 4765, left 0-L57, right 0-L59
+[PROB1-AB] B1 P6 tree 0 leaf 0-L57 depth 14: value -48.4408, count 1082
+[PROB1-AB] B1 P6 tree 0 leaf 0-L59 depth 14: value -16.3825, count 3683
+[PROB1-AB] B1 P6 tree 0 node 0-S59 depth 13: split net_volume_ratio_60 <= 61.1182 (missing -> left), gain 1.23489e+08, count 133632, left 0-L58, right 0-S60
+[PROB1-AB] B1 P6 tree 0 leaf 0-L58 depth 14: value -12.8936, count 126766
+[PROB1-AB] B1 P6 tree 0 node 0-S60 depth 14: split slot2_rel_bid_d25 <= 0.550779 (missing -> left), gain 1.2644e+08, count 6866, left 0-S61, right 0-L61
+[PROB1-AB] B1 P6 tree 0 node 0-S61 depth 15: split slot2_rv_7d <= 0.00175524 (missing -> left), gain 6.59078e+07, count 5102, left 0-L60, right 0-L62
+[PROB1-AB] B1 P6 tree 0 leaf 0-L60 depth 16: value -9.09784, count 2001
+[PROB1-AB] B1 P6 tree 0 leaf 0-L62 depth 16: value 2.54391, count 3101
+[PROB1-AB] B1 P6 tree 0 leaf 0-L61 depth 15: value -17.547, count 1764
+[PROB1-AB] B1 P6 tree 0 leaf 0-L25 depth 10: value -24.9211, count 1873
+[PROB1-AB] B1 P6 tree 0 node 0-S25 depth 8: split volratio_idx_seg <= 1.31018 (missing -> left), gain 8.7255e+07, count 3388603, left 0-S26, right 0-L26
+[PROB1-AB] B1 P6 tree 0 node 0-S26 depth 9: split volratio_idx_seg <= 1.17198 (missing -> left), gain 1.02936e+08, count 3083587, left 0-S33, right 0-S27
+[PROB1-AB] B1 P6 tree 0 node 0-S33 depth 10: split rank90_idx_abs_ret_7d <= 0.110178 (missing -> right), gain 8.04521e+07, count 2818623, left 0-S34, right 0-S47
+[PROB1-AB] B1 P6 tree 0 node 0-S34 depth 11: split ret_btc_1h <= -0.00614643 (missing -> left), gain 1.05356e+08, count 136361, left 0-S35, right 0-L35
+[PROB1-AB] B1 P6 tree 0 node 0-S35 depth 12: split volratio_eth <= 0.821277 (missing -> left), gain 2.92035e+08, count 6634, left 0-S36, right 0-L36
+[PROB1-AB] B1 P6 tree 0 node 0-S36 depth 13: split beta <= 0.225634 (missing -> left), gain 9.77614e+07, count 2514, left 0-L15, right 0-L37
+[PROB1-AB] B1 P6 tree 0 leaf 0-L15 depth 14: value -45.9185, count 1044
+[PROB1-AB] B1 P6 tree 0 leaf 0-L37 depth 14: value -25.9005, count 1470
+[PROB1-AB] B1 P6 tree 0 leaf 0-L36 depth 13: value -12.6015, count 4120
+[PROB1-AB] B1 P6 tree 0 leaf 0-L35 depth 12: value -14.3373, count 129727
+[PROB1-AB] B1 P6 tree 0 node 0-S47 depth 11: split slot2_rv_7d <= 0.00392189 (missing -> left), gain 7.10787e+07, count 2682262, left 0-L34, right 0-S52
+[PROB1-AB] B1 P6 tree 0 leaf 0-L34 depth 12: value -13.4531, count 2597452
+[PROB1-AB] B1 P6 tree 0 node 0-S52 depth 12: split rank90_idx_abs_ret_7d <= 0.121875 (missing -> left), gain 6.31769e+07, count 84810, left 0-S53, right 0-L53
+[PROB1-AB] B1 P6 tree 0 node 0-S53 depth 13: split slot2_hhi_human_360 <= 0.0547311 (missing -> left), gain 6.33574e+07, count 10470, left 0-L48, right 0-L54
+[PROB1-AB] B1 P6 tree 0 leaf 0-L48 depth 14: value -23.2364, count 2164
+[PROB1-AB] B1 P6 tree 0 leaf 0-L54 depth 14: value -13.6327, count 8306
+[PROB1-AB] B1 P6 tree 0 leaf 0-L53 depth 13: value -11.47, count 74340
+[PROB1-AB] B1 P6 tree 0 node 0-S27 depth 10: split slot2_rv_24h_rel90 <= 3.54992 (missing -> left), gain 4.47439e+08, count 264964, left 0-S28, right 0-L28
+[PROB1-AB] B1 P6 tree 0 node 0-S28 depth 11: split ret_eth_6h <= -0.0542727 (missing -> left), gain 1.80577e+08, count 263869, left 0-S29, right 0-S50
+[PROB1-AB] B1 P6 tree 0 node 0-S29 depth 12: split volratio_eth <= 1.26028 (missing -> left), gain 5.06584e+08, count 6405, left 0-L27, right 0-S30
+[PROB1-AB] B1 P6 tree 0 leaf 0-L27 depth 13: value -12.9218, count 4330
+[PROB1-AB] B1 P6 tree 0 node 0-S30 depth 13: split sandwich <= 0.573622 (missing -> left), gain 2.76591e+08, count 2075, left 0-L30, right 0-L31
+[PROB1-AB] B1 P6 tree 0 leaf 0-L30 depth 14: value -61.5533, count 1018
+[PROB1-AB] B1 P6 tree 0 leaf 0-L31 depth 14: value -25.0318, count 1057
+[PROB1-AB] B1 P6 tree 0 node 0-S50 depth 12: split volratio_eth <= 0.674058 (missing -> left), gain 6.52155e+07, count 257464, left 0-L29, right 0-S55
+[PROB1-AB] B1 P6 tree 0 leaf 0-L29 depth 13: value -24.5194, count 1509
+[PROB1-AB] B1 P6 tree 0 node 0-S55 depth 13: split share_up_24h <= 0.935656 (missing -> right), gain 6.01865e+07, count 255955, left 0-L51, right 0-L56
+[PROB1-AB] B1 P6 tree 0 leaf 0-L51 depth 14: value -13.801, count 222608
+[PROB1-AB] B1 P6 tree 0 leaf 0-L56 depth 14: value -16.0787, count 33347
+[PROB1-AB] B1 P6 tree 0 leaf 0-L28 depth 11: value -46.3786, count 1095
+[PROB1-AB] B1 P6 tree 0 leaf 0-L26 depth 9: value -12.6689, count 305016
+[PROB1-AB] B1 P6 tree 0 node 0-S7 depth 5: split r2 <= 0.0167481 (missing -> left), gain 2.10494e+08, count 18591, left 0-L7, right 0-S22
+[PROB1-AB] B1 P6 tree 0 leaf 0-L7 depth 6: value 13.7057, count 1000
+[PROB1-AB] B1 P6 tree 0 node 0-S22 depth 6: split slot2_fund_mean_7d <= -1.19561e-05 (missing -> left), gain 1.01188e+08, count 17591, left 0-S23, right 0-S32
+[PROB1-AB] B1 P6 tree 0 node 0-S23 depth 7: split slot2_volume_ratio_30 <= 78.169 (missing -> left), gain 1.92735e+08, count 5837, left 0-L8, right 0-L24
+[PROB1-AB] B1 P6 tree 0 leaf 0-L8 depth 8: value -9.01197, count 3968
+[PROB1-AB] B1 P6 tree 0 leaf 0-L24 depth 8: value -28.4817, count 1869
+[PROB1-AB] B1 P6 tree 0 node 0-S32 depth 7: split slot2_volume_ratio_1440 <= 1.85847 (missing -> left), gain 8.23233e+07, count 11754, left 0-L23, right 0-S38
+[PROB1-AB] B1 P6 tree 0 leaf 0-L23 depth 8: value -11.0209, count 6402
+[PROB1-AB] B1 P6 tree 0 node 0-S38 depth 8: split slot2_ret_7d <= 0.0904972 (missing -> left), gain 7.86886e+07, count 5352, left 0-L33, right 0-S42
+[PROB1-AB] B1 P6 tree 0 leaf 0-L33 depth 9: value -10.5102, count 1987
+[PROB1-AB] B1 P6 tree 0 node 0-S42 depth 9: split slot2_book_reach_ask_bp <= 104.448 (missing -> right), gain 7.5895e+07, count 3365, left 0-L39, right 0-L43
+[PROB1-AB] B1 P6 tree 0 leaf 0-L39 depth 10: value -6.13224, count 1542
+[PROB1-AB] B1 P6 tree 0 leaf 0-L43 depth 10: value 8.94366, count 1823
+[PROB1-AB] B1 P6 tree 0 node 0-S49 depth 4: split slot1_listing_age_days <= 295.448 (missing -> left), gain 6.67182e+07, count 6222, left 0-L6, right 0-S51
+[PROB1-AB] B1 P6 tree 0 leaf 0-L6 depth 5: value -14.7118, count 1046
+[PROB1-AB] B1 P6 tree 0 node 0-S51 depth 5: split sigma <= 0.0237826 (missing -> left), gain 6.47079e+07, count 5176, left 0-L50, right 0-L52
+[PROB1-AB] B1 P6 tree 0 leaf 0-L50 depth 6: value -3.61652, count 4171
+[PROB1-AB] B1 P6 tree 0 leaf 0-L52 depth 6: value 10.5179, count 1005
+[PROB1-AB] B1 P6 tree 0 node 0-S1 depth 2: split sigma <= 0.0367375 (missing -> left), gain 1.48305e+09, count 4127, left 0-S15, right 0-L2
+[PROB1-AB] B1 P6 tree 0 node 0-S15 depth 3: split r2 <= 0.883862 (missing -> left), gain 1.17057e+08, count 3126, left 0-L1, right 0-L16
+[PROB1-AB] B1 P6 tree 0 leaf 0-L1 depth 4: value 18.221, count 1098
+[PROB1-AB] B1 P6 tree 0 leaf 0-L16 depth 4: value -2.05215, count 2028
+[PROB1-AB] B1 P6 tree 0 leaf 0-L2 depth 3: value 74.9878, count 1001
+[PROB1-AB] B1 P1 A setting (63, 10000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P1 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 1.74245e+09, count 2469169, left 0-S1, right 0-L1
+[PROB1-AB] B1 P1 tree 0 node 0-S1 depth 2: split ret_eth_1h <= -0.0332214 (missing -> right), gain 1.26478e+09, count 2458820, left 0-S2, right 0-S3
+[PROB1-AB] B1 P1 tree 0 node 0-S2 depth 3: split sigma <= 0.0196284 (missing -> left), gain 8.89573e+08, count 30269, left 0-S11, right 0-L3
+[PROB1-AB] B1 P1 tree 0 node 0-S11 depth 4: split slot1_ret_30d <= -0.342241 (missing -> left), gain 9.69308e+07, count 20146, left 0-L0, right 0-L12
+[PROB1-AB] B1 P1 tree 0 leaf 0-L0 depth 5: value -13.7431, count 10003
+[PROB1-AB] B1 P1 tree 0 leaf 0-L12 depth 5: value -20.6796, count 10143
+[PROB1-AB] B1 P1 tree 0 leaf 0-L3 depth 4: value -35.4035, count 10123
+[PROB1-AB] B1 P1 tree 0 node 0-S3 depth 3: split slot2_rv_24h_rel90 <= 3.71721 (missing -> left), gain 1.15135e+08, count 2428551, left 0-S4, right 0-L4
+[PROB1-AB] B1 P1 tree 0 node 0-S4 depth 4: split z_sym <= 5.25472 (missing -> left), gain 1.36084e+08, count 2413190, left 0-S5, right 0-L5
+[PROB1-AB] B1 P1 tree 0 node 0-S5 depth 5: split mkt_taker_1h_rel <= 2.78144 (missing -> left), gain 1.17023e+08, count 2397162, left 0-S7, right 0-S6
+[PROB1-AB] B1 P1 tree 0 node 0-S7 depth 6: split z_sym <= -5.29584 (missing -> left), gain 1.15776e+08, count 2059240, left 0-L2, right 0-S8
+[PROB1-AB] B1 P1 tree 0 leaf 0-L2 depth 7: value -8.18883, count 13013
+[PROB1-AB] B1 P1 tree 0 node 0-S8 depth 7: split slot2_ask_d25 <= 5167.18 (missing -> right), gain 1.10381e+08, count 2046227, left 0-S9, right 0-S15
+[PROB1-AB] B1 P1 tree 0 node 0-S9 depth 8: split net_top3_360 <= 0.885347 (missing -> right), gain 1.40623e+08, count 87549, left 0-S10, right 0-S20
+[PROB1-AB] B1 P1 tree 0 node 0-S10 depth 9: split slot2_coin_n_resolved <= 70.5 (missing -> left), gain 1.99084e+08, count 21349, left 0-L8, right 0-L11
+[PROB1-AB] B1 P1 tree 0 leaf 0-L8 depth 10: value -13.6161, count 11263
+[PROB1-AB] B1 P1 tree 0 leaf 0-L11 depth 10: value -23.2873, count 10086
+[PROB1-AB] B1 P1 tree 0 node 0-S20 depth 9: split slot2_rv_7d <= 0.00261514 (missing -> left), gain 4.48302e+07, count 66200, left 0-S34, right 0-L21
+[PROB1-AB] B1 P1 tree 0 node 0-S34 depth 10: split slot2_rel_bid_d25 <= 0.657191 (missing -> right), gain 3.39034e+07, count 56165, left 0-S43, right 0-L35
+[PROB1-AB] B1 P1 tree 0 node 0-S43 depth 11: split net_top1_human_1440 <= 0.313438 (missing -> right), gain 2.49418e+07, count 29953, left 0-L10, right 0-L44
+[PROB1-AB] B1 P1 tree 0 leaf 0-L10 depth 12: value -16.3458, count 18591
+[PROB1-AB] B1 P1 tree 0 leaf 0-L44 depth 12: value -13.3723, count 11362
+[PROB1-AB] B1 P1 tree 0 leaf 0-L35 depth 11: value -12.7556, count 26212
+[PROB1-AB] B1 P1 tree 0 leaf 0-L21 depth 10: value -10.4407, count 10035
+[PROB1-AB] B1 P1 tree 0 node 0-S15 depth 8: split rank90_idx_abs_ret_7d <= 0.111227 (missing -> right), gain 6.32219e+07, count 1958678, left 0-S16, right 0-S18
+[PROB1-AB] B1 P1 tree 0 node 0-S16 depth 9: split ret_eth_1h <= -0.00549516 (missing -> left), gain 1.99765e+08, count 86575, left 0-L9, right 0-S45
+[PROB1-AB] B1 P1 tree 0 leaf 0-L9 depth 10: value -20.7854, count 10063
+[PROB1-AB] B1 P1 tree 0 node 0-S45 depth 10: split slot2_volume_ratio_1440 <= 0.450232 (missing -> left), gain 2.26157e+07, count 76512, left 0-L17, right 0-L46
+[PROB1-AB] B1 P1 tree 0 leaf 0-L17 depth 11: value -14.9928, count 15568
+[PROB1-AB] B1 P1 tree 0 leaf 0-L46 depth 11: value -12.8576, count 60944
+[PROB1-AB] B1 P1 tree 0 node 0-S18 depth 9: split slot2_rv_7d <= 0.00396902 (missing -> left), gain 5.26656e+07, count 1872103, left 0-S22, right 0-S19
+[PROB1-AB] B1 P1 tree 0 node 0-S22 depth 10: split share_up_24h <= 0.344174 (missing -> left), gain 4.16879e+07, count 1795178, left 0-S29, right 0-S23
+[PROB1-AB] B1 P1 tree 0 node 0-S29 depth 11: split rank90_idx_rv_24h_seg <= 0.89456 (missing -> right), gain 3.7192e+07, count 720487, left 0-S30, right 0-S35
+[PROB1-AB] B1 P1 tree 0 node 0-S30 depth 12: split slot2_fund_mean_7d <= 1.58971e-05 (missing -> left), gain 4.6871e+07, count 430453, left 0-S31, right 0-S51
+[PROB1-AB] B1 P1 tree 0 node 0-S31 depth 13: split ps_mins_since_big_step <= 1.5 (missing -> right), gain 3.55713e+07, count 377233, left 0-S39, right 0-S41
+[PROB1-AB] B1 P1 tree 0 node 0-S39 depth 14: split slot2_rv_24h_rel90 <= 1.20525 (missing -> right), gain 2.7704e+07, count 31999, left 0-L16, right 0-L40
+[PROB1-AB] B1 P1 tree 0 leaf 0-L16 depth 15: value -12.0417, count 21945
+[PROB1-AB] B1 P1 tree 0 leaf 0-L40 depth 15: value -8.87242, count 10054
+[PROB1-AB] B1 P1 tree 0 node 0-S41 depth 14: split ret_eth_6h <= 0.0205253 (missing -> left), gain 2.56288e+07, count 345234, left 0-S46, right 0-L42
+[PROB1-AB] B1 P1 tree 0 node 0-S46 depth 15: split slot2_volume_ratio_1440 <= 5.62783 (missing -> right), gain 2.14695e+07, count 334603, left 0-L32, right 0-L47
+[PROB1-AB] B1 P1 tree 0 leaf 0-L32 depth 16: value -12.6177, count 317156
+[PROB1-AB] B1 P1 tree 0 leaf 0-L47 depth 16: value -14.4192, count 17447
+[PROB1-AB] B1 P1 tree 0 leaf 0-L42 depth 15: value -15.2052, count 10631
+[PROB1-AB] B1 P1 tree 0 node 0-S51 depth 13: split slot2_coin_n_resolved <= 83.5 (missing -> left), gain 2.07649e+07, count 53220, left 0-L31, right 0-S52
+[PROB1-AB] B1 P1 tree 0 leaf 0-L31 depth 14: value -12.754, count 16526
+[PROB1-AB] B1 P1 tree 0 node 0-S52 depth 14: split ret_eth_6h <= 0.00238163 (missing -> left), gain 2.47253e+07, count 36694, left 0-L52, right 0-L53
+[PROB1-AB] B1 P1 tree 0 leaf 0-L52 depth 15: value -14.0921, count 26660
+[PROB1-AB] B1 P1 tree 0 leaf 0-L53 depth 15: value -17.0039, count 10034
+[PROB1-AB] B1 P1 tree 0 node 0-S35 depth 12: split sigma <= 0.0299531 (missing -> left), gain 3.20991e+07, count 290034, left 0-L30, right 0-L36
+[PROB1-AB] B1 P1 tree 0 leaf 0-L30 depth 13: value -12.2432, count 271067
+[PROB1-AB] B1 P1 tree 0 leaf 0-L36 depth 13: value -10.1156, count 18967
+[PROB1-AB] B1 P1 tree 0 node 0-S23 depth 11: split ps_mins_since_big_step <= 1.5 (missing -> right), gain 4.85336e+07, count 1074691, left 0-S24, right 0-S32
+[PROB1-AB] B1 P1 tree 0 node 0-S24 depth 12: split mkt_taker_1h_rel <= 0.457967 (missing -> right), gain 8.44566e+07, count 95821, left 0-L23, right 0-S25
+[PROB1-AB] B1 P1 tree 0 leaf 0-L23 depth 13: value -18.4332, count 10093
+[PROB1-AB] B1 P1 tree 0 node 0-S25 depth 13: split slot2_wallets_per_musd_60 <= 0.495316 (missing -> right), gain 5.06516e+07, count 85728, left 0-S26, right 0-S28
+[PROB1-AB] B1 P1 tree 0 node 0-S26 depth 14: split ret_eth_1h <= -0.000597341 (missing -> right), gain 5.11524e+07, count 39288, left 0-L25, right 0-S40
+[PROB1-AB] B1 P1 tree 0 leaf 0-L25 depth 15: value -14.8172, count 13169
+[PROB1-AB] B1 P1 tree 0 node 0-S40 depth 15: split slot2_rv_24h_rel90 <= 0.95938 (missing -> right), gain 2.62934e+07, count 26119, left 0-L27, right 0-L41
+[PROB1-AB] B1 P1 tree 0 leaf 0-L27 depth 16: value -13.0049, count 10029
+[PROB1-AB] B1 P1 tree 0 leaf 0-L41 depth 16: value -9.74305, count 16090
+[PROB1-AB] B1 P1 tree 0 node 0-S28 depth 14: split slot2_imb_30m_pre_4 <= -0.451852 (missing -> left), gain 4.07468e+07, count 46440, left 0-L26, right 0-S38
+[PROB1-AB] B1 P1 tree 0 leaf 0-L26 depth 15: value -17.5331, count 10054
+[PROB1-AB] B1 P1 tree 0 node 0-S38 depth 15: split slot2_push_total_all_60 <= 30343.6 (missing -> left), gain 2.86324e+07, count 36386, left 0-L29, right 0-L39
+[PROB1-AB] B1 P1 tree 0 leaf 0-L29 depth 16: value -12.8428, count 22618
+[PROB1-AB] B1 P1 tree 0 leaf 0-L39 depth 16: value -15.7347, count 13768
+[PROB1-AB] B1 P1 tree 0 node 0-S32 depth 12: split ret_eth_1h <= 0.00583084 (missing -> left), gain 3.42308e+07, count 978870, left 0-S57, right 0-S33
+[PROB1-AB] B1 P1 tree 0 node 0-S57 depth 13: split slot2_coin_n_resolved <= 13.5 (missing -> left), gain 1.5783e+07, count 827471, left 0-L24, right 0-S60
+[PROB1-AB] B1 P1 tree 0 leaf 0-L24 depth 14: value -12.3871, count 79983
+[PROB1-AB] B1 P1 tree 0 node 0-S60 depth 14: split slot2_top3_all_60 <= 0.420743 (missing -> right), gain 1.50119e+07, count 747488, left 0-S61, right 0-L61
+[PROB1-AB] B1 P1 tree 0 node 0-S61 depth 15: split slot2_pers_human_1440 <= 0.325263 (missing -> right), gain 2.99521e+07, count 41080, left 0-L58, right 0-L62
+[PROB1-AB] B1 P1 tree 0 leaf 0-L58 depth 16: value -12.7044, count 20529
+[PROB1-AB] B1 P1 tree 0 leaf 0-L62 depth 16: value -15.4045, count 20551
+[PROB1-AB] B1 P1 tree 0 leaf 0-L61 depth 15: value -13.072, count 706408
+[PROB1-AB] B1 P1 tree 0 node 0-S33 depth 13: split volratio_eth <= 0.752124 (missing -> left), gain 3.54189e+07, count 151399, left 0-S42, right 0-S54
+[PROB1-AB] B1 P1 tree 0 node 0-S42 depth 14: split volratio_idx_seg <= 0.660564 (missing -> left), gain 2.53644e+07, count 40428, left 0-L33, right 0-L43
+[PROB1-AB] B1 P1 tree 0 leaf 0-L33 depth 15: value -12.7558, count 13328
+[PROB1-AB] B1 P1 tree 0 leaf 0-L43 depth 15: value -10.0916, count 27100
+[PROB1-AB] B1 P1 tree 0 node 0-S54 depth 14: split slot2_prem_last <= 0.000550765 (missing -> left), gain 1.79095e+07, count 110971, left 0-S55, right 0-L55
+[PROB1-AB] B1 P1 tree 0 node 0-S55 depth 15: split volratio_eth <= 0.839187 (missing -> left), gain 1.95905e+07, count 99013, left 0-L34, right 0-L56
+[PROB1-AB] B1 P1 tree 0 leaf 0-L34 depth 16: value -14.5863, count 14959
+[PROB1-AB] B1 P1 tree 0 leaf 0-L56 depth 16: value -12.6226, count 84054
+[PROB1-AB] B1 P1 tree 0 leaf 0-L55 depth 15: value -10.8708, count 11958
+[PROB1-AB] B1 P1 tree 0 node 0-S19 depth 10: split rank90_idx_abs_ret_7d <= 0.344893 (missing -> left), gain 4.97251e+07, count 76925, left 0-L19, right 0-S21
+[PROB1-AB] B1 P1 tree 0 leaf 0-L19 depth 11: value -14.7851, count 10018
+[PROB1-AB] B1 P1 tree 0 node 0-S21 depth 11: split r2 <= 0.663788 (missing -> left), gain 4.28309e+07, count 66907, left 0-S44, right 0-L22
+[PROB1-AB] B1 P1 tree 0 node 0-S44 depth 12: split volratio_idx_seg <= 0.255487 (missing -> left), gain 2.39773e+07, count 23668, left 0-L20, right 0-L45
+[PROB1-AB] B1 P1 tree 0 leaf 0-L20 depth 13: value -10.9616, count 11313
+[PROB1-AB] B1 P1 tree 0 leaf 0-L45 depth 13: value -7.7754, count 12355
+[PROB1-AB] B1 P1 tree 0 leaf 0-L22 depth 12: value -11.9441, count 43239
+[PROB1-AB] B1 P1 tree 0 node 0-S6 depth 6: split slot2_top3_human_1440 <= 0.147832 (missing -> left), gain 1.69445e+08, count 337922, left 0-L6, right 0-S12
+[PROB1-AB] B1 P1 tree 0 leaf 0-L6 depth 7: value -19.1644, count 14590
+[PROB1-AB] B1 P1 tree 0 node 0-S12 depth 7: split slot2_coin_n_resolved <= 145.5 (missing -> left), gain 7.73446e+07, count 323332, left 0-S13, right 0-S27
+[PROB1-AB] B1 P1 tree 0 node 0-S13 depth 8: split r2 <= 0.276357 (missing -> left), gain 1.04804e+08, count 270550, left 0-S14, right 0-S47
+[PROB1-AB] B1 P1 tree 0 node 0-S14 depth 9: split rank90_idx_rv_24h_seg <= 0.785069 (missing -> left), gain 1.07147e+08, count 57462, left 0-S17, right 0-L15
+[PROB1-AB] B1 P1 tree 0 node 0-S17 depth 10: split rank90_idx_abs_ret_7d <= 0.598969 (missing -> right), gain 5.58743e+07, count 46542, left 0-L7, right 0-S36
+[PROB1-AB] B1 P1 tree 0 leaf 0-L7 depth 11: value -11.5983, count 10306
+[PROB1-AB] B1 P1 tree 0 node 0-S36 depth 11: split net_imb_30m_pre_6 <= -0.264068 (missing -> right), gain 2.86948e+07, count 36236, left 0-L18, right 0-S37
+[PROB1-AB] B1 P1 tree 0 leaf 0-L18 depth 12: value -18.0417, count 10050
+[PROB1-AB] B1 P1 tree 0 node 0-S37 depth 12: split volratio_eth <= 1.07935 (missing -> left), gain 4.22748e+07, count 26186, left 0-L37, right 0-L38
+[PROB1-AB] B1 P1 tree 0 leaf 0-L37 depth 13: value -13.2889, count 15947
+[PROB1-AB] B1 P1 tree 0 leaf 0-L38 depth 13: value -17.4058, count 10239
+[PROB1-AB] B1 P1 tree 0 leaf 0-L15 depth 10: value -20.3498, count 10920
+[PROB1-AB] B1 P1 tree 0 node 0-S47 depth 9: split volratio_eth <= 1.24755 (missing -> left), gain 2.11376e+07, count 213088, left 0-S50, right 0-S48
+[PROB1-AB] B1 P1 tree 0 node 0-S50 depth 10: split slot2_ask_d25 <= 9007.1 (missing -> left), gain 2.09032e+07, count 162522, left 0-L14, right 0-S59
+[PROB1-AB] B1 P1 tree 0 leaf 0-L14 depth 11: value -12.1377, count 35583
+[PROB1-AB] B1 P1 tree 0 node 0-S59 depth 11: split ret_eth_6h <= -0.0369999 (missing -> left), gain 1.50736e+07, count 126939, left 0-L51, right 0-L60
+[PROB1-AB] B1 P1 tree 0 leaf 0-L51 depth 12: value -11.6921, count 10473
+[PROB1-AB] B1 P1 tree 0 leaf 0-L60 depth 12: value -13.6723, count 116466
+[PROB1-AB] B1 P1 tree 0 node 0-S48 depth 10: split volratio_eth <= 1.38561 (missing -> left), gain 6.56106e+07, count 50566, left 0-S49, right 0-S58
+[PROB1-AB] B1 P1 tree 0 node 0-S49 depth 11: split slot2_rv_7d <= 0.00132135 (missing -> left), gain 3.64627e+07, count 22155, left 0-L48, right 0-L50
+[PROB1-AB] B1 P1 tree 0 leaf 0-L48 depth 12: value -14.4475, count 11395
+[PROB1-AB] B1 P1 tree 0 leaf 0-L50 depth 12: value -18.5061, count 10760
+[PROB1-AB] B1 P1 tree 0 node 0-S58 depth 11: split d_prem_last <= 0.000155353 (missing -> left), gain 1.52186e+07, count 28411, left 0-L49, right 0-L59
+[PROB1-AB] B1 P1 tree 0 leaf 0-L49 depth 12: value -11.9195, count 18161
+[PROB1-AB] B1 P1 tree 0 leaf 0-L59 depth 12: value -14.3291, count 10250
+[PROB1-AB] B1 P1 tree 0 node 0-S27 depth 8: split volratio_idx_seg <= 0.969678 (missing -> left), gain 4.13244e+07, count 52782, left 0-L13, right 0-S53
+[PROB1-AB] B1 P1 tree 0 leaf 0-L13 depth 9: value -9.45302, count 12961
+[PROB1-AB] B1 P1 tree 0 node 0-S53 depth 9: split ret_eth_6h <= 0.004822 (missing -> left), gain 1.92512e+07, count 39821, left 0-S56, right 0-L54
+[PROB1-AB] B1 P1 tree 0 node 0-S56 depth 10: split volratio_eth <= 1.11033 (missing -> left), gain 1.60515e+07, count 21980, left 0-L28, right 0-L57
+[PROB1-AB] B1 P1 tree 0 leaf 0-L28 depth 11: value -15.1326, count 10300
+[PROB1-AB] B1 P1 tree 0 leaf 0-L57 depth 11: value -12.425, count 11680
+[PROB1-AB] B1 P1 tree 0 leaf 0-L54 depth 10: value -11.4832, count 17841
+[PROB1-AB] B1 P1 tree 0 leaf 0-L5 depth 5: value -8.40903, count 16028
+[PROB1-AB] B1 P1 tree 0 leaf 0-L4 depth 4: value -17.3431, count 15361
+[PROB1-AB] B1 P1 tree 0 leaf 0-L1 depth 2: value 7.40373, count 10349
+[PROB1-AB] B1 P2 A setting (63, 10000): 1 tree(s), 125 nodes
+[PROB1-AB] B1 P2 tree 0 node 0-S0 depth 1: split rank90_idx_abs_ret_7d <= 0.998943 (missing -> left), gain 1.73295e+09, count 3103957, left 0-S1, right 0-L1
+[PROB1-AB] B1 P2 tree 0 node 0-S1 depth 2: split ret_eth_1h <= -0.0326474 (missing -> right), gain 1.00008e+09, count 3093608, left 0-S2, right 0-S3
+[PROB1-AB] B1 P2 tree 0 node 0-S2 depth 3: split rank90_idx_abs_ret_7d <= 0.53234 (missing -> left), gain 1.01087e+09, count 35266, left 0-L0, right 0-L3
+[PROB1-AB] B1 P2 tree 0 leaf 0-L0 depth 4: value -12.0044, count 17432
+[PROB1-AB] B1 P2 tree 0 leaf 0-L3 depth 4: value -28.9358, count 17834
+[PROB1-AB] B1 P2 tree 0 node 0-S3 depth 3: split z_sym <= 5.88086 (missing -> left), gain 1.39749e+08, count 3058342, left 0-S4, right 0-L4
+[PROB1-AB] B1 P2 tree 0 node 0-S4 depth 4: split z_sym <= -5.93807 (missing -> left), gain 1.15198e+08, count 3046920, left 0-L2, right 0-S5
+[PROB1-AB] B1 P2 tree 0 leaf 0-L2 depth 5: value -6.88961, count 10493
+[PROB1-AB] B1 P2 tree 0 node 0-S5 depth 5: split volratio_idx_seg <= 0.853241 (missing -> left), gain 1.17133e+08, count 3036427, left 0-S9, right 0-S6
+[PROB1-AB] B1 P2 tree 0 node 0-S9 depth 6: split rank90_idx_abs_ret_7d <= 0.121875 (missing -> right), gain 1.30382e+08, count 1232754, left 0-S10, right 0-S11
+[PROB1-AB] B1 P2 tree 0 node 0-S10 depth 7: split ret_eth_1h <= -0.00403075 (missing -> left), gain 1.42745e+08, count 102010, left 0-L5, right 0-S40
+[PROB1-AB] B1 P2 tree 0 leaf 0-L5 depth 8: value -19.1405, count 10020
+[PROB1-AB] B1 P2 tree 0 node 0-S40 depth 8: split volratio_eth <= 0.94537 (missing -> left), gain 3.41033e+07, count 91990, left 0-L11, right 0-L41
+[PROB1-AB] B1 P2 tree 0 leaf 0-L11 depth 9: value -13.2399, count 79389
+[PROB1-AB] B1 P2 tree 0 leaf 0-L41 depth 9: value -10.44, count 12601
+[PROB1-AB] B1 P2 tree 0 node 0-S11 depth 7: split ret_btc_1h <= -0.00990055 (missing -> right), gain 1.12294e+08, count 1130744, left 0-S17, right 0-S15
+[PROB1-AB] B1 P2 tree 0 node 0-S17 depth 8: split sandwich <= 0.554875 (missing -> left), gain 6.16305e+07, count 27216, left 0-L10, right 0-L18
+[PROB1-AB] B1 P2 tree 0 leaf 0-L10 depth 9: value -5.34869, count 10147
+[PROB1-AB] B1 P2 tree 0 leaf 0-L18 depth 9: value -10.2692, count 17069
+[PROB1-AB] B1 P2 tree 0 node 0-S15 depth 8: split share_up_24h <= 0.0668529 (missing -> right), gain 6.56472e+07, count 1103528, left 0-S18, right 0-S26
+[PROB1-AB] B1 P2 tree 0 node 0-S18 depth 9: split beta <= 0.320831 (missing -> left), gain 5.90733e+07, count 77029, left 0-L12, right 0-L19
+[PROB1-AB] B1 P2 tree 0 leaf 0-L12 depth 10: value -6.71066, count 10086
+[PROB1-AB] B1 P2 tree 0 leaf 0-L19 depth 10: value -10.8152, count 66943
+[PROB1-AB] B1 P2 tree 0 node 0-S26 depth 9: split rank90_idx_abs_ret_7d <= 0.670557 (missing -> left), gain 5.26736e+07, count 1026499, left 0-S27, right 0-S36
+[PROB1-AB] B1 P2 tree 0 node 0-S27 depth 10: split slot2_oi_obs_chg_24h <= 0.226228 (missing -> left), gain 5.17002e+07, count 893379, left 0-S31, right 0-S28
+[PROB1-AB] B1 P2 tree 0 node 0-S31 depth 11: split volratio_idx_seg <= 0.467331 (missing -> left), gain 4.83924e+07, count 858919, left 0-S33, right 0-S45
+[PROB1-AB] B1 P2 tree 0 node 0-S33 depth 12: split beta <= 0.421902 (missing -> left), gain 4.49704e+07, count 43046, left 0-L16, right 0-S51
+[PROB1-AB] B1 P2 tree 0 leaf 0-L16 depth 13: value -16.3958, count 10153
+[PROB1-AB] B1 P2 tree 0 node 0-S51 depth 13: split share_up_24h <= 0.758153 (missing -> left), gain 2.94629e+07, count 32893, left 0-L34, right 0-L52
+[PROB1-AB] B1 P2 tree 0 leaf 0-L34 depth 14: value -11.5045, count 21564
+[PROB1-AB] B1 P2 tree 0 leaf 0-L52 depth 14: value -14.6536, count 11329
+[PROB1-AB] B1 P2 tree 0 node 0-S45 depth 12: split slot2_imb_30m_pre_10 <= -0.999991 (missing -> left), gain 3.00876e+07, count 815873, left 0-L32, right 0-S46
+[PROB1-AB] B1 P2 tree 0 leaf 0-L32 depth 13: value -13.8634, count 16762
+[PROB1-AB] B1 P2 tree 0 node 0-S46 depth 13: split slot2_ctx_impact_spread_bp <= 58.0034 (missing -> left), gain 4.64261e+07, count 799111, left 0-S58, right 0-L47
+[PROB1-AB] B1 P2 tree 0 node 0-S58 depth 14: split volratio_eth <= 0.767299 (missing -> left), gain 2.66806e+07, count 786968, left 0-S59, right 0-L59
+[PROB1-AB] B1 P2 tree 0 node 0-S59 depth 15: split ret_eth_1h <= 0.00490949 (missing -> left), gain 4.46766e+07, count 426513, left 0-L46, right 0-S60
+[PROB1-AB] B1 P2 tree 0 leaf 0-L46 depth 16: value -11.7188, count 361980
+[PROB1-AB] B1 P2 tree 0 node 0-S60 depth 16: split rank90_idx_rv_24h_seg <= 0.0422454 (missing -> right), gain 2.8345e+07, count 64533, left 0-L60, right 0-S61
+[PROB1-AB] B1 P2 tree 0 leaf 0-L60 depth 17: value -12.6881, count 10352
+[PROB1-AB] B1 P2 tree 0 node 0-S61 depth 17: split beta <= 0.384065 (missing -> left), gain 2.8639e+07, count 54181, left 0-L61, right 0-L62
+[PROB1-AB] B1 P2 tree 0 leaf 0-L61 depth 18: value -7.55249, count 10979
+[PROB1-AB] B1 P2 tree 0 leaf 0-L62 depth 18: value -10.4123, count 43202
+[PROB1-AB] B1 P2 tree 0 leaf 0-L59 depth 15: value -12.0871, count 360455
+[PROB1-AB] B1 P2 tree 0 leaf 0-L47 depth 14: value -8.6551, count 12143
+[PROB1-AB] B1 P2 tree 0 node 0-S28 depth 11: split slot2_top3_human_1440 <= 0.544639 (missing -> right), gain 1.00794e+08, count 34460, left 0-L28, right 0-L29
+[PROB1-AB] B1 P2 tree 0 leaf 0-L28 depth 12: value -16.1638, count 19737
+[PROB1-AB] B1 P2 tree 0 leaf 0-L29 depth 12: value -10.6975, count 14723
+[PROB1-AB] B1 P2 tree 0 node 0-S36 depth 10: split sandwich <= 0.52419 (missing -> left), gain 3.97472e+07, count 133120, left 0-S44, right 0-L37
+[PROB1-AB] B1 P2 tree 0 node 0-S44 depth 11: split slot2_coin_n_resolved <= 100.5 (missing -> left), gain 3.17597e+07, count 33495, left 0-L27, right 0-L45
+[PROB1-AB] B1 P2 tree 0 leaf 0-L27 depth 12: value -11.6016, count 10824
+[PROB1-AB] B1 P2 tree 0 leaf 0-L45 depth 12: value -8.30947, count 22671
+[PROB1-AB] B1 P2 tree 0 leaf 0-L37 depth 11: value -11.3643, count 99625
+[PROB1-AB] B1 P2 tree 0 node 0-S6 depth 6: split volratio_eth <= 0.668124 (missing -> left), gain 2.4275e+08, count 1803673, left 0-S7, right 0-S8
+[PROB1-AB] B1 P2 tree 0 node 0-S7 depth 7: split beta <= 0.39739 (missing -> left), gain 2.87462e+08, count 40722, left 0-L6, right 0-S35
+[PROB1-AB] B1 P2 tree 0 leaf 0-L6 depth 8: value -23.5642, count 10019
+[PROB1-AB] B1 P2 tree 0 node 0-S35 depth 8: split volratio_idx_seg <= 0.989268 (missing -> left), gain 4.30631e+07, count 30703, left 0-L8, right 0-L36
+[PROB1-AB] B1 P2 tree 0 leaf 0-L8 depth 9: value -12.426, count 19850
+[PROB1-AB] B1 P2 tree 0 leaf 0-L36 depth 9: value -16.343, count 10853
+[PROB1-AB] B1 P2 tree 0 node 0-S8 depth 7: split slot2_rv_24h_rel90 <= 3.27365 (missing -> left), gain 1.67125e+08, count 1762951, left 0-S12, right 0-L9
+[PROB1-AB] B1 P2 tree 0 node 0-S12 depth 8: split beta <= 0.256383 (missing -> left), gain 1.10517e+08, count 1749112, left 0-S13, right 0-S19
+[PROB1-AB] B1 P2 tree 0 node 0-S13 depth 9: split mkt_taker_1h_rel <= 2.94582 (missing -> left), gain 9.72913e+07, count 185372, left 0-S25, right 0-S14
+[PROB1-AB] B1 P2 tree 0 node 0-S25 depth 10: split rank90_idx_rv_24h_seg <= 0.155671 (missing -> right), gain 5.2682e+07, count 133010, left 0-L7, right 0-S32
+[PROB1-AB] B1 P2 tree 0 leaf 0-L7 depth 11: value -15.8705, count 11914
+[PROB1-AB] B1 P2 tree 0 node 0-S32 depth 11: split ret_btc_1h <= -0.00591481 (missing -> right), gain 4.60608e+07, count 121096, left 0-L26, right 0-S38
+[PROB1-AB] B1 P2 tree 0 leaf 0-L26 depth 12: value -15.1661, count 13266
+[PROB1-AB] B1 P2 tree 0 node 0-S38 depth 12: split seg_bars <= 882.5 (missing -> left), gain 3.90887e+07, count 107830, left 0-L33, right 0-S47
+[PROB1-AB] B1 P2 tree 0 leaf 0-L33 depth 13: value -14.691, count 12349
+[PROB1-AB] B1 P2 tree 0 node 0-S47 depth 13: split rank90_idx_rv_24h_seg <= 0.558449 (missing -> left), gain 2.95015e+07, count 95481, left 0-S49, right 0-S48
+[PROB1-AB] B1 P2 tree 0 node 0-S49 depth 14: split volratio_idx_seg <= 1.02016 (missing -> left), gain 5.05368e+07, count 69247, left 0-S50, right 0-L50
+[PROB1-AB] B1 P2 tree 0 node 0-S50 depth 15: split volratio_eth <= 0.966878 (missing -> left), gain 3.00395e+07, count 34793, left 0-L39, right 0-L51
+[PROB1-AB] B1 P2 tree 0 leaf 0-L39 depth 16: value -10.8249, count 15077
+[PROB1-AB] B1 P2 tree 0 leaf 0-L51 depth 16: value -13.7896, count 19716
+[PROB1-AB] B1 P2 tree 0 leaf 0-L50 depth 15: value -9.80338, count 34454
+[PROB1-AB] B1 P2 tree 0 node 0-S48 depth 14: split rank90_idx_abs_ret_7d <= 0.0730962 (missing -> left), gain 9.2329e+07, count 26234, left 0-L48, right 0-L49
+[PROB1-AB] B1 P2 tree 0 leaf 0-L48 depth 15: value -16.895, count 10045
+[PROB1-AB] B1 P2 tree 0 leaf 0-L49 depth 15: value -10.793, count 16189
+[PROB1-AB] B1 P2 tree 0 node 0-S14 depth 10: split slot2_coin_n_resolved <= 146.5 (missing -> left), gain 1.36716e+08, count 52362, left 0-S16, right 0-L15
+[PROB1-AB] B1 P2 tree 0 node 0-S16 depth 11: split slot2_pers_human_1440 <= 0.472212 (missing -> left), gain 6.20078e+07, count 33395, left 0-L14, right 0-L17
+[PROB1-AB] B1 P2 tree 0 leaf 0-L14 depth 12: value -19.0124, count 19271
+[PROB1-AB] B1 P2 tree 0 leaf 0-L17 depth 12: value -14.651, count 14124
+[PROB1-AB] B1 P2 tree 0 leaf 0-L15 depth 11: value -11.8525, count 18967
+[PROB1-AB] B1 P2 tree 0 node 0-S19 depth 9: split slot2_ask_d25 <= 3456.78 (missing -> left), gain 5.58446e+07, count 1563740, left 0-S20, right 0-S24
+[PROB1-AB] B1 P2 tree 0 node 0-S20 depth 10: split slot2_fund_mean_24h <= -1.56744e-05 (missing -> left), gain 1.10631e+08, count 179906, left 0-S21, right 0-S22
+[PROB1-AB] B1 P2 tree 0 node 0-S21 depth 11: split slot2_coin_reach_shrunk <= 0.358649 (missing -> left), gain 2.21712e+08, count 42909, left 0-S54, right 0-L22
+[PROB1-AB] B1 P2 tree 0 node 0-S54 depth 12: split rank90_idx_rv_24h_seg <= 0.737384 (missing -> left), gain 2.786e+07, count 32809, left 0-L13, right 0-L55
+[PROB1-AB] B1 P2 tree 0 leaf 0-L13 depth 13: value -15.3002, count 10494
+[PROB1-AB] B1 P2 tree 0 leaf 0-L55 depth 13: value -12.1765, count 22315
+[PROB1-AB] B1 P2 tree 0 leaf 0-L22 depth 12: value -21.6473, count 10100
+[PROB1-AB] B1 P2 tree 0 node 0-S22 depth 11: split slot2_rel_bid_d25 <= 0.446568 (missing -> right), gain 6.18324e+07, count 136997, left 0-S23, right 0-S39
+[PROB1-AB] B1 P2 tree 0 node 0-S23 depth 12: split slot2_imb_30m_pre_4 <= 0.13538 (missing -> right), gain 5.64468e+07, count 24585, left 0-L21, right 0-L24
+[PROB1-AB] B1 P2 tree 0 leaf 0-L21 depth 13: value -12.5458, count 14572
+[PROB1-AB] B1 P2 tree 0 leaf 0-L24 depth 13: value -17.4219, count 10013
+[PROB1-AB] B1 P2 tree 0 node 0-S39 depth 12: split slot2_ret_7d <= 0.0925721 (missing -> left), gain 3.75646e+07, count 112412, left 0-L23, right 0-L40
+[PROB1-AB] B1 P2 tree 0 leaf 0-L23 depth 13: value -12.0896, count 99738
+[PROB1-AB] B1 P2 tree 0 leaf 0-L40 depth 13: value -9.19983, count 12674
+[PROB1-AB] B1 P2 tree 0 node 0-S24 depth 10: split volratio_idx_seg <= 1.31677 (missing -> left), gain 5.40089e+07, count 1383834, left 0-S29, right 0-S43
+[PROB1-AB] B1 P2 tree 0 node 0-S29 depth 11: split rank90_idx_rv_24h_seg <= 0.783912 (missing -> left), gain 4.9674e+07, count 1174762, left 0-S37, right 0-S30
+[PROB1-AB] B1 P2 tree 0 node 0-S37 depth 12: split share_up_24h <= 0.402236 (missing -> left), gain 3.93833e+07, count 1108261, left 0-S52, right 0-S41
+[PROB1-AB] B1 P2 tree 0 node 0-S52 depth 13: split slot2_volume_ratio_30 <= 10.6292 (missing -> right), gain 2.82685e+07, count 516192, left 0-L20, right 0-S53
+[PROB1-AB] B1 P2 tree 0 leaf 0-L20 depth 14: value -11.8656, count 470984
+[PROB1-AB] B1 P2 tree 0 node 0-S53 depth 14: split slot2_prem_last <= -0.00050191 (missing -> left), gain 3.03466e+07, count 45208, left 0-L53, right 0-L54
+[PROB1-AB] B1 P2 tree 0 leaf 0-L53 depth 15: value -8.37691, count 11799
+[PROB1-AB] B1 P2 tree 0 leaf 0-L54 depth 15: value -11.3266, count 33409
+[PROB1-AB] B1 P2 tree 0 node 0-S41 depth 13: split mkt_taker_1h_rel <= 0.408659 (missing -> right), gain 3.3861e+07, count 592069, left 0-S42, right 0-S55
+[PROB1-AB] B1 P2 tree 0 node 0-S42 depth 14: split slot1_ret_30d <= -0.111273 (missing -> right), gain 3.20816e+07, count 23743, left 0-L38, right 0-L43
+[PROB1-AB] B1 P2 tree 0 leaf 0-L38 depth 15: value -16.3525, count 10002
+[PROB1-AB] B1 P2 tree 0 leaf 0-L43 depth 15: value -12.6302, count 13741
+[PROB1-AB] B1 P2 tree 0 node 0-S55 depth 14: split share_up_24h <= 0.978141 (missing -> left), gain 2.74144e+07, count 568326, left 0-S56, right 0-L56
+[PROB1-AB] B1 P2 tree 0 node 0-S56 depth 15: split volratio_eth <= 1.41407 (missing -> left), gain 3.54386e+07, count 538775, left 0-L42, right 0-L57
+[PROB1-AB] B1 P2 tree 0 leaf 0-L42 depth 16: value -12.2521, count 526368
+[PROB1-AB] B1 P2 tree 0 leaf 0-L57 depth 16: value -9.54867, count 12407
+[PROB1-AB] B1 P2 tree 0 leaf 0-L56 depth 15: value -13.7539, count 29551
+[PROB1-AB] B1 P2 tree 0 node 0-S30 depth 12: split d_ret_30d <= 0.279081 (missing -> right), gain 1.03678e+08, count 66501, left 0-S34, right 0-L31
+[PROB1-AB] B1 P2 tree 0 node 0-S34 depth 13: split mkt_taker_1h_rel <= 2.79322 (missing -> left), gain 4.42917e+07, count 56422, left 0-L30, right 0-L35
+[PROB1-AB] B1 P2 tree 0 leaf 0-L30 depth 14: value -11.9401, count 45084
+[PROB1-AB] B1 P2 tree 0 leaf 0-L35 depth 14: value -15.436, count 11338
+[PROB1-AB] B1 P2 tree 0 leaf 0-L31 depth 13: value -18.1479, count 10079
+[PROB1-AB] B1 P2 tree 0 node 0-S43 depth 11: split sigma <= 0.0340483 (missing -> left), gain 3.19099e+07, count 209072, left 0-S57, right 0-L44
+[PROB1-AB] B1 P2 tree 0 node 0-S57 depth 12: split slot2_spread_bp <= 12.7627 (missing -> left), gain 2.7006e+07, count 198876, left 0-L25, right 0-L58
+[PROB1-AB] B1 P2 tree 0 leaf 0-L25 depth 13: value -11.2383, count 181703
+[PROB1-AB] B1 P2 tree 0 leaf 0-L58 depth 13: value -13.3127, count 17173
+[PROB1-AB] B1 P2 tree 0 leaf 0-L44 depth 12: value -8.54962, count 10196
+[PROB1-AB] B1 P2 tree 0 leaf 0-L9 depth 8: value -17.7787, count 13839
+[PROB1-AB] B1 P2 tree 0 leaf 0-L4 depth 4: value -6.57853, count 11422
+[PROB1-AB] B1 P2 tree 0 leaf 0-L1 depth 2: value 8.29851, count 10349
