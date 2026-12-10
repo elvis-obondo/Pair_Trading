@@ -1,5 +1,5 @@
 """HL-TARGET2 label library (rules: research/model/s2_target_rules.md, which governs). Pure functions on arrays; no file is read here.
-Used by s2_target_build.py (the build) and s2_target_tests.py (synthetic proofs, each with a broken variant that must fail).
+Used by ytaker2_build.py (the build) and s2_target_tests.py (synthetic proofs, each with a broken variant that must fail).
 
 Path windows: A, B = log real mid of leg a / leg b at stamps t0+k, k = 0..660 (NaN = no real mid). Width 661: the trigger scan uses k <= 600, the exit-price search k <= trigger + 60.
 """

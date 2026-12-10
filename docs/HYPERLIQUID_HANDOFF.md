@@ -439,6 +439,168 @@ control across hypotheses.
   Blocking list (checker, planner adopted): only t_g5..t_g9a non-blocking; r_release (whole script, incl. event_id
   alignment, label re-walk, G5-G7 physical ranges) and finish (receipts, counts, splits, vault asserts) BLOCK. Status file
   lines written only after a test runs; finish refuses to upload v2 unless all five groups are listed.
+- User decision 2026-12-08 (corner, view 1): per pair, training months only, event count and share reaching mu within
+  10 h on mids; count events AS THEY ARE (no episode grouping). "Just focus on run 1, inspect the results then decide
+  further": the other candidate views (pair stability across halves, per coin, by |z|, fit quality, market state,
+  first vs repeat, time to mu, hour/weekday) are NOT commissioned. Script corner1_pairs.py; checker reviews.
+  Result (corner1_pairs.log, checker PASS): baseline 761,255 / 2,420,421 = 31.45%; pairs with >= 30 events: median
+  31.28%, 10th-90th 24.26-38.75%, 65 > 50%, 5 > 60%, 0 > 70%; high shares sit on small pairs (CC, MEGA, YZY recur).
+- User decision 2026-12-08: time-to-mu view offered, declined for now. Next: CORNER view 2 (pair stability), training
+  events split in two halves by date; fifths by first-half share, second-half share per fifth; script corner2_stability.py.
+  Result (corner2_stability.log, checker PASS): midpoint 2025-09-10; fifths by half-1 share 21.92..41.49% become
+  30.76..32.16% in half 2 (baseline 31.36%); 83 pairs > 50% in half 1 pool to 33.65% in half 2, 2 of 83 stay > 50%;
+  Spearman 0.0765. A pair's past reach-mu share barely predicts its future share. Next step is the user's call.
+- User decision 2026-12-08: CORNER view 3, per COIN with the same two halves (coin events = pair events containing the
+  coin; comparison set >= 300 events per half; full per-coin table). Script corner3_coins.py. User wants per-item
+  tables, not only summaries.
+  Result (corner3_coins.log, checker PASS): 184 coins, 166 compared, 18 left out (17 listed after the midpoint, LINEA
+  261 in half 1). Fifths 28.50..34.53% in half 1 -> 30.63..32.85% in half 2 (baseline 31.36%); 7 coins > 35% pool to
+  34.96% in half 2, 3 of 7 stay; FTT 40.76% -> 32.47%; Spearman 0.2652. Weak carry-over per coin, about 1.5 points.
+  Builder flag (not commissioned): LINEA half 1 261 events at 80.46% reach, half 2 28.12% (first days after listing?).
+- User decision 2026-12-08: CORNER view 4, reach-mu share by |z| at entry: fixed bands, cumulative |z| >= X, top 1%
+  by |z|, each for all training months and both halves. Script corner4_size.py.
+  Result (corner4_size.log, checker PASS): share falls with size: |z| < 2.5 36.69%, 2.5-3 27.69%, >= 3 23.86%, >= 5
+  23.31%. Top 1% by |z| (cutoff 5.5246): 23.88% (half 1 16.08%, half 2 27.33%). Large-|z| bands disagree across
+  halves (8-10: 3.91% vs 36.97%). |z| capped near 9.7 by construction (entry bar inside the 96-bar fit; checker).
+- User rule 2026-12-08: corner work puts NO minimum-event limits on anything ("its not backed by anything"). The
+  >= 30 (views 1-2) and >= 300 (view 3) cuts were the planner's own, not the user's; show counts instead of cutting.
+- User decision 2026-12-08: CORNER view 5 = |z| at entry of REACHED vs FAILED events in the 96 pairs > 50% and the 11
+  coins > 35% (no coin is > 50%; best YZY 40.7%), all training months, bands + medians, per item and pooled. Script
+  corner5_zsplit.py. The monthly coin re-pick was proposed, not commissioned.
+  Result (corner5_zsplit.log, checker PASS): reached events are smaller than failed (median |z| pairs 2.30 vs 2.59,
+  coins 2.32 vs 2.55; all events 2.31 vs 2.53). Pooled 96 pairs (4,505 events): 60.90% under 2.5 down to 25.51% at
+  5+; pooled 11 coins (239,640 events): 41.96% under 2.5 down to 26.02% at 5+ (all events 36.69% .. 23.31%). Sets are
+  picked on their own outcomes (in-sample).
+- 2026-12-08: CORNER example FTT-MAVIA event 2674176 (corner_example_ftt_mavia.log, checker PASS): |z| 2.0007, short
+  $199.12 FTT / long $100.88 MAVIA, reached mu at minute 594, gross +$4.35, +$4.09 after 4.5 bp fees (no half-spread,
+  no funding). Gap opened by FTT +1.86% over 4 h, MAVIA -0.08%.
+- User decision 2026-12-08: CORNER view 6 = monthly re-pick, top 10 coins by reach share over all earlier train
+  months (no minimum), scored in the month: events with a picked coin, |z| < 2.5 subset, both-coins-picked, vs
+  month baselines. Script corner6_repick.py. Queued next: a 'which coin broke off' view (spec to agree with user).
+  User asked about separate datasets per beta window: answered as possible (events + labels only); not commissioned.
+  Checker look-ahead fix (accepted): rank on events with t0 + 10 h <= month start. Result (corner6_repick.log, PASS):
+  Jul-Dec pooled, baseline 31.17%: (a) picked coin 32.80%; (b) picked + |z| < 2.5 38.44% vs small baseline 36.31%;
+  (c) both picked 34.04% (6,371), small 38.61% (3,315). (a) above its month baseline 5 of 6 (Jul 28.23 vs 30.29).
+  Planner told the user: beta window idea narrowed to at most 2 new datasets (beta 7 d, 14 d; mu/sigma 2 d); not commissioned.
+- User decisions 2026-12-08: CORNER view 7 'which coin broke off' (4 h look-back, frozen beta, one coin if > 2/3 of
+  the move, else both; corner7_breakoff.py). RUNNING TALLY of increments, stacked, script-printed (corner_tally.py),
+  rerun after each view; a new row only with the user's yes.
+  Tally (corner_tally.log, PASS): 31.17% -> |z|<2.5 36.31% -> + top-10 coin 38.44% (+7.27). User 2026-12-08: add
+  views 1/3/5 only in live form; 3 and 5 = rows 1-2 already; row 3 = monthly top-1% PAIR re-pick (commissioned).
+  View 7 result (corner7_breakoff.log, PASS): ONE COIN MOVED 30.01% (1,677,083) vs BOTH MOVED 34.70% (743,033),
+  small |z| 35.59% vs 38.75% (baseline 36.69%); same in both halves; mover up vs down no difference. Row for it
+  in the tally awaits the user's yes.
+  Tally row 3 (live top-1% pair re-pick, PASS): 37.83% on 5,890 (-0.61 vs row 2); side line on small |z| +0.51.
+- User decisions 2026-12-08: do NOT add 'both moved' to the tally. Next views in order: market state (view 8, BTC
+  4 h move, fifths, x view 7 groups), pair fit quality, first vs repeats. Remaining later: time to mu, hour/weekday,
+  coin age; beta-window datasets not commissioned.
+  User: bundle fit quality + repeats into one script (corner9_fit_repeats.py). Results (checker PASS, both):
+  view 8 (corner8_market.log): BTC 4 h |m| fifths 32.04..29.69%; drop only in top fifth (|m| >= 1.15%), and only in
+  ONE COIN MOVED (25.75%); BOTH MOVED flat ~34.6-35.0%. View 9 (corner9_fit_repeats.log): sigma fifths 41.22% (low)
+  .. 23.39% (high), same in both halves; r2 fifths 27.73 .. 36.71%; |beta| 29.61 .. 33.29%; FIRST 32.48%, same-sign
+  REPEAT 28.61%, opposite-sign REPEAT 42.10% (134,986); tally row 2 FIRST 70,572 events at 38.86%. Fifths cut on all
+  train months (description, not live).
+- User decisions 2026-12-08: corner work paused here ("we are at a better place now"); sigma/repeat tally rows not
+  added. NEW TASK HL-BETAWIN1 (brief docs/prompts/HL_BETAWIN1_BRIEF.md): two FULL datasets (user chose full, not
+  events+labels) v2_b7d and v2_b14d = beta/alpha window 336 / 672 bars, mu/sigma 96, all else as REBUILD1; later start
+  for 14 d accepted. AWS approved by the user; each launch still needs the user's own yes in the builder's chat.
+  Later sessions: corner views on the new sets, then model training.
+  Planner rulings 2026-12-08 (builder's 5 method gaps): r2 stays 96; coin unit follows the new window; G2 beta features
+  follow the frozen beta, r2_2d and G2b stay 96; early beta_stab/young NaN accepted, counted; v2 mid bars pulled from
+  S3 with sha256 asserted = v2 bars_sha.json, B1 and R1 skipped (W1 replaces R1). First trigger verified: index 527
+  (b7d) / 863 (b14d) vs v2 335. Sizing: 2 x r6i.4xlarge parallel, ~5.1 h, ~14 USD (rate assumed), hard stop 9 h.
+  User 2026-12-08: DROP receipts W1/W2 ("a recipe for bugs ... its deadass just a line change"). Proof = the one-line
+  instance diff, reviewed by the checker and printed by git diff at the start of the run log; REBUILD1's existing checks
+  unchanged.
+- User decision 2026-12-09: HL-BETAWIN1 t_g2b (compares G2b's 96-bar beta with the event's stored beta; fails by
+  construction with a 336/672 event beta) is made NON-BLOCKING, not patched (user chose b over the checker's (a) patch).
+  G2b will show NOT CLEARED on these sets. User gave the launch yes in the builder's chat for both runs, one relaunch
+  per set after a checker-passed fix, and terminate after the post-run PASS.
+- 2026-12-09 HL-BETAWIN1 b14d stopped 16:23 UTC at t_g2 (blocking): the label part of test_poison failed
+  ("t = 0 unchanged: False"). Probable cause, a test bug: the test poisons 699 min after each of 100 seeded events in
+  one shared copy per coin, so a second sampled event on the same coin within 699 min has its t = 0 minute overwritten.
+  v2 and b7d drew no such pair (b7d t_g2 PASS 16:29). User typed "relaunch" in the builder's chat 2026-12-09. b14d
+  resumed 18:14 UTC (commit 6d82869): diagnostic first; patch (protect other sampled events' t = 0 minutes) and t_g2
+  onward only if it prints HYPOTHESIS CONFIRMED, else stop. User 2026-12-09: YES, fix the same flaw in master_tests.py
+  in place after both runs are done (code change only, no reruns; checker reviews). Diagnostic 18:17 UTC: HYPOTHESIS CONFIRMED (one victim, event 1792898,
+  inside event 1775061's poison span, coin BRETT, 60 min apart; changed set = victim set exactly). Patch applied; b14d
+  running t_g2 onward. Log: betawin1/run_logs/b14d_i-07ea32c4737d5f7c5/work/betawin1_poison_collision.log.
+- 2026-12-09 HL-BETAWIN1 b7d DONE, checker post-run PASS. Uploaded master/versions/v2_b7d and v2_b7d_vault. Pair
+  events 6,170,660 vs v2 6,600,986 (-6.5%); train 2,318,093 vs 2,474,872; coin events 70,735 vs 74,250; loss mostly
+  2025-06 and 2026-06/07 (per checker; NUMBERS.md section reproduces from its script). t_g2/t_g3/t_g4/release PASS;
+  t_g2b NOT CLEARED (expected, non-blocking); t_g5 NOT CLEARED (known poison overflow, fix owed before PROB1).
+- 2026-12-09 HL-BETAWIN1 b14d DONE, checker post-run PASS. Uploaded master/versions/v2_b14d and v2_b14d_vault. With
+  the test-only poison patch t_g2 PASS (98/98 changed after t = 0, t = 0 unchanged). Pair events 5,773,991 vs v2
+  6,600,986 (-12.5%); train 2,146,625; coin events 66,729 (per checker). t_g2b and t_g5 NOT CLEARED (expected); rest
+  PASS/CLEARED. HL-BETAWIN1 complete: both sets in S3.
+- 2026-12-09 HL-BETAWIN1 closed (builder): commits da12313 (b7d), 8a19950 (b14d), 0780ce9 (master_tests.py poison fix
+  in place, checker PASS, patch file deleted, no reruns). S3: v2_b7d 15.41 GB + vault 3.36 GB; v2_b14d 14.57 GB +
+  vault 3.00 GB. Both instances terminated, no EBS left in Tokyo. Cost ~14 USD (assumed rates; 4.91 + 5.22 h compute).
+  Planner: betawin1_poison_collision.py is dead now (fix in place) -> delete (git keeps it).
+- User decisions 2026-12-09 (planner 0fb706): corner work RESTARTS with a new tally (corner_tally.log kept as record).
+  View A on v2, v2_b7d, v2_b14d: per pair and per coin, events / reached mu in 10 h / share, ranked by reached count and
+  by share, no minimum cuts. Months = TRAIN + TEST (user: "lets use the training and testing"); vault never read. New
+  tally row 0 = all train+test events per dataset. Planner flagged: the test months are then no longer blind for PROB1's
+  tests. User confirmed 2026-12-09: "yes use train and test" (vault is the only blind check left).
+  View A result (corner_viewA.log, corner_tally2.log; checker PASS post-run): tally2 row 0 reached share train+test
+  v2 31.31%, b7d 23.85%, b14d 22.78% (train and test alike in each). v2 top-30 pairs by reached count ~38-46%; the same
+  pairs fall in b7d/b14d (e.g. HMSTR-UMA 44.50 / 38.05 / 30.99%). Coins all ~32-35% in v2 except FTT 38.07%. Top by
+  share = tiny pairs (CHIP, YZY, CC). Why longer beta reverts less: not investigated (user's call).
+- User decision 2026-12-09: CORNER view B = each dataset's own top 30 pairs by reached count (view A), share and events
+  per month Jun 2025 .. Jul 2026 vs month baseline, months above baseline, train vs test share. Descriptive (picked on
+  all months). Other options offered, not commissioned: same pairs across sets, reached vs failed, time to mu.
+  View B result (corner_viewB.log, checker PASS): top-30 pooled train / test share v2 42.22 / 41.72% (baseline 31.45 /
+  31.19), b7d 35.75 / 34.55% (24.06 / 23.67), b14d 33.01 / 35.38% (22.83 / 22.74); most v2 pairs above the month baseline
+  in 10-12 of 14 months. Look-back only. Planner proposed next: pick top 30 on train months, score on test; user declined.
+- User decision 2026-12-09: CORNER view C = reach share by |z| band (view 4 edges) on v2 / b7d / b14d side by side,
+  train+test, cumulative, top 1% by |z|. User also asked what profit-size comparison needs (answered: gap in bp from
+  events.parquet as a quick gross view; real profit needs y_taker on all three sets).
+  View C result (corner_viewC.log, checker PASS): v2 above b7d/b14d in EVERY |z| band (e.g. [0,2.5) 36.79 / 29.73 /
+  29.11%); band mix nearly equal (|z| < 2.5 = 52.13 / 49.48 / 48.66% of events). v2's lead is not from smaller gaps.
+  Share falls with |z|; top 1% by |z| below baseline in all three (21.76 / 15.01 / 11.31%).
+- User decision 2026-12-09: CORNER view D = gross gap size in bp (|spread - mu| at entry) on all three sets, from
+  pair/events.parquet (user: "yes pull the files and measure gap size"); by |z| band, reached vs failed, gross prize per
+  event taken (failures = 0, no costs). Builder confirms the schema before pulling.
+  Checker finding (planner ruled fix (a)): prize on SIZE1's notional basis, wa x |z| x sigma x 1e4. View D result
+  (corner_viewD.log, PASS after a rerun): gross prize per event taken (failures 0, no costs) v2 43.40 / b7d 36.56 /
+  b14d 35.76 bp vs SIZE1 taker cost mean 17.626 bp. First run's b7d spread-bp lines did not reproduce; cause not found
+  (suspected swap pressure); committed log reproduces. Checker suggests a second-run rule when memory is tight: user's call.
+- 2026-12-09: user chose to go to model work after view D. y_taker brief written: docs/prompts/HL_YTAKER2_BRIEF.md
+  (FINAL; user approved R1 loader, R2 tier, R3 mid source: "yes approve rulings 1-3"). All three sets.
+- User decision 2026-12-09: "i want to use a tree type model for our next training session" -> PROB1 becomes a TREE
+  model on y_win (was S1 logistic). User: no budget cap, size first and the user decides on the cost; a logistic
+  baseline on the same y_win and data is trained too (comparison at the top 1%). History: S2 trees parked
+  2026-10-31 on cost (v1: 119.84 GB train+val, 11.17 s/tree, worst case ~$923 on 2 x r7i.16xlarge; ~$410 option).
+- User decisions 2026-12-09 (PROB1 design): dataset = whichever y_taker favours; events = all with y_taker status ok,
+  no pre-filter (trees learn the cuts); walk-forward expanding window, monthly refit, 10 h gap, early stopping on the
+  last train month; LightGBM, small fixed setup; top 1% by probability, live trailing-day cutoff; positions may OVERLAP,
+  $300 each; pass/fail set before results (top 1% mean y_taker > 0, most months, beats logistic baseline and |z|>=5);
+  calibration not needed for ranking; size first, vault once. User: "fix" G5 (poison-test fix, queued after YTAKER2).
+  User expects every input to be live-computable: live check of inputs owed (not yet scoped). Target: user said
+  "I want y_taker" while keeping top 1% by probability: clarification asked. ANSWER (user 2026-12-09): (b) the tree
+  REGRESSES y_taker; picks = top 1% by predicted y_taker (replaces "top 1% by probability" for PROB1); baseline = a
+  linear regression on y_taker, same data. G5 fix: yes. Live-source check of every input group: yes, before training.
+  Cost levers OK (fewer/duplicate inputs, early stopping, smaller trees, data reused across refits, spot); no GOSS.
+  User: "make sure we arent optimising so much on cost that we lose on quality".
+- 2026-12-09 HL-YTAKER2 first build INVALID (builder's bug): pull used a hand-derived funding path
+  (laptop/research/model/logs/profit1/fundinghist_cache/) that is EMPTY in S3; the sync did not fail, so funding_bp = 0
+  on every event. The right key is s3://.../fundinghist/<coin>.parquet (235 files, 58 MB). Fix: pull fails on an empty
+  sync; build and re-walk fail if > 10% of event coins have no funding file. Checker PASS on the fix; re-run on laptop.
+- 2026-12-09: PROB1 brief drafted, docs/prompts/HL_PROB1_TREES.md (DRAFT; open O1 loss L2 vs Huber, O2 trade only
+  predictions > 0). Replaces HL_PROB1_CHANCE_OF_PROFIT.md once approved.
+- User 2026-12-09: PROB1 brief APPROVED WITH CHANGES -> revision 2 of HL_PROB1_TREES.md: L2 + outlier check; > 0
+  only + predicted vs actual; comparison adds |z| top-1% ranking (gate vs line AND |z|); coin names DROPPED for coin
+  traits by role (step 0 mapping, new G10 if missing); 2-month validation, trees by L2 early stop, setting by top-1%
+  profit with default min leaf 10,000; gap at every boundary; near-copy list fixed on Jun-Sep 2025 (> 0.98);
+  concentration report + one-position-per-pair rerun; gate with day resampling (10,000 repeats, 5th pct > 0).
+  The resampling REVERSES the 2025-11-25 "no uncertainty intervals" rule for PROB1's gate (user's own spec).
+  User settled: 6 periods, gate 2 = at least 5 of 6; default num_leaves 63. Brief FINAL.
+- 2026-12-09 HL-YTAKER2 rerun DONE, checker post-run PASS (one NUMBERS text fix pending; readout recomputed and
+  matched). ytaker2_readout.log, train+test ok events: v2 mean -12.86 bp, median +13.32, share > 0 53.89%; b7d
+  -13.62 / +7.96 / 52.45%; b14d -13.97 / +7.19 / 52.21%. Mean turns positive only at |z| >= 5 (v2 [5,6) +23.90,
+  [8,10) +267.12). Checker notes: test no_spread 1.2% in a few coin-months (AZTEC, CHIP, ...); vault entries on G8
+  mids 21.9% (66.5% in 2026-10) vs 0% in search; single-event funding up to ~615-700 bp.
+- User 2026-12-09: "yes i confirm v2" -> PROB1 dataset = v2. G5 fix, live-source check and G10 work on v2 only.
 
 - User decisions 2026-10-26: (1) MOVE `pt-research` to AWS before the GCP trial ends
   ~2026-11-08 (not upgrade GCP). Includes the OI collector and live paper book. Deactivate
