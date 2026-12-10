@@ -166,12 +166,13 @@ def test_stops():
         else:
             raise AssertionError(f"the {what} stop did not fire")
     log("PASS stops: 1.1% cap drops -> StopBuild; 10.1% per-leg flags -> StopBuild; exactly 1% / 10% pass")
-    src = open(os.path.join(HERE, "s2_target_build.py")).read()
+    src = open(os.path.join(HERE, "ytaker2_build.py")).read()
     i_stop = src.index("L.check_stops(n_test, n_cap, n_flag)")
     i_y = src.index("Y, status = stage2(")
     assert i_stop < i_y, "the stop check must come before any y component"
-    assert "n_flag = int((tm & R[\"gap_flag\"]).sum())" in src and "n_flag = int((tm & R[\"gap_flag_union" not in src, "the stop must read the per-leg flag"
-    assert "sys.exit(2)" in src[i_stop:i_stop + 400]
+    nfl = [l for l in src.splitlines() if "n_test, n_cap, n_flag =" in l]
+    assert len(nfl) == 1 and nfl[0].rstrip().endswith("int((tm & R[\"gap_flag\"]).sum())") and "gap_flag_union" not in nfl[0], "the stop must read the per-leg flag"
+    assert "sys.exit(2)" in src[i_stop:i_stop + 3000]
     no_y_print = [m.group(0) for m in re.finditer(r"log\(f?\"[^\n]*(?:y_taker|gross_bp)[^\n]*", src)]
     assert not no_y_print, f"a log line mentions y_taker or gross_bp: {no_y_print}"
     log("PASS build order: check_stops (per-leg gap_flag, sys.exit(2) on a stop) comes before stage2 (the first y component); no log line prints y_taker or gross_bp")
@@ -225,7 +226,7 @@ def test_funding_and_gross():
 
 
 if __name__ == "__main__":
-    log(f"[S2TESTS] sha256 lib {hashlib.sha256(open(HERE + '/s2_target_lib.py', 'rb').read()).hexdigest()[:12]} build {hashlib.sha256(open(HERE + '/s2_target_build.py', 'rb').read()).hexdigest()[:12]} tests {hashlib.sha256(open(__file__, 'rb').read()).hexdigest()[:12]}")
+    log(f"[S2TESTS] sha256 lib {hashlib.sha256(open(HERE + '/s2_target_lib.py', 'rb').read()).hexdigest()[:12]} build {hashlib.sha256(open(HERE + '/ytaker2_build.py', 'rb').read()).hexdigest()[:12]} tests {hashlib.sha256(open(__file__, 'rb').read()).hexdigest()[:12]}")
     for fn in (test_fill_limit, test_exit_price_is_real_and_not_later_than_needed, test_exit_cap_and_status, test_timeout_and_no_exit, test_flags_leg_vs_union, test_gap_scan_stops_at_kend, test_fuzz_invariants, test_stops, test_hs_lookup, test_funding_and_gross):
         fn()
     log("[S2TESTS] all proofs passed")

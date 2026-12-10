@@ -1,4 +1,4 @@
-# Planner handoff: research partner (updated 2026-12-09, rebuild on mids done; corner work next)
+# Planner handoff: research partner (updated 2026-12-09: corner on v2 done; v2_b7d / v2_b14d built; next corner on the new sets)
 
 You are the user's research partner and planner. Read this first, then
 `docs/HYPERLIQUID_HANDOFF.md` (the master plan and decisions log), `CLAUDE.md`, and the
@@ -111,23 +111,43 @@ Every number below is copied from the named log, which a script printed; quote t
 
 USER 2026-12-07: judge models on the TOP 1% by probability only. Do not use top-10% gates.
 
+### Update 2026-12-09 (planner session pair-trading-df)
+- CORNER views 1-9 done with the user, all checker PASS (logs research/model/diagnostics/corner*.log; results and user
+  decisions dated 2026-12-08 in the decisions log). Running tally (corner_tally.log, Jul-Dec, live rules only):
+  31.17% all -> |z| < 2.5 36.31% -> + monthly top-10 coin 38.44%; live pair re-pick adds nothing (-0.61).
+  Strong descriptive splits not yet in the tally (user paused): low sigma (41.22% vs 23.39%), opposite-sign repeat
+  (42.10%), BOTH MOVED (34.70%). Measure is reach-mu, not dollars: low sigma / small |z| pay less.
+- User rule: corner views carry NO minimum-event limits.
+- HL-BETAWIN1 (brief docs/prompts/HL_BETAWIN1_BRIEF.md): two full datasets v2_b7d / v2_b14d (beta/alpha window 336 /
+  672 bars; mu/sigma 96). W1/W2 receipts dropped (user). t_g2b non-blocking (user). Launched overnight on the user's
+  yes in the builder's chat (2 x r6i.4xlarge, ~5 h, ~14 USD). DONE 2026-12-09, both checker post-run PASS, both
+  uploaded (master/versions/v2_b7d(+_vault), v2_b14d(+_vault)). Pair events: v2 6,600,986; b7d 6,170,660; b14d
+  5,773,991. G2b and G5 NOT CLEARED on both (expected). b14d first stopped on a test bug in master_tests.py's
+  label-poison check (two sampled events on one coin <699 min apart); confirmed and patched on the instance. User
+  approved the in-place fix in master_tests.py: DONE, commit 0780ce9, checker PASS (b7d da12313, b14d 8a19950).
+  Cost ~14 USD (assumed rates); both instances terminated, no EBS left. Corner CSVs (views 1-9) S3 upload: user said
+  yes 2026-12-09; DONE (13 CSVs under laptop/research/model/logs/corner1-9/; 6 new, size-checked).
+- Next (user): corner views on the new sets, then model training, in later sessions. Still owed before PROB1: y_taker
+  brief (DONE), G5 poison-test fix, G2b's test for the beta-window sets (moot: v2 chosen).
+
+### Update 2026-12-09, later (planner session 0fb706; details dated in the decisions log)
+- CORNER restarted (user): views A-D on v2 / b7d / b14d, TRAIN + TEST months (user accepted: test months no longer
+  blind; vault is the only blind check). New tally corner_tally2.log row 0: reach share v2 31.31%, b7d 23.85%, b14d
+  22.78%. View B top-30 pairs +10-12 pts (look-back only). View C: v2 above in every |z| band. View D: gross prize per
+  event v2 43.40 / 36.56 / 35.76 bp (notional basis). Corner closed by the user ("go straight to model work").
+- HL-YTAKER2 DONE (bc148fe, checker PASS; outputs in S3 beside each set, vault under {set}_vault/pair/). v2 share
+  y_taker > 0 53.89%, mean -12.86 bp, median +13.32; mean > 0 only at |z| >= 5. Vault mid source shifts to G8 (note for
+  the vault scoring). Funding lives at s3 fundinghist/.
+- USER: dataset = v2. PROB1 = LightGBM REGRESSION on y_taker (not y_win), brief docs/prompts/HL_PROB1_TREES.md FINAL.
+
 ### The plan from here (decided order; one item at a time)
-1. **CORNER (next).** NO BRIEF (user 2026-12-07: "a collaborative process of using our data and inspecting it. its
-   a back and forth"). Bring the user one small view at a time, agreed first; the builder runs it, the checker
-   reviews it. Decided: specific pairs first, then periods; "find everything then start cutting down"; output is
-   a filter (trade-these-pairs list), not a model input; $300 is the whole trade; good pair = reaches mu within
-   10 h (mids); rolling monthly re-pick from earlier months only; vault never read.
-   Planner's proposed first view, NOT yet agreed by the user: per pair, training months only, event count and
-   share reaching mu within 10 h. Ask the user first.
-2. **y_taker** on its own brief (after or alongside the corner, user's call).
-3. **G5 poison-test fix** (before PROB1).
-4. **HL-PROB1 train only:** S1 logistic on y_win = (y_taker > 0), trained on the corner. Its brief points at step C's
-   saved rows and must be re-pointed to v2 before it runs.
-5. **PROB1 tests:** a probability cutoff computable live (trailing 1-day window), taker costs, test months only, no
-   uncertainty intervals.
-6. **Vault scored once.**
-7. **Paper trading:** nothing built. Needs live mid/book feeds, a live version of each kept input, the model and a
-   paper ledger. Which inputs can be computed live is unchecked.
+1. **G5 poison-test fix** on v2 (builder: cause, fix, sizing to the planner first; checker; AWS only on the user's yes).
+2. **Live-source check + PROB1 step 0** (one table, reading only): live source per input group; coin traits mapped
+   to existing columns; missing ones proposed as G10. Bring it to the user.
+3. **G10 coin traits** if step 0 finds gaps (user approves the list; tests as every group).
+4. **PROB1 sizing**, then the user's cost decision; then the full run (gate in the brief, section 9).
+5. **Vault scored once**, only if the user accepts.
+6. **Paper trading:** nothing built.
 
 ### Open items (not commissioned)
 - 2026-07-08 gap: no fill; the user never answered fill vs accept the ~1-week event loss (07-08 to ~07-15).
