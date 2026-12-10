@@ -11,6 +11,7 @@ TWO CLASSES of pair-level columns (planner ruling 2026-12-10, replacing the 13-c
       order. All other pair columns are symmetric or market-level and pass through. The defining line of every pair column is cited in diagnostics/role_relabel_test.py's log.
 Input: a DataFrame with leg columns a_<x> and b_<x> (any number of stems x), signed-difference columns d_<x> (= a_x - b_x), z and beta, plus any other (pair) columns.
 Output: a new DataFrame: slot1_<x>, slot2_<x> in place of a_<x>, b_<x>; d_<x> = slot1_x - slot2_x (so d_x flips sign when the slots are swapped relative to A / B); roles_same_dir; every other column unchanged.
+If a suffix-form stem collides with a prefix-form stem (mins_since_trade) the suffix pair is named slot1_<x>_sfx, slot2_<x>_sfx so no column is lost (found by the PROB1 matrix build: 695 inputs gave 694 outputs).
 Leg columns of one stem are recognised as a_<x> with a matching b_<x>; the d_<x> columns are recognised the same way. SUFFIX-FORM leg columns (v1 pair list: mins_since_trade_a / _b, contrib_a / _b) are recognised as <x>_a with a
 matching <x>_b and become slot1_<x>, slot2_<x>. w_a is G5's net weight of leg A; leg B's weight is exactly 1 - w_a (master_g5_run.py line 128: wB = 1 - wA; net(x) = wA x_A + wB x_B), so it becomes ONE column,
 slot1_w = the slot-1 leg's weight (w_a if slot 1 is A, else 1 - w_a), as the planner ruled 2026-12-10 (a one-sided column becomes the long leg's value). Pair columns (no leg form, or without a partner) pass through.
@@ -55,8 +56,11 @@ def relabel_roles(df, z=None, beta=None):
             used.add("d_" + x)
     for x in sorted(c[:-2] for c in df.columns if c.endswith("_a") and (c[:-2] + "_b") in df.columns):
         a, b = df[x + "_a"].to_numpy(), df[x + "_b"].to_numpy()
-        out["slot1_" + x] = np.where(sw, b, a)
-        out["slot2_" + x] = np.where(sw, a, b)
+        n1, n2 = "slot1_" + x, "slot2_" + x
+        if n1 in out or n2 in out:        # the stem also exists in prefix form (v1 pair list: a_mins_since_trade / b_ in G4 and mins_since_trade_a / _b in events): keep BOTH pairs
+            n1, n2 = n1 + "_sfx", n2 + "_sfx"
+        out[n1] = np.where(sw, b, a)
+        out[n2] = np.where(sw, a, b)
         used |= {x + "_a", x + "_b"}
     if "w_a" in df.columns:
         w = df["w_a"].to_numpy(float)

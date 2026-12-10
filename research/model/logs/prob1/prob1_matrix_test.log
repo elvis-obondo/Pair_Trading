@@ -1,0 +1,19 @@
+[PROB1T] PASS train keeps t0 <= Vs - 10 h and drops the next one n_train 2
+[PROB1T] PASS gap rows between train and validation are counted 1
+[PROB1T] PASS validation starts at Vs 2026-04-01T00:00:00.000000000
+[PROB1T] PASS validation keeps t0 <= S - 10 h 2026-05-31T14:00:00.000000000
+[PROB1T] PASS gap rows before test counted (S-10h+1ns, S-1ns) 2
+[PROB1T] PASS no train row's window crosses Vs, no validation row's window crosses S 
+[PROB1T] PASS refit rows = all events with t0 <= S - 10 h (gap events between train and validation stay in) 
+[PROB1T] PASS degenerate_1d equals harness.drop_degenerate_for_fold ['allnan', 'const', 'constnan', 'infconst']
+[PROB1T] PASS spearman_masked equals the brute-force pairwise definition (NaNs, ties) max abs diff 4.13e-15
+[PROB1T] PASS spearman_masked equals scipy.spearmanr on complete data 
+[PROB1T] PASS chain a~b, b~c (a !~ c): keeps a and c, drops b (b was dropped, so it does not remove c) [np.True_, np.False_, np.True_, np.True_]
+[PROB1T] PASS no kept pair exceeds the threshold and the first listed of a pair is kept dropped [np.int64(7), np.int64(9)]
+[PROB1T] PASS a skipped (constant) column is never dropped and never anchors a drop [np.True_, np.False_, np.True_, np.True_]
+[PROB1T] PASS near-copy list ignores rows at or after 2025-10-01 (poisoned) kept [np.True_, np.False_, np.True_, np.True_, np.True_], rows 1176
+[PROB1T] PASS 678 LIVE (file, column) rows, 676 distinct names 678 / 676
+[PROB1T] PASS beta and beta_stab are in events and g2; z in events 
+[PROB1T] PASS no CHANGED or NODE column is read (every live row passes rule()) 
+[PROB1T] PASS slot columns take the position of their first source; G10 follows; roles_same_dir is last 
+[PROB1T] ALL PASS

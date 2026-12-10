@@ -1,0 +1,25 @@
+# HL-PROB1 SIZING: NOT LAUNCHED. For the Code Checker, then the user's own yes typed in the builder's chat (AWS spend, S3 reads of about 14.8 GiB of v2 SEARCH files, S3 writes: the payload and the run logs).
+# Before the launch (each needs the user's yes, stated with size and cost):
+#   1. Commit the checked code, then build the payload from the COMMITTED tree and sha256 it:
+#        git archive --format=tar.gz HEAD research docs/release_v1/partz_v1_pair.csv > <scratchpad>/prob1_payload.tar.gz ; shasum -a 256 <scratchpad>/prob1_payload.tar.gz
+#      S3 write (new object): aws s3 cp <scratchpad>/prob1_payload.tar.gz s3://pair-trading-hl-289869684922/prob1/payload/<sha>.tar.gz --region ap-northeast-1
+#   2. Substitute __PAYLOAD_SHA__ in aws_prob1_sizing_userdata.sh into aws_prob1_sizing_userdata_run.sh (untracked).
+# One machine: r7i.8xlarge (32 vCPU = 16 cores, 256 GiB), SPOT one-time, Tokyo, same AMI / profile / network as G5 and G10; 100 GB gp3 root volume. A one-time spot instance ends by TERMINATING at its shutdown (so the instance and its disk
+# delete themselves; the logs are on S3). A spot reclaim would end the run early: the sizing is then simply run again (about 2 USD lost).
+aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=prob1-sizing},{Key=Project,Value=pair-trading},{Key=Purpose,Value=HL-PROB1-sizing}]' \
+  --user-data file://research/model/aws_prob1_sizing_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> ./research/model/aws_rebuild1_watcher.sh > <scratchpad>/watcher_prob1.out   (read-only; wakes the builder when the instance is gone). The real log is s3://pair-trading-hl-289869684922/prob1/run_logs/<id>/prob1-run.log
+# Reads from S3 (same region, no transfer cost): the 18 v2 search files listed in the userdata (events, events_summary, g2, g2b, g3, g4, g5_a/b/net/shape, g6_a/b/net, g7, g8, g9a, ytaker_search, g10) plus the v2 MANIFEST. The vault files are not read.
+# Writes: prob1/payload (one object) and prob1/run_logs/<id>/ (the run log, prob1_sizing.log, prob1_sizing.json, prob1_matrix_test.log).
+# Cost (spot price history of the last 7 days in zone ap-northeast-1d, the launch subnet's zone, logs/prob1/spot_prices.txt: mean 0.775, max 0.786 USD/h over 29 points for r7i.8xlarge; gp3 about 0.096 USD per GB-month, rate assumed): estimate 2 to 3 h = about 1.6 to 2.4 USD; the 5 h hard stop caps the instance at about 4 USD. Watch item: all-row bins and the float64 C1 copy add Dataset time and memory; if phase A Datasets exceed about 1 h the report says so.
