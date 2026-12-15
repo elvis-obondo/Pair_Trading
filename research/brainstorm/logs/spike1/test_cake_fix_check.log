@@ -1,0 +1,4 @@
+2025-10-02 00:00 {'wallets': 5.0, 'wallets_in_prev': nan, 'top10_in_prev': nan, 'hole_wallet': False}
+2025-10-06 00:00 {'wallets': 9.0, 'wallets_in_prev': nan, 'top10_in_prev': nan, 'hole_wallet': False}
+2025-10-06 00:05 {'wallets': 8.0, 'wallets_in_prev': 4.0, 'top10_in_prev': 4.0, 'hole_wallet': False}
+rows with hole_flow but not hole_wallet: 0

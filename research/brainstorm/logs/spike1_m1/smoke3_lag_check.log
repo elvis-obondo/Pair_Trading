@@ -1,0 +1,6 @@
+ratio_move_l0 = CAKE ratio_move at k-2: True rows 122161
+ratio_move_l11 = at k-13: True
+mk_ZRO_total in CAKE rows = ZRO ratio_total at k-2: True
+starts_n_6h = starts in windows k-73..k-2: True
+y = is_start at k: True
+label states: {'normal': 121490, 'unusual': 445, 'start': 226}

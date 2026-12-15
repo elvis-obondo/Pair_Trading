@@ -1,0 +1,1197 @@
+[LC] cut times 45: ['2026-01-06 16:03:00', '2026-01-08 21:09:00', '2026-01-10 23:12:00', '2026-01-18 17:42:00', '2026-01-25 12:28:00', '2026-02-05 10:31:00', '2026-02-05 13:59:00', '2026-02-08 08:01:00', '2026-02-11 05:24:00', '2026-02-28 04:28:00', '2026-03-13 06:32:00', '2026-03-15 11:50:00', '2026-03-17 00:28:00', '2026-03-20 02:52:00', '2026-03-22 04:42:00', '2026-03-28 17:01:00', '2026-03-31 04:12:00', '2026-04-05 07:09:00', '2026-04-20 14:57:00', '2026-04-26 06:52:00', '2026-04-28 00:31:00', '2026-05-02 01:27:00', '2026-05-10 11:01:00', '2026-05-10 16:40:00', '2026-05-16 07:35:00', '2026-05-23 11:55:00', '2026-05-24 15:24:00', '2026-05-27 08:44:00', '2026-06-03 21:35:00', '2026-06-07 04:07:00', '2026-07-04 02:53:00', '2026-08-03 14:24:00', '2026-08-04 11:46:00', '2026-08-04 22:53:00', '2026-08-14 11:29:00', '2026-08-22 19:17:00', '2026-08-24 08:06:00', '2026-08-25 16:52:00', '2026-08-28 14:52:00', '2026-09-05 12:59:00', '2026-09-06 12:26:00', '2026-09-16 11:59:00', '2026-09-29 06:52:00', '2026-09-29 19:16:00', '2026-10-07 09:13:00']; receipt needs 1000 rows with t == T
+[LC] T 2026-01-06 16:03:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 4, cells off 0; in base only 0, in cut only 27
+[LC] T 2026-01-06 16:03:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 4, cells off 0; in base only 0, in cut only 27
+[LC] T 2026-01-06 16:03:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-01-06 16:03:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 5, cells off 0; in base only 0, in cut only 26
+[LC] T 2026-01-06 16:03:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-06 16:03:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-06 16:03:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 22, cells off 0; in base only 0, in cut only 8
+[LC] T 2026-01-08 21:09:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 24, cells off 0; in base only 0, in cut only 6
+[LC] T 2026-01-08 21:09:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-08 21:09:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 13, cells off 0; in base only 0, in cut only 17
+[LC] T 2026-01-08 21:09:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-08 21:09:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 27, cells off 0; in base only 0, in cut only 3
+[LC] T 2026-01-08 21:09:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-10 23:12:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 17, cells off 0; in base only 0, in cut only 14
+[LC] T 2026-01-10 23:12:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-10 23:12:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-10 23:12:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-01-18 17:42:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-18 17:42:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-25 12:28:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 10:31:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 10:31:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 10:31:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 10:31:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 10:31:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 10:31:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 27, cells off 0; in base only 0, in cut only 4
+[LC] T 2026-02-05 13:59:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 1
+[LC] T 2026-02-05 13:59:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-05 13:59:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-05 13:59:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 1
+[LC] T 2026-02-05 13:59:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-08 08:01:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-08 08:01:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-08 08:01:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 16, cells off 0; in base only 0, in cut only 15
+[LC] T 2026-02-11 05:24:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-11 05:24:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-28 04:28:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-28 04:28:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-28 04:28:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-02-28 04:28:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-02-28 04:28:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-13 06:32:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 18, cells off 0; in base only 0, in cut only 12
+[LC] T 2026-03-13 06:32:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 19, cells off 0; in base only 0, in cut only 11
+[LC] T 2026-03-13 06:32:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 19, cells off 0; in base only 0, in cut only 11
+[LC] T 2026-03-13 06:32:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-13 06:32:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 20, cells off 0; in base only 0, in cut only 10
+[LC] T 2026-03-13 06:32:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-13 06:32:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 20, cells off 0; in base only 0, in cut only 10
+[LC] T 2026-03-13 06:32:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 19, cells off 0; in base only 0, in cut only 11
+[LC] T 2026-03-13 06:32:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-13 06:32:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 19, cells off 0; in base only 0, in cut only 11
+[LC] T 2026-03-15 11:50:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-15 11:50:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-15 11:50:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-17 00:28:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 4, cells off 0; in base only 0, in cut only 27
+[LC] T 2026-03-17 00:28:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-17 00:28:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-17 00:28:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 5, cells off 0; in base only 0, in cut only 26
+[LC] T 2026-03-17 00:28:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 12, cells off 0; in base only 0, in cut only 18
+[LC] T 2026-03-17 00:28:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-17 00:28:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-20 02:52:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-20 02:52:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-20 02:52:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-22 04:42:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-22 04:42:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-22 04:42:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-22 04:42:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-22 04:42:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-22 04:42:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-28 17:01:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-28 17:01:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-28 17:01:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-28 17:01:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-28 17:01:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-28 17:01:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-03-31 04:12:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-03-31 04:12:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 24, cells off 0; in base only 0, in cut only 6
+[LC] T 2026-04-05 07:09:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-05 07:09:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-05 07:09:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-05 07:09:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 28, cells off 0; in base only 0, in cut only 3
+[LC] T 2026-04-20 14:57:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-20 14:57:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 22, cells off 0; in base only 0, in cut only 9
+[LC] T 2026-04-20 14:57:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 25, cells off 0; in base only 0, in cut only 6
+[LC] T 2026-04-20 14:57:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 3, cells off 0; in base only 0, in cut only 28
+[LC] T 2026-04-20 14:57:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-20 14:57:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-20 14:57:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 15, cells off 0; in base only 0, in cut only 16
+[LC] T 2026-04-26 06:52:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-26 06:52:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-26 06:52:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-26 06:52:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-26 06:52:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-26 06:52:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-28 00:31:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-28 00:31:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-04-28 00:31:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-04-28 00:31:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-02 01:27:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-02 01:27:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-10 11:01:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-10 11:01:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 11:01:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-10 11:01:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 29, cells off 0; in base only 0, in cut only 2
+[LC] T 2026-05-10 16:40:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-10 16:40:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-10 16:40:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-10 16:40:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-10 16:40:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 8, cells off 0; in base only 0, in cut only 23
+[LC] T 2026-05-16 07:35:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-16 07:35:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 7, cells off 0; in base only 0, in cut only 24
+[LC] T 2026-05-16 07:35:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 5, cells off 0; in base only 0, in cut only 26
+[LC] T 2026-05-16 07:35:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-16 07:35:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-05-16 07:35:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-05-16 07:35:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 7, cells off 0; in base only 0, in cut only 24
+[LC] T 2026-05-16 07:35:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 7, cells off 0; in base only 0, in cut only 24
+[LC] T 2026-05-16 07:35:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-05-16 07:35:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-05-16 07:35:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-16 07:35:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-05-16 07:35:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 25
+[LC] T 2026-05-23 11:55:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-23 11:55:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-23 11:55:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-23 11:55:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-23 11:55:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-23 11:55:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 22, cells off 0; in base only 0, in cut only 9
+[LC] T 2026-05-24 15:24:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-24 15:24:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-24 15:24:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-27 08:44:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-27 08:44:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-27 08:44:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-27 08:44:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-27 08:44:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-05-27 08:44:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-05-27 08:44:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 24
+[LC] T 2026-06-03 21:35:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 26, cells off 0; in base only 0, in cut only 5
+[LC] T 2026-06-03 21:35:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 6, cells off 0; in base only 0, in cut only 24
+[LC] T 2026-06-03 21:35:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-06-03 21:35:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-03 21:35:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-06-07 04:07:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 3, cells off 0; in base only 0, in cut only 28
+[LC] T 2026-07-04 02:53:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-07-04 02:53:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-07-04 02:53:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-03 14:24:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-03 14:24:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-03 14:24:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-03 14:24:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 11:46:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 11:46:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 11:46:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 11:46:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 11:46:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 11:46:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 22:53:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 22:53:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-04 22:53:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-04 22:53:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 24, cells off 0; in base only 0, in cut only 7
+[LC] T 2026-08-14 11:29:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-14 11:29:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-14 11:29:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-14 11:29:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-14 11:29:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-14 11:29:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 8, cells off 0; in base only 0, in cut only 23
+[LC] T 2026-08-22 19:17:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 18, cells off 0; in base only 0, in cut only 13
+[LC] T 2026-08-22 19:17:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-22 19:17:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-22 19:17:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-24 08:06:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-24 08:06:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-24 08:06:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 17, cells off 0; in base only 0, in cut only 14
+[LC] T 2026-08-24 08:06:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 15, cells off 0; in base only 0, in cut only 16
+[LC] T 2026-08-24 08:06:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-24 08:06:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-24 08:06:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-24 08:06:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 19, cells off 0; in base only 0, in cut only 12
+[LC] T 2026-08-25 16:52:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 30
+[LC] T 2026-08-25 16:52:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-25 16:52:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-25 16:52:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 13, cells off 0; in base only 0, in cut only 18
+[LC] T 2026-08-28 14:52:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-08-28 14:52:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-08-28 14:52:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-05 12:59:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-05 12:59:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-05 12:59:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-05 12:59:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-05 12:59:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-06 12:26:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-06 12:26:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-06 12:26:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-06 12:26:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-06 12:26:00 PENDLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-09-06 12:26:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-16 11:59:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 06:52:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 INJ   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 LIT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 CAKE  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 ZRO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 ETHFI : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 PYTH  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 STRK  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 APT   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 STABLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 AERO  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 GRASS : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 TRUMP : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 SPX   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 CRV   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 PENGU : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 FET   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 WLFI  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 VIRTUAL: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 kBONK : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 LDO   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 OP    : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 kFLOKI: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 COMP  : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 ENS   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-09-29 19:16:00 WIF   : t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-10-07 09:13:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 ZRO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 ETHFI : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 PYTH  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 STRK  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 APT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 STABLE: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 AERO  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 GRASS : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 TRUMP : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 SPX   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 CRV   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 PENGU : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 FET   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 WLFI  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 VIRTUAL: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 kBONK : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 PENDLE: t == T row compared 0, cells off 0; rows t < T compared 0, cells off 0; in base only 0, in cut only 31
+[LC] T 2026-10-07 09:13:00 LDO   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 OP    : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 kFLOKI: t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 COMP  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 ENS   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-10-07 09:13:00 WIF   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] extra coverage: rows t < T compared 25433, cells off 0
+[LC] RECEIPT: cut times 45; rows with t == T compared 838 (need 1000), cells off 0; SHORT
+Command exited with non-zero status 1
+	Command being timed: "/opt/v/bin/python -I research/brainstorm/spike2_leadcheck.py /data/spike2/in /data/spike2/a0 /data/spike2/s1 /data/spike2/feat /data/spike2/coins26.txt /data/spike2/lc RANDOM 45 1"
+	User time (seconds): 18461.45
+	System time (seconds): 5523.71
+	Percent of CPU this job got: 215%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:05:24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32000192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 206
+	Minor (reclaiming a frame) page faults: 1040276645
+	Voluntary context switches: 5867954
+	Involuntary context switches: 597157
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 505020424
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

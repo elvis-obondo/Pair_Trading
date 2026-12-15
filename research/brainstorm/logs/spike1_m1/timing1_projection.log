@@ -1,0 +1,6 @@
+[M1TIME] machine setup (instance start -> run start) 67 s; spot r7i.8xlarge USD/h in file: 0.7889 .. 0.9397 (14 quotes)
+[M1TIME] lag 1: features 68 s; datasets 56 s; trials [202, 141, 234] s (mean 192); final model 26 s
+[M1TIME] lag 2: features 58 s; datasets 56 s; trials [190, 116, 240] s (mean 182); final model 28 s
+[M1TIME] 100 trials per lag, both lags on one machine: 10.5 h at the mean trial (8 - 10 USD), 13.3 h if every trial is as slow as the slowest timed one (10 - 12 USD)
+[M1TIME] 200 trials per lag, both lags on one machine: 20.9 h at the mean trial (16 - 20 USD), 26.4 h if every trial is as slow as the slowest timed one (21 - 25 USD)
+[M1TIME] 300 trials per lag, both lags on one machine: 31.3 h at the mean trial (25 - 29 USD), 39.6 h if every trial is as slow as the slowest timed one (31 - 37 USD)

@@ -1,0 +1,18 @@
+/root/Pair_Trading/research/brainstorm/spike2_build.py:98: RuntimeWarning: divide by zero encountered in divide
+  w["oi_change"] = oi.reindex(WIN + pd.Timedelta(minutes=4)).values / oi.reindex(WIN - M1).values - 1
+[SP2] coin STABLE; T0 2025-12-08 00:00:00; windows 446,396 (2025-12-08 00:00:00 .. 2026-10-13 23:55:00)
+[SP2] RECEIPT 1 clock minutes 89,280; 21 measures + 3 flags + unusual compared; unusual off 0; pass
+[SP2] RECEIPT 2 SPIKE1 starts 199; W(s) not strong 0 (pass); rolling start at s-k: k=0 48, k=1 34, k=2 26, k=3 25, k=4 8; s inside a rolling episode started before s-4: 58; accounted 199 of 199
+[SP2] RECEIPT 2 rolling starts 288: fresh 235, repeat 53
+[SP2] RECEIPT 3 trade file vs flow, minutes in both 381,409: buys off 0, sells off 0, trades off 0; minutes in flow only 64,194, in trade file only 0; flow blank where the trade file has the minute 0
+[SP2] RECEIPT 5b twap_taker_usd on trade days: blank before 2025-07-27 08:00 0 of 0; blank from then 0 of 446,396
+[SP2] RECEIPT 5 rows 446,396; first 2025-12-08 00:00:00, last 2026-10-13 23:55:00; by state:
+state
+start            288
+in_episode    103392
+unusual         1120
+normal        303995
+no_norm         9283
+hole           28318
+[SP2]   holes: price 29,882, flow 797, book not ok 18,159, trade day missing 0; liquidation minutes 449
+[SP2] wrote /data/spike2/out/stable_spike2.parquet (446,396 rows, 71 columns); receipts 1-2 pass

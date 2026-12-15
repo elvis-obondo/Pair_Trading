@@ -1,0 +1,19 @@
+[SP1] coin LIT; norm overall; T0 2025-12-22 00:00:00; TEND 2026-10-13 23:59:00
+[SP1] RECEIPT 1 starts: built 173, episode file 173; in file not built 0, built not in file 0
+[SP1] RECEIPT 2 ratio_move: compared 173, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.44e-06
+[SP1] RECEIPT 2 ratio_total: compared 173, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.45e-06
+[SP1] RECEIPT 2 oi_ratio: compared 172, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.62e-06
+[SP1] RECEIPT 2 gap_ratio: compared 172, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.15e-06
+[SP1] RECEIPT 3 wallet_buy_usd vs flow buys_usd: bins compared 85,058, off 0, max abs diff 0.0000 USD
+[SP1] RECEIPT 3 wallet_sell_usd vs flow sells_usd: bins compared 85,058, off 0, max abs diff 0.0000 USD
+[SP1] RECEIPT 4 bin before each start (covered, no hole): compared 173; wallets_before off 0; top3_share_before off 0
+[SP1] RECEIPT 5 rows 85,248, first window 2025-12-22 00:00:00, last 2026-10-13 23:55:00; by state:
+state
+start           173
+in_episode    12283
+unusual         469
+normal        64671
+no_norm        1826
+hole           5826
+[SP1]   holes: price 6,019, flow 190, wallet 190 (day not covered 0); oi_norm zero 0
+[SP1] wrote /data/spike1/out/lit_spike1_overall.parquet (85,248 rows, 41 columns); receipts 1-2 pass

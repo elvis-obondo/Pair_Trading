@@ -1,0 +1,10 @@
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike1_wallet_bins.py:63: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  a["was"] = a.was.fillna(False).astype(bool)
+[SPW] 20251002: streamed 21,177,130 bytes; coin-bins 288; active wallet rows 2,985; 12 s
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike1_wallet_bins.py:63: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  a["was"] = a.was.fillna(False).astype(bool)
+[SPW] 20251003: streamed 19,824,517 bytes; coin-bins 287; active wallet rows 9,554; 21 s
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike1_wallet_bins.py:63: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  a["was"] = a.was.fillna(False).astype(bool)
+[SPW] 20251006: streamed 18,731,064 bytes; coin-bins 288; active wallet rows 6,094; 21 s
+[SPW] days 3 (20251002 .. 20251006), coins 1, workers 8; streamed 59,732,711 bytes; coin-bins 863; 21 s; wrote /private/tmp/claude-501/s/889335408068/scratchpad/sp1/wal/wallets_<COIN>.parquet and wallet_days.txt

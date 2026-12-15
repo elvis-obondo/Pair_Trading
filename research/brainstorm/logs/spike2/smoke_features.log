@@ -1,0 +1,55 @@
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike2_features.py:72: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike2_features.py:72: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike2_features.py:85: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  W["is_start"] = d.is_start.fillna(False).astype(bool).astype(float).values
+[SP2F] coins 3; grid 730,076 minutes 2025-05-25 00:00:00 .. 2026-10-13 23:55:00; range None
+[SP2F] loaded 3 coins; 5 s
+[SP2F] market inputs 22; 6 s
+[SP2F] CAKE: label rows 572,723, starts 331 (repeat 53); 173 s
+[SP2F] INJ: label rows 570,733, starts 337 (repeat 37); 305 s
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike2_features.py:198: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X["total_usd_w0"] = d.total_usd.mask(d.hole_flow.fillna(True).astype(bool)).shift(WL).values
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike2_features.py:207: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "is_repeat", d.is_repeat.fillna(False).astype(bool).values[keep])
+/Users/elvisobondo/Pair_Trading/research/brainstorm/spike2_features.py:208: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "y", d.is_start.fillna(False).astype(bool).values[keep].astype(np.int8))
+[SP2F] LIT: label rows 295,835, starts 256 (repeat 55); 392 s
+[SP2F] rows 1,439,291; starts 924; inputs 581; by month of t (rows, starts, of which repeat):
+[SP2F]   2025-06: 78,376 rows, 22 starts, 2 repeat
+[SP2F]   2025-07: 76,238 rows, 36 starts, 4 repeat
+[SP2F]   2025-08: 80,937 rows, 23 starts, 1 repeat
+[SP2F]   2025-09: 74,506 rows, 33 starts, 3 repeat
+[SP2F]   2025-10: 68,099 rows, 59 starts, 24 repeat
+[SP2F]   2025-11: 74,910 rows, 32 starts, 2 repeat
+[SP2F]   2025-12: 73,622 rows, 56 starts, 7 repeat
+[SP2F]   2026-01: 107,469 rows, 75 starts, 7 repeat
+[SP2F]   2026-02: 92,203 rows, 79 starts, 10 repeat
+[SP2F]   2026-03: 114,624 rows, 53 starts, 1 repeat
+[SP2F]   2026-04: 101,927 rows, 77 starts, 9 repeat
+[SP2F]   2026-05: 96,489 rows, 104 starts, 33 repeat
+[SP2F]   2026-06: 109,478 rows, 56 starts, 6 repeat
+[SP2F]   2026-07: 107,802 rows, 61 starts, 3 repeat
+[SP2F]   2026-08: 93,762 rows, 89 starts, 26 repeat
+[SP2F]   2026-09: 72,459 rows, 60 starts, 7 repeat
+[SP2F]   2026-10: 16,390 rows, 9 starts, 0 repeat
+[SP2F] done; 392 s
+      393.38 real        34.73 user        51.54 sys
+          1433731072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            10379049  page reclaims
+                5899  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              585085  voluntary context switches
+             1049740  involuntary context switches
+        482364143139  instructions retired
+        265810989547  cycles elapsed
+         16473027136  peak memory footprint

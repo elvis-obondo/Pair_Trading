@@ -1,0 +1,119 @@
+[SP2B] coins 26 Mon Dec 14 15:07:29 UTC 2026
+[SP2B] inputs: in 104, s1 26, a0 54, rows 26; disk /dev/root       291G   11G  281G   4% /
+[SP2B] features start Mon Dec 14 15:09:19 UTC 2026
+[SP2F]   2025-07: 815,527 rows, 460 starts, 67 repeat
+[SP2F]   2025-08: 849,769 rows, 374 starts, 44 repeat
+[SP2F]   2025-09: 848,129 rows, 404 starts, 32 repeat
+[SP2F]   2025-10: 811,637 rows, 599 starts, 130 repeat
+[SP2F]   2025-11: 874,976 rows, 383 starts, 63 repeat
+[SP2F]   2025-12: 931,621 rows, 470 starts, 25 repeat
+[SP2F]   2026-01: 901,407 rows, 726 starts, 121 repeat
+[SP2F]   2026-02: 831,760 rows, 601 starts, 71 repeat
+[SP2F]   2026-03: 981,298 rows, 496 starts, 43 repeat
+[SP2F]   2026-04: 908,942 rows, 596 starts, 76 repeat
+[SP2F]   2026-05: 911,908 rows, 690 starts, 143 repeat
+[SP2F]   2026-06: 880,478 rows, 676 starts, 77 repeat
+[SP2F]   2026-07: 901,964 rows, 618 starts, 69 repeat
+[SP2F]   2026-08: 809,001 rows, 786 starts, 207 repeat
+[SP2F]   2026-09: 639,845 rows, 491 starts, 59 repeat
+[SP2F]   2026-10: 139,666 rows, 91 starts, 1 repeat
+[SP2F] done; 634 s
+	Command being timed: "/opt/v/bin/python -I research/brainstorm/spike2_features.py /data/spike2/rows /data/spike2/s1 /data/spike2/coins26.txt /data/spike2/feat"
+	User time (seconds): 417.24
+	System time (seconds): 107.15
+	Percent of CPU this job got: 82%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:34.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32440028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4463398
+	Voluntary context switches: 60971
+	Involuntary context switches: 1789
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 49300992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+[SP2B] features exit 0 Mon Dec 14 15:19:53 UTC 2026; disk /dev/root       291G   34G  257G  12% /
+[SP2B] search timing start Mon Dec 14 15:21:37 UTC 2026
+2026-04        43190         440    0.0102  0.0171         0.0909         0.0465         0.0465         0.0231         0.0231             9288        0.0138                       0.0178
+2026-05        44596         441    0.0099  0.0208         0.0000         0.0667         0.0562         0.0538         0.0404            13555        0.0133                       0.0190
+2026-06        43140         487    0.0113  0.0284         0.0909         0.1163         0.1512         0.1019         0.0766             7790        0.0172                       0.0220
+2026-07        43193         491    0.0114  0.0189         0.0455         0.0465         0.0349         0.0185         0.0255             8215        0.0156                       0.0209
+2026-08        41657         533    0.0128  0.0231         0.0000         0.0238         0.0120         0.0240         0.0264            12603        0.0177                       0.0231
+2026-09        30816         369    0.0120  0.0301         0.0000         0.0968         0.0645         0.0714         0.0617             7238        0.0148                       0.0242
+2026-10         6378          58    0.0091  0.0332         0.0000         0.0000         0.0000         0.0625         0.1094             1119        0.0179                       0.0223
+[SP2S] FRESH coin AP: mean 0.00323, worst 0.00211 (2026-03), spread (sd) 0.00118; mean base rate 0.00063
+[SP2S] FRESH market AP: mean 0.02301, worst 0.01648, spread (sd) 0.00569; mean market base rate 0.01043
+[SP2S] FINAL: trees = October period's 203 x all rows 13,873,798 / its train rows 13,094,287 = 215
+[SP2S] TOP 25 INPUTS BY GAIN, FINAL MODEL (share of total gain):
+ratio_total_l0           0.0607
+ratio_move_mean_6h       0.0571
+flag5_n_24h              0.0383
+mkt_med_total            0.0365
+ratio_total_mean_6h      0.0358
+ratio_sells_l0           0.0337
+since_flag5              0.0271
+ratio_trades_l0          0.0261
+flag5_n_6h               0.0225
+ntw_m0                   0.0213
+wallets_ratio_l0         0.0173
+mv1_m0                   0.0159
+mkt_flag5_1h             0.0157
+mv1_m4                   0.0146
+ratio_move_l1            0.0145
+ratio_move_max_6h        0.0143
+ratio_move_mean_24h      0.0139
+ratio_total_l1           0.0132
+hour                     0.0124
+smove_l0                 0.0121
+wallets_ratio_mean_6h    0.0120
+ratio_total_l2           0.0109
+wallets_ratio_l1         0.0108
+ratio_trades_l1          0.0100
+mkt_liq                  0.0093
+[SP2S] done timing3; 6076 s
+	Command being timed: "/opt/v/bin/python -I research/brainstorm/spike2_search.py /data/spike2/feat /data/spike2/coins26.txt /data/spike2/search timing3"
+	User time (seconds): 171563.31
+	System time (seconds): 166.55
+	Percent of CPU this job got: 2825%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:41:18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 183228136
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 37599259
+	Voluntary context switches: 3926089
+	Involuntary context switches: 230973
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 192856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+[SP2B] search exit 0 Mon Dec 14 17:02:55 UTC 2026
+[SP2B] lead check start Mon Dec 14 17:02:56 UTC 2026
+[LC] cut times 45: ['2026-01-06 16:03:00', '2026-01-08 21:09:00', '2026-01-10 23:12:00', '2026-01-18 17:42:00', '2026-01-25 12:28:00', '2026-02-05 10:31:00', '2026-02-05 13:59:00', '2026-02-08 08:01:00', '2026-02-11 05:24:00', '2026-02-28 04:28:00', '2026-03-13 06:32:00', '2026-03-15 11:50:00', '2026-03-17 00:28:00', '2026-03-20 02:52:00', '2026-03-22 04:42:00', '2026-03-28 17:01:00', '2026-03-31 04:12:00', '2026-04-05 07:09:00', '2026-04-20 14:57:00', '2026-04-26 06:52:00', '2026-04-28 00:31:00', '2026-05-02 01:27:00', '2026-05-10 11:01:00', '2026-05-10 16:40:00', '2026-05-16 07:35:00', '2026-05-23 11:55:00', '2026-05-24 15:24:00', '2026-05-27 08:44:00', '2026-06-03 21:35:00', '2026-06-07 04:07:00', '2026-07-04 02:53:00', '2026-08-03 14:24:00', '2026-08-04 11:46:00', '2026-08-04 22:53:00', '2026-08-14 11:29:00', '2026-08-22 19:17:00', '2026-08-24 08:06:00', '2026-08-25 16:52:00', '2026-08-28 14:52:00', '2026-09-05 12:59:00', '2026-09-06 12:26:00', '2026-09-16 11:59:00', '2026-09-29 06:52:00', '2026-09-29 19:16:00', '2026-10-07 09:13:00']; receipt needs 1000 rows with t == T
+[LC] extra coverage: rows t < T compared 25433, cells off 0
+[LC] RECEIPT: cut times 45; rows with t == T compared 838 (need 1000), cells off 0; SHORT
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:05:24
+	Maximum resident set size (kbytes): 32000192
+[SP2B] lead check exit 1 Mon Dec 14 20:08:21 UTC 2026
+[SP2B] lead check SHORT: top-up RANDOM 20 2 Mon Dec 14 20:08:21 UTC 2026
+[SP2B] top-up exit 1 (its own MIN_T_ROWS check is not the receipt; the combined t == T count is)
+[LC] cut times 20: ['2026-01-16 18:31:00', '2026-01-27 06:53:00', '2026-02-01 06:14:00', '2026-02-23 17:43:00', '2026-02-27 14:03:00', '2026-03-16 19:36:00', '2026-03-20 15:21:00', '2026-03-27 08:44:00', '2026-04-06 18:33:00', '2026-04-29 08:17:00', '2026-05-10 01:23:00', '2026-06-09 15:35:00', '2026-06-21 14:56:00', '2026-07-08 00:34:00', '2026-07-28 08:41:00', '2026-08-21 13:33:00', '2026-08-21 20:36:00', '2026-08-28 12:47:00', '2026-09-09 17:45:00', '2026-10-11 22:47:00']; receipt needs 1000 rows with t == T
+[LC] extra coverage: rows t < T compared 10598, cells off 0
+[LC] RECEIPT: cut times 20; rows with t == T compared 354 (need 1000), cells off 0; SHORT
+[SP2B] done Mon Dec 14 21:30:51 UTC 2026: features 0, search 0, lead check 1

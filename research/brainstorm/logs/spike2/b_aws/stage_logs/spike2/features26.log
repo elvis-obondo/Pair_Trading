@@ -1,0 +1,119 @@
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  W["is_start"] = d.is_start.fillna(False).astype(bool).astype(float).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  W["is_start"] = d.is_start.fillna(False).astype(bool).astype(float).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  W["is_start"] = d.is_start.fillna(False).astype(bool).astype(float).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:73: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  hp, hf = d.hole_price.fillna(True).astype(bool).values, d.hole_flow.fillna(True).astype(bool).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  W["is_start"] = d.is_start.fillna(False).astype(bool).astype(float).values
+[SP2F] coins 26; grid 730,076 minutes 2025-05-25 00:00:00 .. 2026-10-13 23:55:00; range None
+[SP2F] loaded 26 coins; 17 s
+[SP2F] market inputs 114; 21 s
+[SP2F] INJ: label rows 570,733, starts 337 (repeat 37); 50 s
+/root/Pair_Trading/research/brainstorm/spike2_features.py:199: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X["total_usd_w0"] = d.total_usd.mask(d.hole_flow.fillna(True).astype(bool)).shift(WL).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:210: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "is_repeat", d.is_repeat.fillna(False).astype(bool).values[keep])
+/root/Pair_Trading/research/brainstorm/spike2_features.py:211: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "y", d.is_start.fillna(False).astype(bool).values[keep].astype(np.int8))
+[SP2F] LIT: label rows 295,835, starts 256 (repeat 55); 68 s
+[SP2F] CAKE: label rows 572,723, starts 331 (repeat 53); 91 s
+[SP2F] ZRO: label rows 552,571, starts 388 (repeat 70); 114 s
+[SP2F] ETHFI: label rows 583,741, starts 298 (repeat 29); 138 s
+[SP2F] PYTH: label rows 580,306, starts 313 (repeat 34); 162 s
+[SP2F] STRK: label rows 572,506, starts 335 (repeat 49); 187 s
+[SP2F] APT: label rows 586,543, starts 291 (repeat 25); 211 s
+/root/Pair_Trading/research/brainstorm/spike2_features.py:199: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X["total_usd_w0"] = d.total_usd.mask(d.hole_flow.fillna(True).astype(bool)).shift(WL).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:210: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "is_repeat", d.is_repeat.fillna(False).astype(bool).values[keep])
+/root/Pair_Trading/research/brainstorm/spike2_features.py:211: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "y", d.is_start.fillna(False).astype(bool).values[keep].astype(np.int8))
+[SP2F] STABLE: label rows 305,403, starts 288 (repeat 53); 229 s
+/root/Pair_Trading/research/brainstorm/spike2_features.py:199: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X["total_usd_w0"] = d.total_usd.mask(d.hole_flow.fillna(True).astype(bool)).shift(WL).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:210: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "is_repeat", d.is_repeat.fillna(False).astype(bool).values[keep])
+/root/Pair_Trading/research/brainstorm/spike2_features.py:211: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "y", d.is_start.fillna(False).astype(bool).values[keep].astype(np.int8))
+[SP2F] AERO: label rows 350,907, starts 268 (repeat 58); 248 s
+[SP2F] GRASS: label rows 551,147, starts 397 (repeat 72); 273 s
+[SP2F] TRUMP: label rows 550,742, starts 393 (repeat 67); 298 s
+[SP2F] SPX: label rows 557,305, starts 375 (repeat 48); 324 s
+[SP2F] CRV: label rows 556,666, starts 376 (repeat 40); 348 s
+[SP2F] PENGU: label rows 563,239, starts 357 (repeat 37); 372 s
+[SP2F] FET: label rows 575,112, starts 325 (repeat 61); 397 s
+/root/Pair_Trading/research/brainstorm/spike2_features.py:199: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  X["total_usd_w0"] = d.total_usd.mask(d.hole_flow.fillna(True).astype(bool)).shift(WL).values
+/root/Pair_Trading/research/brainstorm/spike2_features.py:210: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "is_repeat", d.is_repeat.fillna(False).astype(bool).values[keep])
+/root/Pair_Trading/research/brainstorm/spike2_features.py:211: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  F.insert(0, "y", d.is_start.fillna(False).astype(bool).values[keep].astype(np.int8))
+[SP2F] WLFI: label rows 452,622, starts 304 (repeat 37); 418 s
+[SP2F] VIRTUAL: label rows 564,989, starts 352 (repeat 57); 443 s
+[SP2F] kBONK: label rows 549,193, starts 397 (repeat 71); 467 s
+[SP2F] PENDLE: label rows 561,498, starts 364 (repeat 40); 491 s
+[SP2F] LDO: label rows 561,692, starts 362 (repeat 57); 515 s
+[SP2F] OP: label rows 584,510, starts 298 (repeat 25); 539 s
+[SP2F] kFLOKI: label rows 562,611, starts 361 (repeat 45); 562 s
+[SP2F] COMP: label rows 575,330, starts 322 (repeat 47); 586 s
+[SP2F] ENS: label rows 575,222, starts 324 (repeat 43); 610 s
+[SP2F] WIF: label rows 560,652, starts 365 (repeat 41); 634 s
+[SP2F] rows 13,873,798; starts 8,777; inputs 673; by month of t (rows, starts, of which repeat):
+[SP2F]   2025-06: 835,870 rows, 316 starts, 23 repeat
+[SP2F]   2025-07: 815,527 rows, 460 starts, 67 repeat
+[SP2F]   2025-08: 849,769 rows, 374 starts, 44 repeat
+[SP2F]   2025-09: 848,129 rows, 404 starts, 32 repeat
+[SP2F]   2025-10: 811,637 rows, 599 starts, 130 repeat
+[SP2F]   2025-11: 874,976 rows, 383 starts, 63 repeat
+[SP2F]   2025-12: 931,621 rows, 470 starts, 25 repeat
+[SP2F]   2026-01: 901,407 rows, 726 starts, 121 repeat
+[SP2F]   2026-02: 831,760 rows, 601 starts, 71 repeat
+[SP2F]   2026-03: 981,298 rows, 496 starts, 43 repeat
+[SP2F]   2026-04: 908,942 rows, 596 starts, 76 repeat
+[SP2F]   2026-05: 911,908 rows, 690 starts, 143 repeat
+[SP2F]   2026-06: 880,478 rows, 676 starts, 77 repeat
+[SP2F]   2026-07: 901,964 rows, 618 starts, 69 repeat
+[SP2F]   2026-08: 809,001 rows, 786 starts, 207 repeat
+[SP2F]   2026-09: 639,845 rows, 491 starts, 59 repeat
+[SP2F]   2026-10: 139,666 rows, 91 starts, 1 repeat
+[SP2F] done; 634 s
+	Command being timed: "/opt/v/bin/python -I research/brainstorm/spike2_features.py /data/spike2/rows /data/spike2/s1 /data/spike2/coins26.txt /data/spike2/feat"
+	User time (seconds): 417.24
+	System time (seconds): 107.15
+	Percent of CPU this job got: 82%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:34.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32440028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4463398
+	Voluntary context switches: 60971
+	Involuntary context switches: 1789
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 49300992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,8 @@
+[SP2TIME] setup (load + 10 period datasets) 398 s; trials [1674, 1179, 1650] s (mean 1501); final model + report 1175 s
+[SP2TIME] spot r7i.8xlarge 1c USD/h: 0.8410 .. 0.9028 (30 quotes)
+[SP2TIME] 50 trials, one machine, at the mean trial: 21.3 h (18 - 19 USD)
+[SP2TIME] 50 trials, one machine, at the slowest trial: 23.7 h (20 - 21 USD)
+[SP2TIME] 100 trials, one machine, at the mean trial: 42.1 h (35 - 38 USD)
+[SP2TIME] 100 trials, one machine, at the slowest trial: 46.9 h (39 - 42 USD)
+[SP2TIME] 150 trials, one machine, at the mean trial: 63.0 h (53 - 57 USD)
+[SP2TIME] 150 trials, one machine, at the slowest trial: 70.2 h (59 - 63 USD)

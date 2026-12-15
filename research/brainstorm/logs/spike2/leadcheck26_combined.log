@@ -1,0 +1,3 @@
+[LCC] logs 2; distinct cut times 65; duplicate coin-cuts dropped 0
+[LCC] rows t == T compared 1192 (need 1000), cells off 0; extra coverage rows t < T 36031, cells off 0
+[LCC] RECEIPT: PASS

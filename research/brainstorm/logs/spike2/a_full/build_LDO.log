@@ -1,0 +1,16 @@
+[SP2] coin LDO; T0 2025-05-25 00:00:00; windows 730,076 (2025-05-25 00:00:00 .. 2026-10-13 23:55:00)
+[SP2] RECEIPT 1 clock minutes 146,016; 21 measures + 3 flags + unusual compared; unusual off 0; pass
+[SP2] RECEIPT 2 SPIKE1 starts 263; W(s) not strong 0 (pass); rolling start at s-k: k=0 62, k=1 40, k=2 31, k=3 37, k=4 19; s inside a rolling episode started before s-4: 74; accounted 263 of 263
+[SP2] RECEIPT 2 rolling starts 362: fresh 305, repeat 57
+[SP2] RECEIPT 3 trade file vs flow, minutes in both 655,523: buys off 0, sells off 0, trades off 0; minutes in flow only 73,672, in trade file only 0; flow blank where the trade file has the minute 10
+[SP2] RECEIPT 5b twap_taker_usd on trade days: blank before 2025-07-27 08:00 80,201 of 91,200; blank from then 0 of 638,876
+[SP2] RECEIPT 5 rows 730,076; first 2025-05-25 00:00:00, last 2026-10-13 23:55:00; by state:
+state
+start            362
+in_episode    129958
+unusual         1703
+normal        559627
+no_norm         9205
+hole           29221
+[SP2]   holes: price 29,223, flow 1,040, book not ok 43,875, trade day missing 0; liquidation minutes 1,535
+[SP2] wrote /data/spike2/out/ldo_spike2.parquet (730,076 rows, 71 columns); receipts 1-2 pass

@@ -1,0 +1,15 @@
+[SP2] coin CAKE; T0 2025-05-25 00:00:00; windows 730,076 (2025-05-25 00:00:00 .. 2026-10-13 23:55:00)
+[SP2] RECEIPT 1 clock minutes 146,016; 21 measures + 3 flags + unusual compared; unusual off 0; pass
+[SP2] RECEIPT 2 SPIKE1 starts 226; W(s) not strong 0 (pass); rolling start at s-k: k=0 59, k=1 30, k=2 40, k=3 30, k=4 14; s inside a rolling episode started before s-4: 53; accounted 226 of 226
+[SP2] RECEIPT 2 rolling starts 331: fresh 278, repeat 53
+[SP2] RECEIPT 3 trade file vs flow, minutes in both 39,496: buys off 0, sells off 0, trades off 0; minutes in flow only 689,707, in trade file only 0
+[SP2] RECEIPT 5 rows 730,076; first 2025-05-25 00:00:00, last 2026-10-13 23:55:00; by state:
+state
+start            331
+in_episode    118829
+unusual         1514
+normal        570878
+no_norm         9203
+hole           29321
+[SP2]   holes: price 29,236, flow 1,042, book not ok 694,923, trade day missing 685,436; liquidation minutes 107
+[SP2] wrote /private/tmp/claude-501/s/889335408068/scratchpad/sp2/out/cake_spike2.parquet (730,076 rows, 71 columns); receipts 1-2 pass

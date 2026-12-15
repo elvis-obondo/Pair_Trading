@@ -1,0 +1,16 @@
+[SP2] coin FET; T0 2025-05-25 00:00:00; windows 730,076 (2025-05-25 00:00:00 .. 2026-10-13 23:55:00)
+[SP2] RECEIPT 1 clock minutes 146,016; 21 measures + 3 flags + unusual compared; unusual off 0; pass
+[SP2] RECEIPT 2 SPIKE1 starts 225; W(s) not strong 0 (pass); rolling start at s-k: k=0 56, k=1 33, k=2 36, k=3 27, k=4 9; s inside a rolling episode started before s-4: 64; accounted 225 of 225
+[SP2] RECEIPT 2 rolling starts 325: fresh 264, repeat 61
+[SP2] RECEIPT 3 trade file vs flow, minutes in both 628,019: buys off 0, sells off 0, trades off 0; minutes in flow only 101,179, in trade file only 0; flow blank where the trade file has the minute 7
+[SP2] RECEIPT 5b twap_taker_usd on trade days: blank before 2025-07-27 08:00 66,699 of 91,200; blank from then 0 of 638,876
+[SP2] RECEIPT 5 rows 730,076; first 2025-05-25 00:00:00, last 2026-10-13 23:55:00; by state:
+state
+start            325
+in_episode    116675
+unusual         1718
+normal        573069
+no_norm         9205
+hole           29084
+[SP2]   holes: price 29,240, flow 1,040, book not ok 43,740, trade day missing 0; liquidation minutes 1,287
+[SP2] wrote /data/spike2/out/fet_spike2.parquet (730,076 rows, 71 columns); receipts 1-2 pass

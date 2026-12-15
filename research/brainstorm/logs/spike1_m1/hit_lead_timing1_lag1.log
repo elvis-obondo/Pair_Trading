@@ -1,0 +1,17 @@
+[HL] scores /private/tmp/claude-501/s/889335408068/scratchpad/chk/t1_lag1.parquet: 1,709,077 rows, 4,004 starts
+
+[HL] top 0.1%: 1,708 alarms; 152 hits
+[HL]   flagged only at the start window                       101   66.4%
+[HL]   also flagged 1 window before (+5 min)                   27   17.8%
+[HL]   flagged 2 windows straight before (+10 min)             13    8.6%
+[HL]   flagged 3-5 windows straight before (+15-25 min)         8    5.3%
+[HL]   flagged 6+ windows straight before (+30 min or more)     3    2.0%
+[HL]   max straight windows before: 17
+
+[HL] top 1%: 17,091 alarms; 708 hits
+[HL]   flagged only at the start window                       381   53.8%
+[HL]   also flagged 1 window before (+5 min)                  149   21.0%
+[HL]   flagged 2 windows straight before (+10 min)             57    8.1%
+[HL]   flagged 3-5 windows straight before (+15-25 min)        74   10.5%
+[HL]   flagged 6+ windows straight before (+30 min or more)    47    6.6%
+[HL]   max straight windows before: 23

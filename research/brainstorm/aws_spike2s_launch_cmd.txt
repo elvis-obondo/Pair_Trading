@@ -1,0 +1,20 @@
+# SPIKE2 full search (150 tries) on AWS (design research/brainstorm/SPIKE2_DESIGN.md). Checker review first.
+# Payload: tar czf of research/brainstorm/*.py *.sh (working tree) -> s3://pair-trading-hl-289869684922/brainstorm/spike2/payload/<sha>.tar.gz;
+#   <sha> substituted into aws_spike2s_userdata.sh -> aws_spike2s_userdata_run.sh.
+# Zone ap-northeast-1c (apne1-az1, best spot placement score on 2026-12-14; full1's 4 reclaims were all in 1d).
+~/.local/bin/aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-0e680073c0ec73356 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":200,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike2-full1},{Key=Project,Value=pair-trading},{Key=Purpose,Value=brainstorm-spike2-search}]' \
+  --user-data file://research/brainstorm/aws_spike2s_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh (background).
+# Logs: s3://.../brainstorm/spike2/run_logs_full1/<instance id>/ (every 60 s); results brainstorm/spike2/search_full1/. Hard stop 90 h.
+# On a spot reclaim: relaunch the same file; the search resumes from its S3 study (complete trials kept).

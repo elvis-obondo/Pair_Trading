@@ -1,0 +1,29 @@
+[SP1RUN] coins 26; norm overall
+[SP1RUN] wallet bins already in S3 (507 days): reusing
+[SP1RUN] INJ exit 0: RECEIPT 1 starts: built 189, episode file 189; in file not built 0, built not in file 0
+[SP1RUN] LIT exit 0: RECEIPT 1 starts: built 173, episode file 173; in file not built 0, built not in file 0
+[SP1RUN] CAKE exit 0: RECEIPT 1 starts: built 217, episode file 217; in file not built 0, built not in file 0
+[SP1RUN] ZRO exit 0: RECEIPT 1 starts: built 347, episode file 347; in file not built 0, built not in file 0
+[SP1RUN] ETHFI exit 0: RECEIPT 1 starts: built 151, episode file 151; in file not built 0, built not in file 0
+[SP1RUN] PYTH exit 0: RECEIPT 1 starts: built 198, episode file 198; in file not built 0, built not in file 0
+[SP1RUN] STRK exit 0: RECEIPT 1 starts: built 251, episode file 251; in file not built 0, built not in file 0
+[SP1RUN] APT exit 0: RECEIPT 1 starts: built 190, episode file 190; in file not built 0, built not in file 0
+[SP1RUN] STABLE exit 0: RECEIPT 1 starts: built 90, episode file 90; in file not built 0, built not in file 0
+[SP1RUN] AERO exit 0: RECEIPT 1 starts: built 161, episode file 161; in file not built 0, built not in file 0
+[SP1RUN] GRASS exit 0: RECEIPT 1 starts: built 237, episode file 237; in file not built 0, built not in file 0
+[SP1RUN] TRUMP exit 0: RECEIPT 1 starts: built 287, episode file 287; in file not built 0, built not in file 0
+[SP1RUN] SPX exit 0: RECEIPT 1 starts: built 112, episode file 112; in file not built 0, built not in file 0
+[SP1RUN] CRV exit 0: RECEIPT 1 starts: built 208, episode file 208; in file not built 0, built not in file 0
+[SP1RUN] PENGU exit 0: RECEIPT 1 starts: built 166, episode file 166; in file not built 0, built not in file 0
+[SP1RUN] FET exit 0: RECEIPT 1 starts: built 259, episode file 259; in file not built 0, built not in file 0
+[SP1RUN] WLFI exit 0: RECEIPT 1 starts: built 98, episode file 98; in file not built 0, built not in file 0
+[SP1RUN] VIRTUAL exit 0: RECEIPT 1 starts: built 153, episode file 153; in file not built 0, built not in file 0
+[SP1RUN] kBONK exit 0: RECEIPT 1 starts: built 167, episode file 167; in file not built 0, built not in file 0
+[SP1RUN] PENDLE exit 0: RECEIPT 1 starts: built 192, episode file 192; in file not built 0, built not in file 0
+[SP1RUN] LDO exit 0: RECEIPT 1 starts: built 184, episode file 184; in file not built 0, built not in file 0
+[SP1RUN] OP exit 0: RECEIPT 1 starts: built 145, episode file 145; in file not built 0, built not in file 0
+[SP1RUN] kFLOKI exit 0: RECEIPT 1 starts: built 129, episode file 129; in file not built 0, built not in file 0
+[SP1RUN] COMP exit 0: RECEIPT 1 starts: built 196, episode file 196; in file not built 0, built not in file 0
+[SP1RUN] ENS exit 0: RECEIPT 1 starts: built 160, episode file 160; in file not built 0, built not in file 0
+[SP1RUN] WIF exit 0: RECEIPT 1 starts: built 108, episode file 108; in file not built 0, built not in file 0
+[SP1RUN] done Sun Dec 13 05:58:54 UTC 2026; any coin failed: 0

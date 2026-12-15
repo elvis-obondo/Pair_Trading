@@ -1,0 +1,19 @@
+[SP1] coin PENGU; norm weekly; T0 2025-05-25 00:00:00; TEND 2026-10-13 23:59:00
+[SP1] RECEIPT 1 starts: built 249, episode file 249; in file not built 0, built not in file 0
+[SP1] RECEIPT 2 ratio_move: compared 249, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.74e-06
+[SP1] RECEIPT 2 ratio_total: compared 249, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.36e-06
+[SP1] RECEIPT 2 oi_ratio: compared 249, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.13e-06
+[SP1] RECEIPT 2 gap_ratio: compared 249, off by > 1e-4 relative 0, blank in one only 0, max rel diff 4.57e-06
+[SP1] RECEIPT 3 wallet_buy_usd vs flow buys_usd: bins compared 145,809, off 0, max abs diff 0.0000 USD
+[SP1] RECEIPT 3 wallet_sell_usd vs flow sells_usd: bins compared 145,809, off 0, max abs diff 0.0000 USD
+[SP1] RECEIPT 4 bin before each start (covered, no hole): compared 249; wallets_before off 0; top3_share_before off 0
+[SP1] RECEIPT 5 rows 146,016, first window 2025-05-25 00:00:00, last 2026-10-13 23:55:00; by state:
+state
+start            249
+in_episode     17679
+unusual          532
+normal        119752
+no_norm         1841
+hole            5963
+[SP1]   holes: price 5,855, flow 207, wallet 207 (day not covered 0); oi_norm zero 0
+[SP1] wrote /data/spike1/out/pengu_spike1_weekly.parquet (146,016 rows, 41 columns); receipts 1-2 pass

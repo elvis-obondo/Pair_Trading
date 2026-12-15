@@ -1,0 +1,25 @@
+[M1F] lag 2; norm weekly; coins 3; grid 146,016 windows 2025-05-25 00:00:00 .. 2026-10-13 23:55:00
+[M1F] loaded 3 coins; 4 s
+[M1F] market inputs 23; 4 s
+[M1F] CAKE: label rows 122,161, starts 226; 6 s
+[M1F] ZRO: label rows 118,857, starts 274; 7 s
+[M1F] TRUMP: label rows 117,837, starts 288; 9 s
+[M1F] rows 358,855; inputs 277; by month of k (rows, starts):
+[M1F]   2025-06: 24,101 rows, 25 starts
+[M1F]   2025-07: 23,339 rows, 48 starts
+[M1F]   2025-08: 23,920 rows, 40 starts
+[M1F]   2025-09: 22,714 rows, 45 starts
+[M1F]   2025-10: 21,548 rows, 74 starts
+[M1F]   2025-11: 23,985 rows, 27 starts
+[M1F]   2025-12: 23,802 rows, 42 starts
+[M1F]   2026-01: 21,778 rows, 72 starts
+[M1F]   2026-02: 20,405 rows, 52 starts
+[M1F]   2026-03: 23,775 rows, 42 starts
+[M1F]   2026-04: 22,719 rows, 45 starts
+[M1F]   2026-05: 23,005 rows, 53 starts
+[M1F]   2026-06: 21,435 rows, 63 starts
+[M1F]   2026-07: 22,864 rows, 43 starts
+[M1F]   2026-08: 20,217 rows, 69 starts
+[M1F]   2026-09: 15,893 rows, 41 starts
+[M1F]   2026-10: 3,355 rows, 7 starts
+[M1F] wrote /private/tmp/claude-501/s/889335408068/scratchpad/m1/f2.parquet; 15 s

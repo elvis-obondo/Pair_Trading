@@ -1,0 +1,18 @@
+# SPIKE1 weekly build on AWS. Needs the user's yes before launch; checker review first.
+# Payload: tar czf of research/brainstorm/*.py *.sh (working tree; folder not committed) -> s3://pair-trading-hl-289869684922/brainstorm/spike1/payload/<sha>.tar.gz;
+#   __PAYLOAD_SHA__ substituted into aws_spike1_userdata_run.sh. Coin list: brainstorm/coins26/coins26.txt. Template aws_spike1_userdata.sh -> aws_spike1_userdata_run.sh with the sha.
+~/.local/bin/aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":100,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike1},{Key=Project,Value=pair-trading},{Key=Purpose,Value=brainstorm-spike1-dataset}]' \
+  --user-data file://research/brainstorm/aws_spike1_userdata_run.sh \
+  --count 1
+# Then at once: INSTANCE_ID=<id> AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh (background). Logs: s3://.../brainstorm/spike1/run_logs/<instance id>/ (every 60 s);
+# results: brainstorm/spike1/{wallet_bins,weekly,logs}/. Hard stop 4 h; spot r7i.xlarge ap-northeast-1d about 0.12 USD/h (2026-12-12 price history) ; price to re-check on the day.

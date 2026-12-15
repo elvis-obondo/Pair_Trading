@@ -1,0 +1,17 @@
+[FA] scores /private/tmp/claude-501/s/889335408068/scratchpad/chk/t1_lag1.parquet: 1,709,077 rows, 4,004 starts, 2026-01-01 00:00:00 .. 2026-10-13 06:35:00
+[FA] dataset /private/tmp/claude-501/s/889335408068/scratchpad/sp1w: 3,604,032 rows, 26 coins
+[FA] score rows without a dataset row: 0
+
+[FA] top 0.1%: 1,708 alarms; 152 real; 1,556 false
+[FA]   A early (spike 5-30 min later)                              440   28.3% of false
+[FA]   B near miss (one of the two at 7.5x, or both at 5x)         399   25.6% of false
+[FA]   C wrong coin (another coin started at k)                     50    3.2% of false
+[FA]   D other                                                     667   42.9% of false
+[FA]   D other: median move ratio at k 2.15, median trading ratio at k 2.33
+
+[FA] top 1%: 17,091 alarms; 708 real; 16,383 false
+[FA]   A early (spike 5-30 min later)                            2,155   13.2% of false
+[FA]   B near miss (one of the two at 7.5x, or both at 5x)       3,473   21.2% of false
+[FA]   C wrong coin (another coin started at k)                    717    4.4% of false
+[FA]   D other                                                  10,038   61.3% of false
+[FA]   D other: median move ratio at k 1.85, median trading ratio at k 1.70

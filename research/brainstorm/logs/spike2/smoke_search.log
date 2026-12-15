@@ -1,0 +1,30 @@
+[SP2S] smoke_cake: rows 572,723; inputs 582 (coin as category); lightgbm 4.7.0; optuna 5.1.0; trials 1; 4 s
+/private/tmp/claude-501/s/889335408068/scratchpad/m1/venv/lib/python3.12/site-packages/lightgbm/basic.py:2515: UserWarning: Overriding the parameters from Reference Dataset.
+  _log_warning("Overriding the parameters from Reference Dataset.")
+[SP2S] period 2026-01: train 227,436 rows / 100 starts (to 2025-11-30 23:59:00); stop 2025-12 35,302 / 26; score 37,051 / 22; 9 s
+[SP2S] period 2026-02: train 262,738 rows / 126 starts (to 2025-12-31 23:59:00); stop 2026-01 37,051 / 22; score 28,869 / 31; 12 s
+[SP2S] period 2026-03: train 299,789 rows / 148 starts (to 2026-01-31 23:18:00); stop 2026-02 28,869 / 31; score 38,172 / 18; 16 s
+[SP2S] period 2026-04: train 328,658 rows / 179 starts (to 2026-02-28 23:59:00); stop 2026-03 38,172 / 18; score 37,446 / 16; 20 s
+[SP2S] period 2026-05: train 366,830 rows / 197 starts (to 2026-03-31 23:59:00); stop 2026-04 37,446 / 16; score 35,283 / 26; 24 s
+[SP2S] period 2026-06: train 404,276 rows / 213 starts (to 2026-04-30 23:59:00); stop 2026-05 35,283 / 26; score 34,937 / 23; 29 s
+[SP2S] period 2026-07: train 439,559 rows / 239 starts (to 2026-05-31 23:59:00); stop 2026-06 34,937 / 23; score 36,013 / 20; 34 s
+[SP2S] period 2026-08: train 474,496 rows / 262 starts (to 2026-06-30 23:59:00); stop 2026-07 36,013 / 20; score 34,037 / 22; 39 s
+[SP2S] period 2026-09: train 510,509 rows / 282 starts (to 2026-07-31 23:59:00); stop 2026-08 34,037 / 22; score 22,517 / 25; 45 s
+[SP2S] period 2026-10: train 544,546 rows / 304 starts (to 2026-08-31 23:59:00); stop 2026-09 22,517 / 25; score 5,660 / 2; 50 s
+[SP2S] study smoke_cake: 0 complete trials already, 0 other (unfinished or failed, never counted); running 1 more
+[SP2S] trial 0: mean AP 0.02146 (worst month 0.00111); trees [4, 8, 12, 244, 52, 13, 6, 214, 53, 89]; 103 s
+[SP2S] 
+===== SEARCH smoke_cake: 1 complete trials. Winner trial 0, mean AP 0.02146
+[SP2S]   learning_rate = 0.0129478  (range 0.003 .. 0.1)
+[SP2S]   num_leaves = 77  (range 4 .. 256)
+[SP2S]   max_depth = 3  (range 3 .. 20)  EDGE
+[SP2S]   min_data_in_leaf = 209  (range 20 .. 50000)
+[SP2S]   feature_fraction = 0.23208  (range 0.1 .. 1)
+[SP2S]   bagging_fraction = 0.364637  (range 0.3 .. 1)
+[SP2S]   lambda_l1 = 7.2879e-07  (range 1e-08 .. 100)
+[SP2S]   lambda_l2 = 2.85501e-05  (range 1e-08 .. 100)
+[SP2S]   min_gain_to_split = 0.396767  (range 0 .. 1)
+[SP2S]   scale_pos_weight = 4.13476  (range 0.1 .. 100)
+[SP2S] 10 best trials:
+ trial  mean_ap  worst_month_ap  learning_rate  num_leaves  max_depth  min_data_in_leaf  feature_fraction  bagging_fraction    lambda_l1  lambda_l2  min_gain_to_split  scale_pos_weight
+     0 0.021463        0.001112       0.012948          77          3               209           0.23208          0.364637 7.287895e-07   0.000029           0.396767          4.134759

@@ -1,0 +1,1 @@
+rc 1 | 404 in stderr: True | fatal error: An error occurred (404) when calling the HeadObject operation: Key "brainstorm/spike1_m1/full1/state/none_study.db" does not exist

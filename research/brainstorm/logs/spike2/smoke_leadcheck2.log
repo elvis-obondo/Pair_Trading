@@ -1,0 +1,24 @@
+[LC] cut times 1: ['2026-01-04 13:53:00']; receipt needs 3 rows with t == T
+[LC] T 2026-01-04 13:53:00 CAKE  : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-04 13:53:00 INJ   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] T 2026-01-04 13:53:00 LIT   : t == T row compared 1, cells off 0; rows t < T compared 30, cells off 0; in base only 0, in cut only 0
+[LC] extra coverage: rows t < T compared 90, cells off 0
+[LC] RECEIPT: cut times 1; rows with t == T compared 3 (need 3), cells off 0; PASS
+       38.55 real        25.89 user        19.85 sys
+          4852793344  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             8307856  page reclaims
+                2604  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               17328  voluntary context switches
+              326879  involuntary context switches
+         84670261173  instructions retired
+         37470395705  cycles elapsed
+          4006433112  peak memory footprint

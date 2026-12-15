@@ -1,0 +1,40 @@
+[A0] coins 26; days 20250525 .. 20261013 (507)
+[A0] 20250525 (1/507)
+[A0] 20250714 (51/507)
+[A0] 20250902 (101/507)
+[A0] 20251022 (151/507)
+[A0] 20251211 (201/507)
+[A0] 20260130 (251/507)
+[A0] 20260321 (301/507)
+[A0] 20260510 (351/507)
+[A0] 20260629 (401/507)
+[A0] 20260818 (451/507)
+[A0] 20261007 (501/507)
+[A0] days with a book file 486, with a trade file 507
+[A0] INJ      book rows 686,163 dup minutes 0; trade rows 636,400 dup minutes 0
+[A0] LIT      book rows 407,926 dup minutes 0; trade rows 420,736 dup minutes 0
+[A0] CAKE     book rows 688,942 dup minutes 0; trade rows 555,998 dup minutes 0
+[A0] ZRO      book rows 686,214 dup minutes 0; trade rows 651,835 dup minutes 0
+[A0] ETHFI    book rows 689,592 dup minutes 0; trade rows 630,129 dup minutes 0
+[A0] PYTH     book rows 689,576 dup minutes 0; trade rows 586,979 dup minutes 0
+[A0] STRK     book rows 689,576 dup minutes 0; trade rows 638,705 dup minutes 0
+[A0] APT      book rows 686,267 dup minutes 0; trade rows 675,453 dup minutes 0
+[A0] STABLE   book rows 428,242 dup minutes 0; trade rows 381,409 dup minutes 0
+[A0] AERO     book rows 454,549 dup minutes 0; trade rows 422,051 dup minutes 0
+[A0] GRASS    book rows 689,593 dup minutes 0; trade rows 619,586 dup minutes 0
+[A0] TRUMP    book rows 689,584 dup minutes 0; trade rows 682,254 dup minutes 0
+[A0] SPX      book rows 686,293 dup minutes 0; trade rows 669,519 dup minutes 0
+[A0] CRV      book rows 686,279 dup minutes 0; trade rows 684,051 dup minutes 0
+[A0] PENGU    book rows 689,597 dup minutes 0; trade rows 686,179 dup minutes 0
+[A0] FET      book rows 686,340 dup minutes 0; trade rows 628,026 dup minutes 0
+[A0] WLFI     book rows 559,652 dup minutes 0; trade rows 562,588 dup minutes 0
+[A0] VIRTUAL  book rows 689,591 dup minutes 0; trade rows 670,990 dup minutes 0
+[A0] kBONK    book rows 689,595 dup minutes 0; trade rows 667,542 dup minutes 0
+[A0] PENDLE   book rows 689,587 dup minutes 0; trade rows 620,154 dup minutes 0
+[A0] LDO      book rows 686,205 dup minutes 0; trade rows 655,533 dup minutes 0
+[A0] OP       book rows 685,982 dup minutes 0; trade rows 650,771 dup minutes 0
+[A0] kFLOKI   book rows 689,596 dup minutes 0; trade rows 588,288 dup minutes 0
+[A0] COMP     book rows 689,580 dup minutes 0; trade rows 560,476 dup minutes 0
+[A0] ENS      book rows 686,244 dup minutes 0; trade rows 519,381 dup minutes 0
+[A0] WIF      book rows 686,015 dup minutes 0; trade rows 674,205 dup minutes 0
+[A0] done
