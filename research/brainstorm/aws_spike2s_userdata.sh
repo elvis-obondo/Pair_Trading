@@ -2,7 +2,8 @@
 set -uo pipefail
 exec > >(tee /var/log/spike2s-run.log > /dev/console) 2>&1
 
-# SPIKE2 full search, 150 tries, on AWS (user 2026-12-15; design research/brainstorm/SPIKE2_DESIGN.md). Runs research/brainstorm/spike2_search_run.sh next to the
+# SPIKE2 report run on AWS: the user stopped the 150-try search at 63 complete tries (2026-12-16); N_TRIALS=1 runs no new try,
+# only the report (winner refit, month tables, winner scores, final model) on the saved study. Search first launched 2026-12-15 (user; design research/brainstorm/SPIKE2_DESIGN.md). Runs research/brainstorm/spike2_search_run.sh next to the
 # bucket (ap-northeast-1). Same frame as aws_spike1_userdata.sh (IMDSv2, pinned packages, sha-checked payload, log sync every 60 s, hard stop,
 # shutdown at the end; the instance terminates on shutdown).
 # Payload = research/brainstorm/*.py *.sh from the working tree; __PAYLOAD_SHA__ is substituted before launch.
@@ -34,7 +35,7 @@ finalize() {
 }
 trap finalize EXIT
 
-shutdown -h +5400 &     # outer hard stop, 90 h, independent of finalize
+shutdown -h +360 &     # outer hard stop, 6 h, independent of finalize
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -63,7 +64,7 @@ cd /root/Pair_Trading
 mkdir -p research/brainstorm/logs
 for f in research/brainstorm/spike2_search_run.sh research/brainstorm/spike2_search.py; do echo "[SP2-AWS] sha256 $f: $(sha256sum $f | awk '{print $1}')"; done
 echo "[SP2-AWS] start $(date -u)"
-ROOT=/root/Pair_Trading PYBIN=/opt/v/bin/python AWSBIN=$AWS_BIN bash research/brainstorm/spike2_search_run.sh $D > research/brainstorm/logs/spike2_search_run.log 2>&1
+N_TRIALS=1 ROOT=/root/Pair_Trading PYBIN=/opt/v/bin/python AWSBIN=$AWS_BIN bash research/brainstorm/spike2_search_run.sh $D > research/brainstorm/logs/spike2_search_run.log 2>&1
 RC=$?
 echo "[SP2-AWS] run exit $RC $(date -u); run log:"; cat research/brainstorm/logs/spike2_search_run.log
 echo "[SP2-AWS] S3: $("$AWS_BIN" s3 ls $S3P/search_full1/ | wc -l) search_full1 entries"

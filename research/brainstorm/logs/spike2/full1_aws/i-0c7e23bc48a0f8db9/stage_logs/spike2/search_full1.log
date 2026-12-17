@@ -1,0 +1,17 @@
+[SP2S] full1: rows 13,873,798; inputs 674 (coin as category); lightgbm 4.7.0; optuna 5.1.0; trials 150; 50 s
+/opt/v/lib/python3.12/site-packages/lightgbm/basic.py:2515: UserWarning: Overriding the parameters from Reference Dataset.
+  _log_warning("Overriding the parameters from Reference Dataset.")
+[SP2S] period 2026-01: train 5,035,908 rows / 2,536 starts (to 2025-11-30 23:59:00); stop 2025-12 931,621 / 470; score 901,407 / 726; 69 s
+[SP2S] period 2026-02: train 5,967,529 rows / 3,006 starts (to 2025-12-31 23:59:00); stop 2026-01 901,407 / 726; score 831,760 / 601; 91 s
+[SP2S] period 2026-03: train 6,868,936 rows / 3,732 starts (to 2026-01-31 23:59:00); stop 2026-02 831,760 / 601; score 981,298 / 496; 116 s
+[SP2S] period 2026-04: train 7,700,696 rows / 4,333 starts (to 2026-02-28 23:59:00); stop 2026-03 981,298 / 496; score 908,942 / 596; 143 s
+[SP2S] period 2026-05: train 8,681,994 rows / 4,829 starts (to 2026-03-31 23:59:00); stop 2026-04 908,942 / 596; score 911,908 / 690; 174 s
+[SP2S] period 2026-06: train 9,590,936 rows / 5,425 starts (to 2026-04-30 23:59:00); stop 2026-05 911,908 / 690; score 880,478 / 676; 207 s
+[SP2S] period 2026-07: train 10,502,844 rows / 6,115 starts (to 2026-05-31 23:59:00); stop 2026-06 880,478 / 676; score 901,964 / 618; 242 s
+[SP2S] period 2026-08: train 11,383,322 rows / 6,791 starts (to 2026-06-30 23:59:00); stop 2026-07 901,964 / 618; score 809,001 / 786; 281 s
+[SP2S] period 2026-09: train 12,285,286 rows / 7,409 starts (to 2026-07-31 23:59:00); stop 2026-08 809,001 / 786; score 639,845 / 491; 322 s
+[SP2S] period 2026-10: train 13,094,287 rows / 8,195 starts (to 2026-08-31 23:59:00); stop 2026-09 639,845 / 491; score 139,666 / 91; 364 s
+[SP2S] progress: none in S3 yet (s3://pair-trading-hl-289869684922/brainstorm/spike2/search_full1/state/full1_study.db does not exist), starting fresh
+[SP2S] study full1: 0 complete trials already, 0 other (unfinished or failed, never counted); running 150 more
+[SP2S] trial 0: mean AP 0.00764 (worst month 0.00481); trees [87, 549, 673, 1735, 1104, 171, 670, 49, 2090, 598]; 1862 s
+[SP2S] trial 1: mean AP 0.01150 (worst month 0.00618); trees [267, 127, 258, 86, 226, 573, 403, 432, 574, 203]; 2936 s

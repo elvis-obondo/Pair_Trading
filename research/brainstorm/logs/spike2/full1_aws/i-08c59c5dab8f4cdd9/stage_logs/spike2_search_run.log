@@ -1,0 +1,82 @@
+[SP2F1] feature files 26; disk /dev/root       194G   27G  168G  14% /; Wed Dec 16 23:51:43 UTC 2026
+2026-10         6378          59    0.0093  0.0286         0.0000         0.0000         0.0000         0.0938         0.0781             1119        0.0179                       0.0223
+[SP2S] ALL coin AP: mean 0.01183, worst 0.00585 (2026-10), spread (sd) 0.00620; mean base rate 0.00073
+[SP2S] ALL market AP: mean 0.03471, worst 0.02328, spread (sd) 0.01107; mean market base rate 0.01229
+[SP2S] WINNER BY MONTH, COIN LEVEL, FRESH starts:
+  month   rows  starts  base_rate     ap  trees  hit_0.05%  catch_0.05%  hit_0.10%  catch_0.10%  hit_0.20%  catch_0.20%  hit_0.50%  catch_0.50%  hit_1.00%  catch_1.00%  rule_alarms  rule_hit  model_hit_at_rule_count
+2026-01 901286     605     0.0007 0.0030    340     0.0000       0.0000     0.0000       0.0000     0.0028       0.0083     0.0058       0.0430     0.0061       0.0909         2778    0.0072                   0.0058
+2026-02 831689     530     0.0006 0.0034    147     0.0072       0.0057     0.0072       0.0113     0.0084       0.0264     0.0089       0.0698     0.0078       0.1226         2211    0.0059                   0.0095
+2026-03 981255     453     0.0005 0.0021    135     0.0061       0.0066     0.0102       0.0221     0.0087       0.0375     0.0057       0.0618     0.0044       0.0949         2235    0.0031                   0.0089
+2026-04 908866     520     0.0006 0.0026    159     0.0044       0.0038     0.0033       0.0058     0.0044       0.0154     0.0048       0.0423     0.0062       0.1077         2406    0.0037                   0.0046
+2026-05 911765     547     0.0006 0.0030    368     0.0000       0.0000     0.0011       0.0018     0.0055       0.0183     0.0061       0.0512     0.0060       0.1005         2633    0.0030                   0.0053
+2026-06 880401     599     0.0007 0.0032     78     0.0000       0.0000     0.0102       0.0150     0.0119       0.0351     0.0091       0.0668     0.0073       0.1068         2315    0.0060                   0.0125
+2026-07 901895     549     0.0006 0.0022    313     0.0067       0.0055     0.0089       0.0146     0.0089       0.0291     0.0060       0.0492     0.0049       0.0801         2451    0.0049                   0.0086
+2026-08 808794     579     0.0007 0.0034    328     0.0000       0.0000     0.0000       0.0000     0.0019       0.0052     0.0042       0.0294     0.0058       0.0812         2700    0.0041                   0.0037
+2026-09 639786     432     0.0007 0.0035    399     0.0000       0.0000     0.0031       0.0046     0.0047       0.0139     0.0075       0.0556     0.0080       0.1181         2060    0.0029                   0.0073
+2026-10 139665      90     0.0006 0.0059    250     0.0000       0.0000     0.0000       0.0000     0.0108       0.0333     0.0143       0.1111     0.0115       0.1778          286    0.0105                   0.0105
+[SP2S] WINNER BY MONTH, MARKET LEVEL, FRESH starts:
+  month  mkt_windows  mkt_starts  mkt_base  mkt_ap  mkt_hit_0.05%  mkt_hit_0.10%  mkt_hit_0.20%  mkt_hit_0.50%  mkt_hit_1.00%  mkt_rule_alarms  mkt_rule_hit  mkt_model_hit_at_rule_count
+2026-01        44496         461    0.0104  0.0208         0.0000         0.0227         0.0674         0.0360         0.0360             9656        0.0174                       0.0212
+2026-02        40220         377    0.0094  0.0204         0.0500         0.0500         0.0625         0.0398         0.0323             6355        0.0187                       0.0223
+2026-03        44634         356    0.0080  0.0163         0.0000         0.0000         0.0225         0.0224         0.0269             6654        0.0134                       0.0185
+2026-04        43190         440    0.0102  0.0190         0.0455         0.0233         0.0233         0.0278         0.0347             9288        0.0138                       0.0199
+2026-05        44596         441    0.0099  0.0194         0.0000         0.0000         0.0112         0.0359         0.0381            13555        0.0133                       0.0185
+2026-06        43140         487    0.0113  0.0241         0.1364         0.0698         0.0698         0.0602         0.0557             7790        0.0172                       0.0204
+2026-07        43193         491    0.0114  0.0194         0.0455         0.0465         0.0233         0.0231         0.0301             8215        0.0156                       0.0205
+2026-08        41657         533    0.0128  0.0229         0.0000         0.0238         0.0241         0.0144         0.0192            12603        0.0177                       0.0236
+2026-09        30816         369    0.0120  0.0304         0.0000         0.0645         0.0806         0.0844         0.0649             7238        0.0148                       0.0245
+2026-10         6378          58    0.0091  0.0286         0.0000         0.0000         0.0000         0.0938         0.0781             1119        0.0179                       0.0223
+[SP2S] FRESH coin AP: mean 0.00323, worst 0.00214 (2026-03), spread (sd) 0.00105; mean base rate 0.00063
+[SP2S] FRESH market AP: mean 0.02213, worst 0.01629, spread (sd) 0.00445; mean market base rate 0.01043
+[SP2S] FINAL: trees = October period's 250 x all rows 13,873,798 / its train rows 13,094,287 = 265
+[SP2S] TOP 25 INPUTS BY GAIN, FINAL MODEL (share of total gain):
+since_flag5            0.0525
+ratio_total_l0         0.0512
+ratio_move_mean_6h     0.0430
+mkt_med_total          0.0422
+flag5_n_6h             0.0326
+wallets_ratio_l0       0.0299
+ratio_trades_l0        0.0296
+ratio_total_mean_6h    0.0255
+flag5_n_24h            0.0241
+ratio_move_mean_24h    0.0218
+ratio_move_max_6h      0.0217
+hour                   0.0184
+ratio_sells_l0         0.0177
+ratio_buys_l0          0.0133
+mkt_liq                0.0112
+ratio_move_l0          0.0106
+ntw_m0                 0.0101
+tot1_m0                0.0096
+mkt_flag5_1h           0.0096
+mv1_m0                 0.0093
+mv1_m1                 0.0092
+smove_l0               0.0091
+mv1_m4                 0.0089
+wallets_ratio_l1       0.0086
+ratio_total_l1         0.0085
+[SP2S] done full1; 1797 s
+	Command being timed: "/opt/v/bin/python -I research/brainstorm/spike2_search.py /data/spike2/feat /data/spike2/coins26.txt /data/spike2/search full1"
+	User time (seconds): 44896.89
+	System time (seconds): 135.60
+	Percent of CPU this job got: 2502%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:59.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 182350908
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 34971934
+	Voluntary context switches: 941436
+	Involuntary context switches: 78907
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 190352
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+[SP2F1] search exit 0 Thu Dec 17 00:21:44 UTC 2026

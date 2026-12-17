@@ -1,0 +1,75 @@
+[POST] scores /Users/elvisobondo/pair_trading_brainstorm_data/spike2/scores_timing3/timing3_winner_month_scores.parquet: 7,906,269 rows, 5,771 starts (867 repeat), 26 coins, 2026-01-01 00:00:00 .. 2026-10-13 06:38:00
+[POST] rows /Users/elvisobondo/pair_trading_brainstorm_data/spike2/rows: 13,873,798 label rows, 26 coins, 8,777 starts
+[POST] score rows without a step A row: 0; score rows whose step A state is not a label state: 0; y vs is_start mismatches: 0
+
+[POST] ===== ALL: 7,906,269 scored rows, 5,771 starts
+
+[POST] ALL top 0.1%: 7,906 alarms; 282 real (3.57%); 7,624 false
+[POST]   A1 early 1-5 min (same coin starts 1-5 min later)            915   12.0% of false
+[POST]   A2 early 6-30 min (same coin starts 6-30 min later)        2,316   30.4% of false
+[POST]   B near miss (one of the two at 7.5x, or both at 5x)        1,356   17.8% of false
+[POST]   C wrong coin (another coin started at t)                      42    0.6% of false
+[POST]   D other                                                    2,995   39.3% of false
+[POST]   hit rate if 1-5 min early counts: 15.14%; if 1-30 min early counts: 44.43%
+[POST]   starts caught at the exact minute: 282 / 5,771 (4.9%); caught within 5 min before (alarm at s-5 .. s): 376 (6.5%)
+[POST]   hit lead (282 hits):
+[POST]     flagged only at the start minute             99   35.1%
+[POST]     also flagged 1 min before                    31   11.0%
+[POST]     flagged 2-5 min straight before              68   24.1%
+[POST]     flagged 6-15 min straight before             59   20.9%
+[POST]     flagged 16-30 min straight before            18    6.4%
+[POST]     flagged 31+ min straight before               7    2.5%
+[POST]     max straight minutes before: 63
+
+[POST] ALL top 1%: 79,063 alarms; 962 real (1.22%); 78,101 false
+[POST]   A1 early 1-5 min (same coin starts 1-5 min later)          3,878    5.0% of false
+[POST]   A2 early 6-30 min (same coin starts 6-30 min later)       12,151   15.6% of false
+[POST]   B near miss (one of the two at 7.5x, or both at 5x)       10,769   13.8% of false
+[POST]   C wrong coin (another coin started at t)                   1,006    1.3% of false
+[POST]   D other                                                   50,297   64.4% of false
+[POST]   hit rate if 1-5 min early counts: 6.12%; if 1-30 min early counts: 21.49%
+[POST]   starts caught at the exact minute: 962 / 5,771 (16.7%); caught within 5 min before (alarm at s-5 .. s): 1,242 (21.5%)
+[POST]   hit lead (962 hits):
+[POST]     flagged only at the start minute            214   22.2%
+[POST]     also flagged 1 min before                    88    9.1%
+[POST]     flagged 2-5 min straight before             246   25.6%
+[POST]     flagged 6-15 min straight before            205   21.3%
+[POST]     flagged 16-30 min straight before           125   13.0%
+[POST]     flagged 31+ min straight before              84    8.7%
+[POST]     max straight minutes before: 173
+
+[POST] ===== FRESH: 7,905,402 scored rows, 4,904 starts
+
+[POST] FRESH top 0.1%: 7,906 alarms; 46 real (0.58%); 7,860 false
+[POST]   A1 early 1-5 min (same coin starts 1-5 min later)            931   11.8% of false
+[POST]   A2 early 6-30 min (same coin starts 6-30 min later)        2,373   30.2% of false
+[POST]   B near miss (one of the two at 7.5x, or both at 5x)        1,395   17.7% of false
+[POST]   C wrong coin (another coin started at t)                      43    0.5% of false
+[POST]   D other                                                    3,118   39.7% of false
+[POST]   hit rate if 1-5 min early counts: 12.36%; if 1-30 min early counts: 42.37%
+[POST]   starts caught at the exact minute: 46 / 4,904 (0.9%); caught within 5 min before (alarm at s-5 .. s): 84 (1.7%)
+[POST]   hit lead (46 hits):
+[POST]     flagged only at the start minute             21   45.7%
+[POST]     also flagged 1 min before                     4    8.7%
+[POST]     flagged 2-5 min straight before              12   26.1%
+[POST]     flagged 6-15 min straight before              7   15.2%
+[POST]     flagged 16-30 min straight before             1    2.2%
+[POST]     flagged 31+ min straight before               1    2.2%
+[POST]     max straight minutes before: 63
+
+[POST] FRESH top 1%: 79,056 alarms; 475 real (0.60%); 78,581 false
+[POST]   A1 early 1-5 min (same coin starts 1-5 min later)          3,894    5.0% of false
+[POST]   A2 early 6-30 min (same coin starts 6-30 min later)       12,219   15.5% of false
+[POST]   B near miss (one of the two at 7.5x, or both at 5x)       10,828   13.8% of false
+[POST]   C wrong coin (another coin started at t)                   1,012    1.3% of false
+[POST]   D other                                                   50,628   64.4% of false
+[POST]   hit rate if 1-5 min early counts: 5.53%; if 1-30 min early counts: 20.98%
+[POST]   starts caught at the exact minute: 475 / 4,904 (9.7%); caught within 5 min before (alarm at s-5 .. s): 693 (14.1%)
+[POST]   hit lead (475 hits):
+[POST]     flagged only at the start minute             99   20.8%
+[POST]     also flagged 1 min before                    46    9.7%
+[POST]     flagged 2-5 min straight before             153   32.2%
+[POST]     flagged 6-15 min straight before             97   20.4%
+[POST]     flagged 16-30 min straight before            44    9.3%
+[POST]     flagged 31+ min straight before              36    7.6%
+[POST]     max straight minutes before: 173

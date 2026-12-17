@@ -16,5 +16,5 @@
   --user-data file://research/brainstorm/aws_spike2s_userdata_run.sh \
   --count 1
 # Then at once: INSTANCE_ID=<id> AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh (background).
-# Logs: s3://.../brainstorm/spike2/run_logs_full1/<instance id>/ (every 60 s); results brainstorm/spike2/search_full1/. Hard stop 90 h.
+# Logs: s3://.../brainstorm/spike2/run_logs_full1/<instance id>/ (every 60 s); results brainstorm/spike2/search_full1/. Report run (N_TRIALS=1, user 2026-12-16): hard stop 6 h.
 # On a spot reclaim: relaunch the same file; the search resumes from its S3 study (complete trials kept).
