@@ -1,4 +1,4 @@
-# Planner handoff: research partner (updated 2026-12-09: corner on v2 done; v2_b7d / v2_b14d built; next corner on the new sets)
+# Planner handoff: research partner (updated 2026-12-17: SPIKE3 search running; see "Current" below)
 
 You are the user's research partner and planner. Read this first, then
 `docs/HYPERLIQUID_HANDOFF.md` (the master plan and decisions log), `CLAUDE.md`, and the
@@ -51,6 +51,20 @@ handoff covers the research history and the reasons behind each decision.
 - The hourly external-research `/loop` is OFF (user, 2026-10-26: "not for now").
 - **Thought exercises stay thought exercises.** When the user says so, answer; don't turn the
   ideas into plan items or a backlog (2026-10-27).
+
+## Current (2026-12-17) — read this before section 3, which is older
+
+- Pairs dropped 2026-12-13. Focus: predicting volatility bursts on the 26-coin pool. Dated record: decisions log
+  in docs/HYPERLIQUID_HANDOFF.md, section "SPIKE work". Memory: spike-prediction-idea.
+- SPIKE3 full search running on AWS (i-0cc284233cbd7cfda, started 14:17 UTC 2026-12-17, 50 tries, ~33 min each,
+  end ~18:00-20:00 UTC 2026-12-18). No builder session; the planner checks it. Log:
+  s3://pair-trading-hl-289869684922/brainstorm/spike3/run_logs_full1/i-0cc284233cbd7cfda/stage_logs/spike3/search_full1.log
+  (grep "SP3S] trial"). Relaunch after a reclaim: research/brainstorm/aws_spike3s3_launch_cmd.txt (spend approved).
+- When it ends: checker review, NUMBERS.md section printed by a script (include the 1-5-tree early-stop count and
+  the no-vault correction), push. Then a builder brief for the frozen backtest on 2026-10-14..today (bid/ask, fees,
+  delay; nothing re-tuned), then paper trading.
+- Checker session: "Code checker review protocol" (2026-12-17).
+- Later: fix stale "lead check only" wording in spike2_features.py (lines 42, 205) next time that file changes.
 
 ## 3. Where things stand (rewritten 2026-12-09, for a fresh planner session)
 

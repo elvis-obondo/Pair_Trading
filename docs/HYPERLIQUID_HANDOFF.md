@@ -638,6 +638,185 @@ control across hypotheses.
   column, beta_chg_*, beta_stab, g10_beta_96/336/672/std/range) -> KEPT in stored A/B order. Reason: they describe
   the trade itself, which is defined with A first; the live system defines it the same way, so there is no live
   mismatch; removing the A-order fully would need role-neutral events (a new event set; not in the plan).
+- 2026-12-10 HL-G10 RESULT (checker PASS): t_g10 CLEARED on v2 (poison controls all caught; 19/19 independent
+  recomputes match; funding complete on test events). Files: v2/pair/g10.parquet 5,374,981 rows (sha 1c12dd9fa855);
+  v2_vault/pair/g10.parquet 1,226,005 rows (89d8a58a9178), unread. Coverage holes (report only): spread_med_7d NaN
+  17.6% / 27.3% in 2025-10 / 11 (L2 gaps); vol24_usd NaN 3.7-15.0% in 2025-06..09, then 0; beta_672 / std / range NaN
+  5.28% overall (23.0% 2025-06, 15.7% 2025-08, 29.5% 2026-06 segment break). Relabel PASS: vol_ratio_2d/7d
+  reciprocal, liq_logratio_7d/30d and coin_reach_shrunk_diff negated, 37 spread-based kept A/B, 179 symmetric.
+  Instance i-056f43836e7ad3f86 STOPPED (terminate needs the user's yes). Next: PROB1 sizing (brief section 12.1).
+- Planner rulings 2026-12-10 (HL-PROB1 sizing review, checker FIX FIRST): (a) bin edges from ALL fit rows
+  (bin_construct_sample_cnt = fit row count), per "no sampling"; sizing times it; if it cannot fit, report, do not
+  fall back silently. (b) D6 Spearman = each column ranked once over its own finite rows, then Pearson on the rows
+  where both are finite (the builder's reading); defined so in the log. (c) Refit rows = all events with
+  t0 <= S - 10 h; the train/validation gap events are KEPT in the refit (that gap only guards the validation score).
+  Also: G10 relabel bug found by the builder (mins_since_trade in both prefix and suffix form, one pair overwrote the
+  other); fixed by keeping both (second named _sfx); D6 decides.
+- 2026-12-10 HL-PROB1 SIZING (checker PASS, projection recomputed from the JSON): 5,340,559 rows; inputs 695 ->
+  696 after relabel -> 545 after near-copy (151 dropped) -> 540 after degenerate. Memory: matrix build 86.4 GB, C1
+  float64 copy 107.1 GB, trees < 50 GB. Full-run projection on one r7i.8xlarge spot (zone 1d, mean 0.775 USD/h):
+  400/200 trees 1.78 h 1.38 USD; 1,000/800 2.61 h 2.02 USD; cap 2,000/2,000 4.06 h 3.15 USD. First test t0
+  2025-12-21. First launch failed on an int8 status bug (fixed e02bf28, pennies). Open for the full run: fix
+  LightGBM threading mode; checkpoints / resume; C1 solver and penalty grid not in the brief (planner ruling owed).
+  Waiting on the user's cost decision.
+- Planner ruling 2026-12-10, C1 (L1 linear baseline; brief left it open): Lasso by coordinate descent on a path of
+  10 penalties, log-spaced from the smallest penalty that zeroes every coefficient down to 1/1000 of it. NaN ->
+  median of the fit rows; then standardise with the fit rows' mean / sd (same values applied to validation, refit and
+  test from their own fit rows); no missing-indicator columns. Per period, the penalty is the one with the best
+  validation top-1% profit = simple average over the two validation months of each month's average bp per pick
+  (Rule A 24 h 99th-percentile cutoff on that model's own predictions, and prediction > 0). Ties, or no penalty
+  positive: the largest penalty. No default penalty. Then refit on the refit rows. Logged per period.
+  Builder's role_relabel _sfx fix is commit e0acbb8 (G10 relabel receipt changed, no G10 data changed).
+- Planner rulings 2026-12-10, PROB1 full-run details (builder's five open points; brief sections 4, 5, 8, 9):
+  (1) Cutoff window = events with t0' in [t0 - 24 h, t0), strictly before, so all events at one t0 share a cutoff;
+  np.percentile linear; same for C2 on |z|; fewer than 100 events in the window -> no pick (log how often). (2) No
+  picks in the first 24 h of each test period and each validation month (option b: those cutoffs would use in-sample
+  predictions); same days skipped for PROB1, C1, C2. (3) Tree-setting choice uses average bp per pick per validation
+  month (same measure as C1); "wins both months" = larger average in each. (4) Concentration: each leg held at its
+  ENTRY dollar value ($300 x w x dir) from t0 to t0 + exit_k, no mark to market; one-position-per-pair variant skips a
+  pick while that pair is open. (5) Day resampling: entry day = UTC date of t0; draw days with replacement, same
+  count; period value = mean y over the picks of the drawn days; no picks -> not > 0; for the paired difference the
+  same drawn days are used for both models.
+- User 2026-12-10: "yes approve up to $3.15" -> PROB1 full-run budget up to ~3.15 USD (~4 h, one r7i.8xlarge spot).
+  The launch itself still needs the checker's PASS on the full-run code and the user's own yes in the builder's chat.
+- Planner rulings 2026-12-10 (PROB1 full-run pre-launch review): (1) checkpoint each finished fit instead of every
+  100 trees (mid-fit resume breaks determinism); accepted, replaces brief 12.1's wording; checkpoints tied to the
+  code version. (2) Several settings beat the default in both months -> the largest mean of the two monthly
+  averages. (3) C1 tie -> the largest penalty among the tied best scores. (4) Top-5 coin profit share: each pick's
+  profit split between its coins by entry weights wa = 1/(1+|beta|), wb = |beta|/(1+|beta|).
+- 2026-12-10 PROB1 full run LAUNCHED (instance i-005bad5128da3e6e3, 16:39Z; user's yes in the builder's chat).
+  Builder's in-run REPORT (not a redirect; run continues, rules unchanged): early stopping picks 1-9 trees in every
+  fold so far (P1-P4); validation L2 of the 4 settings within 0.1% of each other; min_data 10,000 settings give no
+  picks in P1-P3; few distinct predictions make the 99th-pct cutoff tie and pick counts swing. Planner: no change to
+  loss or rules mid-run; the gate decides. After the run, as part of the readout (saved data only, no new fits):
+  l2_best vs l2_last per fit and the constant-guess L2 (validation y variance).
+- 2026-12-10 HL-PROB1 FULL RUN RESULT (checker: numbers match the logs, recomputed picks and means exactly; NUMBERS.md
+  [HL-PROB1] in research/dislocation_model/NUMBERS.md). Gate AS CODED: PASS, overlap allowed and one-per-pair.
+  Overlap allowed: per-period avg bp P1 86.0, P2 139.4, P3 -7.4, P4 162.4, P5 393.5, P6 45.2; average 136.53; 5 of 6
+  > 0; day-resampled 5th pct 67.4; vs C1 55.9 (paired 5th pct 16.7), vs C2 42.2 (22.5). Picks 4,035 (P5 143, P2 247).
+  Trees: 1-3 per refit; setting (63, 1000) chosen in every period; validation L2 within 0.15% of the constant guess.
+  Picks' predicted mean 5-14 bp vs actual -7 to +394 bp. Concentration: peak $23,580 net in one coin (ANIME,
+  2026-03-17); some coin > $1,000 in 16.2% of minutes; top-5 coins 37.1% of profit. Cost ~1.02 USD.
+  OPEN RULE QUESTION (checker; user's call, could change the verdict): the default (63, 10000) made no validation
+  picks in P1, P2, P3, P6; the code scored "no picks" as -inf, so any setting with picks "beat" it, even a losing
+  month (P1 month 2 -497.6 bp; P2 month 1 -17.1 bp). Under "no picks = 0" (the gate's own convention) P1 and P2 keep
+  the default; their test results under that reading were not computed. Vault NOT opened until this is settled.
+- User 2026-12-10: new section C for the next run (PROB1 v2): wide Optuna search on Jun..Dec 20 2025 only (search:
+  train Jun-Aug, validate Sep-Oct; confirm: retrain Jun-Oct, score Nov 1-Dec 20), then a frozen walk-forward P1-P6,
+  then the vault once. Regime rule on rank90_idx_abs_ret_7d fixed before the search (chosen with C3 = |z| top 1% +
+  regime); 5 targets a-e x 60 trials; score = daily rank correlation with y_taker (weekly resampled SE); one-SE
+  most-cautious selection; confirmation and structure check before P1-P6; gate on weekly resampling; no
+  "prediction > 0" filter. Sections A, B, D and the a-e definitions were not given to this planner; asked the user.
+  The full run's open rule question is answered by the user's section A below.
+- User 2026-12-10, sections A, B, D (with C above). A: a setting replaces the default only if better in BOTH
+  validation months with "no trades" = 0 bp; several qualify -> highest two-month average; checker redoes the choice
+  for all six periods and reports the gate under it beside the as-coded PASS. B (report-only, existing run): print
+  each period's tree; tie handling at the cutoff; what "prediction > 0" removed and results without it; gate
+  resampling with whole weeks instead of days; picks and profit by week. D: A and B first; then the revised C brief
+  with details and sizing; nothing in C runs until the user approves; vault closed until a model passes C and the
+  gate. Planner reading of A from the fit log: only P1 and P2 change (to the default 63/10000); their refits and
+  test predictions do not exist, so A needs two small refits (AWS, the user's yes).
+  Checker's independent redo of A (from the 24 saved fit files): agrees, only P1 and P2 change, to the default
+  63/10000 with 1 tree; P3-P6 keep 63/1000. Gate under A not computable until the P1/P2 refits run.
+- 2026-12-10 HL-PROB1 A/B RESULT (commit fab784e; checker PASS, A, B3 and B5 recomputed independently; NUMBERS.md
+  [HL-PROB1-AB]). A: P1/P2 default refits predict < 0 on every test event -> 0 picks; gate under ruling A FAIL
+  (overlap: avg 98.951, 3 of 6 > 0, vs C1 5th pct -17.311, vs C2 -12.495; one-per-pair avg 94.505, FAIL). As coded
+  stays PASS. B1: 1 tree of 63 leaves (P3: 3 trees); P1 root split rank90_idx_abs_ret_7d <= 0.999849. B2: 31-51
+  distinct predictions per period (883 in P3); ties included; 14 picks entered only through a tie (P1). B3: the
+  top-1% set is 13,621-81,029 events per period (tied mass); "prediction > 0" leaves 143-1,596; filter off: avg
+  -8.435, 2 of 6, FAIL (ruling A filter off -5.426, FAIL). B4: week resampling per period passes 3 and 4 (75.089;
+  vs C1 11.014; vs C2 28.470); pooled fails (-15.015; vs C1 -73.115; vs C2 -47.030). B5: $8,706.59 over 27 of 30
+  weeks; best 3 weeks 62.2% of profit (ruling A 112.7%); worst week 2026-03-16 -$4,472.07 (451 picks, -330.5 bp).
+  AWS i-00d9a141ec1c9ae2c 0.25 h, ~0.20 USD. Next per D: the planner writes the C brief.
+- 2026-12-10 planner: C brief drafted, docs/prompts/HL_PROB1_V2_SEARCH.md (DRAFT). Planner proposals awaiting the
+  user: regime rule form / grid / 10% floor / both-months check; target a-e exact definitions; pruning; score every
+  10 trees; structure check (>= 50 trees; score >= 0.02 and >= 2 SE); confirm-window tree count from Oct 18-31.
+- User 2026-12-10: "yes approve the brief, start sizing" -> HL_PROB1_V2_SEARCH.md FINAL with all PROPOSED items.
+  Next: sizing (section 12.2; AWS on the user's yes in the builder's chat), then the user's cost decision.
+- Planner ruling 2026-12-10 (checker's question): a validation day with constant model scores counts as 0 in the
+  daily Spearman average and is not dropped (dropping would reward models that go flat on hard days). Brief section 5.
+- 2026-12-10 v2 sizing run 1 FINDING (builder; checker agrees on past-only): rank90_idx_abs_ret_7d (master_g9a.py:
+  share of the previous 4,320 half-hour samples below the current value) is NaN by month of t0: 2025-06..08 100%,
+  2025-09 85.4%, 2025-10..12 0%, 2026-01 70.7%, 2026-02..07 100%. So the brief's section 3 regime rule cannot be
+  chosen on Jun-Aug and would allow no picks in P2-P6; in the full run the top split on this column acted as a
+  missing / era indicator from 2026-02 on. Cause being read from code (builder). Brief section 3 is on hold for the
+  user's decision. Sizing run 1 ~12 min ~0.15 USD; memory sampler bug, rerun approved by the user. Rows: search
+  train 952,873, validation 794,479; confirm fit 1,562,715, validation 187,163, refit 1,753,617, test 716,660.
+  CAUSE (builder, from code and master_g9a.log; nothing run): master_g9a.py cutoff() (lines 71-76) needs EVERY minute
+  of the 10,080-minute window finite; idx_r = S1m/n1m needs n1m >= 30 coins with a finite 1-minute return
+  (evmarket.py), so one thin minute blanks 7 days. ret_idx_7d itself is NaN 65.8-100% of rows in 2026-01..07 vs 0% in
+  2025-09..12; rank90 (need 3,000 of 4,320) then stays NaN. Not a reset or cap: rank90_idx_rv_24h (gap-tolerant input)
+  is 0% NaN from 2025-09. Same strict path: rank90_idx_abs_ret_7d_seg (pattern unknown, not in the log); ret_idx_1h/6h/
+  24h (shorter windows, less affected). Not affected: rank90_idx_rv_24h(_seg), rank90_mkt_liq_24h, liq_rank_*,
+  g10_oi_rank. Checker: the full run's top split acted mostly as a before/after mid-Jan 2026 marker.
+  Planner first suggested the FILL1 synthetic/real split as the cause; WRONG (builder, code read): G9a reads the
+  REBUILD1 mid bars (rebuild1_run.sh 73-76 copies mid_bars into HL_FUTURES_DIR), but ret_idx_7d is 0% NaN through
+  2025-12 although test-month windows are real-only from 2025-12-21. rebuild1_midbars.log coverage: no-mid coin-minutes
+  100-170 a month in 2025-09..12, 1,319 in 2026-01, 570-6,241 in 2026-02..06, 254,147 in 2026-07; synthetic (src 3)
+  only 441-930 a month. Likely driver: a few whole-market minutes a month with no mids (< 30 of 197 coins), each
+  blanking 7 days under the strict window; v1 carried the last trade forward, mids do not. Not yet counted directly.
+- User 2026-12-10: "okay lets not do a full rebuild. I just want to get a trained model" (after asking to extend the
+  synthetic fill to test months, withdrawn once told the split is not the cause). Planner: brief section 3 -> NO
+  regime rule; drop ret_idx_7d, ret_idx_7d_seg, rank90_idx_abs_ret_7d, rank90_idx_abs_ret_7d_seg from v2 inputs;
+  C3 = C2. Sizing rerun prints the blank share by month for all inputs as a receipt; era-dependent ones go to the
+  user, not dropped silently.
+- 2026-12-10 v2 SIZING RERUN done (builder; NOT yet checker-reviewed: no checker session running; staged, not
+  committed; NUMBERS.md [HL-PROB1-V2-SIZING]). Trial tree 0.08-0.11 s; search 300 trials, 50% pruned: 400 trees 4.2 h
+  3.2 USD, 1,000 trees 7.0 h 5.4 USD, 3,000 trees 16.5 h 12.8 USD; confirm + walk-forward at 1,000 trees ~2.1 h 1.6
+  USD; whole pipeline at 1,000 trees 9.1 h ~7 USD (6.1 h wall on two). r7i.8xlarge enough (C1 107.1 GB peak).
+  Inputs 537 after the drops. Blank-share flags (max-min >= 0.50, report only): rank90_idx_rv_24h(_seg) blank
+  2025-06..08, 0% from 2025-09; six warm-up inputs blank only in 2025-06; 151 on a 0.10-0.50 watch list (book depth,
+  blank 0.33-0.50 in 2025-10/11). Table research/model/logs/prob1/v2sizing/nan_share_by_month.csv.
+- User 2026-12-10: "yes approve up to $20" -> v2 pipeline budget up to 20 USD (search, confirm, walk-forward), once
+  a checker session has passed the sizing. Flagged inputs kept (planner: rank90_idx_rv_24h(_seg), June warm-up six,
+  book-depth watch list). Launch still needs the checker's GO on the code and the user's yes in the builder's chat.
+- 2026-12-10 checker GO on the v2 sizing (projection and flags recomputed: T1000 pipeline 9.07 h 7.04 USD). Planner
+  ruling, replacing "keep" for two inputs: DROP rank90_idx_rv_24h and rank90_idx_rv_24h_seg (in the search they are
+  ~blank on train rows and filled on validation: a date marker). Inputs 537 -> 535. Six June warm-up inputs kept.
+- Planner rulings 2026-12-10 on the v2 pipeline (sizing committed ce633e8): (1) cutoff position k = ceil(0.99 x
+  (n-1)) in ascending (score, |z|) order: accepted. (2) PRUNED trials are EXCLUDED from the best trial and the one-SE
+  candidates (incomplete fits); listed in the report. (3) same TPE seed 12345 for all targets: accepted. (4) resume
+  after a reclaim not bit-identical: accepted; the log marks the resume point. (5) section 8 checked before the
+  confirm: accepted. (6) hard stop 16 h: accepted; any relaunch must keep total spend within 20 USD, else back to
+  the planner and the user.
+
+### SPIKE work (pairs dropped 2026-12-13; numbers in NUMBERS.md [SPIKE1], [SPIKE2-B], [SPIKE2-SEARCH])
+- User 2026-12-13: pairs dropped; the focus is predicting volatility bursts on the 26-coin pool. SPIKE1 done
+  (AP 0.0378, user stop ~245 tries). SPIKE2 design research/brainstorm/SPIKE2_DESIGN.md (rolling 1-min windows).
+- User 2026-12-16: SPIKE2 150-try search STOPPED at 63 tries ("unlikely the score would shift"). Winner trial 27,
+  mean AP 0.01183, FRESH AP 0.00323; trees 78-399 per month, final model 265. spike2_post.py: top 0.1% of alarms
+  3.47% real (274 of 7,906; post_full1.log); most hits were repeat spikes on a coin that had just spiked. Commit
+  98e8cca, checker GO.
+- SPIKE3 design (research/brainstorm/SPIKE3_DESIGN.md, checker GO, user's answers recorded): question "is a burst
+  coming in the next 5 minutes?". Decide at end of minute m; y = 1 if over m+1..m+5 the biggest price move >= 7.5x
+  the coin's normal biggest 5-min move AND trading >= 7.5x the normal 5-min total; normals from the previous 7-day
+  block, windows wholly inside it. Tags: IN-BURST = y at m-5; CALM (strict) = no burst in the previous 6 h, all 6 h
+  known. Score (fixed, also drives early stopping): each UTC day, top 20 separate calls (one per coin per 5 min) on
+  CALM rows; hit worth 1 + ln(size/7.5), miss 0; mean per day -> month -> 10 test months 2026-01..2026-10. Training
+  weight 1 + s*ln(size/7.5), s searched 0..2; every label row trains. Search: 50 tries, Optuna TPE, study saved each try.
+- SPIKE3 score scale (calm rows, 2026): random picks 0.0015 (0.11% of calm minutes are followed by a burst); a calm hit
+  is worth 1.35 on average (median size 9.7x). Score ~ hit share x 1.35: 0.07 = 1 in 20, 0.13 = 1 in 10, 0.27 = 1 in 5.
+  Guide given to the user: below 0.05 no trading edge expected; 0.10+ worth a backtest; the user calls 0.3 great.
+- SPIKE3 data note: the biggest bursts are the 2025-10-10 market-wide crash; the price check showed real moves; rows kept.
+- SPIKE3 step 1 labels (spike3_labels.py, logs/spike3/labels26.log): 16,994,756 rows, y = 1 55,263 (0.3252%).
+  Step 2 join (spike3_join.py): 0 missing rows, 673 inputs, no label column among inputs; S3 brainstorm/spike3/feat/, feat_all/.
+- User 2026-12-17: SKIPPED the rest of the lead (future-peek) check and the timing run ("Lets just do the model
+  training..."). The lead check was cut short twice by spot reclaims; the most complete run checked 936 rows, 0 cells
+  off, against a 1,000-row pass mark. Record: STOPPED at the user's call, NOT passed.
+- 2026-12-17 SPIKE3 full search LAUNCHED (spike3_search.py sha 7d1837ae, checker GO; APT smoke test passed,
+  logs/spike3/smoke_search.log). i-0cc284233cbd7cfda r7i.8xlarge spot ap-northeast-1d, 14:17 UTC, TAG full1, N 50,
+  hard stop 50 h; spend approved by the user. Relaunch after a reclaim: research/brainstorm/aws_spike3s3_launch_cmd.txt
+  (resumes from the saved study); if 1d has no capacity use subnet 1a subnet-04bbacebfadbac99c.
+- Known issue, user's call: early stopping on the lumpy top-20 score sometimes stops a month at 1-5 trees (tries 1, 2,
+  3, 5). Report the count over 50 tries. Options: a minimum number of rounds, or a smoother stopping measure.
+- CORRECTION 2026-12-17: SPIKE3 has NO held-out (vault) months; every month to 2026-10-13 is used for training or
+  scoring. The search report's "vault is the held-out test" line is inherited wording and wrong; say so in the write-up.
+- User 2026-12-17: after the search, the FROZEN final model is backtested on new data 2026-10-14 to today (pulled and
+  built with the same SPIKE3 code, nothing re-tuned), at bid/ask prices with fees and a delay (not mids); then paper trading.
+- Open question for live use (told to the user 2026-12-17): most inputs rebuild live from public feeds (asset context,
+  trades with wallets, L2 book). The trade-detail group (liquidations, ADL, backstop, open/close, TWAP, top-3 taker
+  share; historical source build2/d3 full fills) is not in the public trades feed; likely needs our own read-only node.
+  Check Hyperliquid's docs before building. Judge from the final model's top-25 inputs (APT smoke: 6 h liquidations ranked 2nd).
 
 - User decisions 2026-10-26: (1) MOVE `pt-research` to AWS before the GCP trial ends
   ~2026-11-08 (not upgrade GCP). Includes the OI collector and live paper book. Deactivate

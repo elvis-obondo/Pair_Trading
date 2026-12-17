@@ -1,0 +1,17 @@
+# SPIKE3 search on AWS (design research/brainstorm/SPIKE3_DESIGN.md; spike3_search.py). r7i.8xlarge spot, 300 GB, zone 1d (1c had no r7i.8xlarge capacity 2026-12-17).
+# Payload: tar czf of research/brainstorm/*.py *.sh from the repo root -> s3://pair-trading-hl-289869684922/brainstorm/spike3/payload/<sha>.tar.gz; sha, TAG, N_TRIALS and STOPMIN
+#   substituted into aws_spike3s3_userdata.sh -> _run.sh (timing3 / 3 / 240 for the timing run; full1 / 50 / <set from the timing> for the search).
+~/.local/bin/aws ec2 run-instances \
+  --region ap-northeast-1 \
+  --image-id ami-0c0af60eae4cc564b \
+  --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 \
+  --security-group-ids sg-0f7e004024e90ac9a \
+  --subnet-id subnet-02bca146fcb943179 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":300,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike3-s3},{Key=Project,Value=pair-trading},{Key=Purpose,Value=brainstorm-spike3-search}]' \
+  --user-data file://research/brainstorm/aws_spike3s3_userdata_run.sh \
+  --count 1
+# Then: INSTANCE_ID=<id> AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh (background). Logs: brainstorm/spike3/run_logs_<tag>/<id>/.
