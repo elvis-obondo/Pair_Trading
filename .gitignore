@@ -117,3 +117,5 @@ attic/okx_data/
 attic/okx_datasets/
 attic/vm_final/
 research/.gcp_pull/
+research/brainstorm/logs/spike3/whipsaw_samples/*.png
+research/brainstorm/logs/spike3/whipsaw_samples/*.csv

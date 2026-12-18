@@ -3,7 +3,7 @@
     python -I research/brainstorm/spike2_extract.py <coins_file> <out_dir> [first_day last_day]
 
 Design: research/brainstorm/SPIKE2_DESIGN.md (user, 2026-12-14). Coverage: logs/spike1/coverage_book_liq.log (checker GO).
-Days: 20250525 .. 20261013 unless given. Reads straight from S3 (pyarrow S3FileSystem, ap-northeast-1):
+Days: 20250525 .. DATA_END (env, YYYYMMDD; default 20261013) unless given. Reads straight from S3 (pyarrow S3FileSystem, ap-northeast-1):
   build8/full/<day>_l2.parquet: coin, minute (epoch minute), spread_bp, crossed, mid, bid/ask_d10/25/50, imb_10/25/50, slip_buy_1k, slip_sell_1k
   build2/d3/day/<day>.parquet: coin, minute (UTC), taker_buy_usd, taker_sell_usd, n_trades, n_taker_wallets, open_taker_usd, close_taker_usd,
     open_buy_usd, open_sell_usd, close_buy_usd, close_sell_usd, twap_taker_usd, top3_taker_share, liq_forced_long_usd, liq_forced_short_usd,
@@ -21,7 +21,7 @@ from pyarrow import fs
 
 COINS = [c.strip() for c in open(sys.argv[1]) if c.strip()]
 OUT = sys.argv[2]
-D0, D1 = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else ("20250525", "20261013")
+D0, D1 = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else ("20250525", (os.environ.get("DATA_END") or "20261013"))
 DAYS = pd.date_range(D0, D1, freq="D").strftime("%Y%m%d").tolist()
 S3 = fs.S3FileSystem(region="ap-northeast-1")
 BK = "pair-trading-hl-289869684922"

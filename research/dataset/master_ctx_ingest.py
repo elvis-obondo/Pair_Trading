@@ -2,10 +2,11 @@
 
     python -u research/dataset/master_ctx_ingest.py > research/dataset/logs/master_ctx_ingest.log
 
-SOURCE: s3://hyperliquid-archive/asset_ctxs/{YYYYMMDD}.csv.lz4 (us-east-1, requester-pays), 2023-05-20 .. 2026-10-23. Columns: time, coin, funding, open_interest, prev_day_px,
+SOURCE: s3://hyperliquid-archive/asset_ctxs/{YYYYMMDD}.csv.lz4 (us-east-1, requester-pays), CTX_FIRST .. CTX_LAST (env; default 2023-05-20 .. 2026-10-23). Columns: time, coin, funding, open_interest, prev_day_px,
 day_ntl_vlm, premium, oracle_px, mark_px, mid_px, impact_bid_px, impact_ask_px (one row per coin per snapshot). Nothing is filled or dropped; a day that is absent from the bucket is listed.
-RUNS ON THE LAPTOP (the VM's S3 credentials cannot read hyperliquid-archive: 403): each day is downloaded, converted and uploaded to
-s3://pair-trading-hl-289869684922/ctxs/{YYYYMMDD}.parquet (zstd; time as UTC datetime, coin as category) and deleted locally; _index.csv (date, rows, coins, first and last snapshot, snapshots) is uploaded too.
+RAN ON THE LAPTOP in October 2026 (the old VM got 403). Since then the AWS role hl-build2-ec2 has ReadHyperliquidArchive on the whole bucket,
+and nothing runs on the laptop (user 2026-12-18): run it on an AWS instance. Each day is downloaded, converted and uploaded to
+CTX_BUCKET/{YYYYMMDD}.parquet (env; default s3://pair-trading-hl-289869684922/ctxs) (zstd; time as UTC datetime, coin as category) and deleted locally; _index.csv (date, rows, coins, first and last snapshot, snapshots) is uploaded too.
 pt-research pulls them into research/datasets/ctxs/.
 """
 import os, subprocess, sys, time
@@ -13,14 +14,11 @@ from multiprocessing import Pool
 import numpy as np
 import pandas as pd
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "research", "dislocation_model"))
-import paths
 
 OUT = os.path.join(os.environ.get("CTX_TMP", "/tmp/ctxs_tmp"))          # transient local folder (laptop); the parquet files go to S3 and are deleted locally
-BUCKET = "s3://pair-trading-hl-289869684922/ctxs"
+BUCKET = (os.environ.get("CTX_BUCKET") or "s3://pair-trading-hl-289869684922/ctxs").rstrip("/")   # upload prefix (env CTX_BUCKET; SPIKE3-DATA stages here, then a guarded copy)
 AWS = os.path.expanduser("~/.local/bin/aws") if os.path.exists(os.path.expanduser("~/.local/bin/aws")) else "aws"
-FIRST, LAST = "2023-05-20", "2026-10-23"
+FIRST, LAST = (os.environ.get("CTX_FIRST") or "2023-05-20"), (os.environ.get("CTX_LAST") or "2026-10-23")   # env, YYYY-MM-DD
 
 
 def one(d):

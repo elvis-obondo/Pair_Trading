@@ -1,0 +1,31 @@
+[LEDGER] tokyo i-0bdabc6773e39ecd3: terminated, launch 2026-12-18T17:33:54+00:00, run log last write 2026-12-18T18:11:19+00:00, 0.66 h x (1.0+0.067) = 0.70 (was worst case 7.50)
+[LEDGER] east i-08084dfbf897f569c: terminated, launch 2026-12-18T17:33:57+00:00, run log last write 2026-12-18T18:11:10+00:00, 0.65 h x (0.45+0.007) = 0.30 (was worst case 1.40)
+[LEDGER] tokyo i-00289115404d1dbbc: terminated, launch 2026-12-18T18:27:02+00:00, run log last write 2026-12-18T18:30:10+00:00, 0.09 h x (1.0+0.067) = 0.09 (was worst case 7.50)
+[LEDGER] east i-04e6d669b0e6b322d: terminated, launch 2026-12-18T18:27:05+00:00, run log last write 2026-12-18T18:30:11+00:00, 0.08 h x (0.45+0.007) = 0.04 (was worst case 1.40)
+[LEDGER FILE] tokyo i-0bdabc6773e39ecd3 0.70
+[LEDGER FILE] east i-08084dfbf897f569c 0.30
+[LEDGER FILE] tokyo i-00289115404d1dbbc 0.09
+[LEDGER FILE] east i-04e6d669b0e6b322d 0.04
+[BUDGET] attempt 1 0.61 (budget_attempt2.log) + ledger 1.13 (4 machines) + new tokyo 7.50 + new east 1.40 = 10.64 worst case; one tokyo replacement -> 18.14; plus one east -> 19.54
+[LEDGER] tokyo i-09d38241ef7b975a9: terminated, launch 2026-12-18T18:37:37+00:00, run log last write 2026-12-18T18:41:46+00:00, 0.10 h x (1.0+0.067) = 0.11 (was worst case 7.50)
+[LEDGER] east i-0c493056b35a7b422: terminated, launch 2026-12-18T18:37:41+00:00, run log last write 2026-12-18T18:40:59+00:00, 0.09 h x (0.45+0.007) = 0.04 (was worst case 1.40)
+[LEDGER FILE] tokyo i-0bdabc6773e39ecd3 0.70
+[LEDGER FILE] east i-08084dfbf897f569c 0.30
+[LEDGER FILE] tokyo i-00289115404d1dbbc 0.09
+[LEDGER FILE] east i-04e6d669b0e6b322d 0.04
+[LEDGER FILE] tokyo i-09d38241ef7b975a9 0.11
+[LEDGER FILE] east i-0c493056b35a7b422 0.04
+[BUDGET] attempt 1 0.61 (budget_attempt2.log) + ledger 1.28 (6 machines) + new tokyo 7.50 + new east 1.40 = 10.79 worst case; one tokyo replacement -> 18.29; plus one east -> 19.69
+[LEDGER] tokyo i-05339d0fe6146dabb: None, AWS no longer lists it; first run-log line Fri Dec 18 18:53:12 UTC 2026, run log last write 2026-12-18T20:14:30+00:00, 1.39 h x (1.0+0.067) = 1.48 (was worst case 7.50)
+[LEDGER] east i-0336a0b3ad55d157a: None, AWS no longer lists it; first run-log line Fri Dec 18 18:53:29 UTC 2026, run log last write 2026-12-18T19:00:36+00:00, 0.15 h x (0.45+0.007) = 0.07 (was worst case 1.40)
+[LEDGER] tokyo i-02e37dfdf6f9fad04: terminated, launch 2026-12-18T23:00:41+00:00, run log last write 2026-12-18T23:17:33+00:00, 0.31 h x (1.0+0.067) = 0.34 (was worst case 7.50)
+[LEDGER FILE] tokyo i-0bdabc6773e39ecd3 0.70
+[LEDGER FILE] east i-08084dfbf897f569c 0.30
+[LEDGER FILE] tokyo i-00289115404d1dbbc 0.09
+[LEDGER FILE] east i-04e6d669b0e6b322d 0.04
+[LEDGER FILE] tokyo i-09d38241ef7b975a9 0.11
+[LEDGER FILE] east i-0c493056b35a7b422 0.04
+[LEDGER FILE] tokyo i-05339d0fe6146dabb 1.48
+[LEDGER FILE] east i-0336a0b3ad55d157a 0.07
+[LEDGER FILE] tokyo i-02e37dfdf6f9fad04 0.34
+[COST] SPIKE3-DATA rebuild total: attempt 1 0.61 (budget_attempt2.log) + attempt 2 ledger 3.17 (9 machines, actual) = 3.78 of the 20.00 budget

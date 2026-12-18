@@ -1,0 +1,33 @@
+# SPIKE3-DATA launch (user yes 2026-12-18: up to $20, run in parallel; checker GO needed first). END = 20261202 (logs/spike3_data/coverage.log).
+# 1 Payload: tar czf of research/brainstorm/*.py *.sh, research/hyperliquid/*.py, coins.csv, logs/build2_listing.txt, research/dataset/master_ctx_ingest.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/spike3_oos/payload/<sha>.tar.gz (guarded: key absent); sha and END substituted into the two
+#   user-data files -> aws_spike3oos_{tokyo,east}_userdata_run.sh (untracked).
+# 2 Both launch at once. us-east-2 (spot m7g.4xlarge, AL2023 arm64 from SSM, default subnet, 60 GB, hard stop 3 h):
+AMI=$(~/.local/bin/aws ssm get-parameter --region us-east-2 --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 --query Parameter.Value --output text)
+SUB=$(~/.local/bin/aws ec2 describe-subnets --region us-east-2 --filters Name=default-for-az,Values=true --query 'Subnets[0].SubnetId' --output text)
+~/.local/bin/aws ec2 run-instances --region us-east-2 --image-id "$AMI" --instance-type m7g.4xlarge --subnet-id "$SUB" \
+  --iam-instance-profile Name=hl-build2-ec2 --instance-initiated-shutdown-behavior terminate \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --block-device-mappings 'DeviceName=/dev/xvda,Ebs={VolumeSize=60,VolumeType=gp3,DeleteOnTermination=true}' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike3-oos-east},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_spike3oos_east_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+#   Tokyo (spot r7i.8xlarge, zone 1c subnet as SPIKE3 step 2, 500 GB, hard stop 7 h):
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.8xlarge \
+  --iam-instance-profile Name=hl-build2-ec2 --security-group-ids sg-0f7e004024e90ac9a --subnet-id subnet-0e680073c0ec73356 \
+  --instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":500,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike3-oos-tokyo},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_spike3oos_tokyo_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# 3 Watchers (background tool jobs): INSTANCE_ID=<east id> REGION=us-east-2 AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh
+#                                      INSTANCE_ID=<tokyo id> AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh
+# Logs: s3://.../brainstorm/spike3_oos/run_logs/<id>/. Cost at spot prices read 2026-12-18 (r7i.8xlarge 1c 0.93 $/h, m7g.4xlarge 0.30-0.39 $/h):
+# worst case at the hard stops about 7 x 0.93 + 3 x 0.39 + disk < $8.
+# LAUNCHED 2026-12-18, payload sha 904293a40ca06e92781c80349d40cad8ba04dfc81cd96fdf84c9f5435c9078e9, END 20261202:
+#   Tokyo i-07e964f6d30bc2cfd (r7i.8xlarge spot, 1c). us-east-2: m7g.4xlarge spot had no capacity in 2a, 2b or 2c (InsufficientInstanceCapacity),
+#   so i-008f08dc40ee607c6 is m6g.4xlarge spot in us-east-2a (same 16 vCPU / 64 GB arm64; spot 0.25-0.28 $/h read at launch), same user data.
+# ATTEMPT 2 (run r2) LAUNCHED 2026-12-18 after checker GO, payload sha c5c6c4931b7841128b9f437bbdce1b870f95afb3a6e9d55d8e3abc1cc804ad73, END 20261202,
+#   via spike3_oos_launch.sh (spot MaxPrice tokyo 1.00, east 0.45): tokyo i-0bdabc6773e39ecd3, east i-08084dfbf897f569c.
+#   Watchers: RUN=r2 LEDGER=<scratchpad>/spike3oos_ledger.txt bash research/brainstorm/spike3_oos_watch.sh <part> <id> (budget $20 all in).
+# RECEIPTS RERUN (run r2) LAUNCHED 2026-12-18 after checker GO + user yes; r2/markers/tokyo_FAIL.txt deleted first (user yes). Payload sha
+#   0f47d2159bc52b557b8c922dade618dbe9aca924dd4c882919cc444d6b6c74dd (adds the R8 utc fix), END 20261202: tokyo i-02e37dfdf6f9fad04 via spike3_oos_launch.sh.

@@ -186,7 +186,8 @@ def ms_of(ts):
 
 def hole_bins(day):
     mm = pd.read_parquet(MISSING)
-    assert len(mm) == 114, f"missing-minutes file has {len(mm)} rows, build 2 stage 2 reports 114"
+    want = int(os.environ.get("HL_MISSING_ROWS") or 114)     # rows build 2 stage 2 reported for the window (env; default 114 = the 2026-10-13 build)
+    assert len(mm) == want, f"missing-minutes file has {len(mm)} rows, build 2 stage 2 reports {want}"
     col = mm["minute"] if "minute" in mm else mm.iloc[:, 0]
     ms = ms_of(col)
     d0 = int(pd.Timestamp(day, tz="UTC").value // 10**6)

@@ -5,7 +5,7 @@
 Design: research/brainstorm/SPIKE2_DESIGN.md sections 2-3 and 9 (user 2026-12-14; checker GO).
 Reads <spike2_rows_dir>/<coin>_spike2.parquet (step A: one row per minute t = window W(t) and minute t) and the wallet columns of
 <spike1_weekly_dir>/<coin>_spike1_weekly.parquet (5-minute clock bins). Every coin goes on one global minute grid
-G = 2025-05-25 00:00 .. 2026-10-13 23:55; a coin is blank before its first minute.
+G = 2025-05-25 00:00 .. DATA_END 23:55 (env DATA_END, YYYYMMDD; default 2026-10-13); a coin is blank before its first minute.
 LABEL ROW = coin c, window t, state(c, t) in {start, unusual, normal}. y = is_start(c, t). is_repeat kept (not an input) for the FRESH score.
 LEAD (section 2): the alarm is at the moment minute t-1 opens. WINDOW measures (on W(m), minutes m..m+4) use m <= j0 = t-6 only; MINUTE measures
   use minutes m <= t-2 only; wallet bins: the latest clock bin ending at or before t-1, i.e. the bin opening at floor5(t-6).
@@ -50,7 +50,7 @@ import pandas as pd
 RD, S1, CF, OUT = sys.argv[1:5]
 RANGE = (pd.Timestamp(sys.argv[5]), pd.Timestamp(sys.argv[6])) if len(sys.argv) > 6 else None
 coins = [c for c in open(CF).read().split() if c]
-G = pd.date_range("2025-05-25 00:00", "2026-10-13 23:55", freq="min")
+G = pd.date_range("2025-05-25 00:00", pd.Timestamp((os.environ.get("DATA_END") or "20261013")) + pd.Timedelta(minutes=1435), freq="min")   # to DATA_END 23:55
 SPANS = {"6h": 360, "24h": 1440, "7d": 10080}
 ST = {"normal": 0, "unusual": 1, "start": 2, "in_episode": 3}
 WL, ML, WAL = 6, 2, 6                                                         # window, minute, wallet base shifts (section 2)

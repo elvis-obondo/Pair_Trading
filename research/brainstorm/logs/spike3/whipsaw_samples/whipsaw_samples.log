@@ -1,0 +1,102 @@
+[WSS] bursts in all 17,664; sampled 100; coins 26; per coin FET 8, TRUMP 8, LDO 6, PYTH 6, CAKE 6, GRASS 5, STABLE 5, WIF 5, ZRO 5, ENS 4, kFLOKI 4, kBONK 4, SPX 4, PENGU 4, CRV 4, INJ 4, LIT 3, ETHFI 3, WLFI 3, OP 2, APT 2, AERO 1, COMP 1, PENDLE 1, VIRTUAL 1, STRK 1
+  n    coin            t_utc       calm side  spike_pct  norm_pct                  file  panel
+  1    AERO 2026-04-10 15:57   not calm   up      0.962    0.1267 whipsaw_samples_1.png      1
+  2     APT 2025-06-26 00:42       calm   up      1.397    0.1814 whipsaw_samples_1.png      2
+  3     APT 2026-02-25 20:53   not calm down      1.437    0.1777 whipsaw_samples_1.png      3
+  4    CAKE 2025-10-03 20:59   not calm   up      1.540    0.1925 whipsaw_samples_1.png      4
+  5    CAKE 2025-10-11 00:28   not calm   up      1.637    0.1802 whipsaw_samples_1.png      5
+  6    CAKE 2025-10-11 02:11   not calm   up      1.442    0.1802 whipsaw_samples_1.png      6
+  7    CAKE 2026-01-31 17:07   not calm down      1.839    0.0949 whipsaw_samples_1.png      7
+  8    CAKE 2026-05-17 09:28       calm down      1.342    0.0960 whipsaw_samples_1.png      8
+  9    CAKE 2026-06-05 15:16   not calm   up      0.862    0.0997 whipsaw_samples_1.png      9
+ 10    COMP 2026-08-18 08:01   not calm down      0.533    0.0649 whipsaw_samples_1.png     10
+ 11     CRV 2025-12-03 06:42       calm down      1.780    0.1806 whipsaw_samples_1.png     11
+ 12     CRV 2026-06-02 19:29   not calm down      1.505    0.1431 whipsaw_samples_1.png     12
+ 13     CRV 2026-07-01 01:08       calm down      1.259    0.1604 whipsaw_samples_1.png     13
+ 14     CRV 2026-08-11 04:02   not calm down      1.054    0.1033 whipsaw_samples_1.png     14
+ 15     ENS 2025-10-17 06:48       calm down      1.426    0.1848 whipsaw_samples_1.png     15
+ 16     ENS 2026-06-04 00:25       calm down      1.834    0.1349 whipsaw_samples_1.png     16
+ 17     ENS 2026-08-21 23:20   not calm down      0.724    0.0715 whipsaw_samples_1.png     17
+ 18     ENS 2026-08-22 00:47   not calm down      0.591    0.0715 whipsaw_samples_1.png     18
+ 19   ETHFI 2025-10-29 18:41   not calm   up      2.207    0.2233 whipsaw_samples_1.png     19
+ 20   ETHFI 2026-02-06 00:30   not calm   up      4.131    0.1943 whipsaw_samples_1.png     20
+ 21   ETHFI 2026-06-25 13:50       calm down      2.283    0.2347 whipsaw_samples_1.png     21
+ 22     FET 2025-09-11 12:26       calm down      1.357    0.1327 whipsaw_samples_1.png     22
+ 23     FET 2025-11-07 14:48   not calm   up      2.367    0.2343 whipsaw_samples_1.png     23
+ 24     FET 2025-11-07 23:33   not calm   up      1.866    0.2343 whipsaw_samples_1.png     24
+ 25     FET 2025-11-08 15:22   not calm   up      2.727    0.2343 whipsaw_samples_1.png     25
+ 26     FET 2026-01-05 04:39   not calm   up      1.296    0.1644 whipsaw_samples_2.png      1
+ 27     FET 2026-03-15 16:23   not calm down      1.595    0.2125 whipsaw_samples_2.png      2
+ 28     FET 2026-07-28 13:35       calm down      0.941    0.1024 whipsaw_samples_2.png      3
+ 29     FET 2026-08-22 05:44   not calm   up      1.772    0.1159 whipsaw_samples_2.png      4
+ 30   GRASS 2025-09-21 12:29 calm blank down      1.676    0.2130 whipsaw_samples_2.png      5
+ 31   GRASS 2025-11-04 14:38       calm   up      2.178    0.2667 whipsaw_samples_2.png      6
+ 32   GRASS 2026-01-29 09:46       calm down      1.527    0.1677 whipsaw_samples_2.png      7
+ 33   GRASS 2026-09-09 06:34   not calm   up      1.479    0.1916 whipsaw_samples_2.png      8
+ 34   GRASS 2026-09-09 12:03   not calm down      1.661    0.1916 whipsaw_samples_2.png      9
+ 35     INJ 2026-02-06 14:42       calm   up      1.306    0.1718 whipsaw_samples_2.png     10
+ 36     INJ 2026-02-21 09:15 calm blank   up      1.975    0.1754 whipsaw_samples_2.png     11
+ 37     INJ 2026-07-29 09:18       calm   up      1.974    0.1458 whipsaw_samples_2.png     12
+ 38     INJ 2026-09-04 12:26       calm down      2.398    0.2634 whipsaw_samples_2.png     13
+ 39     LDO 2025-08-14 12:39   not calm   up      2.060    0.2200 whipsaw_samples_2.png     14
+ 40     LDO 2025-12-29 14:31   not calm   up      1.148    0.1416 whipsaw_samples_2.png     15
+ 41     LDO 2026-02-26 16:43       calm down      1.155    0.1511 whipsaw_samples_2.png     16
+ 42     LDO 2026-04-17 16:21   not calm down      1.080    0.1263 whipsaw_samples_2.png     17
+ 43     LDO 2026-06-18 15:36   not calm down      1.872    0.1790 whipsaw_samples_2.png     18
+ 44     LDO 2026-08-23 14:16       calm down      1.663    0.1716 whipsaw_samples_2.png     19
+ 45     LIT 2026-05-20 05:05   not calm   up      1.880    0.1830 whipsaw_samples_2.png     20
+ 46     LIT 2026-05-21 11:06   not calm   up      1.387    0.1830 whipsaw_samples_2.png     21
+ 47     LIT 2026-05-24 04:06   not calm down      1.640    0.1830 whipsaw_samples_2.png     22
+ 48      OP 2025-07-28 05:31   not calm down      2.538    0.3102 whipsaw_samples_2.png     23
+ 49      OP 2025-11-04 14:38       calm   up      2.025    0.1813 whipsaw_samples_2.png     24
+ 50  PENDLE 2026-05-06 02:33   not calm down      1.728    0.2123 whipsaw_samples_2.png     25
+ 51   PENGU 2026-04-05 15:25       calm   up      1.139    0.1519 whipsaw_samples_3.png      1
+ 52   PENGU 2026-06-06 09:57 calm blank down      2.738    0.1850 whipsaw_samples_3.png      2
+ 53   PENGU 2026-08-09 17:09   not calm down      1.107    0.1453 whipsaw_samples_3.png      3
+ 54   PENGU 2026-08-21 02:14       calm   up      1.009    0.1311 whipsaw_samples_3.png      4
+ 55    PYTH 2025-08-29 05:56   not calm down      1.520    0.2002 whipsaw_samples_3.png      5
+ 56    PYTH 2025-11-04 06:11   not calm   up      3.176    0.2033 whipsaw_samples_3.png      6
+ 57    PYTH 2026-01-09 15:24       calm   up      1.955    0.1507 whipsaw_samples_3.png      7
+ 58    PYTH 2026-02-05 15:37   not calm   up      2.227    0.2443 whipsaw_samples_3.png      8
+ 59    PYTH 2026-06-15 20:02       calm   up      2.651    0.3037 whipsaw_samples_3.png      9
+ 60    PYTH 2026-06-30 15:08   not calm down      1.762    0.2151 whipsaw_samples_3.png     10
+ 61     SPX 2026-04-01 12:40       calm   up      1.435    0.1791 whipsaw_samples_3.png     11
+ 62     SPX 2026-04-29 09:51       calm   up      2.027    0.2649 whipsaw_samples_3.png     12
+ 63     SPX 2026-06-18 03:11   not calm down      2.006    0.2635 whipsaw_samples_3.png     13
+ 64     SPX 2026-07-03 13:03   not calm   up      2.012    0.2221 whipsaw_samples_3.png     14
+ 65  STABLE 2026-01-29 01:06   not calm down      2.995    0.2933 whipsaw_samples_3.png     15
+ 66  STABLE 2026-04-02 17:26   not calm down      1.558    0.1991 whipsaw_samples_3.png     16
+ 67  STABLE 2026-04-13 03:09   not calm down      1.848    0.1425 whipsaw_samples_3.png     17
+ 68  STABLE 2026-05-12 20:35   not calm   up      0.988    0.1311 whipsaw_samples_3.png     18
+ 69  STABLE 2026-06-26 04:42   not calm down      1.518    0.1416 whipsaw_samples_3.png     19
+ 70    STRK 2025-11-07 21:21   not calm   up      1.676    0.2107 whipsaw_samples_3.png     20
+ 71   TRUMP 2025-08-14 18:23   not calm   up      0.902    0.1152 whipsaw_samples_3.png     21
+ 72   TRUMP 2025-10-30 05:37   not calm   up      1.026    0.1083 whipsaw_samples_3.png     22
+ 73   TRUMP 2025-12-28 15:37       calm   up      0.785    0.0788 whipsaw_samples_3.png     23
+ 74   TRUMP 2026-02-05 20:54   not calm   up      1.177    0.1078 whipsaw_samples_3.png     24
+ 75   TRUMP 2026-04-24 21:23   not calm down      3.299    0.1429 whipsaw_samples_3.png     25
+ 76   TRUMP 2026-08-20 00:43   not calm   up      1.067    0.1033 whipsaw_samples_4.png      1
+ 77   TRUMP 2026-08-22 08:53   not calm   up      0.820    0.1033 whipsaw_samples_4.png      2
+ 78   TRUMP 2026-10-08 04:16 calm blank down      1.637    0.1958 whipsaw_samples_4.png      3
+ 79 VIRTUAL 2026-09-09 08:11       calm   up      1.683    0.1971 whipsaw_samples_4.png      4
+ 80     WIF 2025-10-10 21:32   not calm   up     10.371    0.1852 whipsaw_samples_4.png      5
+ 81     WIF 2025-10-29 18:45   not calm   up      1.775    0.2118 whipsaw_samples_4.png      6
+ 82     WIF 2025-11-04 21:36   not calm   up      2.506    0.2215 whipsaw_samples_4.png      7
+ 83     WIF 2026-06-04 05:19   not calm down      1.404    0.1810 whipsaw_samples_4.png      8
+ 84     WIF 2026-06-29 15:00   not calm down      1.791    0.2196 whipsaw_samples_4.png      9
+ 85    WLFI 2026-05-04 17:04   not calm   up      1.122    0.1397 whipsaw_samples_4.png     10
+ 86    WLFI 2026-09-11 10:14   not calm down      1.108    0.1143 whipsaw_samples_4.png     11
+ 87    WLFI 2026-09-14 13:29       calm   up      0.896    0.1153 whipsaw_samples_4.png     12
+ 88     ZRO 2025-09-20 13:14       calm   up      1.512    0.1472 whipsaw_samples_4.png     13
+ 89     ZRO 2025-09-25 12:29       calm   up      1.574    0.1696 whipsaw_samples_4.png     14
+ 90     ZRO 2025-09-26 16:15   not calm   up      1.373    0.1696 whipsaw_samples_4.png     15
+ 91     ZRO 2025-10-03 16:52   not calm   up      2.539    0.2631 whipsaw_samples_4.png     16
+ 92     ZRO 2026-06-04 07:03   not calm down      1.813    0.1736 whipsaw_samples_4.png     17
+ 93   kBONK 2026-01-02 12:30   not calm   up      1.479    0.1390 whipsaw_samples_4.png     18
+ 94   kBONK 2026-01-04 22:57   not calm   up      1.293    0.1477 whipsaw_samples_4.png     19
+ 95   kBONK 2026-02-05 15:46   not calm   up      1.589    0.1758 whipsaw_samples_4.png     20
+ 96   kBONK 2026-02-06 18:05   not calm down      1.602    0.1758 whipsaw_samples_4.png     21
+ 97  kFLOKI 2026-04-16 02:38   not calm   up      1.059    0.1398 whipsaw_samples_4.png     22
+ 98  kFLOKI 2026-07-24 21:55   not calm down      1.018    0.1045 whipsaw_samples_4.png     23
+ 99  kFLOKI 2026-08-20 13:33   not calm down      0.737    0.0835 whipsaw_samples_4.png     24
+100  kFLOKI 2026-08-21 17:59   not calm   up      0.904    0.0835 whipsaw_samples_4.png     25

@@ -2,7 +2,7 @@
 # SPIKE1 build for the 26 coins, one normal per run (design: research/brainstorm/SPIKE1_DATASET_DESIGN.md).
 #   ROOT=<repo> PYBIN=<python> AWSBIN=<aws> NORM=weekly|overall bash research/brainstorm/spike1_run.sh <work_dir>
 # Steps: coins26.txt; per-coin inputs from brainstorm/coins40/in/ and coins26/out/<coin>_episodes_<NORM>.csv; the wallet step over every day
-# 20250525..20261013 (skipped when spike1/wallet_bins/ already holds a complete set, so the overall run reuses it); spike1_build.py per coin
+# 20250525..DATA_END (env, default 20261013; skipped when spike1/wallet_bins/ already holds a complete set, so the overall run reuses it); spike1_build.py per coin
 # (a failing coin is logged and the others go on; exit 1 at the end if any failed); outputs and logs to s3://.../brainstorm/spike1/.
 set -uo pipefail
 W=$1; NORM=${NORM:?}; cd "$ROOT"
@@ -14,7 +14,7 @@ for C in "${CO[@]}"; do c=$(echo "$C" | tr A-Z a-z)
   for f in ctxs_${C}_search ctxs_${C}_vaultmonths flow_$C mids_${C}_full; do $A s3 cp --only-show-errors $B/coins40/in/$f.parquet $W/in/ || exit 1; done
   $A s3 cp --only-show-errors $B/coins26/out/${c}_episodes_$NORM.csv $W/in/ || exit 1
 done
-DAYS=($($PY -c "import pandas as pd; print(' '.join(pd.date_range('2025-05-25','2026-10-13').strftime('%Y%m%d')))"))
+DAYS=($($PY -c "import pandas as pd; print(' '.join(pd.date_range('2025-05-25','${DATA_END:-20261013}').strftime('%Y%m%d')))"))
 if $A s3 cp --only-show-errors $B/spike1/wallet_bins/wallet_days.txt $W/wal/wallet_days.txt 2>/dev/null && [ "$(cat $W/wal/wallet_days.txt | wc -l | tr -d ' ')" = "${#DAYS[@]}" ]; then
   echo "[SP1RUN] wallet bins already in S3 (${#DAYS[@]} days): reusing"; $A s3 sync --only-show-errors $B/spike1/wallet_bins/ $W/wal/ || exit 1
 else

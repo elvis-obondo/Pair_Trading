@@ -1,0 +1,18 @@
+# SPIKE3 whipsaw launch (user answers 2026-12-18; checker GO + user yes needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/spike3_whipsaw.py and research/brainstorm/logs/spike3/labels26.log
+#   -> s3://pair-trading-hl-289869684922/brainstorm/spike3_whipsaw/payload/<sha>.tar.gz (put_new: key absent); sha substituted into
+#   aws_spike3ws_userdata.sh -> aws_spike3ws_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.xlarge \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike3-whipsaw},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_spike3ws_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 1 h hard stop x 0.20 MaxPrice + 30 GB gp3 for 1 h (~0.004) = ~$0.20.
+# LAUNCHED 2026-12-18 (user yes), payload sha 97623f444c442cd3b8663c1862eaefb6c746a9d9e530eb4e1dccb752a91bc41d. Spot was refused
+#   (MaxSpotInstanceCountExceeded: the rebuild's Tokyo machine holds the spot quota); user chose regular price: same command without
+#   --instance-market-options (on-demand), worst case ~$0.35.
+# 2026-12-18 (user yes): payload sha ce51ef8c6cfc5473bdfa5a28211173a02526cfc760eddae3b591bcd5151bbd7c (spike3_whipsaw.py 9807c861ea96, spike3_whipsaw_samples.py
+#   ee0c6119c60c, labels26.log); user data 45c522315e0f with JOB filled. Spot refused both (MaxSpotInstanceCountExceeded), on-demand per the yes:
+#   JOB=samples i-0413e7e96b7c70f9a, JOB=whipsaw (PULL) i-0dfb256606e6e20df. Worst case ~$0.35 each.

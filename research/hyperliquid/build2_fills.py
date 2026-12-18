@@ -94,7 +94,7 @@ WINDOW_START_MS = int(pd.Timestamp("2025-05-25 14:00", tz="UTC").value // 10**6)
 TWAP_FROM_MS = int(pd.Timestamp("2025-07-27 08:00", tz="UTC").value // 10**6)
 ONBOOK = {"Open Long", "Close Long", "Open Short", "Close Short", "Long > Short", "Short > Long"}
 HOUR_MS = 3_600_000
-LAST_DAY = "20261013"            # the window's last day (yesterday at build time)
+LAST_DAY = (os.environ.get("DATA_END") or "20261013")   # the window's last day (env DATA_END, YYYYMMDD; default 20261013)
 OVERLAP_DAY = "20250727"         # hour 8 exists in both formats
 
 

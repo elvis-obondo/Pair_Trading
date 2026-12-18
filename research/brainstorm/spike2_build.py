@@ -9,7 +9,7 @@ Design: research/brainstorm/SPIKE2_DESIGN.md sections 1, 3, 6 (user 2026-12-14; 
 <spike1_weekly_dir>/<coin>_spike1_weekly.parquet: receipts 1-2 only.
 
 WINDOW part, the SPIKE1 rules (spike1_build.py) on every minute t instead of the 5-minute clock:
-  T0 = 00:00 of the flow file's first day; TEND = 2026-10-13 23:59; windows t = T0 .. TEND - 4 min; blocks = 7 days from T0; block of W(t) = block of t.
+  T0 = 00:00 of the flow file's first day; TEND = DATA_END 23:59 (env DATA_END, YYYYMMDD; default 2026-10-13); windows t = T0 .. TEND - 4 min; blocks = 7 days from T0; block of W(t) = block of t.
   move = mid[t+4] / mid[t-1] - 1; trading = taker buys, sells, trades, total over minutes t..t+4 (blank flow minutes summed as 0, counted);
   OI change = OI[t+4] / OI[t-1] - 1; gap = oracle gap at t+4. hole_price = move blank; hole_flow = any blank flow minute in t..t+4.
   Norms: the SPIKE1 weekly functions, unchanged (they read minutes, not the window grid): from the block before the window's block.
@@ -45,7 +45,7 @@ D, A0, S1, OUT = sys.argv[1:5]
 COIN = os.environ["COIN"]
 assert COIN != "HMSTR"
 PFX = COIN.lower()
-TEND = pd.Timestamp("2026-10-13 23:59")
+TEND = pd.Timestamp((os.environ.get("DATA_END") or "20261013")) + pd.Timedelta(minutes=1439)   # DATA_END (env, YYYYMMDD) 23:59; default 2026-10-13
 BLK, K, KS, LEN, W5, M1 = pd.Timedelta(days=7), 5.0, 7.5, pd.Timedelta(minutes=360), pd.Timedelta(minutes=5), pd.Timedelta(minutes=1)
 REP = pd.Timedelta(minutes=60)
 T0 = pd.Timestamp(pd.read_parquet(os.path.join(D, f"flow_{COIN}.parquet"), columns=["date"]).date.min()).tz_localize(None).normalize()

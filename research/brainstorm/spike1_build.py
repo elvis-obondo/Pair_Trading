@@ -6,7 +6,7 @@ Design: research/brainstorm/SPIKE1_DATASET_DESIGN.md (user, 2026-12-12/13). Buil
 Inputs (<in_dir>, as in brainstorm/coins40/in/): mids_<COIN>_full.parquet, ctxs_<COIN>_{search,vaultmonths}.parquet, flow_<COIN>.parquet;
   <wallet_dir>/wallets_<COIN>.parquet and wallet_days.txt from spike1_wallet_bins.py; <episodes_csv> = coins26/out/<coin>_episodes_<NORM>.csv (receipt only).
 Every rule below is the rule of coin_unusual_windows.py / coin_episodes_75.py, copied, now kept for every window instead of the unusual ones:
-  T0 = 00:00 of the first day of the flow file; TEND = 2026-10-13 23:59; blocks = 7 days counted from T0.
+  T0 = 00:00 of the first day of the flow file; TEND = DATA_END 23:59 (env DATA_END, YYYYMMDD; default 2026-10-13); blocks = 7 days counted from T0.
   Price per minute: fill1 mids, then asset-context mid_px (context wins on a shared minute). Windows [t, t+5), t on the 5-minute clock from T0.
   move = mid[t+4] / mid[t-1] - 1. Trading = taker buys, sells, trades, total over minutes t..t+4 (blank flow minutes summed as 0 and counted).
   OI change = OI[t+4] / OI[t-1] - 1. Oracle gap = (mid_px / oracle_px - 1) x 10,000 at minute t+4 (asset contexts).
@@ -42,7 +42,7 @@ COIN, NORM = os.environ["COIN"], os.environ.get("NORM", "weekly")
 assert NORM in ("weekly", "overall")
 assert COIN != "HMSTR", "HMSTR uses non-zero norms (user 2026-12-11); not in the 26 and not handled here"
 PFX = COIN.lower()
-TEND = pd.Timestamp("2026-10-13 23:59")
+TEND = pd.Timestamp((os.environ.get("DATA_END") or "20261013")) + pd.Timedelta(minutes=1439)   # DATA_END (env, YYYYMMDD) 23:59; default 2026-10-13
 BLK, K, KS, LEN, W5 = pd.Timedelta(days=7), 5.0, 7.5, pd.Timedelta(hours=6), pd.Timedelta(minutes=5)
 T0 = pd.Timestamp(pd.read_parquet(os.path.join(D, f"flow_{COIN}.parquet"), columns=["date"]).date.min()).tz_localize(None).normalize()
 MIN = pd.date_range(T0, TEND, freq="min")

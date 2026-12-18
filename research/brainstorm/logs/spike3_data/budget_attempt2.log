@@ -1,0 +1,9 @@
+[BUDGET] attempt 1 i-07e964f6d30bc2cfd: launch 2026-12-18T16:36:47+00:00, log last write 2026-12-18T16:58:44+00:00, at 1.00 $/h; running total $0.40
+[BUDGET] attempt 1 i-008f08dc40ee607c6: launch 2026-12-18T16:37:25+00:00, log last write 2026-12-18T17:03:07+00:00, at 0.45 $/h; running total $0.61
+[BUDGET] attempt 1 charge $0.61
+[BUDGET] start: attempt 1 0.61 + tokyo 7.50 + east 1.40 = 9.51
+[BUDGET] next reclaim tokyo: 9.51 + 7.50 = 17.01 -> allowed
+[BUDGET] next reclaim east: 17.01 + 1.40 = 18.41 -> allowed
+[BUDGET] next reclaim east: 18.41 + 1.40 = 19.81 -> allowed
+[BUDGET] next reclaim east: 19.81 + 1.40 = 21.21 -> refused (watcher stops)
+[BUDGET] next reclaim tokyo: 19.81 + 7.50 = 27.31 -> refused (watcher stops)

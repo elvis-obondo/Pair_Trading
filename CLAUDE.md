@@ -21,6 +21,13 @@ item, then abandoned for five unrequested analyses in a row, each justified by
 the last. It produced a reported result built on a bug and a stated conclusion
 that the next on-plan experiment contradicted.
 
+## Stand up on grave decisions
+
+When the user makes a big decision (where data lives, what gets rebuilt or deleted, spend, a change of plan), and it looks
+like it rests on a misunderstanding or is worse than the current plan, say so plainly before acting. Restate what the
+current plan does, why it was chosen, and recommend keeping it or changing it. Do not just comply and rework. (User,
+2026-12-18, after a builder started redesigning the SPIKE3-DATA storage on a misread of the approved plan.)
+
 ## Every task goes through Code Checker
 
 A separate Claude session reviews the building session's work. Session names

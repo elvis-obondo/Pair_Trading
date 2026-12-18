@@ -1,0 +1,127 @@
+[RC] work /data/oos; END 20261202; coins 26
+[RC] R1 INJ: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 LIT: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 CAKE: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 ZRO: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 ETHFI: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 PYTH: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 STRK: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 APT: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 STABLE: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 AERO: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 GRASS: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 TRUMP: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 SPX: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 CRV: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 PENGU: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 FET: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 WLFI: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 VIRTUAL: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 kBONK: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 PENDLE: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 LDO: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 OP: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 kFLOKI: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 COMP: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 ENS: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 WIF: training rows 3,223; compared 3,223; cells off 0; missing in new 0; new rows in span 0 (before 23:55: 0)
+[RC] R1 OVERLAP MATCH 2026-10-07..2026-10-13: rows compared 83,798; cells compared 56,731,246; cells off 0; training rows missing 0; new rows in span 0 (before 23:55: 0)
+[RC] R2 T0 per coin old = new: 26 of 26 equal
+[RC] R3 days_book: old 486; new 536; new days expected 50; missing 0 []
+[RC] R3 days_trades: old 507; new 557; new days expected 50; missing 0 []
+[RC] R4 asset_ctxs minutes with data per coin per day (of 1,440): day | min | median | max over coins
+[RC] R4 20261007 |   696 |   696 |   696
+[RC] R4 20261008 |   447 |   447 |   447
+[RC] R4 20261009 |   199 |   199 |   199
+[RC] R4 20261010 |   555 |   555 |   555
+[RC] R4 20261011 |   305 |   305 |   305
+[RC] R4 20261012 |   653 |   653 |   653
+[RC] R4 20261013 |   403 |   403 |   403
+[RC] R4 20261014 |   154 |   154 |   154
+[RC] R4 20261015 |   501 |   501 |   501
+[RC] R4 20261016 |   253 |   253 |   253
+[RC] R4 20261017 |   607 |   607 |   607
+[RC] R4 20261018 |   366 |   366 |   366
+[RC] R4 20261019 |   720 |   720 |   720
+[RC] R4 20261020 |   478 |   478 |   478
+[RC] R4 20261021 |   235 |   235 |   235
+[RC] R4 20261022 |   592 |   592 |   592
+[RC] R4 20261023 |   356 |   356 |   356
+[RC] R4 20261024 |   718 |   718 |   718
+[RC] R4 20261025 |   484 |   484 |   484
+[RC] R4 20261026 |   245 |   245 |   245
+[RC] R4 20261027 |   594 |   594 |   594
+[RC] R4 20261028 |   350 |   350 |   350
+[RC] R4 20261029 |   703 |   703 |   703
+[RC] R4 20261030 |   445 |   445 |   445
+[RC] R4 20261031 |   189 |   189 |   189
+[RC] R4 20261101 |   537 |   537 |   537
+[RC] R4 20261102 |   285 |   285 |   285
+[RC] R4 20261103 |  1440 |  1440 |  1440
+[RC] R4 20261104 |  1440 |  1440 |  1440
+[RC] R4 20261105 |   705 |   705 |   705
+[RC] R4 20261106 |   430 |   430 |   430
+[RC] R4 20261107 |   166 |   166 |   166
+[RC] R4 20261108 |   496 |   496 |   496
+[RC] R4 20261109 |   232 |   232 |   232
+[RC] R4 20261110 |   575 |   575 |   575
+[RC] R4 20261111 |   333 |   333 |   333
+[RC] R4 20261112 |   692 |   692 |   692
+[RC] R4 20261113 |   445 |   445 |   445
+[RC] R4 20261114 |   197 |   197 |   197
+[RC] R4 20261115 |   540 |   540 |   540
+[RC] R4 20261116 |   291 |   291 |   291
+[RC] R4 20261117 |   634 |   634 |   634
+[RC] R4 20261118 |   385 |   385 |   385
+[RC] R4 20261119 |   732 |   732 |   732
+[RC] R4 20261120 |   483 |   483 |   483
+[RC] R4 20261121 |   236 |   236 |   236
+[RC] R4 20261122 |   593 |   593 |   593
+[RC] R4 20261123 |   351 |   351 |   351
+[RC] R4 20261124 |   702 |   702 |   702
+[RC] R4 20261125 |  1051 |  1051 |  1051
+[RC] R4 20261126 |   203 |   203 |   203
+[RC] R4 20261127 |   545 |   545 |   545
+[RC] R4 20261128 |  1440 |  1440 |  1440
+[RC] R4 20261129 |  1440 |  1440 |  1440
+[RC] R4 20261130 |   363 |   363 |   363
+[RC] R4 20261201 |  1440 |  1440 |  1440
+[RC] R4 20261202 |   441 |   441 |   441
+[RC] R5 coverage 2026-10-14..END per coin: minutes | price | flow | book | wallet bins full / bins | label rows | y=1 | calm rows
+[RC] R5 INJ | 71,996 | 27,833 | 71,922 | 55,933 | 14,384 / 14,400 | 27,526 | 28 | 12,089
+[RC] R5 LIT | 71,996 | 27,833 | 71,922 | 56,020 | 14,384 / 14,400 | 27,526 | 50 | 10,914
+[RC] R5 CAKE | 71,996 | 27,833 | 71,922 | 56,116 | 14,383 / 14,400 | 27,526 | 23 | 12,348
+[RC] R5 ZRO | 71,996 | 27,833 | 71,922 | 55,979 | 14,384 / 14,400 | 27,526 | 32 | 11,432
+[RC] R5 ETHFI | 71,996 | 27,833 | 71,922 | 71,325 | 14,384 / 14,400 | 27,526 | 26 | 11,700
+[RC] R5 PYTH | 71,996 | 27,833 | 71,922 | 71,330 | 14,384 / 14,400 | 27,526 | 26 | 11,627
+[RC] R5 STRK | 71,996 | 27,833 | 71,922 | 71,327 | 14,384 / 14,400 | 27,526 | 67 | 10,533
+[RC] R5 APT | 71,996 | 27,833 | 71,922 | 56,030 | 14,383 / 14,400 | 27,526 | 39 | 10,771
+[RC] R5 STABLE | 71,996 | 27,833 | 71,922 | 71,328 | 14,383 / 14,400 | 27,526 | 181 | 9,013
+[RC] R5 AERO | 71,996 | 27,833 | 71,922 | 71,324 | 14,384 / 14,400 | 27,526 | 19 | 11,202
+[RC] R5 GRASS | 71,996 | 27,833 | 71,922 | 71,325 | 14,384 / 14,400 | 27,526 | 16 | 11,990
+[RC] R5 TRUMP | 71,996 | 27,833 | 71,922 | 71,325 | 14,384 / 14,400 | 27,526 | 249 | 9,060
+[RC] R5 SPX | 71,996 | 27,833 | 71,922 | 56,059 | 14,384 / 14,400 | 27,526 | 19 | 11,989
+[RC] R5 CRV | 71,996 | 27,833 | 71,922 | 56,033 | 14,384 / 14,400 | 27,526 | 50 | 11,351
+[RC] R5 PENGU | 71,996 | 27,833 | 71,922 | 71,328 | 14,384 / 14,400 | 27,526 | 41 | 11,372
+[RC] R5 FET | 71,996 | 27,833 | 71,922 | 56,013 | 14,384 / 14,400 | 27,526 | 25 | 11,776
+[RC] R5 WLFI | 71,996 | 27,833 | 71,922 | 71,327 | 14,384 / 14,400 | 27,526 | 1,988 | 5,198
+[RC] R5 VIRTUAL | 71,996 | 27,833 | 71,922 | 71,328 | 14,384 / 14,400 | 27,526 | 40 | 11,071
+[RC] R5 kBONK | 71,996 | 27,833 | 71,922 | 71,328 | 14,384 / 14,400 | 27,526 | 37 | 10,939
+[RC] R5 PENDLE | 71,996 | 27,833 | 71,922 | 71,325 | 14,384 / 14,400 | 27,526 | 47 | 11,143
+[RC] R5 LDO | 71,996 | 27,833 | 71,922 | 55,966 | 14,384 / 14,400 | 27,526 | 60 | 10,541
+[RC] R5 OP | 71,996 | 27,833 | 71,922 | 55,872 | 14,383 / 14,400 | 27,526 | 76 | 10,677
+[RC] R5 kFLOKI | 71,996 | 27,833 | 71,922 | 71,330 | 14,384 / 14,400 | 27,526 | 31 | 11,381
+[RC] R5 COMP | 71,996 | 27,833 | 71,922 | 71,325 | 14,383 / 14,400 | 27,526 | 50 | 11,046
+[RC] R5 ENS | 71,996 | 27,833 | 71,922 | 56,005 | 14,384 / 14,400 | 27,526 | 36 | 11,457
+[RC] R5 WIF | 71,996 | 27,833 | 71,922 | 55,913 | 14,384 / 14,400 | 27,526 | 50 | 11,226
+[RC] R5 ALL | minutes 1,871,896 | price 723,658 | flow 1,869,972 | book 1,670,514 | wal_full 373,979 | bins 374,400 | label_rows 715,676 | y1 3,306 | calm 283,846
+[RC] R6 input groups: minute 294, window 204, market 114, span 45, other 16
+[RC] R6 blank share by input group (2026-09 training; 2026-10 from 10-14 on, 11, 12 new): group | 2026-09 | 2026-10 | 2026-11 | 2026-12
+[RC] R6 market | 0.0008 | 0.0054 | 0.0037 | 0.0013
+[RC] R6 minute | 0.0454 | 0.0455 | 0.1188 | 0.1447
+[RC] R6 other | 0.0128 | 0.0098 | 0.0086 | 0.0121
+[RC] R6 span | 0.0002 | 0.0010 | 0.0007 | 0.0002
+[RC] R6 window | 0.0046 | 0.0292 | 0.0206 | 0.0070
+[RC] R8 stage-2 missing minutes: 188 in all; 114 before 2026-10-14; 74 from 2026-10-14 on
+[RC] R7 FINAL: rows 17,710,432; columns 678; inputs 673; names and order equal to training: yes; first m 2025-06-01 00:00:00; last m 2026-12-02 07:15:00
+[RC] RESULT PASS

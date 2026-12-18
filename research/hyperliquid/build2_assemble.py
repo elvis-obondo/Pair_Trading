@@ -72,7 +72,7 @@ import numpy as np, pandas as pd
 # (build2_assemble_plain_receipt.log); the window starts at that minute (user /
 # planner, 2026-10-15) and rule (d) marks the partial minute 14:32 missing
 WINDOW_START = pd.Timestamp("2025-05-25 14:32", tz="UTC")
-LAST_DAY = "20261013"
+LAST_DAY = (os.environ.get("DATA_END") or "20261013")   # env DATA_END, YYYYMMDD; default 20261013
 BLOCKS_FROM = pd.Timestamp("2025-07-27 08:00", tz="UTC")
 GATE = 0.001
 BAR = ["open", "high", "low", "close", "volume", "notional", "n_trades"]
