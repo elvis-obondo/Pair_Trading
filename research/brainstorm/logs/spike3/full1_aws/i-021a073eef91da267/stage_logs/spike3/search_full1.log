@@ -1,0 +1,23 @@
+[SP3S] full1: rows 16,994,756; y = 1 55,263; calm rows 14,069,927 (y = 1 14,088); inputs 674 (coin as category); label rows matched on 26/26 coins; label fields among inputs 0; lightgbm 4.7.0; optuna 5.1.0; trials 50; 53 s
+/opt/v/lib/python3.12/site-packages/lightgbm/basic.py:2515: UserWarning: Overriding the parameters from Reference Dataset.
+  _log_warning("Overriding the parameters from Reference Dataset.")
+[SP3S] period 2026-01: train 5,945,278 rows / 16,253 y = 1 (to 2025-11-30T23:54); stop 2025-12 1,099,986 / 2086 (to 2025-12-31T23:54; calm days 31); score 1,159,938 / 4454 (calm 914,561 / 1236; days 31); 71 s
+[SP3S] period 2026-02: train 7,045,384 rows / 18,339 y = 1 (to 2025-12-31T23:54); stop 2026-01 1,159,808 / 4454 (to 2026-01-31T23:54; calm days 31); score 1,047,852 / 4022 (calm 853,303 / 941; days 28); 90 s
+[SP3S] period 2026-03: train 8,205,322 rows / 22,797 y = 1 (to 2026-01-31T23:54); stop 2026-02 1,047,722 / 4017 (to 2026-02-28T23:54; calm days 28); score 1,160,172 / 2236 (calm 1,011,664 / 836; days 31); 112 s
+[SP3S] period 2026-04: train 9,253,174 rows / 26,814 y = 1 (to 2026-02-28T23:54); stop 2026-03 1,160,042 / 2231 (to 2026-03-31T23:54; calm days 31); score 1,122,550 / 3457 (calm 935,118 / 880; days 30); 136 s
+[SP3S] period 2026-05: train 10,413,346 rows / 29,050 y = 1 (to 2026-03-31T23:54); stop 2026-04 1,122,420 / 3457 (to 2026-04-30T23:54; calm days 30); score 1,159,110 / 4982 (calm 924,006 / 1147; days 31); 163 s
+[SP3S] period 2026-06: train 11,535,896 rows / 32,512 y = 1 (to 2026-04-30T23:54); stop 2026-05 1,158,980 / 4982 (to 2026-05-31T23:54; calm days 31); score 1,122,576 / 3388 (calm 882,973 / 1263; days 30); 193 s
+[SP3S] period 2026-07: train 12,695,006 rows / 37,494 y = 1 (to 2026-05-31T23:54); stop 2026-06 1,122,446 / 3388 (to 2026-06-30T23:54; calm days 30); score 1,122,914 / 2494 (calm 952,434 / 967; days 30); 225 s
+[SP3S] period 2026-08: train 13,817,582 rows / 40,882 y = 1 (to 2026-06-30T23:54); stop 2026-07 1,122,784 / 2494 (to 2026-07-31T23:54; calm days 30); score 1,086,046 / 9432 (calm 813,968 / 1084; days 31); 261 s
+[SP3S] period 2026-09: train 14,940,496 rows / 43,376 y = 1 (to 2026-07-31T23:54); stop 2026-08 1,085,916 / 9432 (to 2026-08-31T23:54; calm days 31); score 802,256 / 2024 (calm 613,924 / 586; days 27); 298 s
+[SP3S] period 2026-10: train 16,026,542 rows / 52,808 y = 1 (to 2026-08-31T23:54); stop 2026-09 802,256 / 2024 (to 2026-09-30T10:32; calm days 27); score 165,828 / 431 (calm 56,820 / 35; days 9); 337 s
+[SP3S] progress: fetched s3://pair-trading-hl-289869684922/brainstorm/spike3/search_full1/state/full1_study.db
+[SP3S] study full1: 12 complete trials already, 0 other (unfinished or failed, never counted); running 38 more
+[SP3S] trial 12: score 0.10550 (worst month 0.00650); s 1.630; trees [200, 686, 341, 1133, 452, 373, 253, 385, 425, 3]; 3502 s
+[SP3S] trial 13: score 0.10536 (worst month 0.01277); s 1.530; trees [292, 530, 830, 1421, 455, 528, 288, 1053, 1045, 330]; 6392 s
+[SP3S] trial 14: score 0.11513 (worst month 0.01277); s 1.760; trees [682, 977, 574, 1055, 564, 64, 426, 263, 400, 2]; 12628 s
+[SP3S] trial 15: score 0.12069 (worst month 0.01277); s 1.946; trees [650, 975, 663, 315, 559, 276, 68, 285, 488, 499]; 17815 s
+[SP3S] trial 16: score 0.11936 (worst month 0.01277); s 1.746; trees [167, 320, 475, 519, 222, 176, 326, 300, 344, 318]; 22317 s
+[SP3S] trial 17: score 0.12071 (worst month 0.00650); s 1.991; trees [335, 464, 325, 175, 117, 221, 192, 19, 242, 484]; 25761 s
+[SP3S] trial 18: score 0.11969 (worst month 0.00650); s 1.961; trees [508, 355, 521, 512, 866, 562, 166, 266, 212, 116]; 31283 s
+[SP3S] trial 19: score 0.12135 (worst month 0.01277); s 1.578; trees [708, 411, 381, 280, 628, 439, 474, 152, 494, 200]; 33802 s

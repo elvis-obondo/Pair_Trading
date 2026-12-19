@@ -813,10 +813,25 @@ control across hypotheses.
   scoring. The search report's "vault is the held-out test" line is inherited wording and wrong; say so in the write-up.
 - User 2026-12-17: after the search, the FROZEN final model is backtested on new data 2026-10-14 to today (pulled and
   built with the same SPIKE3 code, nothing re-tuned), at bid/ask prices with fees and a delay (not mids); then paper trading.
+- User 2026-12-18: data before the backtest. Brief docs/prompts/SPIKE3_DATA_PULL.md (new builder session; builder note
+  docs/prompts/SPIKE3_DATA_NOTE.md): rebuild SPIKE3 inputs + labels 2026-10-07..END with the same code, only the end date a setting.
+  hyperliquid-archive asset_ctxs and l2Book have no uploads since 2026-12-03 (20261202 file partial), so END = 2026-12-01 for now.
+  Planner ruling 2026-12-18 (prefixes, option A): new day files go under the existing day prefixes as NEW keys, with a guard
+  that stops on any existing key (never overwrite); existing post-10-13 day files (ctxs/, build8 to 20261023) are reused;
+  per-coin outputs go to brainstorm/spike3_oos/. Proof the code is unchanged: the overlap match on 2026-10-07..10-13, cell for cell.
+- User 2026-12-18: the data pull + backtest track has its OWN planner; the search planner does not rule on it. The two
+  rulings above (prefix option A; the one-day build2/build5 equality check) stand only as record, for that planner or the user to confirm.
+- 2026-12-19 SPIKE3 full search DONE: 50 tries, exit 0 at 18:35 UTC (4 machines; 3 spot reclaims). Winner trial 35, score 0.12511;
+  numbers in NUMBERS.md [SPIKE3-SEARCH] (spike3_numbers_search.py). Final model s3 brainstorm/spike3/search_full1/full1_final_model.txt.
 - Open question for live use (told to the user 2026-12-17): most inputs rebuild live from public feeds (asset context,
   trades with wallets, L2 book). The trade-detail group (liquidations, ADL, backstop, open/close, TWAP, top-3 taker
   share; historical source build2/d3 full fills) is not in the public trades feed; likely needs our own read-only node.
   Check Hyperliquid's docs before building. Judge from the final model's top-25 inputs (APT smoke: 6 h liquidations ranked 2nd).
+- User 2026-12-17: personal emails removed from ALL git history (file text -> "[email removed]"). Then, user's choice: commit
+  author/committer = the user's Gmail on every commit, and all "Co-Authored-By: Claude" lines stripped from messages.
+  main, feat/hyperliquid-build2, feat/nautilus-backtest-fix force-pushed twice; every commit hash changed (old hashes
+  quoted in docs are stale; find commits by message). Repo user.email set to the Gmail.
+  GitHub's merged PR #1 ref still points at the old history; only GitHub Support can purge it.
 
 - User decisions 2026-10-26: (1) MOVE `pt-research` to AWS before the GCP trial ends
   ~2026-11-08 (not upgrade GCP). Includes the OI collector and live paper book. Deactivate
