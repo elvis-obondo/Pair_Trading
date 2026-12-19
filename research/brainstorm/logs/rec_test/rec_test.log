@@ -1,0 +1,41 @@
+[RT] selftest PASS: channel, book rows, 1-per-second sample
+[RT] connection 1 up, 78 subscriptions sent 15:52:46
+[RT] done: connections 1, seconds down 0.0
+[RT] recorded 3600 s, down 0.0 s, up 3600.0 s; connections 1; coins 26
+[RT] CHANNEL l2Book | messages 5,142 | raw 8.2 MB | lz4 2.0 MB | zstd-3 1.1 MB
+[RT] CHANNEL trades | messages 3,517 | raw 2.1 MB | lz4 0.7 MB | zstd-3 0.4 MB
+[RT] CHANNEL activeAssetCtx | messages 91,834 | raw 30.3 MB | lz4 3.1 MB | zstd-3 1.7 MB
+[RT] CHANNEL all | raw 40.6 MB | lz4 5.9 MB | zstd-3 3.2 MB
+[RT] coins with no l2Book message: []
+[RT] BOOK coin | messages | per s | gap med/p90/max s | repeats of the last book time
+[RT] BOOK INJ | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK LIT | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK CAKE | 198 | 0.06 | 18.330/18.480/18.7 | 0.000
+[RT] BOOK ZRO | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK ETHFI | 198 | 0.06 | 18.330/18.480/18.7 | 0.000
+[RT] BOOK PYTH | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK STRK | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK APT | 198 | 0.06 | 18.330/18.480/18.7 | 0.000
+[RT] BOOK STABLE | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK AERO | 198 | 0.06 | 18.330/18.480/18.7 | 0.000
+[RT] BOOK GRASS | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK TRUMP | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK SPX | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK CRV | 198 | 0.06 | 18.330/18.480/18.7 | 0.000
+[RT] BOOK PENGU | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK FET | 198 | 0.06 | 18.330/18.480/18.7 | 0.000
+[RT] BOOK WLFI | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK VIRTUAL | 198 | 0.06 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK kBONK | 198 | 0.06 | 18.331/18.480/18.7 | 0.005
+[RT] BOOK PENDLE | 198 | 0.06 | 18.331/18.480/18.7 | 0.005
+[RT] BOOK LDO | 197 | 0.05 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK OP | 197 | 0.05 | 18.332/18.480/18.7 | 0.000
+[RT] BOOK kFLOKI | 197 | 0.05 | 18.332/18.480/18.7 | 0.000
+[RT] BOOK COMP | 197 | 0.05 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK ENS | 197 | 0.05 | 18.331/18.480/18.7 | 0.000
+[RT] BOOK WIF | 197 | 0.05 | 18.332/18.480/18.7 | 0.000
+[RT] BOOK median over coins of the median gap: 18.331 s
+[RT] 1-per-second l2Book sample: messages 5,141, lz4 2.0 MB
+[RT] SCALE everything, lz4 | 0.14 GB/day | 4 GB/month | stored after 12 months 51 GB = 1.27 USD/month | year-1 storage 8 USD
+[RT] SCALE everything, zstd-3 | 0.08 GB/day | 2 GB/month | stored after 12 months 27 GB = 0.69 USD/month | year-1 storage 4 USD
+[RT] SCALE 1-per-second book + trades + ctx, lz4 | 0.14 GB/day | 4 GB/month | stored after 12 months 51 GB = 1.27 USD/month | year-1 storage 8 USD

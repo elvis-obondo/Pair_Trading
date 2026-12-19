@@ -1,0 +1,19 @@
+# EXIT1 first test launch (design EXIT1_DESIGN.md, checker GO 2026-12-19; code checker GO + the user's own yes needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/fill1.py, research/brainstorm/exit1.py, research/brainstorm/logs/spike3/labels26.log,
+#   research/brainstorm/logs/spike3_data/tokyo_labels26.log -> s3://pair-trading-hl-289869684922/brainstorm/exit1/payload/<sha>.tar.gz (key absent);
+#   sha substituted into aws_exit1_userdata.sh -> aws_exit1_userdata_run.sh (untracked).
+# us-east-2, AL2023 arm64 from SSM, default subnet, 40 GB gp3, spot MaxPrice 0.45 (m6g.4xlarge, else m7g.4xlarge, zones a/b/c), on-demand fallback
+# only if the user's yes covers it. Terminate on shutdown; hard stop 2 h.
+A=~/.local/bin/aws; AMI=$($A ssm get-parameter --region us-east-2 --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 --query Parameter.Value --output text)
+for T in m6g.4xlarge m7g.4xlarge; do for Z in us-east-2a us-east-2b us-east-2c; do
+  SUB=$($A ec2 describe-subnets --region us-east-2 --filters Name=default-for-az,Values=true Name=availability-zone,Values=$Z --query 'Subnets[0].SubnetId' --output text)
+  $A ec2 run-instances --region us-east-2 --image-id "$AMI" --instance-type $T --subnet-id "$SUB" --iam-instance-profile Name=hl-build2-ec2 \
+    --instance-initiated-shutdown-behavior terminate --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.45,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+    --block-device-mappings 'DeviceName=/dev/xvda,Ebs={VolumeSize=40,VolumeType=gp3,DeleteOnTermination=true}' \
+    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=exit1},{Key=Project,Value=pair-trading}]' \
+    --user-data file://research/brainstorm/aws_exit1_userdata_run.sh --query 'Instances[0].InstanceId' --output text && break 2
+done; done
+# Worst case: 2 h x 0.45 = 0.90 machine; labels Tokyo -> us-east-2 about 1.5 GB x 0.09 = 0.14; l2Book us-east-1 -> us-east-2 at most
+#   33,072 coin-hour files (~3.6 GB) x 0.01 = 0.04; requester-pays GETs (~33k x 0.0004/1000) = 0.01; funding API free. Under $1.10 in all.
+# Watcher: INSTANCE_ID=<id> REGION=us-east-2 AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh
+# LAUNCHED 2026-12-19 (checker GO + user yes): payload sha 6b7c23b3038c8502a5782d9cb5183f1f3244d854bf661cc21aa060c18a8c8c1d (exit1.py fbaac68d11e1, fill1.py 6d5ffb71f20e); i-053fe53726a55db03 m6g.4xlarge spot, us-east-2a.

@@ -1,0 +1,14 @@
+# REC-TEST one-hour live-feed test recording launch (rec_test.py; user 2026-12-19). Code checker GO + the user's own yes needed first.
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/rec_test.py -> s3://pair-trading-hl-289869684922/brainstorm/rec_test/payload/<sha>.tar.gz
+#   (key absent); sha substituted into aws_rectest_userdata.sh -> aws_rectest_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type m7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=rec-test},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_rectest_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 1.5 h hard stop x 0.20 MaxPrice = 0.30 + 30 GB gp3 for 1.5 h (~0.006); websocket data in is free; the raw_*.lz4 kept in S3
+#   (expected under a few GB) cost under 0.10 USD/month. Under $0.40 in all.
+# Watcher: INSTANCE_ID=<id> REGION=ap-northeast-1 AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh
+# LAUNCHED 2026-12-19 (checker GO + user yes): payload sha 908c8429e36068bd9bbb08c6a6ca30741c5b2ed5473174c963ac10bb879445e5 (rec_test.py bd46796c47ac), i-0b51ff99d320f4017 m7i.large spot ap-northeast-1.

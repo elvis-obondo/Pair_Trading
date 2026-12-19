@@ -1,0 +1,212 @@
+[F1] selftest PASS: walk, crossed, locked, depth, empty side, unsorted minimum, stale guard
+[EX] selftest PASS: walk_qty, exit retry, stuck, entry side depth, funding hours, sign, missing rate
+[F1] BURST INJ: in window 13; r2 log - training log 13; starts before window only in r2 []; only in training []
+[F1] BURST LIT: in window 17; r2 log - training log 17; starts before window only in r2 []; only in training []
+[F1] BURST CAKE: in window 6; r2 log - training log 6; starts before window only in r2 []; only in training []
+[F1] BURST ZRO: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST ETHFI: in window 10; r2 log - training log 10; starts before window only in r2 []; only in training []
+[F1] BURST PYTH: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST STRK: in window 17; r2 log - training log 17; starts before window only in r2 []; only in training []
+[F1] BURST APT: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST STABLE: in window 59; r2 log - training log 59; starts before window only in r2 []; only in training []
+[F1] BURST AERO: in window 9; r2 log - training log 9; starts before window only in r2 []; only in training []
+[F1] BURST GRASS: in window 5; r2 log - training log 5; starts before window only in r2 []; only in training []
+[F1] BURST TRUMP: in window 77; r2 log - training log 77; starts before window only in r2 []; only in training []
+[F1] BURST SPX: in window 7; r2 log - training log 7; starts before window only in r2 []; only in training []
+[F1] BURST CRV: in window 15; r2 log - training log 15; starts before window only in r2 []; only in training []
+[F1] BURST PENGU: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST FET: in window 8; r2 log - training log 8; starts before window only in r2 []; only in training []
+[F1] BURST WLFI: in window 442; r2 log - training log 442; starts before window only in r2 []; only in training []
+[F1] BURST VIRTUAL: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST kBONK: in window 10; r2 log - training log 10; starts before window only in r2 []; only in training []
+[F1] BURST PENDLE: in window 14; r2 log - training log 14; starts before window only in r2 []; only in training []
+[F1] BURST LDO: in window 21; r2 log - training log 21; starts before window only in r2 []; only in training []
+[F1] BURST OP: in window 17; r2 log - training log 17; starts before window only in r2 []; only in training []
+[F1] BURST kFLOKI: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST COMP: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST ENS: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST WIF: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST in window, all coins: 850; r2 log - training log 850
+[F1] ORDINARY: label rows in window 715,676; excluded y=1 or in burst 5,333; excluded y=1 in the next 6 h (known rows) 52,371; excluded last 6 h of the data 8,841; eligible 649,131
+[EX] moments: BURST 850; ORDINARY 5,000
+[EX] funding PENDLE retry 1: HTTPError: HTTP Error 429: Too Many Requests
+[EX] funding LDO retry 1: HTTPError: HTTP Error 429: Too Many Requests
+[EX] funding pull 2026-10-14 00:00:00+00:00 .. 2026-12-04 02:00:00+00:00: rows 31,876; largest |time - hour| 0.147 s; hours in range 1,227
+[EX] FUNDING INJ: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING LIT: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING CAKE: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING ZRO: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING ETHFI: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING PYTH: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING STRK: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING APT: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING STABLE: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING AERO: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING GRASS: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING TRUMP: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING SPX: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING CRV: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING PENGU: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING FET: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING WLFI: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING VIRTUAL: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING kBONK: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING PENDLE: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING LDO: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING OP: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING kFLOKI: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING COMP: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING ENS: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] FUNDING WIF: hours 1,226 of 1,227; missing 1 ['2026-12-04 02:00:00+00:00']
+[EX] CAKE: hour files 1212 (missing 0); px_H fallbacks 503; rows 1,632 [119s]
+[EX] LIT: hour files 1189 (missing 1); px_H fallbacks 511; rows 1,672 [123s]
+[EX] ZRO: hour files 1212 (missing 2); px_H fallbacks 516; rows 1,616 [126s]
+[EX] INJ: hour files 1230 (missing 1); px_H fallbacks 515; rows 1,616 [126s]
+[EX] CRV: hour files 1217 (missing 1); px_H fallbacks 511; rows 1,728 [126s]
+[EX] FET: hour files 1222 (missing 2); px_H fallbacks 513; rows 1,952 [126s]
+[EX] APT: hour files 1228 (missing 1); px_H fallbacks 511; rows 1,624 [127s]
+[EX] SPX: hour files 1222 (missing 0); px_H fallbacks 508; rows 1,824 [128s]
+[EX] STABLE: hour files 1223 (missing 8); px_H fallbacks 96; rows 1,816 [132s]
+[EX] ETHFI: hour files 1188 (missing 2); px_H fallbacks 95; rows 1,552 [133s]
+[EX] AERO: hour files 1208 (missing 3); px_H fallbacks 97; rows 1,632 [133s]
+[EX] PENGU: hour files 1187 (missing 1); px_H fallbacks 95; rows 1,720 [135s]
+[EX] PYTH: hour files 1211 (missing 3); px_H fallbacks 94; rows 1,792 [136s]
+[EX] GRASS: hour files 1223 (missing 3); px_H fallbacks 95; rows 1,584 [137s]
+[EX] TRUMP: hour files 1218 (missing 0); px_H fallbacks 97; rows 2,024 [137s]
+[EX] STRK: hour files 1219 (missing 2); px_H fallbacks 102; rows 1,544 [141s]
+[EX] kFLOKI: hour files 1194 (missing 2); px_H fallbacks 95; rows 1,512 [247s]
+[EX] LDO: hour files 1207 (missing 0); px_H fallbacks 513; rows 1,696 [250s]
+[EX] COMP: hour files 1180 (missing 0); px_H fallbacks 96; rows 1,608 [251s]
+[EX] VIRTUAL: hour files 1197 (missing 2); px_H fallbacks 93; rows 1,656 [253s]
+[EX] OP: hour files 1219 (missing 2); px_H fallbacks 518; rows 1,328 [253s]
+[EX] WIF: hour files 1202 (missing 3); px_H fallbacks 516; rows 1,656 [254s]
+[EX] ENS: hour files 1223 (missing 2); px_H fallbacks 515; rows 1,832 [254s]
+[EX] WLFI: hour files 1227 (missing 6); px_H fallbacks 102; rows 4,720 [254s]
+[EX] kBONK: hour files 1217 (missing 3); px_H fallbacks 98; rows 1,816 [257s]
+[EX] PENDLE: hour files 1220 (missing 2); px_H fallbacks 95; rows 1,648 [259s]
+[EX] rows 46,800 = moments 5,850 x 2 sides x 4 holds; hour files 31,495 (missing 52); px_H fallbacks 7,500; slow exit walk largest relative difference 4.44e-16
+[EX] funding blank on 0 done trades (no rate hours 0, no px hours 0); examples []
+[EX] stuck 1,294: [('CAKE', '2026-11-04 11:08:01+00:00', 'no book'), ('CAKE', '2026-11-04 11:08:01+00:00', 'no book'), ('CAKE', '2026-11-04 12:10:01+00:00', 'no book'), ('CAKE', '2026-11-04 12:10:01+00:00', 'no book'), ('CAKE', '2026-11-04 12:29:01+00:00', 'no book'), ('CAKE', '2026-11-04 12:29:01+00:00', 'no book'), ('CAKE', '2026-11-10 11:52:01+00:00', 'no book'), ('CAKE', '2026-11-10 11:52:01+00:00', 'no book'), ('CAKE', '2026-11-10 12:37:01+00:00', 'no book'), ('CAKE', '2026-11-10 12:37:01+00:00', 'no book'), ('CAKE', '2026-11-10 13:37:01+00:00', 'no book'), ('CAKE', '2026-11-10 13:37:01+00:00', 'no book'), ('CAKE', '2026-11-11 03:53:01+00:00', 'no book'), ('CAKE', '2026-11-11 03:53:01+00:00', 'no book'), ('CAKE', '2026-11-13 00:55:01+00:00', 'no book'), ('CAKE', '2026-11-13 00:55:01+00:00', 'no book'), ('CAKE', '2026-11-13 01:50:01+00:00', 'no book'), ('CAKE', '2026-11-13 01:50:01+00:00', 'no book'), ('CAKE', '2026-11-13 06:50:01+00:00', 'no book'), ('CAKE', '2026-11-13 06:50:01+00:00', 'no book')] ...
+[EX] TABLE group | side | hold | trades | skipped no book/empty/crossed/depth | done | late >10 s | lateness med/max s | stuck | entry slip med/p90 | exit slip med/p90 | fees med | trading cost med/p90 | funding med/p10/p90 | share paying | hours med (bp of $100)
+[EX] TABLE BURST | long | 5m | 850 | 127/0/0/0 | 704 | 95 | 3.34/39.05 | 19 | 2.42/5.87 | 2.61/6.81 | 8.98 | 14.30/20.50 | 0.000/0.000/0.000 | 0.04 | 0
+[EX] TABLE BURST | long | 1h | 850 | 127/0/0/0 | 708 | 54 | 3.98/55.89 | 15 | 2.44/5.89 | 2.12/5.46 | 8.98 | 13.84/19.34 | 0.290/-0.126/3.329 | 0.40 | 1
+[EX] TABLE BURST | long | 6h | 850 | 127/0/0/0 | 711 | 67 | 3.96/40.93 | 12 | 2.37/5.85 | 1.98/4.91 | 8.97 | 13.49/18.39 | 1.627/-0.762/18.360 | 0.39 | 6
+[EX] TABLE BURST | long | 24h | 850 | 127/0/0/0 | 687 | 78 | 3.70/32.66 | 36 | 2.41/6.04 | 1.80/4.89 | 8.82 | 13.11/19.15 | 5.017/-3.070/86.081 | 0.38 | 24
+[EX] TABLE BURST | short | 5m | 850 | 127/0/0/0 | 704 | 95 | 3.34/39.05 | 19 | 2.48/5.80 | 2.62/6.89 | 8.99 | 14.39/21.09 | -0.000/0.000/-0.000 | 0.05 | 0
+[EX] TABLE BURST | short | 1h | 850 | 127/0/0/0 | 708 | 54 | 3.98/55.89 | 15 | 2.48/5.78 | 2.10/5.26 | 8.98 | 13.81/19.17 | -0.290/-3.330/0.127 | 0.60 | 1
+[EX] TABLE BURST | short | 6h | 850 | 127/0/0/0 | 711 | 67 | 3.96/40.93 | 12 | 2.45/5.75 | 1.91/4.86 | 8.97 | 13.49/18.66 | -1.629/-18.368/0.763 | 0.61 | 6
+[EX] TABLE BURST | short | 24h | 850 | 127/0/0/0 | 687 | 78 | 3.70/32.66 | 36 | 2.49/5.82 | 1.77/5.12 | 8.83 | 13.14/19.42 | -5.022/-86.126/3.072 | 0.62 | 24
+[EX] TABLE ORDINARY | long | 5m | 5,000 | 1220/0/0/0 | 3,626 | 224 | 3.07/57.90 | 154 | 1.89/4.61 | 1.90/4.47 | 9.00 | 12.85/17.55 | 0.000/0.000/0.000 | 0.06 | 0
+[EX] TABLE ORDINARY | long | 1h | 5,000 | 1220/0/0/0 | 3,651 | 194 | 3.38/57.16 | 129 | 1.89/4.63 | 1.87/4.57 | 8.99 | 12.88/17.68 | -0.125/-0.126/0.095 | 0.86 | 1
+[EX] TABLE ORDINARY | long | 6h | 5,000 | 1220/0/0/0 | 3,638 | 259 | 3.29/57.94 | 142 | 1.89/4.61 | 1.84/4.63 | 8.98 | 12.91/17.65 | -0.744/-0.757/0.435 | 0.84 | 6
+[EX] TABLE ORDINARY | long | 24h | 5,000 | 1220/0/0/0 | 3,640 | 253 | 3.35/59.89 | 140 | 1.90/4.64 | 1.97/4.74 | 8.95 | 12.96/17.79 | -2.865/-3.050/1.430 | 0.85 | 24
+[EX] TABLE ORDINARY | short | 5m | 5,000 | 1220/0/0/0 | 3,626 | 224 | 3.07/57.90 | 154 | 1.89/4.71 | 1.87/4.53 | 9.00 | 12.87/17.56 | -0.000/-0.000/-0.000 | 0.01 | 0
+[EX] TABLE ORDINARY | short | 1h | 5,000 | 1220/0/0/0 | 3,651 | 194 | 3.38/57.16 | 129 | 1.90/4.73 | 1.89/4.63 | 9.00 | 12.92/17.86 | 0.125/-0.095/0.126 | 0.14 | 1
+[EX] TABLE ORDINARY | short | 6h | 5,000 | 1220/0/0/0 | 3,638 | 259 | 3.29/57.94 | 142 | 1.89/4.71 | 1.82/4.61 | 8.99 | 12.92/17.78 | 0.744/-0.435/0.757 | 0.16 | 6
+[EX] TABLE ORDINARY | short | 24h | 5,000 | 1220/0/0/0 | 3,640 | 253 | 3.35/59.89 | 140 | 1.90/4.73 | 1.96/4.72 | 8.96 | 12.95/17.92 | 2.866/-1.430/3.052 | 0.15 | 24
+[EX] COIN coin | group | hold | trades done | trading cost med | funding med (long, bp of $100)
+[EX] COIN INJ | BURST | 1h | 11 | 10.42 | -0.126
+[EX] COIN INJ | BURST | 24h | 11 | 10.43 | -2.978
+[EX] COIN INJ | ORDINARY | 1h | 104 | 11.17 | -0.125
+[EX] COIN INJ | ORDINARY | 24h | 103 | 11.02 | -2.382
+[EX] COIN LIT | BURST | 1h | 17 | 11.51 | 0.024
+[EX] COIN LIT | BURST | 24h | 17 | 12.10 | -1.683
+[EX] COIN LIT | ORDINARY | 1h | 100 | 11.18 | -0.125
+[EX] COIN LIT | ORDINARY | 24h | 101 | 11.24 | -1.625
+[EX] COIN CAKE | BURST | 1h | 4 | 15.66 | -0.124
+[EX] COIN CAKE | BURST | 24h | 4 | 16.03 | -1.764
+[EX] COIN CAKE | ORDINARY | 1h | 102 | 13.72 | -0.125
+[EX] COIN CAKE | ORDINARY | 24h | 107 | 13.62 | -2.307
+[EX] COIN ZRO | BURST | 1h | 9 | 13.22 | -0.127
+[EX] COIN ZRO | BURST | 24h | 8 | 14.31 | -3.885
+[EX] COIN ZRO | ORDINARY | 1h | 105 | 11.96 | -0.125
+[EX] COIN ZRO | ORDINARY | 24h | 106 | 12.06 | -3.013
+[EX] COIN ETHFI | BURST | 1h | 10 | 13.06 | -0.124
+[EX] COIN ETHFI | BURST | 24h | 10 | 14.17 | -3.047
+[EX] COIN ETHFI | ORDINARY | 1h | 170 | 14.94 | -0.125
+[EX] COIN ETHFI | ORDINARY | 24h | 167 | 15.47 | -2.950
+[EX] COIN PYTH | BURST | 1h | 10 | 16.46 | -0.124
+[EX] COIN PYTH | BURST | 24h | 10 | 16.98 | -3.134
+[EX] COIN PYTH | ORDINARY | 1h | 191 | 14.49 | -0.125
+[EX] COIN PYTH | ORDINARY | 24h | 190 | 14.65 | -2.469
+[EX] COIN STRK | BURST | 1h | 16 | 13.85 | -0.126
+[EX] COIN STRK | BURST | 24h | 14 | 13.27 | -3.050
+[EX] COIN STRK | ORDINARY | 1h | 149 | 12.37 | -0.125
+[EX] COIN STRK | ORDINARY | 24h | 150 | 12.27 | -2.943
+[EX] COIN APT | BURST | 1h | 5 | 12.32 | -0.121
+[EX] COIN APT | BURST | 24h | 6 | 12.58 | -1.684
+[EX] COIN APT | ORDINARY | 1h | 115 | 11.60 | -0.085
+[EX] COIN APT | ORDINARY | 24h | 114 | 11.64 | -1.640
+[EX] COIN STABLE | BURST | 1h | 58 | 18.75 | -0.124
+[EX] COIN STABLE | BURST | 24h | 58 | 21.31 | -2.453
+[EX] COIN STABLE | ORDINARY | 1h | 150 | 20.43 | -0.125
+[EX] COIN STABLE | ORDINARY | 24h | 148 | 20.99 | -2.988
+[EX] COIN AERO | BURST | 1h | 8 | 12.02 | -0.123
+[EX] COIN AERO | BURST | 24h | 8 | 11.56 | -3.877
+[EX] COIN AERO | ORDINARY | 1h | 175 | 12.71 | -0.124
+[EX] COIN AERO | ORDINARY | 24h | 174 | 12.96 | -2.375
+[EX] COIN GRASS | BURST | 1h | 5 | 17.81 | -0.124
+[EX] COIN GRASS | BURST | 24h | 4 | 16.79 | -3.067
+[EX] COIN GRASS | ORDINARY | 1h | 175 | 15.82 | -0.125
+[EX] COIN GRASS | ORDINARY | 24h | 176 | 15.00 | -2.996
+[EX] COIN TRUMP | BURST | 1h | 64 | 12.77 | 0.629
+[EX] COIN TRUMP | BURST | 24h | 65 | 11.80 | 26.529
+[EX] COIN TRUMP | ORDINARY | 1h | 157 | 11.18 | -0.068
+[EX] COIN TRUMP | ORDINARY | 24h | 155 | 11.01 | 0.423
+[EX] COIN SPX | BURST | 1h | 5 | 14.74 | -0.125
+[EX] COIN SPX | BURST | 24h | 5 | 14.09 | -3.053
+[EX] COIN SPX | ORDINARY | 1h | 122 | 14.76 | -0.125
+[EX] COIN SPX | ORDINARY | 24h | 126 | 15.19 | -2.996
+[EX] COIN CRV | BURST | 1h | 13 | 11.70 | -0.124
+[EX] COIN CRV | BURST | 24h | 14 | 11.65 | -2.867
+[EX] COIN CRV | ORDINARY | 1h | 101 | 11.12 | -0.125
+[EX] COIN CRV | ORDINARY | 24h | 106 | 11.17 | -2.945
+[EX] COIN PENGU | BURST | 1h | 10 | 13.98 | 0.057
+[EX] COIN PENGU | BURST | 24h | 10 | 13.79 | -0.502
+[EX] COIN PENGU | ORDINARY | 1h | 180 | 13.26 | -0.124
+[EX] COIN PENGU | ORDINARY | 24h | 182 | 13.17 | -2.340
+[EX] COIN FET | BURST | 1h | 6 | 11.79 | 0.579
+[EX] COIN FET | BURST | 24h | 7 | 11.66 | -1.683
+[EX] COIN FET | ORDINARY | 1h | 124 | 11.13 | -0.125
+[EX] COIN FET | ORDINARY | 24h | 117 | 11.10 | -2.938
+[EX] COIN WLFI | BURST | 1h | 369 | 13.46 | 1.554
+[EX] COIN WLFI | BURST | 24h | 348 | 12.71 | 49.720
+[EX] COIN WLFI | ORDINARY | 1h | 133 | 11.59 | -0.026
+[EX] COIN WLFI | ORDINARY | 24h | 130 | 11.32 | -0.131
+[EX] COIN VIRTUAL | BURST | 1h | 11 | 12.46 | -0.122
+[EX] COIN VIRTUAL | BURST | 24h | 11 | 11.91 | -2.328
+[EX] COIN VIRTUAL | ORDINARY | 1h | 181 | 10.25 | -0.125
+[EX] COIN VIRTUAL | ORDINARY | 24h | 179 | 10.20 | -2.592
+[EX] COIN kBONK | BURST | 1h | 9 | 15.95 | 0.128
+[EX] COIN kBONK | BURST | 24h | 9 | 13.94 | 1.960
+[EX] COIN kBONK | ORDINARY | 1h | 202 | 14.38 | -0.125
+[EX] COIN kBONK | ORDINARY | 24h | 198 | 14.19 | -2.257
+[EX] COIN PENDLE | BURST | 1h | 12 | 14.93 | -0.124
+[EX] COIN PENDLE | BURST | 24h | 12 | 15.14 | -6.743
+[EX] COIN PENDLE | ORDINARY | 1h | 170 | 13.56 | -0.125
+[EX] COIN PENDLE | ORDINARY | 24h | 167 | 13.50 | -2.939
+[EX] COIN LDO | BURST | 1h | 10 | 14.10 | -0.124
+[EX] COIN LDO | BURST | 24h | 8 | 13.00 | -2.996
+[EX] COIN LDO | ORDINARY | 1h | 103 | 12.04 | -0.125
+[EX] COIN LDO | ORDINARY | 24h | 104 | 12.07 | -2.954
+[EX] COIN OP | BURST | 1h | 8 | 12.39 | -0.015
+[EX] COIN OP | BURST | 24h | 8 | 12.34 | -0.790
+[EX] COIN OP | ORDINARY | 1h | 90 | 11.71 | -0.043
+[EX] COIN OP | ORDINARY | 24h | 92 | 11.89 | -0.534
+[EX] COIN kFLOKI | BURST | 1h | 11 | 16.05 | -0.073
+[EX] COIN kFLOKI | BURST | 24h | 11 | 16.29 | -2.952
+[EX] COIN kFLOKI | ORDINARY | 1h | 155 | 15.06 | -0.125
+[EX] COIN kFLOKI | ORDINARY | 24h | 152 | 15.19 | -2.942
+[EX] COIN COMP | BURST | 1h | 11 | 19.29 | -0.124
+[EX] COIN COMP | BURST | 24h | 11 | 20.13 | -2.942
+[EX] COIN COMP | ORDINARY | 1h | 175 | 17.44 | -0.125
+[EX] COIN COMP | ORDINARY | 24h | 175 | 17.76 | -2.534
+[EX] COIN ENS | BURST | 1h | 10 | 20.82 | -0.125
+[EX] COIN ENS | BURST | 24h | 10 | 20.12 | -3.113
+[EX] COIN ENS | ORDINARY | 1h | 116 | 15.32 | -0.125
+[EX] COIN ENS | ORDINARY | 24h | 114 | 15.95 | -2.969
+[EX] COIN WIF | BURST | 1h | 6 | 14.35 | -0.125
+[EX] COIN WIF | BURST | 24h | 8 | 13.88 | -2.978
+[EX] COIN WIF | ORDINARY | 1h | 106 | 11.64 | -0.125
+[EX] COIN WIF | ORDINARY | 24h | 107 | 11.75 | -2.975
+[EX] DONE
