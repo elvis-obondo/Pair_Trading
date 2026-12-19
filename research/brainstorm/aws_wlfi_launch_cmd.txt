@@ -1,0 +1,2 @@
+# WLFI check launch: aws_spike3ws_launch_cmd.txt command with Name=spike3-wlfi and user data aws_wlfi_userdata_run.sh (untracked).
+# LAUNCHED 2026-12-18 (checker GO + user yes): payload sha c60b89a839b540b5ea26a0b190b5305bf6386e46509cf0337054e45407b11ac5 (spike3_wlfi_check.py 5957375730603ef9), i-01c272aa78ccedab1 r7i.xlarge spot ap-northeast-1c.

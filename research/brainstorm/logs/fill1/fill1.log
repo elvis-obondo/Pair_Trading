@@ -1,0 +1,173 @@
+[F1] selftest PASS: walk, crossed, locked, depth, empty side, unsorted minimum, stale guard
+[F1] BURST INJ: in window 13; r2 log - training log 13; starts before window only in r2 []; only in training []
+[F1] BURST LIT: in window 17; r2 log - training log 17; starts before window only in r2 []; only in training []
+[F1] BURST CAKE: in window 6; r2 log - training log 6; starts before window only in r2 []; only in training []
+[F1] BURST ZRO: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST ETHFI: in window 10; r2 log - training log 10; starts before window only in r2 []; only in training []
+[F1] BURST PYTH: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST STRK: in window 17; r2 log - training log 17; starts before window only in r2 []; only in training []
+[F1] BURST APT: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST STABLE: in window 59; r2 log - training log 59; starts before window only in r2 []; only in training []
+[F1] BURST AERO: in window 9; r2 log - training log 9; starts before window only in r2 []; only in training []
+[F1] BURST GRASS: in window 5; r2 log - training log 5; starts before window only in r2 []; only in training []
+[F1] BURST TRUMP: in window 77; r2 log - training log 77; starts before window only in r2 []; only in training []
+[F1] BURST SPX: in window 7; r2 log - training log 7; starts before window only in r2 []; only in training []
+[F1] BURST CRV: in window 15; r2 log - training log 15; starts before window only in r2 []; only in training []
+[F1] BURST PENGU: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST FET: in window 8; r2 log - training log 8; starts before window only in r2 []; only in training []
+[F1] BURST WLFI: in window 442; r2 log - training log 442; starts before window only in r2 []; only in training []
+[F1] BURST VIRTUAL: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST kBONK: in window 10; r2 log - training log 10; starts before window only in r2 []; only in training []
+[F1] BURST PENDLE: in window 14; r2 log - training log 14; starts before window only in r2 []; only in training []
+[F1] BURST LDO: in window 21; r2 log - training log 21; starts before window only in r2 []; only in training []
+[F1] BURST OP: in window 17; r2 log - training log 17; starts before window only in r2 []; only in training []
+[F1] BURST kFLOKI: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST COMP: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST ENS: in window 12; r2 log - training log 12; starts before window only in r2 []; only in training []
+[F1] BURST WIF: in window 11; r2 log - training log 11; starts before window only in r2 []; only in training []
+[F1] BURST in window, all coins: 850; r2 log - training log 850
+[F1] ORDINARY: label rows in window 715,676; excluded y=1 or in burst 5,333; excluded y=1 in the next 6 h (known rows) 52,371; excluded last 6 h of the data 8,841; eligible 649,131
+[F1] moments: BURST 850 (calm 1 69, calm 0 435, calm blank 346); ORDINARY 5,000
+[F1] CAKE: hour files 347 (missing 0); rows 2,448 [34s]
+[F1] APT: hour files 346 (missing 0); rows 2,436 [37s]
+[F1] ZRO: hour files 361 (missing 0); rows 2,424 [38s]
+[F1] LIT: hour files 352 (missing 0); rows 2,508 [38s]
+[F1] ETHFI: hour files 335 (missing 0); rows 2,328 [38s]
+[F1] INJ: hour files 360 (missing 0); rows 2,424 [38s]
+[F1] CRV: hour files 371 (missing 0); rows 2,592 [39s]
+[F1] GRASS: hour files 348 (missing 0); rows 2,376 [40s]
+[F1] FET: hour files 393 (missing 0); rows 2,928 [40s]
+[F1] SPX: hour files 376 (missing 0); rows 2,736 [40s]
+[F1] STABLE: hour files 364 (missing 0); rows 2,724 [41s]
+[F1] STRK: hour files 345 (missing 0); rows 2,316 [41s]
+[F1] AERO: hour files 360 (missing 0); rows 2,448 [42s]
+[F1] TRUMP: hour files 366 (missing 0); rows 3,036 [43s]
+[F1] PENGU: hour files 378 (missing 0); rows 2,580 [45s]
+[F1] PYTH: hour files 379 (missing 0); rows 2,688 [45s]
+[F1] OP: hour files 320 (missing 0); rows 1,992 [71s]
+[F1] kFLOKI: hour files 340 (missing 0); rows 2,268 [74s]
+[F1] LDO: hour files 370 (missing 0); rows 2,544 [75s]
+[F1] VIRTUAL: hour files 342 (missing 0); rows 2,484 [75s]
+[F1] ENS: hour files 363 (missing 0); rows 2,748 [76s]
+[F1] PENDLE: hour files 353 (missing 0); rows 2,472 [77s]
+[F1] COMP: hour files 347 (missing 0); rows 2,412 [77s]
+[F1] kBONK: hour files 370 (missing 0); rows 2,724 [77s]
+[F1] WIF: hour files 354 (missing 0); rows 2,484 [77s]
+[F1] WLFI: hour files 398 (missing 0); rows 7,080 [79s]
+[F1] rows 70,200 = moments 5,850 x 4 delays x 3 sizes; hour files 9,338 (missing 0); slow-walk largest relative difference 5.55e-16 over every fill
+[F1] book timing: gap between snapshots, median of per-file medians 5.399 s, largest 2173.4 s; receive - exchange at chosen snapshots median 0.326 s, p90 0.501 s; snapshot after target median 1.001 s
+[F1] TABLE group | delay s | usd | moments | filled | no book | empty side | crossed | depth | spread med/p90 | slip buy med/p90 | slip sell med/p90 | round trip med/p90 (bp, fees incl.)
+[F1] TABLE BURST | 0.5 | 90 | 850 | 253 | 597 | 0 | 0 | 0 | 4.14/10.28 | 2.13/5.38 | 2.19/5.43 | 13.38/19.80
+[F1] TABLE BURST | 0.5 | 100 | 850 | 253 | 597 | 0 | 0 | 0 | 4.14/10.28 | 2.15/5.41 | 2.20/5.45 | 13.47/19.90
+[F1] TABLE BURST | 0.5 | 120 | 850 | 253 | 597 | 0 | 0 | 0 | 4.14/10.28 | 2.16/5.55 | 2.28/5.45 | 13.59/19.90
+[F1] TABLE BURST | 1 | 90 | 850 | 243 | 607 | 0 | 0 | 0 | 4.28/10.27 | 2.23/5.28 | 2.38/5.41 | 13.76/19.56
+[F1] TABLE BURST | 1 | 100 | 850 | 243 | 607 | 0 | 0 | 0 | 4.28/10.27 | 2.32/5.37 | 2.38/5.43 | 13.85/19.80
+[F1] TABLE BURST | 1 | 120 | 850 | 243 | 607 | 0 | 0 | 0 | 4.28/10.27 | 2.41/5.55 | 2.44/5.43 | 13.91/19.80
+[F1] TABLE BURST | 2 | 90 | 850 | 207 | 643 | 0 | 0 | 0 | 4.60/11.59 | 2.62/6.34 | 2.73/5.85 | 14.24/20.98
+[F1] TABLE BURST | 2 | 100 | 850 | 207 | 643 | 0 | 0 | 0 | 4.60/11.59 | 2.63/6.37 | 2.75/5.92 | 14.24/21.05
+[F1] TABLE BURST | 2 | 120 | 850 | 207 | 643 | 0 | 0 | 0 | 4.60/11.59 | 2.75/6.41 | 2.77/6.22 | 14.37/21.38
+[F1] TABLE BURST | 5 | 90 | 850 | 201 | 649 | 0 | 0 | 0 | 4.12/10.30 | 2.33/5.62 | 2.33/5.41 | 13.75/19.55
+[F1] TABLE BURST | 5 | 100 | 850 | 201 | 649 | 0 | 0 | 0 | 4.12/10.30 | 2.40/5.62 | 2.33/5.50 | 13.80/19.66
+[F1] TABLE BURST | 5 | 120 | 850 | 201 | 649 | 0 | 0 | 0 | 4.12/10.30 | 2.44/5.74 | 2.40/5.64 | 13.81/19.98
+[F1] TABLE BURST calm=1 | 0.5 | 90 | 69 | 24 | 45 | 0 | 0 | 0 | 4.53/9.64 | 2.69/5.02 | 2.38/4.82 | 13.86/18.64
+[F1] TABLE BURST calm=1 | 0.5 | 100 | 69 | 24 | 45 | 0 | 0 | 0 | 4.53/9.64 | 2.69/5.02 | 2.38/4.82 | 13.86/18.64
+[F1] TABLE BURST calm=1 | 0.5 | 120 | 69 | 24 | 45 | 0 | 0 | 0 | 4.53/9.64 | 2.70/5.02 | 2.38/4.82 | 13.86/18.64
+[F1] TABLE BURST calm=1 | 1 | 90 | 69 | 22 | 47 | 0 | 0 | 0 | 4.56/10.08 | 3.00/5.10 | 2.40/5.04 | 14.12/19.08
+[F1] TABLE BURST calm=1 | 1 | 100 | 69 | 22 | 47 | 0 | 0 | 0 | 4.56/10.08 | 3.21/5.35 | 2.40/5.04 | 14.24/19.08
+[F1] TABLE BURST calm=1 | 1 | 120 | 69 | 22 | 47 | 0 | 0 | 0 | 4.56/10.08 | 3.42/5.45 | 2.40/5.04 | 14.41/19.08
+[F1] TABLE BURST calm=1 | 2 | 90 | 69 | 21 | 48 | 0 | 0 | 0 | 5.44/11.69 | 3.32/5.84 | 2.72/5.84 | 14.44/20.69
+[F1] TABLE BURST calm=1 | 2 | 100 | 69 | 21 | 48 | 0 | 0 | 0 | 5.44/11.69 | 3.43/5.84 | 2.72/5.84 | 14.44/20.69
+[F1] TABLE BURST calm=1 | 2 | 120 | 69 | 21 | 48 | 0 | 0 | 0 | 5.44/11.69 | 3.74/5.84 | 2.72/5.84 | 14.44/20.69
+[F1] TABLE BURST calm=1 | 5 | 90 | 69 | 24 | 45 | 0 | 0 | 0 | 5.08/11.46 | 2.87/5.73 | 2.54/6.21 | 14.67/20.46
+[F1] TABLE BURST calm=1 | 5 | 100 | 69 | 24 | 45 | 0 | 0 | 0 | 5.08/11.46 | 2.87/5.73 | 2.58/6.24 | 14.77/20.46
+[F1] TABLE BURST calm=1 | 5 | 120 | 69 | 24 | 45 | 0 | 0 | 0 | 5.08/11.46 | 2.87/5.73 | 2.66/6.29 | 14.96/20.46
+[F1] TABLE BURST calm=0 | 0.5 | 90 | 435 | 99 | 336 | 0 | 0 | 0 | 3.67/7.77 | 1.89/4.83 | 1.93/4.24 | 13.13/17.21
+[F1] TABLE BURST calm=0 | 0.5 | 100 | 435 | 99 | 336 | 0 | 0 | 0 | 3.67/7.77 | 1.89/5.13 | 1.94/4.31 | 13.15/17.23
+[F1] TABLE BURST calm=0 | 0.5 | 120 | 435 | 99 | 336 | 0 | 0 | 0 | 3.67/7.77 | 1.89/5.38 | 2.04/4.45 | 13.17/17.49
+[F1] TABLE BURST calm=0 | 1 | 90 | 435 | 98 | 337 | 0 | 0 | 0 | 3.69/8.17 | 2.00/4.41 | 1.95/4.24 | 13.14/17.25
+[F1] TABLE BURST calm=0 | 1 | 100 | 435 | 98 | 337 | 0 | 0 | 0 | 3.69/8.17 | 2.00/4.60 | 1.99/4.25 | 13.16/17.26
+[F1] TABLE BURST calm=0 | 1 | 120 | 435 | 98 | 337 | 0 | 0 | 0 | 3.69/8.17 | 2.08/4.82 | 2.09/4.29 | 13.22/17.48
+[F1] TABLE BURST calm=0 | 2 | 90 | 435 | 105 | 330 | 0 | 0 | 0 | 3.78/9.05 | 2.07/4.80 | 2.13/4.96 | 13.08/18.41
+[F1] TABLE BURST calm=0 | 2 | 100 | 435 | 105 | 330 | 0 | 0 | 0 | 3.78/9.05 | 2.13/4.80 | 2.13/4.99 | 13.26/18.59
+[F1] TABLE BURST calm=0 | 2 | 120 | 435 | 105 | 330 | 0 | 0 | 0 | 3.78/9.05 | 2.13/4.83 | 2.14/5.05 | 13.27/18.59
+[F1] TABLE BURST calm=0 | 5 | 90 | 435 | 85 | 350 | 0 | 0 | 0 | 4.38/10.54 | 2.44/5.95 | 2.44/6.22 | 13.81/19.71
+[F1] TABLE BURST calm=0 | 5 | 100 | 435 | 85 | 350 | 0 | 0 | 0 | 4.38/10.54 | 2.44/6.19 | 2.44/6.47 | 13.88/19.85
+[F1] TABLE BURST calm=0 | 5 | 120 | 435 | 85 | 350 | 0 | 0 | 0 | 4.38/10.54 | 2.44/6.43 | 2.45/6.61 | 13.88/20.19
+[F1] TABLE BURST calm blank | 0.5 | 90 | 346 | 130 | 216 | 0 | 0 | 0 | 4.40/10.93 | 2.30/5.60 | 2.60/5.75 | 13.97/20.93
+[F1] TABLE BURST calm blank | 0.5 | 100 | 346 | 130 | 216 | 0 | 0 | 0 | 4.40/10.93 | 2.30/5.60 | 2.60/5.86 | 14.03/20.94
+[F1] TABLE BURST calm blank | 0.5 | 120 | 346 | 130 | 216 | 0 | 0 | 0 | 4.40/10.93 | 2.43/5.66 | 2.62/5.97 | 14.29/21.13
+[F1] TABLE BURST calm blank | 1 | 90 | 346 | 123 | 223 | 0 | 0 | 0 | 4.60/11.24 | 2.41/6.07 | 2.64/5.98 | 14.17/21.03
+[F1] TABLE BURST calm blank | 1 | 100 | 346 | 123 | 223 | 0 | 0 | 0 | 4.60/11.24 | 2.41/6.07 | 2.65/6.07 | 14.19/21.15
+[F1] TABLE BURST calm blank | 1 | 120 | 346 | 123 | 223 | 0 | 0 | 0 | 4.60/11.24 | 2.51/6.07 | 2.66/6.16 | 14.35/21.59
+[F1] TABLE BURST calm blank | 2 | 90 | 346 | 81 | 265 | 0 | 0 | 0 | 5.80/13.37 | 2.94/7.33 | 3.11/7.74 | 15.04/22.37
+[F1] TABLE BURST calm blank | 2 | 100 | 346 | 81 | 265 | 0 | 0 | 0 | 5.80/13.37 | 2.94/7.35 | 3.12/8.06 | 15.13/22.51
+[F1] TABLE BURST calm blank | 2 | 120 | 346 | 81 | 265 | 0 | 0 | 0 | 5.80/13.37 | 2.94/7.39 | 3.25/8.32 | 15.23/22.94
+[F1] TABLE BURST calm blank | 5 | 90 | 346 | 92 | 254 | 0 | 0 | 0 | 3.82/9.75 | 2.04/5.15 | 2.06/5.13 | 13.08/18.93
+[F1] TABLE BURST calm blank | 5 | 100 | 346 | 92 | 254 | 0 | 0 | 0 | 3.82/9.75 | 2.06/5.29 | 2.06/5.13 | 13.12/19.12
+[F1] TABLE BURST calm blank | 5 | 120 | 346 | 92 | 254 | 0 | 0 | 0 | 3.82/9.75 | 2.07/5.50 | 2.13/5.14 | 13.48/19.27
+[F1] TABLE ORDINARY | 0.5 | 90 | 5,000 | 1,245 | 3755 | 0 | 0 | 0 | 3.10/8.27 | 1.79/4.29 | 1.80/4.45 | 12.60/17.68
+[F1] TABLE ORDINARY | 0.5 | 100 | 5,000 | 1,245 | 3755 | 0 | 0 | 0 | 3.10/8.27 | 1.80/4.36 | 1.82/4.47 | 12.65/17.71
+[F1] TABLE ORDINARY | 0.5 | 120 | 5,000 | 1,245 | 3755 | 0 | 0 | 0 | 3.10/8.27 | 1.85/4.41 | 1.85/4.54 | 12.77/17.81
+[F1] TABLE ORDINARY | 1 | 90 | 5,000 | 1,236 | 3764 | 0 | 0 | 0 | 3.08/8.12 | 1.78/4.19 | 1.81/4.33 | 12.60/17.46
+[F1] TABLE ORDINARY | 1 | 100 | 5,000 | 1,236 | 3764 | 0 | 0 | 0 | 3.08/8.12 | 1.80/4.20 | 1.82/4.37 | 12.65/17.46
+[F1] TABLE ORDINARY | 1 | 120 | 5,000 | 1,236 | 3764 | 0 | 0 | 0 | 3.08/8.12 | 1.85/4.24 | 1.85/4.44 | 12.77/17.48
+[F1] TABLE ORDINARY | 2 | 90 | 5,000 | 1,188 | 3812 | 0 | 0 | 0 | 3.24/8.26 | 1.87/4.27 | 1.87/4.47 | 12.78/17.59
+[F1] TABLE ORDINARY | 2 | 100 | 5,000 | 1,188 | 3812 | 0 | 0 | 0 | 3.24/8.26 | 1.87/4.27 | 1.87/4.50 | 12.81/17.63
+[F1] TABLE ORDINARY | 2 | 120 | 5,000 | 1,188 | 3812 | 0 | 0 | 0 | 3.24/8.26 | 1.90/4.39 | 1.90/4.52 | 12.87/17.70
+[F1] TABLE ORDINARY | 5 | 90 | 5,000 | 1,212 | 3788 | 0 | 0 | 0 | 2.90/7.41 | 1.69/4.09 | 1.71/4.22 | 12.45/16.98
+[F1] TABLE ORDINARY | 5 | 100 | 5,000 | 1,212 | 3788 | 0 | 0 | 0 | 2.90/7.41 | 1.70/4.21 | 1.72/4.29 | 12.51/17.09
+[F1] TABLE ORDINARY | 5 | 120 | 5,000 | 1,212 | 3788 | 0 | 0 | 0 | 2.90/7.41 | 1.73/4.31 | 1.76/4.36 | 12.61/17.32
+[F1] COIN coin | group | moments | filled | spread med | round trip med/p90 (1 s, $100)
+[F1] COIN INJ | BURST | 13 | 4 | 0.63 | 9.72/10.12
+[F1] COIN INJ | ORDINARY | 189 | 38 | 2.24 | 11.44/14.02
+[F1] COIN LIT | BURST | 17 | 6 | 5.51 | 15.91/17.10
+[F1] COIN LIT | ORDINARY | 192 | 39 | 1.58 | 11.24/13.18
+[F1] COIN CAKE | BURST | 6 | 4 | 8.79 | 17.79/22.01
+[F1] COIN CAKE | ORDINARY | 198 | 46 | 4.50 | 13.51/16.29
+[F1] COIN ZRO | BURST | 11 | 5 | 6.35 | 15.35/18.25
+[F1] COIN ZRO | ORDINARY | 191 | 38 | 2.93 | 12.21/16.15
+[F1] COIN ETHFI | BURST | 10 | 4 | 5.15 | 14.63/17.96
+[F1] COIN ETHFI | ORDINARY | 184 | 50 | 3.05 | 12.67/17.99
+[F1] COIN PYTH | BURST | 11 | 4 | 10.21 | 19.24/29.05
+[F1] COIN PYTH | ORDINARY | 213 | 63 | 4.84 | 14.38/17.90
+[F1] COIN STRK | BURST | 17 | 5 | 3.37 | 12.37/15.11
+[F1] COIN STRK | ORDINARY | 176 | 33 | 3.53 | 13.14/14.03
+[F1] COIN APT | BURST | 12 | 4 | 3.69 | 12.69/16.32
+[F1] COIN APT | ORDINARY | 191 | 57 | 2.59 | 11.71/13.26
+[F1] COIN STABLE | BURST | 59 | 21 | 8.64 | 17.75/24.61
+[F1] COIN STABLE | ORDINARY | 168 | 42 | 4.68 | 18.32/24.68
+[F1] COIN AERO | BURST | 9 | 3 | 4.56 | 13.56/15.48
+[F1] COIN AERO | ORDINARY | 195 | 55 | 3.37 | 12.69/17.13
+[F1] COIN GRASS | BURST | 5 | 2 | 7.57 | 16.80/20.21
+[F1] COIN GRASS | ORDINARY | 193 | 53 | 5.03 | 15.02/19.19
+[F1] COIN TRUMP | BURST | 77 | 23 | 3.10 | 12.57/16.27
+[F1] COIN TRUMP | ORDINARY | 176 | 59 | 1.77 | 10.88/12.34
+[F1] COIN SPX | BURST | 7 | 2 | 3.27 | 14.66/15.23
+[F1] COIN SPX | ORDINARY | 221 | 50 | 5.11 | 15.05/20.35
+[F1] COIN CRV | BURST | 15 | 6 | 2.39 | 11.39/14.08
+[F1] COIN CRV | ORDINARY | 201 | 45 | 2.06 | 11.08/13.38
+[F1] COIN PENGU | BURST | 11 | 6 | 3.17 | 12.85/18.89
+[F1] COIN PENGU | ORDINARY | 204 | 49 | 2.74 | 12.18/15.67
+[F1] COIN FET | BURST | 8 | 4 | 4.66 | 14.14/19.10
+[F1] COIN FET | ORDINARY | 236 | 48 | 2.39 | 11.47/12.89
+[F1] COIN WLFI | BURST | 442 | 94 | 3.38 | 12.95/17.09
+[F1] COIN WLFI | ORDINARY | 148 | 41 | 2.40 | 11.48/13.52
+[F1] COIN VIRTUAL | BURST | 12 | 6 | 1.89 | 11.28/16.28
+[F1] COIN VIRTUAL | ORDINARY | 195 | 56 | 1.05 | 10.11/11.89
+[F1] COIN kBONK | BURST | 10 | 3 | 3.58 | 13.37/13.85
+[F1] COIN kBONK | ORDINARY | 217 | 67 | 4.76 | 14.85/18.12
+[F1] COIN PENDLE | BURST | 14 | 7 | 5.55 | 15.21/34.38
+[F1] COIN PENDLE | ORDINARY | 192 | 56 | 3.40 | 13.26/15.72
+[F1] COIN LDO | BURST | 21 | 6 | 4.74 | 13.82/20.49
+[F1] COIN LDO | ORDINARY | 191 | 37 | 2.17 | 11.99/13.47
+[F1] COIN OP | BURST | 17 | 2 | 4.06 | 13.17/14.61
+[F1] COIN OP | ORDINARY | 149 | 28 | 2.85 | 12.02/14.36
+[F1] COIN kFLOKI | BURST | 12 | 6 | 6.34 | 15.98/19.20
+[F1] COIN kFLOKI | ORDINARY | 177 | 50 | 4.36 | 14.61/17.89
+[F1] COIN COMP | BURST | 11 | 3 | 12.03 | 21.03/22.42
+[F1] COIN COMP | ORDINARY | 190 | 49 | 5.87 | 16.68/20.58
+[F1] COIN ENS | BURST | 12 | 7 | 9.64 | 18.64/23.49
+[F1] COIN ENS | ORDINARY | 217 | 44 | 5.81 | 15.36/20.52
+[F1] COIN WIF | BURST | 11 | 6 | 4.05 | 14.20/20.22
+[F1] COIN WIF | ORDINARY | 196 | 43 | 2.25 | 11.71/14.09
+[F1] DONE

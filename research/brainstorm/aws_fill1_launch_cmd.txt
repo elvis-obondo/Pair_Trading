@@ -1,0 +1,22 @@
+# FILL1 first test launch (design FILL1_DESIGN.md, checker GO 2026-12-18; code checker GO + the user's own yes needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/fill1.py, research/brainstorm/logs/spike3/labels26.log,
+#   research/brainstorm/logs/spike3_data/tokyo_labels26.log -> s3://pair-trading-hl-289869684922/brainstorm/fill1/payload/<sha>.tar.gz (key absent);
+#   sha substituted into aws_fill1_userdata.sh -> aws_fill1_userdata_run.sh (untracked).
+# us-east-2, AL2023 arm64 from SSM, default subnet, 40 GB gp3, spot MaxPrice 0.45 (m6g.4xlarge, else m7g.4xlarge, zones a/b/c), on-demand fallback
+# only if the user's yes covers it. Terminate on shutdown; hard stop 2 h.
+A=~/.local/bin/aws; AMI=$($A ssm get-parameter --region us-east-2 --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 --query Parameter.Value --output text)
+for T in m6g.4xlarge m7g.4xlarge; do for Z in us-east-2a us-east-2b us-east-2c; do
+  SUB=$($A ec2 describe-subnets --region us-east-2 --filters Name=default-for-az,Values=true Name=availability-zone,Values=$Z --query 'Subnets[0].SubnetId' --output text)
+  $A ec2 run-instances --region us-east-2 --image-id "$AMI" --instance-type $T --subnet-id "$SUB" --iam-instance-profile Name=hl-build2-ec2 \
+    --instance-initiated-shutdown-behavior terminate --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.45,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+    --block-device-mappings 'DeviceName=/dev/xvda,Ebs={VolumeSize=40,VolumeType=gp3,DeleteOnTermination=true}' \
+    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=fill1},{Key=Project,Value=pair-trading}]' \
+    --user-data file://research/brainstorm/aws_fill1_userdata_run.sh --query 'Instances[0].InstanceId' --output text && break 2
+done; done
+# Worst case: 2 h x 0.45 = 0.90 machine; labels Tokyo -> us-east-2 about 1.5 GB x 0.09 = 0.14; l2Book us-east-1 -> us-east-2 at most ~25 GB x 0.01 = 0.25;
+#   requester-pays GETs (at most a few thousand) < 0.01. Under $1.50 in all.
+# Watcher: INSTANCE_ID=<id> REGION=us-east-2 AWS_BIN=~/.local/bin/aws ./research/model/aws_rebuild1_watcher.sh
+# LAUNCHED 2026-12-18 (checker GO + user yes): payload sha c21ed4dd729f11b2b69db915590c88a8719bbf43dd4e5803dd27448d617cfdf5 (fill1.py e8cdea3191d5);
+#   i-083e1c58c3b94529f m6g.4xlarge spot, us-east-2c (2a and 2b: InsufficientInstanceCapacity).
+# LAUNCHED 2026-12-19 r2 (STALE_S 10 s; checker GO + user yes): payload sha f9cfc7c8324e4f10a0ac8565b164b672b89e00a722a0c3abb3ff13f50835c016
+#   (fill1.py 6d5ffb71f20e); i-0d15b79d276af532b m6g.4xlarge spot, us-east-2a.
