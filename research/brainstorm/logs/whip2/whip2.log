@@ -1,0 +1,151 @@
+[WH2] selftest PASS
+[WH2] selftest_more PASS
+[WH2] p03 rows 1,518, hits 327
+[WH2] alarm days 243; ticks days read 275
+[WH2] status: traded 1,485; no side 8; skipped 25; rows 1,518
+[WH2] price_norm in % of price: median 0.173 [0.143, 0.203]; 3x isolated liquidation distance 33.33 % read in x: median 192.7 [164.4, 232.3] (an upper bound)
+[WH2] == hit: alarms 327; traded 327; no side 0; skipped 0; long 136 short 191; side matched DIR5 0.709; entry delay s median 1.791 max 51.474
+[WH2]    W 300 s: no trade in W 0; STOPPED share 1x 0.612; 2x 0.474; 3x 0.373; 5x 0.260; 7.5x 0.144
+[WH2]    W 300 s: MAE x 0.440 [0.000, 1.501] p90 2.797 (n 327)
+[WH2]    W 300 s: MAE % 0.069 [0.000, 0.245] p90 0.520 (n 327)
+[WH2]    W 300 s: TABLE stop | target | target first | stop first | neither (shares of traded)
+[WH2]    W 300 s: TABLE 1x | 3x | 0.538 | 0.456 | 0.006
+[WH2]    W 300 s: TABLE 1x | 5x | 0.443 | 0.523 | 0.034
+[WH2]    W 300 s: TABLE 1x | 7.5x | 0.309 | 0.569 | 0.122
+[WH2]    W 300 s: TABLE 2x | 3x | 0.639 | 0.318 | 0.043
+[WH2]    W 300 s: TABLE 2x | 5x | 0.526 | 0.376 | 0.098
+[WH2]    W 300 s: TABLE 2x | 7.5x | 0.367 | 0.419 | 0.214
+[WH2]    W 300 s: TABLE 3x | 3x | 0.700 | 0.242 | 0.058
+[WH2]    W 300 s: TABLE 3x | 5x | 0.575 | 0.291 | 0.135
+[WH2]    W 300 s: TABLE 3x | 7.5x | 0.391 | 0.330 | 0.278
+[WH2]    W 300 s: TABLE 5x | 3x | 0.737 | 0.150 | 0.113
+[WH2]    W 300 s: TABLE 5x | 5x | 0.599 | 0.190 | 0.211
+[WH2]    W 300 s: TABLE 5x | 7.5x | 0.416 | 0.226 | 0.358
+[WH2]    W 300 s: TABLE 7.5x | 3x | 0.740 | 0.083 | 0.177
+[WH2]    W 300 s: TABLE 7.5x | 5x | 0.606 | 0.098 | 0.297
+[WH2]    W 300 s: TABLE 7.5x | 7.5x | 0.422 | 0.119 | 0.459
+[WH2]    W 1800 s: no trade in W 0; STOPPED share 1x 0.792; 2x 0.700; 3x 0.609; 5x 0.471; 7.5x 0.327
+[WH2]    W 1800 s: MAE x 0.715 [0.072, 2.378] p90 5.166 (n 327)
+[WH2]    W 1800 s: MAE % 0.127 [0.012, 0.425] p90 0.857 (n 327)
+[WH2]    W 1800 s: TABLE stop | target | target first | stop first | neither (shares of traded)
+[WH2]    W 1800 s: TABLE 1x | 3x | 0.541 | 0.459 | 0.000
+[WH2]    W 1800 s: TABLE 1x | 5x | 0.456 | 0.535 | 0.009
+[WH2]    W 1800 s: TABLE 1x | 7.5x | 0.352 | 0.612 | 0.037
+[WH2]    W 1800 s: TABLE 2x | 3x | 0.657 | 0.343 | 0.000
+[WH2]    W 1800 s: TABLE 2x | 5x | 0.569 | 0.422 | 0.009
+[WH2]    W 1800 s: TABLE 2x | 7.5x | 0.437 | 0.502 | 0.061
+[WH2]    W 1800 s: TABLE 3x | 3x | 0.725 | 0.269 | 0.006
+[WH2]    W 1800 s: TABLE 3x | 5x | 0.636 | 0.346 | 0.018
+[WH2]    W 1800 s: TABLE 3x | 7.5x | 0.492 | 0.422 | 0.086
+[WH2]    W 1800 s: TABLE 5x | 3x | 0.777 | 0.199 | 0.024
+[WH2]    W 1800 s: TABLE 5x | 5x | 0.688 | 0.263 | 0.049
+[WH2]    W 1800 s: TABLE 5x | 7.5x | 0.538 | 0.330 | 0.131
+[WH2]    W 1800 s: TABLE 7.5x | 3x | 0.820 | 0.119 | 0.061
+[WH2]    W 1800 s: TABLE 7.5x | 5x | 0.722 | 0.162 | 0.116
+[WH2]    W 1800 s: TABLE 7.5x | 7.5x | 0.557 | 0.220 | 0.223
+[WH2] == false: alarms 1,191; traded 1,158; no side 8; skipped 25; long 496 short 662; side matched DIR5 0.415; entry delay s median 3.027 max 60.819
+[WH2]    W 300 s: no trade in W 0; STOPPED share 1x 0.702; 2x 0.510; 3x 0.355; 5x 0.162; 7.5x 0.045
+[WH2]    W 300 s: MAE x 0.356 [0.000, 1.077] p90 2.151 (n 1,158)
+[WH2]    W 300 s: MAE % 0.062 [0.000, 0.185] p90 0.379 (n 1,158)
+[WH2]    W 300 s: TABLE stop | target | target first | stop first | neither (shares of traded)
+[WH2]    W 300 s: TABLE 1x | 3x | 0.193 | 0.666 | 0.142
+[WH2]    W 300 s: TABLE 1x | 5x | 0.088 | 0.688 | 0.224
+[WH2]    W 300 s: TABLE 1x | 7.5x | 0.028 | 0.699 | 0.274
+[WH2]    W 300 s: TABLE 2x | 3x | 0.235 | 0.486 | 0.279
+[WH2]    W 300 s: TABLE 2x | 5x | 0.104 | 0.501 | 0.395
+[WH2]    W 300 s: TABLE 2x | 7.5x | 0.034 | 0.507 | 0.459
+[WH2]    W 300 s: TABLE 3x | 3x | 0.250 | 0.332 | 0.418
+[WH2]    W 300 s: TABLE 3x | 5x | 0.110 | 0.347 | 0.543
+[WH2]    W 300 s: TABLE 3x | 7.5x | 0.035 | 0.351 | 0.613
+[WH2]    W 300 s: TABLE 5x | 3x | 0.262 | 0.153 | 0.585
+[WH2]    W 300 s: TABLE 5x | 5x | 0.114 | 0.161 | 0.725
+[WH2]    W 300 s: TABLE 5x | 7.5x | 0.036 | 0.161 | 0.802
+[WH2]    W 300 s: TABLE 7.5x | 3x | 0.266 | 0.041 | 0.693
+[WH2]    W 300 s: TABLE 7.5x | 5x | 0.116 | 0.044 | 0.840
+[WH2]    W 300 s: TABLE 7.5x | 7.5x | 0.037 | 0.044 | 0.919
+[WH2]    W 1800 s: no trade in W 0; STOPPED share 1x 0.856; 2x 0.753; 3x 0.640; 5x 0.450; 7.5x 0.255
+[WH2]    W 1800 s: MAE x 1.099 [0.187, 2.891] p90 5.214 (n 1,158)
+[WH2]    W 1800 s: MAE % 0.183 [0.033, 0.491] p90 0.953 (n 1,158)
+[WH2]    W 1800 s: TABLE stop | target | target first | stop first | neither (shares of traded)
+[WH2]    W 1800 s: TABLE 1x | 3x | 0.244 | 0.748 | 0.008
+[WH2]    W 1800 s: TABLE 1x | 5x | 0.170 | 0.802 | 0.028
+[WH2]    W 1800 s: TABLE 1x | 7.5x | 0.108 | 0.840 | 0.052
+[WH2]    W 1800 s: TABLE 2x | 3x | 0.346 | 0.634 | 0.020
+[WH2]    W 1800 s: TABLE 2x | 5x | 0.237 | 0.696 | 0.066
+[WH2]    W 1800 s: TABLE 2x | 7.5x | 0.153 | 0.735 | 0.112
+[WH2]    W 1800 s: TABLE 3x | 3x | 0.416 | 0.536 | 0.047
+[WH2]    W 1800 s: TABLE 3x | 5x | 0.289 | 0.594 | 0.117
+[WH2]    W 1800 s: TABLE 3x | 7.5x | 0.183 | 0.625 | 0.192
+[WH2]    W 1800 s: TABLE 5x | 3x | 0.493 | 0.377 | 0.130
+[WH2]    W 1800 s: TABLE 5x | 5x | 0.351 | 0.416 | 0.233
+[WH2]    W 1800 s: TABLE 5x | 7.5x | 0.222 | 0.435 | 0.343
+[WH2]    W 1800 s: TABLE 7.5x | 3x | 0.541 | 0.204 | 0.256
+[WH2]    W 1800 s: TABLE 7.5x | 5x | 0.387 | 0.232 | 0.381
+[WH2]    W 1800 s: TABLE 7.5x | 7.5x | 0.245 | 0.245 | 0.509
+[WH2] == all: alarms 1,518; traded 1,485; no side 8; skipped 25; long 632 short 853; side matched DIR5 0.480; entry delay s median 2.605 max 60.819
+[WH2]    W 300 s: no trade in W 0; STOPPED share 1x 0.682; 2x 0.502; 3x 0.359; 5x 0.184; 7.5x 0.067
+[WH2]    W 300 s: MAE x 0.367 [0.000, 1.142] p90 2.334 (n 1,485)
+[WH2]    W 300 s: MAE % 0.063 [0.000, 0.198] p90 0.408 (n 1,485)
+[WH2]    W 300 s: TABLE stop | target | target first | stop first | neither (shares of traded)
+[WH2]    W 300 s: TABLE 1x | 3x | 0.269 | 0.620 | 0.112
+[WH2]    W 300 s: TABLE 1x | 5x | 0.166 | 0.652 | 0.182
+[WH2]    W 300 s: TABLE 1x | 7.5x | 0.090 | 0.670 | 0.240
+[WH2]    W 300 s: TABLE 2x | 3x | 0.324 | 0.449 | 0.227
+[WH2]    W 300 s: TABLE 2x | 5x | 0.197 | 0.473 | 0.329
+[WH2]    W 300 s: TABLE 2x | 7.5x | 0.107 | 0.488 | 0.405
+[WH2]    W 300 s: TABLE 3x | 3x | 0.349 | 0.312 | 0.339
+[WH2]    W 300 s: TABLE 3x | 5x | 0.212 | 0.335 | 0.453
+[WH2]    W 300 s: TABLE 3x | 7.5x | 0.114 | 0.347 | 0.539
+[WH2]    W 300 s: TABLE 5x | 3x | 0.366 | 0.152 | 0.481
+[WH2]    W 300 s: TABLE 5x | 5x | 0.221 | 0.167 | 0.612
+[WH2]    W 300 s: TABLE 5x | 7.5x | 0.120 | 0.176 | 0.704
+[WH2]    W 300 s: TABLE 7.5x | 3x | 0.370 | 0.050 | 0.580
+[WH2]    W 300 s: TABLE 7.5x | 5x | 0.224 | 0.056 | 0.721
+[WH2]    W 300 s: TABLE 7.5x | 7.5x | 0.122 | 0.061 | 0.818
+[WH2]    W 1800 s: no trade in W 0; STOPPED share 1x 0.842; 2x 0.741; 3x 0.633; 5x 0.455; 7.5x 0.271
+[WH2]    W 1800 s: MAE x 0.989 [0.156, 2.791] p90 5.207 (n 1,485)
+[WH2]    W 1800 s: MAE % 0.173 [0.026, 0.485] p90 0.931 (n 1,485)
+[WH2]    W 1800 s: TABLE stop | target | target first | stop first | neither (shares of traded)
+[WH2]    W 1800 s: TABLE 1x | 3x | 0.310 | 0.684 | 0.006
+[WH2]    W 1800 s: TABLE 1x | 5x | 0.233 | 0.743 | 0.024
+[WH2]    W 1800 s: TABLE 1x | 7.5x | 0.162 | 0.790 | 0.048
+[WH2]    W 1800 s: TABLE 2x | 3x | 0.415 | 0.570 | 0.015
+[WH2]    W 1800 s: TABLE 2x | 5x | 0.310 | 0.636 | 0.054
+[WH2]    W 1800 s: TABLE 2x | 7.5x | 0.215 | 0.684 | 0.101
+[WH2]    W 1800 s: TABLE 3x | 3x | 0.484 | 0.477 | 0.038
+[WH2]    W 1800 s: TABLE 3x | 5x | 0.366 | 0.539 | 0.095
+[WH2]    W 1800 s: TABLE 3x | 7.5x | 0.251 | 0.580 | 0.168
+[WH2]    W 1800 s: TABLE 5x | 3x | 0.556 | 0.337 | 0.107
+[WH2]    W 1800 s: TABLE 5x | 5x | 0.425 | 0.382 | 0.193
+[WH2]    W 1800 s: TABLE 5x | 7.5x | 0.292 | 0.412 | 0.296
+[WH2]    W 1800 s: TABLE 7.5x | 3x | 0.602 | 0.185 | 0.213
+[WH2]    W 1800 s: TABLE 7.5x | 5x | 0.461 | 0.217 | 0.323
+[WH2]    W 1800 s: TABLE 7.5x | 7.5x | 0.314 | 0.240 | 0.446
+[WH2] PER COIN coin | traded | hits traded | stopped at 3x in 300 s
+[WH2] PER COIN AERO | 66 | 11 | 0.333
+[WH2] PER COIN APT | 43 | 13 | 0.302
+[WH2] PER COIN CAKE | 35 | 9 | 0.343
+[WH2] PER COIN COMP | 62 | 15 | 0.419
+[WH2] PER COIN CRV | 65 | 10 | 0.338
+[WH2] PER COIN ENS | 47 | 7 | 0.298
+[WH2] PER COIN ETHFI | 54 | 14 | 0.278
+[WH2] PER COIN FET | 55 | 10 | 0.345
+[WH2] PER COIN GRASS | 45 | 13 | 0.289
+[WH2] PER COIN INJ | 56 | 9 | 0.411
+[WH2] PER COIN LDO | 73 | 20 | 0.452
+[WH2] PER COIN LIT | 41 | 8 | 0.488
+[WH2] PER COIN OP | 56 | 9 | 0.429
+[WH2] PER COIN PENDLE | 55 | 10 | 0.345
+[WH2] PER COIN PENGU | 83 | 19 | 0.313
+[WH2] PER COIN PYTH | 56 | 8 | 0.375
+[WH2] PER COIN SPX | 43 | 14 | 0.349
+[WH2] PER COIN STABLE | 52 | 10 | 0.404
+[WH2] PER COIN STRK | 52 | 12 | 0.327
+[WH2] PER COIN TRUMP | 105 | 25 | 0.371
+[WH2] PER COIN VIRTUAL | 51 | 16 | 0.392
+[WH2] PER COIN WIF | 89 | 16 | 0.303
+[WH2] PER COIN WLFI | 79 | 17 | 0.367
+[WH2] PER COIN ZRO | 37 | 12 | 0.324
+[WH2] PER COIN kBONK | 59 | 13 | 0.424
+[WH2] PER COIN kFLOKI | 26 | 7 | 0.231
+[WH2] DONE

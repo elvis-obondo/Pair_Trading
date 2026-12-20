@@ -1,0 +1,13 @@
+# WHIP2 whipsaw search launch (user yes 2026-12-19 "Go"; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/whip2.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/whip2/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_whip2_userdata.sh -> aws_whip2_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=whip2},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_whip2_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 60 min hard stop x 0.20 MaxPrice + 30 GB gp3 for 1 h = ~$0.21. If spot is refused, on-demand r7i.large (~$0.16/h) ~$0.17.
+# LAUNCHED 2026-12-19 (checker GO + user yes): payload sha 8cfacf0e592da83fe07a54d6d9d8a7995f755c3854785c30180ea7f0b1dd1dcb (whip2.py 633c3b8c2ec7); _run d9319f12325e; i-0411ac4a17cb06cad r7i.large spot ap-northeast-1.
