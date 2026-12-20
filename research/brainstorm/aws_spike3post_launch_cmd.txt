@@ -1,0 +1,14 @@
+# SPIKE3-POST launch (brief docs/prompts/SPIKE3_POST.md; checker GO + user yes needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/spike3_post.py and
+#   research/brainstorm/logs/spike3/full1_aws/i-0c1ea932869a1946c/spike3s3-run.log (the search log receipt R0 reads)
+#   -> s3://pair-trading-hl-289869684922/brainstorm/spike3/post/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_spike3post_userdata.sh -> aws_spike3post_userdata_run.sh.
+# On-demand (spot quota has been taken by the rebuild machine before).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.xlarge \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=spike3-post},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_spike3post_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 1 h hard stop on-demand r7i.xlarge (~$0.33/h Tokyo) + 30 GB gp3 for 1 h = ~$0.35. Expected ~20-30 min, ~$0.15.
+# LAUNCHED 2026-12-19 (user yes, checker GO): payload sha feaa7bce91464512ecaa14fc52a4f3e98f409d46c19ca5b82d8e33eadb205526 (spike3_post.py 428304fb9fa0, search log); user data _run 34588a912f0a; on-demand i-0df093dc247bea81d.
