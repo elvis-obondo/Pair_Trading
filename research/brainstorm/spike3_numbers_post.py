@@ -1,9 +1,10 @@
 """Print NUMBERS.md [SPIKE3-POST] from the SPIKE3-POST run logs (every figure is read from the logs; nothing typed).
 
     python -I research/brainstorm/spike3_numbers_post.py <post_log> <run_log> <where_log> <where_run_log>
-    <coin_log> <coin_run_log> <score_log> <score_run_log>
+    <coin_log> <coin_run_log> <score_log> <score_run_log> <ticks_log> <ticks_run_log> <talarms_log> <talarms_run_log>
     (research/brainstorm/logs/spike3/post/spike3_post.log, spike3post.log, where/spike3_post_where.log, where/spike3post.log,
-     coin/spike3_post_coin.log, coin/spike3post.log, score/spike3_post_score.log, score/spike3post.log)
+     coin/spike3_post_coin.log, coin/spike3post.log, score/spike3_post_score.log, score/spike3post.log,
+     ../ticks/spike3_ticks.log, ../ticks/spike3ticks.log, ../ticks/alarms/spike3_ticks_alarms.log, ../ticks/alarms/spike3ticks.log)
 
 <post_log> = spike3_post.py's own log; <run_log> = the machine's wrapper log (sha lines, exit). Brief: docs/prompts/SPIKE3_POST.md.
 Shows the calm top-20-a-day view (the search's own score setting) in full and the other settings where the brief asks; every table of the run
@@ -12,7 +13,8 @@ is in the log and in s3://pair-trading-hl-289869684922/brainstorm/spike3/post/po
 import io, sys
 import pandas as pd
 
-PL, RL, WL, WRL, CL, CRL, SCL, SCRL = sys.argv[1:9]   # + follow-ups (user 2026-12-19): where/, coin/, score/ logs (each: own log, wrapper)
+PL, RL, WL, WRL, CL, CRL, SCL, SCRL, TPL, TPRL, TAL, TARL = sys.argv[1:13]   # + follow-ups (user 2026-12-19): where/, coin/, score/,
+#   ticks pull and ticks alarms logs (each: own log, wrapper)
 L = open(PL).read().splitlines()
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
 
@@ -157,4 +159,33 @@ for s_ in open(SCRL).read().splitlines():
     if s_.startswith("[POST-T] payload sha256") or s_.startswith("[POST-T] sha256") or s_.startswith("[POST-T] job score"):
         out(s_)
 out("\n".join(x for x in open(SCL).read().splitlines() if x.strip()))
+out("```")
+
+import re
+out("\nFOLLOW-UP 4 (user 2026-12-19): trade by trade from the alarm to the peak, every distinct alarm (hits and false alarms).")
+out("Step 1, the pull: research/brainstorm/spike3_ticks.py reads every hourly by-block fill file of 2025-12-31 .. 2026-10-14 (requester-pays "
+    "node archive) and keeps the one-taker-side trades on the 26 coins; receipt per day: the on-book trades rebuild build2 d3 minute bars exactly. "
+    "Output s3://pair-trading-hl-289869684922/brainstorm/spike3/ticks/day/ (no wallets in any log).")
+rows = [re.search(r"\[SP3T\] (\d{8}):.*trades ([\d,]+) \(on book ([\d,]+)\).*receipt (PASS|FAIL)", x) for x in open(TPL).read().splitlines()]
+rows = [r for r in rows if r]
+tr = [int(r.group(2).replace(",", "")) for r in rows]; ob = [int(r.group(3).replace(",", "")) for r in rows]; off = [a - b for a, b in zip(tr, ob)]
+out("```")
+for s_ in open(TPRL).read().splitlines():
+    if s_.startswith("[TICKS-T] payload sha256") or s_.startswith("[TICKS-T] sha256") or s_.startswith("[TICKS-T] days "):
+        out(s_)
+out(f"days {len(rows)}; distinct days {len({r.group(1) for r in rows})}; receipt PASS {sum(r.group(4) == 'PASS' for r in rows)}; "
+    f"trades {sum(tr):,}; on book {sum(ob):,}; off-book trades {sum(off):,} on {sum(o > 0 for o in off)} days (most on one day: {max(off):,})")
+out("```")
+out("Step 2, the measures: research/brainstorm/spike3_ticks_alarms.py. T0 = the end of the alarm minute; p0 = the last ON-BOOK trade at or "
+    "before T0. Moves use trade prices, which bounce between bid and ask, so peak5 here is not the mid-based big5 of the tables above. "
+    "dir = the side of the biggest move in 300 s; the path is aligned to it (same convention as aln), so for small false-alarm moves dir is "
+    "noise. An order = trades with the same taker and ms time, a proxy for one taker order. p03 = the model's alarms in the saved top-50-a-day "
+    "list with score p >= 0.03: one fixed threshold applied across ten monthly refits whose p scales differ, and taken from inside the top-50 "
+    "list, so it is not the live cutoff rule; the ALL p03 group is cut short by the list (days with all 50 at p >= 0.03 are counted in the "
+    "log for CALM; ALL is cut on many days). No spread or fees. Every table of the log:")
+out("```")
+for s_ in open(TARL).read().splitlines():
+    if s_.startswith("[TICKS-T] payload sha256") or s_.startswith("[TICKS-T] sha256") or s_.startswith("[TICKS-T] job alarms"):
+        out(s_)
+out("\n".join(x for x in open(TAL).read().splitlines() if x.strip() and not x.startswith("[SP3TA] day ") and not x.startswith("\t")))
 out("```")
