@@ -1,0 +1,13 @@
+# EXIT1 trade results printout launch (user yes 2026-12-19; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/exit1_results.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/exit1_results/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_exit1res_userdata.sh -> aws_exit1res_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type m7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=exit1-results},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_exit1res_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 30 min hard stop x 0.20 MaxPrice + 30 GB gp3 for 30 min = ~$0.10. If spot is refused, on-demand m7i.large (~$0.13/h) ~$0.07.
+# LAUNCHED 2026-12-19 (checker GO + user yes): payload sha 1c68058bf4b9fad420249ef88531f5a353693f4ab2ba004e09c9b192e2a5fd77 (exit1_results.py e4a05fcf4bf6), i-009b909eea457ea8f m7i.large spot ap-northeast-1.
