@@ -7,17 +7,18 @@ exec > >(tee /var/log/spike3ticks.log > /dev/console) 2>&1
 # Reads (read only): s3://hl-mainnet-node-data/node_fills_by_block/hourly/ (requester pays), brainstorm/coins26/coins26.txt,
 #   build2/d3/day/{D}.parquet (receipt). Writes only brainstorm/spike3/ticks/ (new prefix): day/{D}.parquet, day/{D}_meta.json, logs/<instance>/.
 # Placeholders substituted before launch into aws_spike3ticks_userdata_run.sh: __PAYLOAD_SHA__, __JOB__.
+# JOB=samples: 100 sample charts (spike3_ticks_samples.py; same inputs as alarms; writes brainstorm/spike3/ticks/samples/).
 # JOB=pull: step 1 (spike3_ticks.py, per day). JOB=alarms: step 2 (spike3_ticks_alarms.py; reads ticks/day/ and brainstorm/spike3/post/
 #   post_alarms.parquet; writes brainstorm/spike3/ticks/alarms/).
 EXPECTED_SHA="__PAYLOAD_SHA__"; JOB="__JOB__"
-case $JOB in pull|alarms) ;; *) echo "[TICKS-T] bad JOB $JOB"; exit 1;; esac
+case $JOB in pull|alarms|samples) ;; *) echo "[TICKS-T] bad JOB $JOB"; exit 1;; esac
 BB=s3://pair-trading-hl-289869684922; REGION=ap-northeast-1; D=/data/ticks; NPAR=14
 FIRST=20251231; LAST=20261014
 TOKEN=$(curl -sf --max-time 3 -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600" 2>/dev/null) || TOKEN=""
 INSTANCE_ID=""
 [ -n "$TOKEN" ] && INSTANCE_ID=$(curl -sf --max-time 3 -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id 2>/dev/null) || true
 [ -n "$INSTANCE_ID" ] || INSTANCE_ID="$(hostname)-$(date +%s)"
-LOG_PREFIX="$BB/brainstorm/spike3/ticks/logs/${INSTANCE_ID}/"; AWS_BIN=""; RL=/root/Pair_Trading/research/brainstorm/logs/spike3/ticks/spike3_ticks.log; [ "$JOB" = alarms ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/ticks/spike3_ticks_alarms.log
+LOG_PREFIX="$BB/brainstorm/spike3/ticks/logs/${INSTANCE_ID}/"; AWS_BIN=""; RL=/root/Pair_Trading/research/brainstorm/logs/spike3/ticks/spike3_ticks.log; [ "$JOB" = alarms ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/ticks/spike3_ticks_alarms.log; [ "$JOB" = samples ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/ticks/spike3_ticks_samples.log
 sync_logs() {
   [ -n "$AWS_BIN" ] && [ -x "$AWS_BIN" ] || return 0
   "$AWS_BIN" s3 cp /var/log/spike3ticks.log "${LOG_PREFIX}spike3ticks.log" --region $REGION >/dev/null 2>&1 || echo "[TICKS-T] run log upload FAILED"
@@ -49,15 +50,16 @@ echo "[TICKS-T] payload sha256 $ACTUAL_SHA (expected $EXPECTED_SHA)"
 tar xzf /tmp/payload.tar.gz -C /root/Pair_Trading/
 cd /root/Pair_Trading; mkdir -p research/brainstorm/logs/spike3/ticks
 "$AWS_BIN" s3 cp --only-show-errors $BB/brainstorm/coins26/coins26.txt $D/coins26.txt || { echo "[TICKS-T] coins26 download failed"; exit 1; }
-if [ "$JOB" = alarms ]; then
+if [ "$JOB" = alarms ] || [ "$JOB" = samples ]; then
+  SCR=spike3_ticks_alarms.py; OP=alarms; [ "$JOB" = samples ] && { SCR=spike3_ticks_samples.py; OP=samples; }
   /opt/awsv/bin/uv pip install -q --python /opt/v/bin/python matplotlib==3.10.9 || { echo "[TICKS-T] matplotlib install failed"; exit 1; }
   mkdir -p $D/day
   "$AWS_BIN" s3 cp --only-show-errors --recursive $BB/brainstorm/spike3/ticks/day/ $D/day/ --exclude "*" --include "*.parquet" || { echo "[TICKS-T] ticks download failed"; exit 1; }
   "$AWS_BIN" s3 cp --only-show-errors $BB/brainstorm/spike3/post/post_alarms.parquet $D/post_alarms.parquet || { echo "[TICKS-T] alarm table download failed"; exit 1; }
-  echo "[TICKS-T] sha256 spike3_ticks_alarms.py: $(sha256sum research/brainstorm/spike3_ticks_alarms.py | awk '{print $1}'); post_alarms: $(sha256sum $D/post_alarms.parquet | awk '{print $1}'); ticks days $(ls $D/day | wc -l) $(date -u)"
-  /usr/bin/time -v /opt/v/bin/python -I research/brainstorm/spike3_ticks_alarms.py $D/post_alarms.parquet $D/day $D/out > $RL 2>&1; RC=$?
-  echo "[TICKS-T] job alarms, run exit $RC $(date -u)"; cat $RL
-  "$AWS_BIN" s3 sync --only-show-errors $D/out/ $BB/brainstorm/spike3/ticks/alarms/ || echo "[TICKS-T] output upload FAILED"
+  echo "[TICKS-T] sha256 $SCR: $(sha256sum research/brainstorm/$SCR | awk '{print $1}'); post_alarms: $(sha256sum $D/post_alarms.parquet | awk '{print $1}'); ticks days $(ls $D/day | wc -l) $(date -u)"
+  /usr/bin/time -v /opt/v/bin/python -I research/brainstorm/$SCR $D/post_alarms.parquet $D/day $D/out > $RL 2>&1; RC=$?
+  echo "[TICKS-T] job $JOB, run exit $RC $(date -u)"; cat $RL
+  "$AWS_BIN" s3 sync --only-show-errors $D/out/ $BB/brainstorm/spike3/ticks/$OP/ || echo "[TICKS-T] output upload FAILED"
   exit $RC
 fi
 "$AWS_BIN" s3 ls --request-payer requester --recursive s3://hl-mainnet-node-data/node_fills_by_block/hourly/ > $D/listing.txt || { echo "[TICKS-T] archive listing failed"; exit 1; }

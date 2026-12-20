@@ -14,3 +14,4 @@
 # Step 2 (JOB=alarms): the same command with --instance-type r7i.2xlarge and VolumeSize 30, tag Name=spike3-ticks-alarms.
 #   Worst case 3 h x ~$0.66/h = ~$2; expected ~30 min.
 # LAUNCHED 2026-12-19 step 2 (user yes, checker GO): payload sha 0199d23ea60f3bb823ab6041af0a0bf78bb24aef0dc2abec06b2d86c062a8854 (spike3_ticks_alarms.py 3a09f0f564a2); _run 8cc84690845160536ccf; on-demand i-015b5559df269d4a6.
+# LAUNCHED 2026-12-19 samples (user yes, checker GO): payload sha ba40921bebc821b8d1ce79e936d2aac821fbb3fac91caadc965e1c873d5bf9eb (spike3_ticks_samples.py 92063df53f2e); _run 9ad6ce98c0cc; r7i.2xlarge 30 GB on-demand i-0379efafaded7fa93.
