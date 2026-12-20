@@ -269,4 +269,54 @@ pre1_pct  0.089 [0.034, 0.190]  0.118 [0.046, 0.294]  0.233 [0.078, 0.491]  0.15
 pre1_x    0.497 [0.196, 1.052]  0.741 [0.252, 1.795]  1.352 [0.436, 2.722]  0.947 [0.317, 2.651]  0.269 [0.106, 0.538]
 pre5_pct  0.333 [0.141, 0.660]  0.448 [0.218, 0.789]  0.638 [0.275, 1.005]  0.476 [0.200, 0.880]  0.122 [0.053, 0.238]
 pre5_x    1.933 [0.841, 3.524]  2.516 [1.195, 4.493]  3.812 [1.587, 5.533]  2.813 [1.143, 5.549]  0.661 [0.289, 1.256]
+
+FOLLOW-UP (user 2026-12-19): where the hit alarms fall inside the burst, and how near the false alarms were to a burst in time.
+Code: research/brainstorm/spike3_post_where.py (reads post_alarms.parquet and the labels only). Burst run = consecutive y = 1 minutes; offset 0 = the run's first minute (the earliest warning the label allows). CALM hits cannot have offset >= 5 (calm excludes y = 1 at m-5 and earlier), so off5plus = 0 there by construction. A false alarm with a y = 1 minute 1-5 before it (for CALM really 1-4: calm excludes y = 1 at m-364..m-5, spike3_labels.py, so CALM last_6-30 and last_31-360 are 0 by construction): the 7.5x move measured from a minute 1-4 before the alarm was at least partly made by the alarm minute (measured from the alarm minute it falls short of 7.5x). A 5-minute run is five forward windows before one jump, so offset 4 = the last minute before the jump, offset 0 = five minutes ahead of it.
+[POST-T] payload sha256 57c807723c7831061ec37d5dbd63031b53ad89f44e307f2bcea703dd64828a30 (expected 57c807723c7831061ec37d5dbd63031b53ad89f44e307f2bcea703dd64828a30)
+[POST-T] sha256 spike3_post_where.py: 764911bd1c0c4e6105ce8199afd1c0f1f2e9d9f61aded965497b0841cb3171ec; post_alarms: 331b53b65fea43b0640542609d0048c7ab8ee1172ee55ba5b237a0e6821cebd1; labels 26 files Sun Dec 20 00:47:31 UTC 2026
+[POST-T] job where, run exit 0 Sun Dec 20 00:47:33 UTC 2026
+[SP3W] RECEIPT PASS: 56,300 alarms; y equals the labels on every alarm; all 3,848 hit alarms sit inside a burst run
+[SP3W] HIT ALARMS: where they fall inside the burst run (offset = minutes after the run's first labelled minute; 0 = the earliest warning the label allows; start_to_7.5x = offset + warning minute = minutes from the run's first minute to the 7.5x price level):
+ set      who  N  hits  off0  off1  off2  off3  off4  off5plus  share_off0  median_offset  median_run_len  median_start_to_7.5x
+ ALL    model  5   411    56    35    15    18    55       232      0.1363            5.0             7.0                   6.0
+ ALL    model 20  1058   176   110    71    55   175       471      0.1664            4.0             6.0                   6.0
+ ALL    model 50  1667   368   188   124   105   272       610      0.2208            4.0             5.0                   5.0
+ ALL baseline  5   222    55    34    16     6     0       111      0.2477            4.0             8.0                   7.0
+ ALL baseline 20   643   198   103    54    19     1       268      0.3079            2.0             6.0                   6.0
+ ALL baseline 50  1166   414   190    97    42     8       415      0.3551            1.0             5.0                   5.0
+CALM    model  5   225    16    12    14    21   162         0      0.0711            4.0             5.0                   5.0
+CALM    model 20   500    39    28    36    48   349         0      0.0780            4.0             5.0                   5.0
+CALM    model 50   667    53    44    59    73   438         0      0.0795            4.0             5.0                   5.0
+CALM baseline  5    85     5     2     2     1    75         0      0.0588            4.0             5.0                   5.0
+CALM baseline 20   195    13     8     7     4   163         0      0.0667            4.0             5.0                   5.0
+CALM baseline 50   348    22    22    17    13   274         0      0.0632            4.0             5.0                   5.0
+[SP3W] FALSE ALARMS: minutes to the coin's next burst minute (y = 1) after the alarm, and since its last one before it (360-minute look):
+ set      who  N  false  next_1-5  next_6-15  next_16-30  next_31-60  next_61-360  next_none_360  last_1-5  last_6-30  last_31-360  last_none_360  share_next_1-5  share_next_le30  share_last_1-5
+ ALL    model  5   1014       170        106          87          65          138            448       717         83           61            153          0.1677           0.3580          0.7071
+ ALL    model 20   4642       635        491         342         362          714           2098      2313        785          526           1018          0.1368           0.3162          0.4983
+ ALL    model 50  12583      1297       1176         921         920         2174           6095      4307       2592         2166           3518          0.1031           0.2697          0.3423
+ ALL baseline  5   1203       162        110          83          71          212            565      1145          0            6             52          0.1347           0.2951          0.9518
+ ALL baseline 20   5057       496        416         314         337          880           2614      3873         63          183            938          0.0981           0.2424          0.7659
+ ALL baseline 50  13084       958        904         724         780         2172           7546      6603        507         1213           4761          0.0732           0.1976          0.5047
+CALM    model  5   1165        51         62          37          44          171            800       397          0            0            768          0.0438           0.1288          0.3408
+CALM    model 20   5060       148        181         159         199          799           3574      1050          0            0           4010          0.0292           0.0964          0.2075
+CALM    model 50  13233       286        386         358         494         2175           9534      1602          0            0          11631          0.0216           0.0778          0.1211
+CALM baseline  5   1305        23         31          23          42          218            968       154          0            0           1151          0.0176           0.0590          0.1180
+CALM baseline 20   5365        80        108          94         162          798           4123       445          0            0           4920          0.0149           0.0526          0.0829
+CALM baseline 50  13552       174        240         231         342         2015          10550       868          0            0          12684          0.0128           0.0476          0.0640
+[SP3W] done
+FALSE ALARMS, shares computed here from the table above (next_none_360 / false; last_1-5 / false):
+ set      who  N  false  share_next_1-5  share_none_360  share_late_last_1-5
+ ALL    model  5   1014          0.1677          0.4418               0.7071
+ ALL    model 20   4642          0.1368          0.4520               0.4983
+ ALL    model 50  12583          0.1031          0.4844               0.3423
+ ALL baseline  5   1203          0.1347          0.4697               0.9518
+ ALL baseline 20   5057          0.0981          0.5169               0.7659
+ ALL baseline 50  13084          0.0732          0.5767               0.5047
+CALM    model  5   1165          0.0438          0.6867               0.3408
+CALM    model 20   5060          0.0292          0.7063               0.2075
+CALM    model 50  13233          0.0216          0.7205               0.1211
+CALM baseline  5   1305          0.0176          0.7418               0.1180
+CALM baseline 20   5365          0.0149          0.7685               0.0829
+CALM baseline 50  13552          0.0128          0.7785               0.0640
 ```

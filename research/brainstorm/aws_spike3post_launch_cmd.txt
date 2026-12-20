@@ -12,3 +12,4 @@
   --user-data file://research/brainstorm/aws_spike3post_userdata_run.sh --query 'Instances[0].InstanceId' --output text
 # Worst case: 1 h hard stop on-demand r7i.xlarge (~$0.33/h Tokyo) + 30 GB gp3 for 1 h = ~$0.35. Expected ~20-30 min, ~$0.15.
 # LAUNCHED 2026-12-19 (user yes, checker GO): payload sha feaa7bce91464512ecaa14fc52a4f3e98f409d46c19ca5b82d8e33eadb205526 (spike3_post.py 428304fb9fa0, search log); user data _run 34588a912f0a; on-demand i-0df093dc247bea81d.
+# LAUNCHED 2026-12-19 (user yes, checker GO): JOB=where, payload sha 57c807723c7831061ec37d5dbd63031b53ad89f44e307f2bcea703dd64828a30 (spike3_post_where.py 764911bd1c0c); user data _run 2566adc6b911; on-demand i-016cb32c0be1867ea.

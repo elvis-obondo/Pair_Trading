@@ -1,6 +1,7 @@
 """Print NUMBERS.md [SPIKE3-POST] from the SPIKE3-POST run logs (every figure is read from the logs; nothing typed).
 
-    python -I research/brainstorm/spike3_numbers_post.py research/brainstorm/logs/spike3/post/spike3_post.log research/brainstorm/logs/spike3/post/spike3post.log
+    python -I research/brainstorm/spike3_numbers_post.py <post_log> <run_log> <where_log> <where_run_log>
+    (research/brainstorm/logs/spike3/post/spike3_post.log, spike3post.log, where/spike3_post_where.log, where/spike3post.log)
 
 <post_log> = spike3_post.py's own log; <run_log> = the machine's wrapper log (sha lines, exit). Brief: docs/prompts/SPIKE3_POST.md.
 Shows the calm top-20-a-day view (the search's own score setting) in full and the other settings where the brief asks; every table of the run
@@ -9,7 +10,7 @@ is in the log and in s3://pair-trading-hl-289869684922/brainstorm/spike3/post/po
 import io, sys
 import pandas as pd
 
-PL, RL = sys.argv[1:3]
+PL, RL, WL, WRL = sys.argv[1:5]       # + the follow-up's logs: spike3_post_where.log and its wrapper log (user 2026-12-19)
 L = open(PL).read().splitlines()
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
 
@@ -109,4 +110,23 @@ out("\n9. WARNING BEFORE THE PRICE MOVES, CALM, N = 20 (preK: |move| already mad
 T = T[(T.set == "CALM") & T.N.isin([0, 20])]
 T["v"] = T.apply(lambda r: f"{r['median']:.3f} [{r.q1:.3f}, {r.q3:.3f}]", axis=1)
 out(T.pivot_table(index="figure", columns=["who", "outcome"], values="v", aggfunc="first").fillna("-").to_string())
+
+W = open(WL).read().splitlines()
+out("\nFOLLOW-UP (user 2026-12-19): where the hit alarms fall inside the burst, and how near the false alarms were to a burst in time.")
+out("Code: research/brainstorm/spike3_post_where.py (reads post_alarms.parquet and the labels only). Burst run = consecutive y = 1 minutes; "
+    "offset 0 = the run's first minute (the earliest warning the label allows). CALM hits cannot have offset >= 5 (calm excludes y = 1 at m-5 "
+    "and earlier), so off5plus = 0 there by construction. A false alarm with a y = 1 minute 1-5 before it (for CALM really 1-4: "
+    "calm excludes y = 1 at m-364..m-5, spike3_labels.py, so CALM last_6-30 and last_31-360 are 0 by construction): the 7.5x move measured from "
+    "a minute 1-4 before the alarm was at least partly made by the alarm minute (measured from the alarm minute it falls short of 7.5x). "
+    "A 5-minute run is five forward windows before one jump, so offset 4 = the last minute before the jump, offset 0 = five minutes ahead of it.")
+for s_ in open(WRL).read().splitlines():
+    if s_.startswith("[POST-T] payload sha256") or s_.startswith("[POST-T] sha256") or s_.startswith("[POST-T] job where"):
+        out(s_)
+out("\n".join(x for x in W if x.strip()))
+i = next(k for k, x in enumerate(W) if x.startswith("[SP3W] FALSE ALARMS"))
+j = next(k for k in range(i + 1, len(W)) if W[k].startswith("[SP3W]"))
+F = pd.read_csv(io.StringIO("\n".join(W[i + 1:j])), sep=r"\s+")
+F["share_none_360"] = F.next_none_360 / F["false"]; F["share_late_last_1-5"] = F["last_1-5"] / F["false"]
+out("FALSE ALARMS, shares computed here from the table above (next_none_360 / false; last_1-5 / false):")
+out(F[["set", "who", "N", "false", "share_next_1-5", "share_none_360", "share_late_last_1-5"]].round(4).to_string(index=False))
 out("```")
