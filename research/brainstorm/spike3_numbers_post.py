@@ -1,9 +1,9 @@
 """Print NUMBERS.md [SPIKE3-POST] from the SPIKE3-POST run logs (every figure is read from the logs; nothing typed).
 
     python -I research/brainstorm/spike3_numbers_post.py <post_log> <run_log> <where_log> <where_run_log>
-    <coin_log> <coin_run_log>
+    <coin_log> <coin_run_log> <score_log> <score_run_log>
     (research/brainstorm/logs/spike3/post/spike3_post.log, spike3post.log, where/spike3_post_where.log, where/spike3post.log,
-     coin/spike3_post_coin.log, coin/spike3post.log)
+     coin/spike3_post_coin.log, coin/spike3post.log, score/spike3_post_score.log, score/spike3post.log)
 
 <post_log> = spike3_post.py's own log; <run_log> = the machine's wrapper log (sha lines, exit). Brief: docs/prompts/SPIKE3_POST.md.
 Shows the calm top-20-a-day view (the search's own score setting) in full and the other settings where the brief asks; every table of the run
@@ -12,7 +12,7 @@ is in the log and in s3://pair-trading-hl-289869684922/brainstorm/spike3/post/po
 import io, sys
 import pandas as pd
 
-PL, RL, WL, WRL, CL, CRL = sys.argv[1:7]   # + follow-ups (user 2026-12-19): where/ logs, then coin/ logs (spike3_post_coin.log, wrapper)
+PL, RL, WL, WRL, CL, CRL, SCL, SCRL = sys.argv[1:9]   # + follow-ups (user 2026-12-19): where/, coin/, score/ logs (each: own log, wrapper)
 L = open(PL).read().splitlines()
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
 
@@ -143,4 +143,18 @@ for s_ in open(CRL).read().splitlines():
     if s_.startswith("[POST-T] payload sha256") or s_.startswith("[POST-T] sha256") or s_.startswith("[POST-T] job coin"):
         out(s_)
 out("\n".join(x for x in open(CL).read().splitlines() if x.strip()))
+out("```")
+
+out("\nFOLLOW-UP 3 (user 2026-12-19): the model's score p for hits vs false alarms, score bands, and a live-style cutoff (no daily ranking).")
+out("Code: research/brainstorm/spike3_post_score.py (reads the winner parquet and post_alarms.parquet only). p is a ranking score, not a "
+    "calibrated probability. LIMIT (checker): each month's p comes from a different walk-forward refit (114..621 trees), so the cutoff taken "
+    "from month M-1's scores is applied to another model's scale; a live system scoring with ONE model would not have this source of swing. "
+    "The pooled separation (A) and the band edges (B) also mix ten models' scales. Band edges are in-sample (descriptive). The cutoff is set to "
+    "K x days of raw rows above it in M-1, before the 5-minute same-coin gap, so alarms per day come out below K (user kept this rule). "
+    "Every table of the log:")
+out("```")
+for s_ in open(SCRL).read().splitlines():
+    if s_.startswith("[POST-T] payload sha256") or s_.startswith("[POST-T] sha256") or s_.startswith("[POST-T] job score"):
+        out(s_)
+out("\n".join(x for x in open(SCL).read().splitlines() if x.strip()))
 out("```")

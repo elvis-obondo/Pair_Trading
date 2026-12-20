@@ -8,14 +8,15 @@ exec > >(tee /var/log/spike3post.log > /dev/console) 2>&1
 # Placeholders substituted before launch into aws_spike3post_userdata_run.sh: __PAYLOAD_SHA__, __JOB__.
 # JOB=post: spike3_post.py (the report). JOB=where: spike3_post_where.py (user 2026-12-19 follow-up; reads post_alarms.parquet and the labels).
 # JOB=coin: spike3_post_coin.py (user 2026-12-19 follow-up 2; reads post_alarms.parquet only).
+# JOB=score: spike3_post_score.py (user 2026-12-19 follow-up 3; reads the winner parquet and post_alarms.parquet).
 EXPECTED_SHA="__PAYLOAD_SHA__"; JOB="__JOB__"
-case $JOB in post|where|coin) ;; *) echo "[POST-T] bad JOB $JOB"; exit 1;; esac
+case $JOB in post|where|coin|score) ;; *) echo "[POST-T] bad JOB $JOB"; exit 1;; esac
 BB=s3://pair-trading-hl-289869684922/brainstorm; REGION=ap-northeast-1; D=/data/post
 TOKEN=$(curl -sf --max-time 3 -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600" 2>/dev/null) || TOKEN=""
 INSTANCE_ID=""
 [ -n "$TOKEN" ] && INSTANCE_ID=$(curl -sf --max-time 3 -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id 2>/dev/null) || true
 [ -n "$INSTANCE_ID" ] || INSTANCE_ID="$(hostname)-$(date +%s)"
-LOG_PREFIX="$BB/spike3/post/logs/${INSTANCE_ID}/"; AWS_BIN=""; RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post.log; [ "$JOB" = where ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post_where.log; [ "$JOB" = coin ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post_coin.log
+LOG_PREFIX="$BB/spike3/post/logs/${INSTANCE_ID}/"; AWS_BIN=""; RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post.log; [ "$JOB" = where ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post_where.log; [ "$JOB" = coin ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post_coin.log; [ "$JOB" = score ] && RL=/root/Pair_Trading/research/brainstorm/logs/spike3/post/spike3_post_score.log
 sync_logs() {
   [ -n "$AWS_BIN" ] && [ -x "$AWS_BIN" ] || return 0
   "$AWS_BIN" s3 cp /var/log/spike3post.log "${LOG_PREFIX}spike3post.log" --region $REGION >/dev/null 2>&1 || echo "[POST-T] run log upload FAILED"
@@ -46,6 +47,15 @@ echo "[POST-T] payload sha256 $ACTUAL_SHA (expected $EXPECTED_SHA)"
 tar xzf /tmp/payload.tar.gz -C /root/Pair_Trading/
 cd /root/Pair_Trading; mkdir -p research/brainstorm/logs/spike3/post
 "$AWS_BIN" s3 cp --only-show-errors $BB/coins26/coins26.txt $D/coins26.txt || { echo "[POST-T] coins26 download failed"; exit 1; }
+if [ "$JOB" = score ]; then
+  "$AWS_BIN" s3 cp --only-show-errors $BB/spike3/post/post_alarms.parquet $D/post_alarms.parquet || { echo "[POST-T] alarm table download failed"; exit 1; }
+  "$AWS_BIN" s3 cp --only-show-errors $BB/spike3/search_full1/full1_winner_month_scores.parquet $D/winner.parquet || { echo "[POST-T] winner download failed"; exit 1; }
+  echo "[POST-T] sha256 spike3_post_score.py: $(sha256sum research/brainstorm/spike3_post_score.py | awk '{print $1}'); winner: $(sha256sum $D/winner.parquet | awk '{print $1}'); post_alarms: $(sha256sum $D/post_alarms.parquet | awk '{print $1}') $(date -u)"
+  /opt/v/bin/python -I research/brainstorm/spike3_post_score.py $D/winner.parquet $D/post_alarms.parquet $D/coins26.txt $D/out > $RL 2>&1; RC=$?
+  echo "[POST-T] job score, run exit $RC $(date -u)"; cat $RL
+  "$AWS_BIN" s3 sync --only-show-errors $D/out/ $BB/spike3/post/score/ || echo "[POST-T] output upload FAILED"
+  exit $RC
+fi
 if [ "$JOB" = coin ]; then
   "$AWS_BIN" s3 cp --only-show-errors $BB/spike3/post/post_alarms.parquet $D/post_alarms.parquet || { echo "[POST-T] alarm table download failed"; exit 1; }
   echo "[POST-T] sha256 spike3_post_coin.py: $(sha256sum research/brainstorm/spike3_post_coin.py | awk '{print $1}'); post_alarms: $(sha256sum $D/post_alarms.parquet | awk '{print $1}') $(date -u)"
