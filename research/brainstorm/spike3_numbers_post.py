@@ -1,7 +1,9 @@
 """Print NUMBERS.md [SPIKE3-POST] from the SPIKE3-POST run logs (every figure is read from the logs; nothing typed).
 
     python -I research/brainstorm/spike3_numbers_post.py <post_log> <run_log> <where_log> <where_run_log>
-    (research/brainstorm/logs/spike3/post/spike3_post.log, spike3post.log, where/spike3_post_where.log, where/spike3post.log)
+    <coin_log> <coin_run_log>
+    (research/brainstorm/logs/spike3/post/spike3_post.log, spike3post.log, where/spike3_post_where.log, where/spike3post.log,
+     coin/spike3_post_coin.log, coin/spike3post.log)
 
 <post_log> = spike3_post.py's own log; <run_log> = the machine's wrapper log (sha lines, exit). Brief: docs/prompts/SPIKE3_POST.md.
 Shows the calm top-20-a-day view (the search's own score setting) in full and the other settings where the brief asks; every table of the run
@@ -10,7 +12,7 @@ is in the log and in s3://pair-trading-hl-289869684922/brainstorm/spike3/post/po
 import io, sys
 import pandas as pd
 
-PL, RL, WL, WRL = sys.argv[1:5]       # + the follow-up's logs: spike3_post_where.log and its wrapper log (user 2026-12-19)
+PL, RL, WL, WRL, CL, CRL = sys.argv[1:7]   # + follow-ups (user 2026-12-19): where/ logs, then coin/ logs (spike3_post_coin.log, wrapper)
 L = open(PL).read().splitlines()
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
 
@@ -129,4 +131,16 @@ F = pd.read_csv(io.StringIO("\n".join(W[i + 1:j])), sep=r"\s+")
 F["share_none_360"] = F.next_none_360 / F["false"]; F["share_late_last_1-5"] = F["last_1-5"] / F["false"]
 out("FALSE ALARMS, shares computed here from the table above (next_none_360 / false; last_1-5 / false):")
 out(F[["set", "who", "N", "false", "share_next_1-5", "share_none_360", "share_late_last_1-5"]].round(4).to_string(index=False))
+out("```")
+
+out("\nFOLLOW-UP 2 (user 2026-12-19): per coin, the biggest move EITHER WAY from the alarm price within 5 / 15 / 30 minutes, hits and false alarms apart.")
+out("Code: research/brainstorm/spike3_post_coin.py (reads post_alarms.parquet only). big5/15/30_pct = biggest |move| from the alarm price over "
+    "minutes 1..5 / 1..15 / 1..30, percent (either direction, not a peak in a chosen direction); big5_x = the 1..5 figure in multiples of the "
+    "coin's price norm; keep5 = share of the 1..5 peak still held at minute 5. Means are pulled up by a few large moves: read each beside its "
+    "median. Per coin at 20 a day; ALL_N5/20/50 = all coins at 5 / 20 / 50 a day. Mid prices: no spread, no fees. Every table of the log:")
+out("```")
+for s_ in open(CRL).read().splitlines():
+    if s_.startswith("[POST-T] payload sha256") or s_.startswith("[POST-T] sha256") or s_.startswith("[POST-T] job coin"):
+        out(s_)
+out("\n".join(x for x in open(CL).read().splitlines() if x.strip()))
 out("```")
