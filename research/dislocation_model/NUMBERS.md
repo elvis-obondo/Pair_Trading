@@ -21326,3 +21326,76 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [SC3] TRACE 2026-10 | 10 | 60 | 0.00661 | 0.00232 | 0.02223
 [SC3] DONE
 ```
+
+## [DIAG2] DIAG1 direction and size re-split by the honest MID1 label (moved after T0), CALM p >= 0.03 alarms (user 2026-12-21)
+
+Script research/brainstorm/diag2.py; log research/brainstorm/logs/diag2/diag2.log (sha256 94a746dcc704, 124 lines); AWS i-089288cec56e7a4ff (Tokyo).
+Code diag2.py (rules in its docstring); checker GO. Reads diag1_rows and mid1_rows only. Honest real = MID1 CLEAN label (base P(T0), minute-end trade prices, same 7.5 rule), so REACH >= 7.5 x is 1.000 for honest real by construction. Big side chosen in hindsight (description only). Not held out for the alarm model. Lines before RECEIPT are the selftest and are left out.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: awk '/\] RECEIPT joined/{f=1} f').
+
+```
+[DG2] RECEIPT joined 1,518; stored real 327, honest real 148; DIAG1 check: hit peak300 median 7.935 (diag1.log 7.935), DIR pre120 same 0.706 (0.706)
+[DG2] RECEIPT BT1 rerun 3/3/b: trades 627, 0 bp total -8.24 (diag1.log: 627, -8.24)
+[DG2] SPLIT group | measure (x, or s for tpk) | n | median | q1 | q3 | mean
+[DG2] SPLIT stored real | peak300 | 327 | 7.935 | 5.439 | 12.236 | 10.310
+[DG2] SPLIT stored real | tpk | 327 | 143.007 | 68.608 | 225.293 | 145.806
+[DG2] SPLIT stored real | pre120 | 327 | 6.315 | -7.147 | 9.653 | 2.855
+[DG2] SPLIT stored real | prem | 327 | 4.740 | -6.827 | 8.008 | 2.039
+[DG2] SPLIT stored false | peak300 | 1,191 | 3.527 | 2.417 | 5.223 | 4.140
+[DG2] SPLIT stored false | tpk | 1,191 | 181.053 | 95.912 | 254.061 | 171.421
+[DG2] SPLIT stored false | pre120 | 1,191 | -1.931 | -6.125 | 3.407 | -1.575
+[DG2] SPLIT stored false | prem | 1,191 | -1.041 | -4.540 | 2.088 | -1.248
+[DG2] SPLIT honest real | peak300 | 148 | 12.514 | 10.083 | 16.363 | 15.789
+[DG2] SPLIT honest real | tpk | 148 | 166.762 | 79.094 | 243.195 | 166.085
+[DG2] SPLIT honest real | pre120 | 148 | 5.683 | -0.952 | 9.980 | 3.320
+[DG2] SPLIT honest real | prem | 148 | 3.453 | -1.160 | 8.040 | 2.232
+[DG2] SPLIT honest false | peak300 | 1,370 | 3.809 | 2.547 | 5.568 | 4.354
+[DG2] SPLIT honest false | tpk | 1,370 | 172.467 | 86.117 | 246.920 | 165.883
+[DG2] SPLIT honest false | pre120 | 1,370 | -1.452 | -6.348 | 4.463 | -1.047
+[DG2] SPLIT honest false | prem | 1,370 | -0.759 | -4.654 | 3.011 | -0.840
+[DG2] SPLIT after (stored real, honest real) | peak300 | 129 | 13.047 | 10.728 | 17.320 | 16.638
+[DG2] SPLIT after (stored real, honest real) | tpk | 129 | 147.834 | 73.790 | 238.235 | 157.835
+[DG2] SPLIT after (stored real, honest real) | pre120 | 129 | 7.070 | 2.151 | 10.628 | 4.128
+[DG2] SPLIT after (stored real, honest real) | prem | 129 | 4.512 | 0.552 | 9.123 | 3.023
+[DG2] SPLIT early (stored real, honest false) | peak300 | 198 | 6.075 | 4.218 | 7.353 | 6.186
+[DG2] SPLIT early (stored real, honest false) | tpk | 198 | 141.952 | 61.762 | 213.389 | 137.969
+[DG2] SPLIT early (stored real, honest false) | pre120 | 198 | 5.767 | -7.999 | 8.721 | 2.026
+[DG2] SPLIT early (stored real, honest false) | prem | 198 | 4.771 | -7.880 | 7.416 | 1.398
+[DG2] SPLIT late (stored false, honest real) | peak300 | 19 | 9.579 | 8.735 | 10.867 | 10.023
+[DG2] SPLIT late (stored false, honest real) | tpk | 19 | 246.897 | 154.609 | 293.632 | 222.099
+[DG2] SPLIT late (stored false, honest real) | pre120 | 19 | -2.804 | -5.700 | 2.436 | -2.165
+[DG2] SPLIT late (stored false, honest real) | prem | 19 | -3.714 | -6.043 | -0.235 | -3.141
+[DG2] SPLIT none (stored false, honest false) | peak300 | 1,172 | 3.494 | 2.386 | 5.093 | 4.045
+[DG2] SPLIT none (stored false, honest false) | tpk | 1,172 | 180.921 | 93.084 | 253.570 | 170.599
+[DG2] SPLIT none (stored false, honest false) | pre120 | 1,172 | -1.924 | -6.134 | 3.417 | -1.566
+[DG2] SPLIT none (stored false, honest false) | prem | 1,172 | -1.029 | -4.496 | 2.154 | -1.218
+[DG2] DIR group | n | pre120 same | pre120 opposite | prem same | prem opposite
+[DG2] DIR stored real | 327 | 0.706 | 0.294 | 0.709 | 0.291
+[DG2] DIR stored false | 1,191 | 0.401 | 0.597 | 0.416 | 0.577
+[DG2] DIR honest real | 148 | 0.723 | 0.270 | 0.689 | 0.304
+[DG2] DIR honest false | 1,370 | 0.439 | 0.560 | 0.457 | 0.538
+[DG2] DIR after (stored real, honest real) | 129 | 0.775 | 0.225 | 0.767 | 0.233
+[DG2] DIR early (stored real, honest false) | 198 | 0.662 | 0.338 | 0.672 | 0.328
+[DG2] DIR late (stored false, honest real) | 19 | 0.368 | 0.579 | 0.158 | 0.789
+[DG2] DIR none (stored false, honest false) | 1,172 | 0.402 | 0.597 | 0.421 | 0.573
+[DG2] REACH group | n | peak300 >= 3 x | >= 5 x | >= 7.5 x
+[DG2] REACH stored real | 327 | 0.954 | 0.783 | 0.523
+[DG2] REACH stored false | 1,191 | 0.607 | 0.281 | 0.087
+[DG2] REACH honest real | 148 | 1.000 | 1.000 | 1.000
+[DG2] REACH honest false | 1,370 | 0.647 | 0.323 | 0.093
+[DG2] REACH after (stored real, honest real) | 129 | 1.000 | 1.000 | 1.000
+[DG2] REACH early (stored real, honest false) | 198 | 0.924 | 0.641 | 0.212
+[DG2] REACH late (stored false, honest real) | 19 | 1.000 | 1.000 | 1.000
+[DG2] REACH none (stored false, honest false) | 1,172 | 0.601 | 0.270 | 0.073
+[DG2] TRADES group | trades | mean P&L 0 bp | mean P&L 5 bp | total P&L 5 bp | share right side
+[DG2] TRADES stored real | 232 | 0.106 | 0.016 | 3.71 | 0.871
+[DG2] TRADES stored false | 395 | -0.083 | -0.173 | -68.39 | 0.937
+[DG2] TRADES honest real | 122 | 0.397 | 0.307 | 37.51 | 0.885
+[DG2] TRADES honest false | 505 | -0.112 | -0.202 | -102.18 | 0.919
+[DG2] TRADES after (stored real, honest real) | 108 | 0.379 | 0.289 | 31.20 | 0.870
+[DG2] TRADES early (stored real, honest false) | 124 | -0.132 | -0.222 | -27.49 | 0.871
+[DG2] TRADES late (stored false, honest real) | 14 | 0.541 | 0.451 | 6.31 | 1.000
+[DG2] TRADES none (stored false, honest false) | 381 | -0.106 | -0.196 | -74.69 | 0.934
+[DG2] DONE
+```
