@@ -20501,3 +20501,35 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [EA1] IMPORTANCE w 30 (gain share, summed over folds) | prem_dir 0.279 | mv_dir_30 0.084 | usd_ratio_30 0.080 | hi_dir_30 0.061 | pre120_abs 0.051 | p 0.033 | ntr_30 0.025 | pre_buy 0.024 | usd_ratio_20 0.021 | rng_30 0.017 | pre_usd 0.016 | ntr_20 0.015 | pn 0.015 | buy_dir_5 0.014 | buy_dir_20 0.014
 [EA1] DONE
 ```
+
+## [MID1] Label mid-stamp check: where mid[m] sits inside the alarm minute; labels rebuilt from trades, CALM p >= 0.03 alarms (user 2026-12-21)
+
+Script research/brainstorm/mid1.py; log research/brainstorm/logs/mid1/mid1.log (sha256 f691bb556cc0, 43 lines); AWS i-09574e805bd016bc8 (Tokyo).
+Design MID1_DESIGN.md; checker GO. Lines before RECEIPT are the selftest on made-up data and are left out. best s = seconds from the start of minute m where the trade price best matches mid[m] (0 = minute start, 60 = T0). Rebuilt labels use trade prices, which sit about half a spread from the mid, so neither rebuild reproduces y exactly near the 7.5 edge; the reading compares START against CLEAN. Description only; what to do about it is the user's call.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: awk '/\] RECEIPT alarms/{f=1} f').
+
+```
+[MD1] RECEIPT alarms 1,518, real 327; label rows matched 1,518 (ratio_big pins the minute; y, price_norm, mid[m..m+5] present)
+[MD1] STAMP group | era | price | n | best s median | q1 | q3 | share best s < 30 | share argmin wider than 30 s | median err start x | median err T0 x | share err start < err T0
+[MD1] STAMP real | all | mid[m] vs P(m + s) | 327 | -2.0 | -23.2 | 6.8 | 0.954 | 0.174 | 0.235 | 7.481 | 0.991
+[MD1] STAMP real | all | mid[m+1] vs P(m + 60 + s) | 327 | 1.0 | -8.8 | 16.0 | 0.823 | 0.104
+[MD1] STAMP real | to 07-07 | mid[m] vs P(m + s) | 242 | -2.0 | -24.2 | 8.0 | 0.946 | 0.161 | 0.236 | 7.319 | 0.992
+[MD1] STAMP real | to 07-07 | mid[m+1] vs P(m + 60 + s) | 242 | 0.8 | -7.2 | 17.9 | 0.818 | 0.099
+[MD1] STAMP real | from 07-08 | mid[m] vs P(m + s) | 85 | -2.0 | -20.0 | 4.0 | 0.976 | 0.212 | 0.220 | 8.477 | 0.988
+[MD1] STAMP real | from 07-08 | mid[m+1] vs P(m + 60 + s) | 85 | 1.0 | -10.0 | 11.0 | 0.835 | 0.118
+[MD1] STAMP false | all | mid[m] vs P(m + s) | 1,191 | 0.0 | -13.5 | 9.8 | 0.874 | 0.181 | 0.247 | 3.117 | 0.926
+[MD1] STAMP false | all | mid[m+1] vs P(m + 60 + s) | 1,191 | 0.5 | -14.0 | 24.2 | 0.781 | 0.161
+[MD1] STAMP false | to 07-07 | mid[m] vs P(m + s) | 917 | 0.0 | -13.5 | 10.5 | 0.869 | 0.174 | 0.258 | 3.038 | 0.919
+[MD1] STAMP false | to 07-07 | mid[m+1] vs P(m + 60 + s) | 917 | 1.0 | -14.0 | 26.0 | 0.774 | 0.167
+[MD1] STAMP false | from 07-08 | mid[m] vs P(m + s) | 274 | 0.0 | -13.5 | 6.4 | 0.891 | 0.201 | 0.182 | 3.517 | 0.949
+[MD1] STAMP false | from 07-08 | mid[m+1] vs P(m + 60 + s) | 274 | 0.0 | -13.9 | 21.4 | 0.803 | 0.142
+[MD1] LABEL era | rebuilt | n | rebuild blank | real->real | real->false | false->real | false->false
+[MD1] LABEL all | START base P(m) | 1,518 | 0 | 315 | 12 | 9 | 1182
+[MD1] LABEL all | CLEAN base P(T0) | 1,518 | 0 | 129 | 198 | 19 | 1172
+[MD1] LABEL to 07-07 | START base P(m) | 1,159 | 0 | 232 | 10 | 6 | 911
+[MD1] LABEL to 07-07 | CLEAN base P(T0) | 1,159 | 0 | 108 | 134 | 14 | 903
+[MD1] LABEL from 07-08 | START base P(m) | 359 | 0 | 83 | 2 | 3 | 271
+[MD1] LABEL from 07-08 | CLEAN base P(T0) | 359 | 0 | 21 | 64 | 5 | 269
+[MD1] DONE
+```

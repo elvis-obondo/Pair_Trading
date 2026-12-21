@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1 from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -30,3 +30,6 @@ sec DIAG1 "Where the real bursts' move goes: before / after T0, direction, BT1 3
 sec EARLY1 "Early real / false check: first 1-30 s after T0, CALM p >= 0.03 alarms, walk-forward LightGBM (user 2026-12-21)" early1.py $L/early1/early1.log i-03852e2bb213e8335 \
   "awk '/\\] CUTOFF set CALM/{f=1} f'" \
   "Design EARLY1_DESIGN.md; checker GO. Lines before CUTOFF are the selftest on made-up data and are left out. CUTOFF counts are within the stored alarm table (top 50 a day per set); p comes from a different refit each month, so 0.08 is not the same bar every month. DESC: 78 AUCs on all alarms, not held out; the best is optimistic. POOLED / FOLD are walk-forward (test months 2026-04..10). Windows sit inside the label horizon (y ends at T0 + 300 s), so AUC at 10-30 s partly restates the label and is not yet tradeable value. prem_dir is the alarm-minute move: the open label mid-stamp question bears on it. Not held out for the alarm model."
+sec MID1 "Label mid-stamp check: where mid[m] sits inside the alarm minute; labels rebuilt from trades, CALM p >= 0.03 alarms (user 2026-12-21)" mid1.py $L/mid1/mid1.log i-09574e805bd016bc8 \
+  "awk '/\\] RECEIPT alarms/{f=1} f'" \
+  "Design MID1_DESIGN.md; checker GO. Lines before RECEIPT are the selftest on made-up data and are left out. best s = seconds from the start of minute m where the trade price best matches mid[m] (0 = minute start, 60 = T0). Rebuilt labels use trade prices, which sit about half a spread from the mid, so neither rebuild reproduces y exactly near the 7.5 edge; the reading compares START against CLEAN. Description only; what to do about it is the user's call."

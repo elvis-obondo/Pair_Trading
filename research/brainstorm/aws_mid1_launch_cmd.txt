@@ -1,0 +1,13 @@
+# MID1 launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/mid1.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/mid1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_mid1_userdata.sh -> aws_mid1_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=mid1},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_mid1_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 90 min hard stop x 0.20 MaxPrice + 30 GB gp3 = ~$0.31. If spot is refused, on-demand r7i.large (~$0.16/h) ~$0.25.
+# LAUNCHED 2026-12-21 (checker GO + user yes): payload sha dc287db9eb5b879a3d976d2fe018cb73c1be580b90d605ef934dfb52799ab287 (mid1.py 0f19bf704b77); _run 5ab16fac6ab0; spot i-09574e805bd016bc8 r7i.large ap-northeast-1.
