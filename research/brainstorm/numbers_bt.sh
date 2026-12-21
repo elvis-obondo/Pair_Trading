@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2 from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -36,3 +36,6 @@ sec MID1 "Label mid-stamp check: where mid[m] sits inside the alarm minute; labe
 sec SCORE1 "Alarm model score before calm burst starts, by month: does it rise steadily? (user 2026-12-21)" score1.py $L/score1/score1.log i-0156d2b7bcd87adfc \
   "grep -v '\\] TRACE 2026' ; grep -E '\\] TRACE 2026-[0-9]+ \\| (-60|-30|-15|-10|-5|-3|-2|-1|0|1|5|10) \\|' $L/score1/score1.log" \
   "Code score1.py (decision rules in its docstring); checker GO. Graph logs/score1/score1_monthly.png (not committed). Not held out; each month is a different refit, so months are apart. Minute 0's score already includes the burst's first move (MID1); k <= -1 is the honest part. Shows what p does before real calm bursts, not whether it rises the same way before false alarms. TRACE rows for every k from -60 to 10 are in the log; a subset is shown."
+sec SCORE2 "Every alarm model score over time: one image per month, one panel per coin (user 2026-12-21)" score2.py $L/score2/score2.log i-04966a9477c6b3327 \
+  "cat" \
+  "Code score2.py (decision rules in its docstring); checker GO. Images logs/score2/score2_2026-01.png .. score2_2026-10.png (not committed). Not held out; each month is a different refit. Each panel has its own y axis."
