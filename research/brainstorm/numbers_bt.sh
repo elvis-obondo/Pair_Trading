@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1 from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -51,3 +51,5 @@ sec DIAG2 "DIAG1 direction and size re-split by the honest MID1 label (moved aft
 sec EARLY1-RELABEL "EARLY1 re-run on the honest MID1 label (moved after T0): early real / false check, walk-forward LightGBM (user 2026-12-21)" early1.py $L/early1/early1_relabel.log i-08d4d8dcc0b7f9747 \
   "awk '/\\] RELABEL alarms/{f=1} f'" \
   "early1.py relabel mode on the saved early1_rows with y = MID1 CLEAN; checker GO. Input p is the SPIKE3 score, fitted on the stored label (129 of 148 honest real are stored real), so w0 is an upper bound. 148 positives; some test months hold few real bursts (FOLD lines): quote the pooled interval. Windows sit inside the honest label's horizon (T0 .. T0 + 300 s), so AUC at 10-30 s partly restates the label. DESC AUCs are on all alarms, not held out."
+sec XV1 "Cross-venue data pull: Binance USD-M aggTrades (public archive) for the 26 coins, same-token price check vs HL, one OKX probe (user 2026-12-21)" xv1.py $L/xv1/xv1.log i-05c501debc88b40a8 \
+  "cat" "Code xv1.py (rules in its docstring); checker GO. Data only, no analysis. Files from data.binance.vision only (no API); each zip sha256-checked against its published CHECKSUM. Check: median |Binance minute close / HL last on-book trade - 1| < 50 bp; it tests same token and unit, not lead or lag. 2025-12 and 2026-10 overlap HL on 1 and 13 days only (minutes compared column). Written to s3 brainstorm/xv1/ (binance/zip, binance/parquet, okx/probe)."
