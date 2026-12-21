@@ -20283,3 +20283,69 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [EX1] COMBINED doing nothing | any | 0.00
 [EX1] DONE
 ```
+
+## [DIAG1] Where the real bursts' move goes: before / after T0, direction, BT1 3/3/b trades kept (user 2026-12-20)
+
+Script research/brainstorm/diag1.py; log research/brainstorm/logs/diag1/diag1.log (sha256 930ae087b769, 56 lines); AWS i-00bf705090412f371 (Tokyo).
+Design DIAG1_DESIGN.md; checker GO. Big side = the bigger move after T0, chosen in hindsight (description only); for about 3 in 10 hits it runs against the move into the alarm (DIR 0.706 same). Does not settle the label mid-stamp question. Ratios only where the denominator >= 1 x.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: cat).
+
+```
+[DG1] selftest PASS
+[DG1] alarms 1,518, hits 327; days 243
+[DG1] RECEIPT BT1 rerun 3/3/b: trades 627, 0 bp total -8.24, hits 232 / 24.58 (bt1.log: 627, -8.24, 232 / 24.58)
+[DG1] SPLIT group | measure (x, or s for tpk) | n | median | q1 | q3 | mean
+[DG1] SPLIT hit | pre120 | 327 | 6.315 | -7.147 | 9.653 | 2.855
+[DG1] SPLIT hit | prem | 327 | 4.740 | -6.827 | 8.008 | 2.039
+[DG1] SPLIT hit | peak300 | 327 | 7.935 | 5.439 | 12.236 | 10.310
+[DG1] SPLIT hit | peak600 | 327 | 8.925 | 6.354 | 13.785 | 11.613
+[DG1] SPLIT hit | tpk | 327 | 143.007 | 68.608 | 225.293 | 145.806
+[DG1] SPLIT hit | peak_from_Pm | 327 | 12.368 | 1.014 | 18.203 | 12.294
+[DG1] SPLIT hit | peak_from_P120 | 327 | 14.032 | 0.674 | 20.197 | 13.104
+[DG1] SHARE hit | done at T0 = pre120 / (pre120 + peak300), den >= 1 | n | 243 | left out 84 | 0.451 | 0.330 | 0.587 | 0.422 (median | q1 | q3 | sum num / sum den)
+[DG1] DIR hit | pre120 same way as the burst after T0 (> 0) | n 327 | same 0.706 | opposite 0.294 | flat 0.000
+[DG1] DIR hit | prem same way as the burst after T0 (> 0) | n 327 | same 0.709 | opposite 0.291 | flat 0.000
+[DG1] REACH hit | peak within 300 s from Pm | n 327 | >= 7.5 x 0.734 | >= 5 x 0.743 | >= 3 x 0.746
+[DG1] REACH hit | peak within 300 s from P0 | n 327 | >= 7.5 x 0.523 | >= 5 x 0.783 | >= 3 x 0.954
+[DG1] SPLIT false | pre120 | 1,191 | -1.931 | -6.125 | 3.407 | -1.575
+[DG1] SPLIT false | prem | 1,191 | -1.041 | -4.540 | 2.088 | -1.248
+[DG1] SPLIT false | peak300 | 1,191 | 3.527 | 2.417 | 5.223 | 4.140
+[DG1] SPLIT false | peak600 | 1,191 | 4.553 | 2.945 | 6.643 | 5.362
+[DG1] SPLIT false | tpk | 1,191 | 181.053 | 95.912 | 254.061 | 171.421
+[DG1] SPLIT false | peak_from_Pm | 1,191 | 2.644 | -0.560 | 6.010 | 2.883
+[DG1] SPLIT false | peak_from_P120 | 1,191 | 1.743 | -2.368 | 7.160 | 2.556
+[DG1] SHARE false | done at T0 = pre120 / (pre120 + peak300), den >= 1 | n | 637 | left out 554 | 0.457 | 0.000 | 0.634 | 0.392 (median | q1 | q3 | sum num / sum den)
+[DG1] DIR false | pre120 same way as the burst after T0 (> 0) | n 1,191 | same 0.401 | opposite 0.597 | flat 0.002
+[DG1] DIR false | prem same way as the burst after T0 (> 0) | n 1,191 | same 0.416 | opposite 0.577 | flat 0.007
+[DG1] REACH false | peak within 300 s from Pm | n 1,191 | >= 7.5 x 0.165 | >= 5 x 0.307 | >= 3 x 0.465
+[DG1] REACH false | peak within 300 s from P0 | n 1,191 | >= 7.5 x 0.087 | >= 5 x 0.281 | >= 3 x 0.607
+[DG1] TRADES group | side | exit | trades | mean P&L 0 bp | mean P&L 5 bp | mean exit move x | mean best x | kept: n | left out | median | q1 | q3 | sum num / sum den
+[DG1] TRADES hit | all | all | 232 | 0.106 | 0.016 | 1.306 | 3.835 | 232 | left out 0 | 0.058 | -0.127 | 0.306 | 0.113
+[DG1] TRADES hit | all | stop | 38 | -0.662 | -0.752 | -3.709 | -0.702 | 38 | left out 0 | -0.578 | -0.861 | -0.342 | -0.401
+[DG1] TRADES hit | all | time | 6 | 0.372 | 0.283 | 2.655 | 3.200 | 6 | left out 0 | 0.538 | 0.286 | 0.719 | 0.499
+[DG1] TRADES hit | all | trail | 188 | 0.253 | 0.163 | 2.276 | 4.772 | 188 | left out 0 | 0.105 | -0.026 | 0.335 | 0.186
+[DG1] TRADES hit | right | all | 202 | 0.168 | 0.078 | 1.716 | 4.254 | 202 | left out 0 | 0.085 | -0.080 | 0.343 | 0.149
+[DG1] TRADES hit | right | stop | 29 | -0.662 | -0.752 | -3.629 | -0.644 | 29 | left out 0 | -0.742 | -0.952 | -0.349 | -0.418
+[DG1] TRADES hit | right | time | 6 | 0.372 | 0.283 | 2.655 | 3.200 | 6 | left out 0 | 0.538 | 0.286 | 0.719 | 0.499
+[DG1] TRADES hit | right | trail | 167 | 0.305 | 0.215 | 2.611 | 5.142 | 167 | left out 0 | 0.158 | -0.008 | 0.355 | 0.213
+[DG1] TRADES hit | wrong | all | 30 | -0.313 | -0.403 | -1.460 | 1.012 | 30 | left out 0 | -0.141 | -0.293 | -0.017 | -0.123
+[DG1] TRADES hit | wrong | stop | 9 | -0.664 | -0.754 | -3.963 | -0.888 | 9 | left out 0 | -0.498 | -0.536 | -0.340 | -0.358
+[DG1] TRADES hit | wrong | trail | 21 | -0.163 | -0.253 | -0.388 | 1.827 | 21 | left out 0 | -0.035 | -0.147 | 0.051 | -0.032
+[DG1] FILL hit | delay s | 232 | 24.177 | 7.744 | 53.412 | 34.394
+[DG1] FILL hit | entry gap x beyond P0 | 232 | 3.204 | 3.063 | 3.487 | 3.479
+[DG1] TRADES false | all | all | 395 | -0.083 | -0.173 | -0.083 | 2.373 | 395 | left out 0 | -0.065 | -0.548 | 0.231 | -0.014
+[DG1] TRADES false | all | stop | 110 | -0.600 | -0.690 | -3.416 | -0.202 | 110 | left out 0 | -0.844 | -0.957 | -0.647 | -0.768
+[DG1] TRADES false | all | time | 54 | 0.217 | 0.127 | 1.889 | 2.715 | 54 | left out 0 | 0.398 | 0.052 | 0.660 | 0.394
+[DG1] TRADES false | all | trail | 231 | 0.093 | 0.003 | 1.043 | 3.520 | 231 | left out 0 | 0.032 | -0.122 | 0.248 | 0.145
+[DG1] TRADES false | right | all | 370 | -0.047 | -0.137 | 0.138 | 2.532 | 370 | left out 0 | -0.036 | -0.452 | 0.251 | 0.023
+[DG1] TRADES false | right | stop | 87 | -0.590 | -0.680 | -3.373 | -0.211 | 87 | left out 0 | -0.856 | -0.971 | -0.718 | -0.802
+[DG1] TRADES false | right | time | 54 | 0.217 | 0.127 | 1.889 | 2.715 | 54 | left out 0 | 0.398 | 0.052 | 0.660 | 0.394
+[DG1] TRADES false | right | trail | 229 | 0.097 | 0.006 | 1.060 | 3.530 | 229 | left out 0 | 0.034 | -0.121 | 0.249 | 0.147
+[DG1] TRADES false | wrong | all | 25 | -0.610 | -0.700 | -3.364 | 0.028 | 25 | left out 0 | -0.617 | -0.786 | -0.502 | -0.614
+[DG1] TRADES false | wrong | stop | 23 | -0.638 | -0.728 | -3.577 | -0.168 | 23 | left out 0 | -0.662 | -0.792 | -0.525 | -0.667
+[DG1] TRADES false | wrong | trail | 2 | -0.291 | -0.381 | -0.906 | 2.280 | 2 | left out 0 | -0.120 | -0.179 | -0.062 | -0.133
+[DG1] FILL false | delay s | 395 | 48.614 | 19.861 | 76.965 | 51.094
+[DG1] FILL false | entry gap x beyond P0 | 395 | 3.226 | 3.089 | 3.530 | 3.438
+[DG1] DONE
+```

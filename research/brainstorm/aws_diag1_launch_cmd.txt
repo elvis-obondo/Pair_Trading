@@ -1,0 +1,13 @@
+# DIAG1 diagnostic launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/bt1.py and research/brainstorm/diag1.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/diag1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_diag1_userdata.sh -> aws_diag1_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=diag1},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_diag1_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 90 min hard stop x 0.20 MaxPrice + 30 GB gp3 = ~$0.31. If spot is refused, on-demand r7i.large (~$0.16/h) ~$0.25.
+# LAUNCHED 2026-12-20 (checker GO + user yes): payload sha 1c485cc936a05c0ba61b6ab80e61fd1579a6e4315922b545d1b90e97eb6f6921 (bt1.py fae6b92f64d8, diag1.py e2e4df5d58fc); _run b394ccd39b41; spot i-00bf705090412f371 r7i.large ap-northeast-1.
