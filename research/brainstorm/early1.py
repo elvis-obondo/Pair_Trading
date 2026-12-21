@@ -1,6 +1,7 @@
 """EARLY1: can the first seconds after T0 tell real bursts from false alarms? (design EARLY1_DESIGN.md; user 2026-12-21)
 
     python -I research/brainstorm/early1.py run <post_alarms.parquet> <ticks_day_dir> <out_dir>
+    python -I research/brainstorm/early1.py relabel <early1_rows.parquet> <mid1_rows.parquet> <out_dir>
     python -I research/brainstorm/early1.py selftest
 
 ALARMS: post_alarms, set CALM, who model, p >= 0.03 (receipt 1,518 / 327 real / no duplicate coin-minute). T0 = m_utc + 60 s.
@@ -13,6 +14,9 @@ PART A: per w and measure, real / false n, median, q1, q3, mean, rank AUC (not h
 PART B: LightGBM per w in (0,) + W on alarm-time + all measures at windows <= w; fixed settings; folds = test months 2026-04..2026-10,
   train = earlier months minus T0 > test start - 1 day. Per fold AUC; pooled AUC + 90 % day-bootstrap interval; mean fold AUC;
   cutoff dropping 50 % of training false alarms (in-sample) -> test real kept / false dropped; gain importance summed over folds (top 15).
+RELABEL (user 2026-12-21): re-run PART A and PART B on the saved early1_rows with y = MID1's honest label y_clean (base P(T0), the
+  label's move after the decision time). Join on coin and T0 = m + 60 s. Receipt: 1,518 rows each, all joined, stored y equal,
+  y_clean in {0, 1}, honest real 148 (mid1.log 129 + 19). Writes <out_dir>/early1_relabel_rows.parquet.
 WRITES <out_dir>/early1_rows.parquet (one row per alarm; no wallet column).
 """
 import os, sys
@@ -269,10 +273,31 @@ def main(AP, TD, OUT):
     log("DONE")
 
 
+def relabel(RP, MP, OUT):
+    import lightgbm as lgb
+    os.makedirs(OUT, exist_ok=True)
+    R, M = pd.read_parquet(RP), pd.read_parquet(MP)
+    M = M.assign(T0=M.m + 60_000)[["coin", "T0", "y", "y_clean"]].rename(columns={"y": "y_mid1"})
+    J = R.merge(M, on=["coin", "T0"], how="left", validate="one_to_one")
+    if len(R) != 1518 or len(M) != 1518 or J.y_clean.isna().any() or not J.y_clean.isin([0, 1]).all() or (J.y != J.y_mid1).any():
+        log("RECEIPT FAIL: rows, join, stored y or y_clean not as expected"); sys.exit(2)
+    J["y"] = J.y_clean.astype(int)
+    J = J.drop(columns=["y_mid1", "y_clean"] + [c for c in J.columns if c.startswith("score_")])
+    log(f"RELABEL alarms {len(J):,}; honest real {int(J.y.sum())} (mid1.log 129 + 19 = 148); y = MID1 CLEAN label")
+    if int(J.y.sum()) != 148:
+        log("RECEIPT FAIL: honest real is not 148"); sys.exit(2)
+    part_a(J)
+    J = part_b(J, lgb)
+    J.to_parquet(os.path.join(OUT, "early1_relabel_rows.parquet"), index=False)
+    log("DONE")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["selftest"]:
         selftest()
     elif sys.argv[1:2] == ["run"] and len(sys.argv) == 5:
         main(*sys.argv[2:])
+    elif sys.argv[1:2] == ["relabel"] and len(sys.argv) == 5:
+        relabel(*sys.argv[2:])
     else:
         sys.exit(__doc__)

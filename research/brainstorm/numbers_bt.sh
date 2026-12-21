@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -48,3 +48,6 @@ sec SCORE3-ZOOM "Alarm model score 2 min before and 10 min after each first cros
 sec DIAG2 "DIAG1 direction and size re-split by the honest MID1 label (moved after T0), CALM p >= 0.03 alarms (user 2026-12-21)" diag2.py $L/diag2/diag2.log i-089288cec56e7a4ff \
   "awk '/\\] RECEIPT joined/{f=1} f'" \
   "Code diag2.py (rules in its docstring); checker GO. Reads diag1_rows and mid1_rows only. Honest real = MID1 CLEAN label (base P(T0), minute-end trade prices, same 7.5 rule), so REACH >= 7.5 x is 1.000 for honest real by construction. Big side chosen in hindsight (description only). Not held out for the alarm model. Lines before RECEIPT are the selftest and are left out."
+sec EARLY1-RELABEL "EARLY1 re-run on the honest MID1 label (moved after T0): early real / false check, walk-forward LightGBM (user 2026-12-21)" early1.py $L/early1/early1_relabel.log i-08d4d8dcc0b7f9747 \
+  "awk '/\\] RELABEL alarms/{f=1} f'" \
+  "early1.py relabel mode on the saved early1_rows with y = MID1 CLEAN; checker GO. Input p is the SPIKE3 score, fitted on the stored label (129 of 148 honest real are stored real), so w0 is an upper bound. 148 positives; some test months hold few real bursts (FOLD lines): quote the pooled interval. Windows sit inside the honest label's horizon (T0 .. T0 + 300 s), so AUC at 10-30 s partly restates the label. DESC AUCs are on all alarms, not held out."
