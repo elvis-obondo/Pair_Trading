@@ -1,13 +1,13 @@
 """SCORE3: every crossing of p >= 0.08, its 60 minutes before and after, overlaid per month (user 2026-12-21). Scores only.
 
-    python -I research/brainstorm/score3.py run <full1_winner_month_scores.parquet> <out_dir>
+    python -I research/brainstorm/score3.py run <full1_winner_month_scores.parquet> <out_dir> [kmin kmax]
     python -I research/brainstorm/score3.py selftest
 
 SCORES: full1_winner_month_scores.parquet (coin, m_utc, p), every scored coin-minute, 2026-01-01 .. 2026-10-13 (not held out;
   each month a different refit).
 EVENT (user choice): the first minute of each run with p >= 0.08 on a coin: p(e) >= 0.08 and (e - 1 not scored or p(e - 1) < 0.08).
-WINDOW: p at e + k, k = -60 .. +60, same coin (nan where not scored). Month = month of e (UTC).
-PLOT: <out_dir>/score3_monthly.png, 10 panels: every event's line faint, the median bold, n events in the title, linear y 0 .. 1.
+WINDOW: p at e + k, k = kmin .. kmax (default -60 .. +60; user 2026-12-21 also -2 .. +10), same coin (nan where not scored). Month = month of e (UTC).
+PLOT: <out_dir>/score3_monthly.png (default window) or score3_monthly_<kmin>_<kmax>.png, 10 panels: every event's line faint, the median bold, n events in the title, linear y 0 .. 1.
 LOG: events per month and per coin; per month and k: n with a score, median, q1, q3.
 """
 import os, sys
@@ -55,11 +55,12 @@ def plot(res, out):
         a.set_ylim(0, 1)
         a.set_title(f"{M}  (n {len(w):,} crossings)")
         a.set_xlabel("minutes from first crossing of 0.08")
+        a.set_xticks(K if len(K) <= 20 else a.get_xticks())
     for a in list(ax.flat)[len(res):]:
         a.axis("off")
     ax[0, 0].set_ylabel("model score p"); ax[1, 0].set_ylabel("model score p")
     ax[0, 0].legend(fontsize=8, loc="upper left")
-    fig.suptitle("SPIKE3 alarm model score, 60 min before and after each first crossing of 0.08, all coins, by month "
+    fig.suptitle(f"SPIKE3 alarm model score, {-K[0]} min before and {K[-1]} min after each first crossing of 0.08, all coins, by month "
                  "(faint = each event, black = median; not held out)", y=0.995)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(out, dpi=90)
@@ -88,13 +89,17 @@ def selftest():
     print("[SC3] selftest PASS")
 
 
-def main(SP, OUT):
+def main(SP, OUT, kmin=-60, kmax=60):
+    global K
+    K = np.arange(int(kmin), int(kmax) + 1)
+    tag = "" if (int(kmin), int(kmax)) == (-60, 60) else f"_{int(kmin)}_{int(kmax)}"
     os.makedirs(OUT, exist_ok=True)
     W = pd.read_parquet(SP, columns=["coin", "m_utc", "p"])
     W["m"] = W.m_utc.values.astype("datetime64[m]").astype(np.int64)
     W["coin"] = W.coin.astype(str)
     if W.duplicated(["coin", "m"]).any():
         log("RECEIPT FAIL: duplicate coin-minute"); sys.exit(2)
+    log(f"window k = {K[0]} .. {K[-1]}")
     log(f"scored rows {len(W):,}; coins {W.coin.nunique()}; {W.m_utc.min()} .. {W.m_utc.max()}; minutes with p >= {CUT}: "
         f"{int((W.p >= CUT).sum()):,}")
     E, Wn = [], []
@@ -118,15 +123,15 @@ def main(SP, OUT):
         log(f"MONTH {M} | events {len(w):,}")
         for i, k in enumerate(K):
             log(f"TRACE {M} | {k} | {n[i]:,} | {med[i]:.5f} | {q1[i]:.5f} | {q3[i]:.5f}")
-    plot(res, os.path.join(OUT, "score3_monthly.png"))
-    E.to_parquet(os.path.join(OUT, "score3_events.parquet"), index=False)
+    plot(res, os.path.join(OUT, f"score3_monthly{tag}.png"))
+    E.to_parquet(os.path.join(OUT, f"score3_events{tag}.parquet"), index=False)
     log("DONE")
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["selftest"]:
         selftest()
-    elif sys.argv[1:2] == ["run"] and len(sys.argv) == 4:
+    elif sys.argv[1:2] == ["run"] and len(sys.argv) in (4, 6):
         main(*sys.argv[2:])
     else:
         sys.exit(__doc__)
