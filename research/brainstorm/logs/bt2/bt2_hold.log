@@ -1,0 +1,15 @@
+[BH] trades 132; negative holds 0
+[BH] TABLE group | trades | min s | q1 s | median s | q3 s | max s | mean s
+[BH] TABLE all | 132 | 0.3 | 10.0 | 12.0 | 33.1 | 1076.8 | 51.4
+[BH] TABLE exit giveup | 39 | 10.0 | 10.0 | 10.0 | 15.0 | 20.0 | 12.6
+[BH] TABLE exit stop | 39 | 0.3 | 7.5 | 13.8 | 52.5 | 155.4 | 37.0
+[BH] TABLE exit trail | 54 | 1.7 | 8.8 | 20.5 | 77.9 | 1076.8 | 89.8
+[BH] TABLE won at 5 bp | 51 | 1.7 | 10.0 | 12.6 | 49.9 | 1076.8 | 84.6
+[BH] TABLE lost at 5 bp | 81 | 0.3 | 9.9 | 11.6 | 26.8 | 274.6 | 30.4
+[BH] TABLE month 2026-04 | 17 | 0.8 | 4.2 | 8.6 | 54.7 | 640.9 | 68.6
+[BH] TABLE month 2026-05 | 52 | 0.3 | 9.8 | 21.8 | 59.8 | 478.3 | 51.6
+[BH] TABLE month 2026-06 | 30 | 3.4 | 10.0 | 10.0 | 10.0 | 61.8 | 12.0
+[BH] TABLE month 2026-07 | 8 | 7.5 | 11.6 | 99.7 | 175.9 | 274.6 | 111.5
+[BH] TABLE month 2026-08 | 10 | 2.1 | 10.0 | 10.0 | 10.0 | 211.2 | 28.9
+[BH] TABLE month 2026-09 | 15 | 9.9 | 20.0 | 20.0 | 21.3 | 1076.8 | 92.6
+[BH] DONE

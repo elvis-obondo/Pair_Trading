@@ -1,0 +1,13 @@
+# CEIL1 ceiling launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/bt1.py and research/brainstorm/ceil1.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/ceil1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_ceil1_userdata.sh -> aws_ceil1_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=ceil1},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_ceil1_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 90 min hard stop x 0.20 MaxPrice + 30 GB gp3 = ~$0.31. If spot is refused, on-demand r7i.large (~$0.16/h) ~$0.25.
+# LAUNCHED 2026-12-20 (checker GO + user yes): payload sha 4a396c1bd06d2d36f00eaaa8fe1ed6eb43e13551b88c633b3ae08db0c966bc41 (bt1.py fae6b92f64d8, ceil1.py 0f651c0b9b72); _run e1fb8feeba66; spot i-041322bb2ba65343d r7i.large ap-northeast-1.

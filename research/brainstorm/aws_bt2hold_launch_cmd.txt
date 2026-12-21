@@ -1,0 +1,13 @@
+# BT2 holding-time printout launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/bt2_hold.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/bt2/hold/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_bt2hold_userdata.sh -> aws_bt2hold_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type m7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=bt2-hold},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_bt2hold_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 30 min hard stop x 0.20 MaxPrice + 30 GB gp3 for 30 min = ~$0.10. If spot is refused, on-demand m7i.large (~$0.13/h) ~$0.07.
+# LAUNCHED 2026-12-20 (checker GO + user yes): payload sha 0026a99b3afc79f76a551b470acb349bef2af6517b62d448d064c47e8c2a8cf4 (bt2_hold.py de47b815622c); _run 94c65f7e6c40; spot i-0506d6866169a4406 m7i.large ap-northeast-1.

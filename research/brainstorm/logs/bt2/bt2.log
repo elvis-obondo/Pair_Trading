@@ -1,0 +1,27 @@
+[BT2] selftest PASS
+[BT2] alarms 1,518, hits 327; days 243; no P0 0; trades kept 888,820; load 18 s
+[BT2] FOLD 2026-04 | tune 2026-01..2026-03 (76 days) | trials 200 | at floor 48 | 0.01 s/trial | best score -12.26 | tune trades 62 total10 -4.58
+[BT2] FOLD 2026-04 rules: p=0.0456, D=4.39, W=94, L=0.873, TS=1694, T=None, A=2.5, G=2.31, N=None, Y=None
+[BT2] FOLD 2026-04 TEST | alarms at cutoff 69 | trades 17 | coin busy 0 | full at fill 0 | P&L 0/5/10 bp -2.53 / -4.06 / -5.59 | drawdown 10 bp 5.59 | win 10 bp 0.176 | hit 9 / -2.43 | false 8 / -3.16 | exits {'stop': 12, 'trail': 5}
+[BT2] FOLD 2026-05 | tune 2026-01..2026-04 (106 days) | trials 200 | at floor 74 | 0.01 s/trial | best score -23.14 | tune trades 83 total10 -16.62
+[BT2] FOLD 2026-05 rules: p=0.0728, D=2.06, W=122, L=1.02, TS=1626, T=None, A=1.53, G=0.521, N=None, Y=None
+[BT2] FOLD 2026-05 TEST | alarms at cutoff 71 | trades 52 | coin busy 0 | full at fill 3 | P&L 0/5/10 bp 0.73 / -3.95 / -8.62 | drawdown 10 bp 8.91 | win 10 bp 0.346 | hit 20 / -1.62 | false 32 / -7.00 | exits {'trail': 28, 'stop': 24}
+[BT2] FOLD 2026-06 | tune 2026-01..2026-05 (136 days) | trials 200 | at floor 73 | 0.02 s/trial | best score -20.65 | tune trades 103 total10 -13.53
+[BT2] FOLD 2026-06 rules: p=0.0715, D=2.86, W=90, L=3.6, TS=1156, T=None, A=2.18, G=3.06, N=10, Y=2.77
+[BT2] FOLD 2026-06 TEST | alarms at cutoff 47 | trades 30 | coin busy 0 | full at fill 3 | P&L 0/5/10 bp 2.37 / -0.33 / -3.03 | drawdown 10 bp 3.47 | win 10 bp 0.267 | hit 14 / -1.66 | false 16 / -1.37 | exits {'giveup': 23, 'trail': 7}
+[BT2] FOLD 2026-07 | tune 2026-01..2026-06 (163 days) | trials 200 | at floor 70 | 0.02 s/trial | best score -23.40 | tune trades 124 total10 -14.56
+[BT2] FOLD 2026-07 rules: p=0.0482, D=5.28, W=123, L=3.82, TS=927, T=None, A=0.903, G=1.79, N=None, Y=None
+[BT2] FOLD 2026-07 TEST | alarms at cutoff 52 | trades 8 | coin busy 0 | full at fill 0 | P&L 0/5/10 bp -0.56 / -1.28 / -2.00 | drawdown 10 bp 2.00 | win 10 bp 0.250 | hit 6 / -1.26 | false 2 / -0.74 | exits {'trail': 6, 'stop': 2}
+[BT2] FOLD 2026-08 | tune 2026-01..2026-07 (192 days) | trials 200 | at floor 72 | 0.02 s/trial | best score -24.20 | tune trades 141 total10 -16.88
+[BT2] FOLD 2026-08 rules: p=0.0785, D=2.67, W=114, L=1.61, TS=1540, T=None, A=2.44, G=2.69, N=10, Y=2.07
+[BT2] FOLD 2026-08 TEST | alarms at cutoff 12 | trades 10 | coin busy 0 | full at fill 0 | P&L 0/5/10 bp 1.83 / 0.93 / 0.03 | drawdown 10 bp 1.32 | win 10 bp 0.200 | hit 7 / -1.21 | false 3 / 1.24 | exits {'giveup': 6, 'trail': 3, 'stop': 1}
+[BT2] FOLD 2026-09 | tune 2026-01..2026-08 (220 days) | trials 200 | at floor 70 | 0.02 s/trial | best score -26.87 | tune trades 162 total10 -14.32
+[BT2] FOLD 2026-09 rules: p=0.0718, D=2.59, W=88, L=3.7, TS=1271, T=None, A=3.59, G=1.53, N=20, Y=1.23
+[BT2] FOLD 2026-09 TEST | alarms at cutoff 34 | trades 15 | coin busy 0 | full at fill 6 | P&L 0/5/10 bp 2.79 / 1.44 / 0.10 | drawdown 10 bp 1.48 | win 10 bp 0.333 | hit 7 / 1.44 | false 8 / -1.35 | exits {'giveup': 10, 'trail': 5}
+[BT2] FOLD 2026-10 (partial, to 10-13) | tune 2026-01..2026-09 (240 days) | trials 200 | at floor 79 | 0.03 s/trial | best score -32.96 | tune trades 180 total10 -24.25
+[BT2] FOLD 2026-10 rules: p=0.0739, D=2.64, W=113, L=2.57, TS=1451, T=None, A=1.4, G=2.15, N=10, Y=2.98
+[BT2] FOLD 2026-10 TEST | alarms at cutoff 0 | trades 0 | coin busy 0 | full at fill 0 | P&L 0/5/10 bp 0.00 / 0.00 / 0.00 | drawdown 10 bp 0.00 | win 10 bp nan | hit 0 / 0.00 | false 0 / 0.00 | exits {}
+[BT2] COMBINED 7 test months, slip 0 bp | total 4.63 | months > 0 4 of 7 | worst month -2.53 | 90 % bound (10th pct, day bootstrap) -2.84
+[BT2] COMBINED 7 test months, slip 5 bp | total -7.24 | months > 0 2 of 7 | worst month -4.06 | 90 % bound (10th pct, day bootstrap) -14.32
+[BT2] COMBINED 7 test months, slip 10 bp | total -19.12 | months > 0 2 of 7 | worst month -8.62 | 90 % bound (10th pct, day bootstrap) -26.60
+[BT2] DONE 46 s
