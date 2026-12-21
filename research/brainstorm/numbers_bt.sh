@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1 from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -27,3 +27,6 @@ sec EXEC1 "Execution model: LightGBM picks one of 42 rule sets per alarm, walk-f
   "Design EXEC1_DESIGN.md; checker GO. One-size picks from the 42 or no trade on one continuous training account; test months start fresh at \$300. The oracle is a hindsight upper bound: a best-of-42 pick is positive even with no edge, so it does not show findable winners. 0 and 10 bp TABLE rows are in the log."
 sec DIAG1 "Where the real bursts' move goes: before / after T0, direction, BT1 3/3/b trades kept (user 2026-12-20)" diag1.py $L/diag1/diag1.log i-00bf705090412f371 \
   "cat" "Design DIAG1_DESIGN.md; checker GO. Big side = the bigger move after T0, chosen in hindsight (description only); for about 3 in 10 hits it runs against the move into the alarm (DIR 0.706 same). Does not settle the label mid-stamp question. Ratios only where the denominator >= 1 x."
+sec EARLY1 "Early real / false check: first 1-30 s after T0, CALM p >= 0.03 alarms, walk-forward LightGBM (user 2026-12-21)" early1.py $L/early1/early1.log i-03852e2bb213e8335 \
+  "awk '/\\] CUTOFF set CALM/{f=1} f'" \
+  "Design EARLY1_DESIGN.md; checker GO. Lines before CUTOFF are the selftest on made-up data and are left out. CUTOFF counts are within the stored alarm table (top 50 a day per set); p comes from a different refit each month, so 0.08 is not the same bar every month. DESC: 78 AUCs on all alarms, not held out; the best is optimistic. POOLED / FOLD are walk-forward (test months 2026-04..10). Windows sit inside the label horizon (y ends at T0 + 300 s), so AUC at 10-30 s partly restates the label and is not yet tradeable value. prem_dir is the alarm-minute move: the open label mid-stamp question bears on it. Not held out for the alarm model."
