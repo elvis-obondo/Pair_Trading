@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1 from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -33,3 +33,6 @@ sec EARLY1 "Early real / false check: first 1-30 s after T0, CALM p >= 0.03 alar
 sec MID1 "Label mid-stamp check: where mid[m] sits inside the alarm minute; labels rebuilt from trades, CALM p >= 0.03 alarms (user 2026-12-21)" mid1.py $L/mid1/mid1.log i-09574e805bd016bc8 \
   "awk '/\\] RECEIPT alarms/{f=1} f'" \
   "Design MID1_DESIGN.md; checker GO. Lines before RECEIPT are the selftest on made-up data and are left out. best s = seconds from the start of minute m where the trade price best matches mid[m] (0 = minute start, 60 = T0). Rebuilt labels use trade prices, which sit about half a spread from the mid, so neither rebuild reproduces y exactly near the 7.5 edge; the reading compares START against CLEAN. Description only; what to do about it is the user's call."
+sec SCORE1 "Alarm model score before calm burst starts, by month: does it rise steadily? (user 2026-12-21)" score1.py $L/score1/score1.log i-0156d2b7bcd87adfc \
+  "grep -v '\\] TRACE 2026' ; grep -E '\\] TRACE 2026-[0-9]+ \\| (-60|-30|-15|-10|-5|-3|-2|-1|0|1|5|10) \\|' $L/score1/score1.log" \
+  "Code score1.py (decision rules in its docstring); checker GO. Graph logs/score1/score1_monthly.png (not committed). Not held out; each month is a different refit, so months are apart. Minute 0's score already includes the burst's first move (MID1); k <= -1 is the honest part. Shows what p does before real calm bursts, not whether it rises the same way before false alarms. TRACE rows for every k from -60 to 10 are in the log; a subset is shown."
