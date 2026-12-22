@@ -22244,3 +22244,281 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [XV2] TOTAL OKX zips 0.26 GB; rows 39,941,345; FLAG coin-months 0: []
 [XV2] DONE
 ```
+
+## [LEAD1] Tick-level lead test: does Binance or OKX cross 1x / 2x / 4x price_norm before HL, at alarms and big moves (user 2026-12-21/22)
+
+Script research/brainstorm/lead1.py; log research/brainstorm/logs/lead1/lead1.log (sha256 8da6aa9cb470, 268 lines); AWS i-068bc571338edaa55 (Tokyo).
+Code lead1.py (rules in its docstring); checker GO; on-demand. Description, nothing fitted; BIG events and the direction use HL prices after m. Crossings are measured on trades: on a thinly traded HL coin the first HL trade past a level can lag the true price by its trade gap, which makes the busier venue look first; leads of 1-3 s on thin coins are not read as a lead without saying so. Venue clocks differ by tens of ms, so only > 1 s bands are read. OKX: xv2 (all but k-coins), xv2d (kBONK), xv2c (kFLOKI); CAKE not on OKX; FET on OKX from 2026-09.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: cat).
+
+```
+[LD1] selftest PASS
+[LD1] RECEIPT mid1_rows 1,518 alarms, 148 honest real
+[LD1] RECEIPT 26 coins, 26 label files
+[LD1] COIN DONE AERO | HL trades 3,112,739 | BN 17,387,046 | OKX 11,414,024 | BIG events 405 | alarms 67
+[LD1] COIN DONE APT | HL trades 2,376,655 | BN 39,407,538 | OKX 72,546,954 | BIG events 196 | alarms 43
+[LD1] COIN DONE CAKE | HL trades 1,186,977 | BN 22,224,487 | OKX 0 | BIG events 292 | alarms 41
+[LD1] COIN DONE COMP | HL trades 828,082 | BN 8,649,866 | OKX 11,169,590 | BIG events 307 | alarms 69
+[LD1] COIN DONE CRV | HL trades 3,154,980 | BN 15,729,203 | OKX 77,551,537 | BIG events 282 | alarms 65
+[LD1] COIN DONE ENS | HL trades 763,471 | BN 14,313,954 | OKX 13,902,131 | BIG events 285 | alarms 52
+[LD1] COIN DONE ETHFI | HL trades 2,543,324 | BN 23,528,280 | OKX 42,736,942 | BIG events 263 | alarms 56
+[LD1] COIN DONE FET | HL trades 1,790,053 | BN 21,794,927 | OKX 1,528,806 | BIG events 320 | alarms 55
+[LD1] COIN DONE GRASS | HL trades 3,194,034 | BN 22,226,405 | OKX 43,615,471 | BIG events 485 | alarms 47
+[LD1] COIN DONE INJ | HL trades 2,783,225 | BN 32,453,092 | OKX 56,032,911 | BIG events 272 | alarms 56
+[LD1] COIN DONE LDO | HL trades 1,946,256 | BN 17,411,939 | OKX 40,462,569 | BIG events 370 | alarms 74
+[LD1] COIN DONE LIT | HL trades 16,100,949 | BN 93,796,130 | OKX 115,702,782 | BIG events 359 | alarms 41
+[LD1] COIN DONE OP | HL trades 1,629,579 | BN 25,332,180 | OKX 92,407,932 | BIG events 221 | alarms 56
+[LD1] COIN DONE PENDLE | HL trades 2,390,548 | BN 46,081,786 | OKX 11,654,585 | BIG events 237 | alarms 56
+[LD1] COIN DONE PENGU | HL trades 2,772,730 | BN 42,970,695 | OKX 111,939,640 | BIG events 319 | alarms 83
+[LD1] COIN DONE PYTH | HL trades 1,313,911 | BN 18,002,598 | OKX 20,481,607 | BIG events 239 | alarms 56
+[LD1] COIN DONE SPX | HL trades 2,633,949 | BN 15,949,678 | OKX 14,626,888 | BIG events 294 | alarms 43
+[LD1] COIN DONE STABLE | HL trades 1,515,973 | BN 49,262,327 | OKX 28,612,615 | BIG events 482 | alarms 53
+[LD1] COIN DONE STRK | HL trades 2,904,322 | BN 24,874,540 | OKX 100,505,004 | BIG events 408 | alarms 53
+[LD1] COIN DONE TRUMP | HL trades 3,137,789 | BN 27,054,633 | OKX 131,745,675 | BIG events 470 | alarms 105
+[LD1] COIN DONE VIRTUAL | HL trades 2,739,834 | BN 33,223,938 | OKX 52,772,951 | BIG events 292 | alarms 51
+[LD1] COIN DONE WIF | HL trades 1,917,380 | BN 19,621,545 | OKX 80,340,878 | BIG events 345 | alarms 90
+[LD1] COIN DONE WLFI | HL trades 2,366,200 | BN 22,395,820 | OKX 71,399,848 | BIG events 356 | alarms 79
+[LD1] COIN DONE ZRO | HL trades 6,643,146 | BN 68,326,266 | OKX 56,026,993 | BIG events 394 | alarms 37
+[LD1] COIN DONE kBONK | HL trades 1,680,712 | BN 27,779,303 | OKX 39,941,345 | BIG events 397 | alarms 61
+[LD1] COIN DONE kFLOKI | HL trades 694,995 | BN 11,504,259 | OKX 7,795,707 | BIG events 327 | alarms 29
+[LD1] EVENTS BIG 8,617 | ALARM real 148 | ALARM false 1370 | direction 0 or no HL ref 0
+[LD1] LEAD group | level | venue | events | with venue data | both crossed | venue first >1s | within 1s | HL first >1s | median lead s | p25 | p75 | venue only | HL only
+[LD1] LEAD ALARM real | 1x | BN | 148 | 148 | 148 | 0.655 | 0.223 | 0.122 | 3.2 | 0.7 | 22.0 | 0 | 0
+[LD1] LEAD ALARM real | 1x | OKX | 148 | 138 | 138 | 0.645 | 0.210 | 0.145 | 3.9 | 0.6 | 16.7 | 0 | 0
+[LD1] LEAD ALARM real | 2x | BN | 148 | 148 | 147 | 0.531 | 0.354 | 0.116 | 1.2 | 0.3 | 6.9 | 0 | 1
+[LD1] LEAD ALARM real | 2x | OKX | 148 | 138 | 138 | 0.601 | 0.297 | 0.101 | 1.5 | 0.5 | 6.5 | 0 | 0
+[LD1] LEAD ALARM real | 4x | BN | 148 | 148 | 146 | 0.596 | 0.274 | 0.130 | 1.5 | 0.5 | 5.6 | 0 | 2
+[LD1] LEAD ALARM real | 4x | OKX | 148 | 138 | 137 | 0.613 | 0.263 | 0.124 | 1.6 | 0.4 | 4.7 | 0 | 1
+[LD1] LEAD ALARM false | 1x | BN | 1,370 | 1,370 | 1,366 | 0.597 | 0.268 | 0.135 | 2.5 | 0.4 | 17.4 | 0 | 3
+[LD1] LEAD ALARM false | 1x | OKX | 1,370 | 1,290 | 1,287 | 0.595 | 0.257 | 0.148 | 1.9 | 0.3 | 15.0 | 0 | 2
+[LD1] LEAD ALARM false | 2x | BN | 1,370 | 1,370 | 1,356 | 0.553 | 0.327 | 0.119 | 1.3 | 0.3 | 7.2 | 5 | 5
+[LD1] LEAD ALARM false | 2x | OKX | 1,370 | 1,290 | 1,274 | 0.556 | 0.306 | 0.138 | 1.3 | 0.3 | 5.6 | 4 | 7
+[LD1] LEAD ALARM false | 4x | BN | 1,370 | 1,370 | 1,246 | 0.563 | 0.294 | 0.144 | 1.4 | 0.2 | 5.0 | 28 | 33
+[LD1] LEAD ALARM false | 4x | OKX | 1,370 | 1,290 | 1,179 | 0.558 | 0.290 | 0.152 | 1.3 | 0.2 | 4.3 | 25 | 30
+[LD1] LEAD BIG | 1x | BN | 8,617 | 8,617 | 8,613 | 0.678 | 0.184 | 0.137 | 5.6 | 0.6 | 36.8 | 0 | 4
+[LD1] LEAD BIG | 1x | OKX | 8,617 | 8,030 | 8,026 | 0.636 | 0.201 | 0.163 | 3.8 | 0.4 | 28.8 | 0 | 4
+[LD1] LEAD BIG | 2x | BN | 8,617 | 8,617 | 8,609 | 0.641 | 0.230 | 0.129 | 3.1 | 0.5 | 24.2 | 0 | 8
+[LD1] LEAD BIG | 2x | OKX | 8,617 | 8,030 | 8,025 | 0.604 | 0.244 | 0.152 | 2.3 | 0.4 | 17.4 | 0 | 5
+[LD1] LEAD BIG | 4x | BN | 8,617 | 8,617 | 8,585 | 0.602 | 0.272 | 0.127 | 1.9 | 0.4 | 12.5 | 3 | 28
+[LD1] LEAD BIG | 4x | OKX | 8,617 | 8,030 | 8,000 | 0.573 | 0.281 | 0.146 | 1.6 | 0.3 | 9.9 | 2 | 26
+[LD1] MONTH group | month | venue | events | with venue data | both crossed | venue first >1s | within 1s | HL first >1s | median lead s | p25 | p75 | venue only | HL only  (level 2x)
+[LD1] MONTH ALARM real | 2026-01 | BN | 22 | 22 | 22 | 0.682 | 0.227 | 0.091 | 6.4 | 0.8 | 10.7 | 0 | 0
+[LD1] MONTH ALARM real | 2026-01 | OKX | 22 | 21 | 21 | 0.667 | 0.238 | 0.095 | 5.8 | 0.8 | 16.9 | 0 | 0
+[LD1] MONTH ALARM real | 2026-02 | BN | 6 | 6 | 6 | 0.500 | 0.500 | 0.000 | 2.1 | 0.7 | 12.6 | 0 | 0
+[LD1] MONTH ALARM real | 2026-02 | OKX | 6 | 6 | 6 | 0.500 | 0.500 | 0.000 | 2.1 | 0.7 | 12.5 | 0 | 0
+[LD1] MONTH ALARM real | 2026-03 | BN | 12 | 12 | 12 | 0.583 | 0.250 | 0.167 | 1.3 | 0.8 | 2.0 | 0 | 0
+[LD1] MONTH ALARM real | 2026-03 | OKX | 12 | 10 | 10 | 0.700 | 0.200 | 0.100 | 1.2 | 0.8 | 1.4 | 0 | 0
+[LD1] MONTH ALARM real | 2026-04 | BN | 17 | 17 | 17 | 0.471 | 0.353 | 0.176 | 0.7 | -0.1 | 2.6 | 0 | 0
+[LD1] MONTH ALARM real | 2026-04 | OKX | 17 | 17 | 17 | 0.588 | 0.294 | 0.118 | 1.4 | 0.7 | 2.8 | 0 | 0
+[LD1] MONTH ALARM real | 2026-05 | BN | 28 | 28 | 28 | 0.643 | 0.286 | 0.071 | 1.8 | 0.6 | 8.5 | 0 | 0
+[LD1] MONTH ALARM real | 2026-05 | OKX | 28 | 24 | 24 | 0.792 | 0.167 | 0.042 | 3.1 | 1.2 | 5.9 | 0 | 0
+[LD1] MONTH ALARM real | 2026-06 | BN | 34 | 34 | 33 | 0.545 | 0.364 | 0.091 | 1.4 | 0.2 | 8.7 | 0 | 1
+[LD1] MONTH ALARM real | 2026-06 | OKX | 34 | 33 | 33 | 0.576 | 0.273 | 0.152 | 1.9 | 0.2 | 4.7 | 0 | 0
+[LD1] MONTH ALARM real | 2026-07 | BN | 9 | 9 | 9 | 0.222 | 0.444 | 0.333 | 0.2 | -7.3 | 0.6 | 0 | 0
+[LD1] MONTH ALARM real | 2026-07 | OKX | 9 | 7 | 7 | 0.286 | 0.571 | 0.143 | 0.4 | -0.3 | 7.1 | 0 | 0
+[LD1] MONTH ALARM real | 2026-08 | BN | 13 | 13 | 13 | 0.385 | 0.615 | 0.000 | 0.5 | 0.2 | 3.4 | 0 | 0
+[LD1] MONTH ALARM real | 2026-08 | OKX | 13 | 13 | 13 | 0.538 | 0.462 | 0.000 | 1.6 | 0.3 | 2.5 | 0 | 0
+[LD1] MONTH ALARM real | 2026-09 | BN | 7 | 7 | 7 | 0.286 | 0.429 | 0.286 | 0.4 | -3.2 | 1.0 | 0 | 0
+[LD1] MONTH ALARM real | 2026-09 | OKX | 7 | 7 | 7 | 0.286 | 0.429 | 0.286 | 0.8 | -2.5 | 14.9 | 0 | 0
+[LD1] MONTH ALARM false | 2026-01 | BN | 175 | 175 | 172 | 0.738 | 0.151 | 0.110 | 3.6 | 0.9 | 17.4 | 0 | 3
+[LD1] MONTH ALARM false | 2026-01 | OKX | 175 | 158 | 155 | 0.729 | 0.155 | 0.116 | 3.0 | 1.0 | 8.9 | 0 | 3
+[LD1] MONTH ALARM false | 2026-02 | BN | 124 | 124 | 123 | 0.699 | 0.195 | 0.106 | 2.6 | 0.7 | 9.9 | 0 | 0
+[LD1] MONTH ALARM false | 2026-02 | OKX | 124 | 120 | 119 | 0.748 | 0.151 | 0.101 | 2.7 | 1.0 | 8.4 | 0 | 0
+[LD1] MONTH ALARM false | 2026-03 | BN | 165 | 165 | 165 | 0.630 | 0.279 | 0.091 | 1.4 | 0.7 | 5.8 | 0 | 0
+[LD1] MONTH ALARM false | 2026-03 | OKX | 165 | 155 | 155 | 0.574 | 0.323 | 0.103 | 1.3 | 0.7 | 3.9 | 0 | 0
+[LD1] MONTH ALARM false | 2026-04 | BN | 149 | 149 | 146 | 0.603 | 0.247 | 0.151 | 1.5 | 0.6 | 8.4 | 2 | 1
+[LD1] MONTH ALARM false | 2026-04 | OKX | 149 | 146 | 144 | 0.583 | 0.257 | 0.160 | 1.3 | 0.5 | 6.6 | 2 | 0
+[LD1] MONTH ALARM false | 2026-05 | BN | 194 | 194 | 191 | 0.497 | 0.346 | 0.157 | 0.9 | 0.0 | 7.5 | 2 | 1
+[LD1] MONTH ALARM false | 2026-05 | OKX | 194 | 178 | 173 | 0.526 | 0.329 | 0.145 | 1.3 | -0.1 | 5.3 | 1 | 3
+[LD1] MONTH ALARM false | 2026-06 | BN | 182 | 182 | 180 | 0.533 | 0.333 | 0.133 | 1.4 | 0.3 | 5.9 | 0 | 0
+[LD1] MONTH ALARM false | 2026-06 | OKX | 182 | 173 | 170 | 0.547 | 0.276 | 0.176 | 1.4 | 0.2 | 5.7 | 0 | 1
+[LD1] MONTH ALARM false | 2026-07 | BN | 137 | 137 | 135 | 0.341 | 0.570 | 0.089 | 0.5 | 0.2 | 2.0 | 1 | 0
+[LD1] MONTH ALARM false | 2026-07 | OKX | 137 | 130 | 128 | 0.359 | 0.484 | 0.156 | 0.5 | 0.1 | 2.0 | 1 | 0
+[LD1] MONTH ALARM false | 2026-08 | BN | 124 | 124 | 124 | 0.452 | 0.427 | 0.121 | 0.6 | 0.2 | 9.0 | 0 | 0
+[LD1] MONTH ALARM false | 2026-08 | OKX | 124 | 119 | 119 | 0.429 | 0.429 | 0.143 | 0.6 | 0.2 | 7.5 | 0 | 0
+[LD1] MONTH ALARM false | 2026-09 | BN | 116 | 116 | 116 | 0.440 | 0.457 | 0.103 | 0.8 | 0.2 | 3.3 | 0 | 0
+[LD1] MONTH ALARM false | 2026-09 | OKX | 116 | 108 | 108 | 0.472 | 0.389 | 0.139 | 0.9 | 0.2 | 4.0 | 0 | 0
+[LD1] MONTH ALARM false | 2026-10 | BN | 4 | 4 | 4 | 0.250 | 0.750 | 0.000 | 0.2 | 0.1 | 1.3 | 0 | 0
+[LD1] MONTH ALARM false | 2026-10 | OKX | 4 | 3 | 3 | 0.333 | 0.667 | 0.000 | 0.2 | 0.1 | 2.4 | 0 | 0
+[LD1] MONTH BIG | 2025-12 | BN | 30 | 30 | 30 | 0.733 | 0.133 | 0.133 | 5.1 | 0.9 | 24.4 | 0 | 0
+[LD1] MONTH BIG | 2025-12 | OKX | 30 | 28 | 28 | 0.607 | 0.250 | 0.143 | 3.1 | 0.6 | 19.9 | 0 | 0
+[LD1] MONTH BIG | 2026-01 | BN | 1,047 | 1,047 | 1,044 | 0.741 | 0.132 | 0.126 | 6.4 | 0.9 | 33.7 | 0 | 3
+[LD1] MONTH BIG | 2026-01 | OKX | 1,047 | 968 | 966 | 0.706 | 0.151 | 0.143 | 4.4 | 0.8 | 27.5 | 0 | 2
+[LD1] MONTH BIG | 2026-02 | BN | 823 | 823 | 823 | 0.761 | 0.135 | 0.104 | 5.9 | 1.1 | 43.9 | 0 | 0
+[LD1] MONTH BIG | 2026-02 | OKX | 823 | 752 | 752 | 0.737 | 0.142 | 0.121 | 4.5 | 0.9 | 29.5 | 0 | 0
+[LD1] MONTH BIG | 2026-03 | BN | 497 | 497 | 496 | 0.679 | 0.200 | 0.121 | 2.9 | 0.7 | 26.4 | 0 | 1
+[LD1] MONTH BIG | 2026-03 | OKX | 497 | 442 | 441 | 0.658 | 0.218 | 0.125 | 2.0 | 0.8 | 15.2 | 0 | 1
+[LD1] MONTH BIG | 2026-04 | BN | 750 | 750 | 747 | 0.695 | 0.181 | 0.124 | 4.8 | 0.7 | 33.6 | 0 | 3
+[LD1] MONTH BIG | 2026-04 | OKX | 750 | 721 | 719 | 0.665 | 0.167 | 0.168 | 3.3 | 0.6 | 23.4 | 0 | 2
+[LD1] MONTH BIG | 2026-05 | BN | 1,077 | 1,077 | 1,077 | 0.655 | 0.232 | 0.113 | 3.0 | 0.6 | 21.5 | 0 | 0
+[LD1] MONTH BIG | 2026-05 | OKX | 1,077 | 976 | 976 | 0.620 | 0.252 | 0.128 | 2.1 | 0.6 | 16.9 | 0 | 0
+[LD1] MONTH BIG | 2026-06 | BN | 846 | 846 | 846 | 0.597 | 0.292 | 0.111 | 2.4 | 0.4 | 21.2 | 0 | 0
+[LD1] MONTH BIG | 2026-06 | OKX | 846 | 794 | 794 | 0.552 | 0.310 | 0.139 | 1.6 | 0.3 | 14.5 | 0 | 0
+[LD1] MONTH BIG | 2026-07 | BN | 710 | 710 | 710 | 0.531 | 0.351 | 0.118 | 1.4 | 0.3 | 15.9 | 0 | 0
+[LD1] MONTH BIG | 2026-07 | OKX | 710 | 659 | 659 | 0.473 | 0.381 | 0.146 | 0.8 | 0.2 | 10.7 | 0 | 0
+[LD1] MONTH BIG | 2026-08 | BN | 1,652 | 1,652 | 1,651 | 0.601 | 0.243 | 0.156 | 2.6 | 0.2 | 20.9 | 0 | 1
+[LD1] MONTH BIG | 2026-08 | OKX | 1,652 | 1,550 | 1,550 | 0.566 | 0.250 | 0.184 | 2.2 | 0.2 | 16.7 | 0 | 0
+[LD1] MONTH BIG | 2026-09 | BN | 883 | 883 | 883 | 0.581 | 0.275 | 0.144 | 1.8 | 0.3 | 14.8 | 0 | 0
+[LD1] MONTH BIG | 2026-09 | OKX | 883 | 842 | 842 | 0.546 | 0.284 | 0.170 | 1.4 | 0.2 | 10.7 | 0 | 0
+[LD1] MONTH BIG | 2026-10 | BN | 302 | 302 | 302 | 0.503 | 0.341 | 0.156 | 1.1 | 0.2 | 11.1 | 0 | 0
+[LD1] MONTH BIG | 2026-10 | OKX | 302 | 298 | 298 | 0.453 | 0.383 | 0.164 | 0.6 | -0.1 | 8.2 | 0 | 0
+[LD1] COIN group | coin | venue | events | with venue data | both crossed | venue first >1s | within 1s | HL first >1s | median lead s | p25 | p75 | venue only | HL only  (level 2x)
+[LD1] COIN ALARM real | AERO | BN | 6 | 6 | 6 | 0.833 | 0.000 | 0.167 | 4.1 | 3.4 | 5.7 | 0 | 0
+[LD1] COIN ALARM real | AERO | OKX | 6 | 6 | 6 | 0.833 | 0.000 | 0.167 | 2.9 | 1.8 | 4.4 | 0 | 0
+[LD1] COIN ALARM real | APT | BN | 3 | 3 | 3 | 0.667 | 0.333 | 0.000 | 1.5 | 1.0 | 8.6 | 0 | 0
+[LD1] COIN ALARM real | APT | OKX | 3 | 3 | 3 | 0.667 | 0.333 | 0.000 | 2.8 | 1.7 | 9.2 | 0 | 0
+[LD1] COIN ALARM real | CAKE | BN | 6 | 6 | 5 | 0.600 | 0.200 | 0.200 | 1.8 | 0.8 | 1.9 | 0 | 1
+[LD1] COIN ALARM real | CAKE | OKX | 6 | 0 | 0 | nan | nan | nan | nan | nan | nan | 0 | 0
+[LD1] COIN ALARM real | COMP | BN | 11 | 11 | 11 | 0.545 | 0.182 | 0.273 | 3.1 | -5.5 | 7.2 | 0 | 0
+[LD1] COIN ALARM real | COMP | OKX | 11 | 11 | 11 | 0.455 | 0.273 | 0.273 | 1.0 | -5.3 | 4.2 | 0 | 0
+[LD1] COIN ALARM real | CRV | BN | 4 | 4 | 4 | 0.250 | 0.750 | 0.000 | 1.0 | 0.9 | 1.7 | 0 | 0
+[LD1] COIN ALARM real | CRV | OKX | 4 | 4 | 4 | 0.500 | 0.250 | 0.250 | 0.8 | -2.2 | 4.3 | 0 | 0
+[LD1] COIN ALARM real | ENS | BN | 4 | 4 | 4 | 0.000 | 0.750 | 0.250 | 0.1 | -8.7 | 0.5 | 0 | 0
+[LD1] COIN ALARM real | ENS | OKX | 4 | 4 | 4 | 0.250 | 0.000 | 0.750 | -19.0 | -37.5 | -1.0 | 0 | 0
+[LD1] COIN ALARM real | ETHFI | BN | 6 | 6 | 6 | 0.667 | 0.333 | 0.000 | 4.5 | 1.7 | 5.9 | 0 | 0
+[LD1] COIN ALARM real | ETHFI | OKX | 6 | 6 | 6 | 0.667 | 0.333 | 0.000 | 2.2 | 1.0 | 4.6 | 0 | 0
+[LD1] COIN ALARM real | FET | BN | 5 | 5 | 5 | 0.600 | 0.000 | 0.400 | 1.1 | -3.8 | 1.8 | 0 | 0
+[LD1] COIN ALARM real | FET | OKX | 5 | 1 | 1 | 0.000 | 1.000 | 0.000 | 1.0 | 1.0 | 1.0 | 0 | 0
+[LD1] COIN ALARM real | GRASS | BN | 6 | 6 | 6 | 0.833 | 0.000 | 0.167 | 7.2 | 3.6 | 9.9 | 0 | 0
+[LD1] COIN ALARM real | GRASS | OKX | 6 | 6 | 6 | 0.833 | 0.000 | 0.167 | 7.0 | 3.6 | 9.3 | 0 | 0
+[LD1] COIN ALARM real | INJ | BN | 2 | 2 | 2 | 0.500 | 0.500 | 0.000 | 13.3 | 6.9 | 19.7 | 0 | 0
+[LD1] COIN ALARM real | INJ | OKX | 2 | 2 | 2 | 0.500 | 0.500 | 0.000 | 13.5 | 6.9 | 20.1 | 0 | 0
+[LD1] COIN ALARM real | LDO | BN | 7 | 7 | 7 | 0.429 | 0.571 | 0.000 | 0.8 | 0.6 | 4.1 | 0 | 0
+[LD1] COIN ALARM real | LDO | OKX | 7 | 7 | 7 | 0.857 | 0.143 | 0.000 | 2.6 | 1.3 | 4.1 | 0 | 0
+[LD1] COIN ALARM real | LIT | BN | 5 | 5 | 5 | 0.200 | 0.800 | 0.000 | 0.5 | -0.6 | 0.9 | 0 | 0
+[LD1] COIN ALARM real | LIT | OKX | 5 | 5 | 5 | 0.200 | 0.800 | 0.000 | 0.5 | -0.3 | 0.8 | 0 | 0
+[LD1] COIN ALARM real | OP | BN | 5 | 5 | 5 | 0.600 | 0.200 | 0.200 | 1.2 | 0.7 | 7.1 | 0 | 0
+[LD1] COIN ALARM real | OP | OKX | 5 | 5 | 5 | 0.800 | 0.200 | 0.000 | 2.5 | 1.2 | 7.8 | 0 | 0
+[LD1] COIN ALARM real | PENDLE | BN | 1 | 1 | 1 | 1.000 | 0.000 | 0.000 | 3.4 | 3.4 | 3.4 | 0 | 0
+[LD1] COIN ALARM real | PENDLE | OKX | 1 | 1 | 1 | 1.000 | 0.000 | 0.000 | 3.4 | 3.4 | 3.4 | 0 | 0
+[LD1] COIN ALARM real | PENGU | BN | 5 | 5 | 5 | 0.800 | 0.200 | 0.000 | 1.7 | 1.0 | 19.8 | 0 | 0
+[LD1] COIN ALARM real | PENGU | OKX | 5 | 5 | 5 | 0.800 | 0.200 | 0.000 | 2.5 | 1.1 | 4.3 | 0 | 0
+[LD1] COIN ALARM real | PYTH | BN | 4 | 4 | 4 | 0.500 | 0.250 | 0.250 | 1.0 | -0.3 | 2.1 | 0 | 0
+[LD1] COIN ALARM real | PYTH | OKX | 4 | 4 | 4 | 0.500 | 0.250 | 0.250 | 1.3 | -0.8 | 2.6 | 0 | 0
+[LD1] COIN ALARM real | SPX | BN | 5 | 5 | 5 | 0.600 | 0.400 | 0.000 | 1.3 | 0.6 | 3.1 | 0 | 0
+[LD1] COIN ALARM real | SPX | OKX | 5 | 5 | 5 | 0.600 | 0.200 | 0.200 | 1.3 | 0.3 | 3.3 | 0 | 0
+[LD1] COIN ALARM real | STABLE | BN | 8 | 8 | 8 | 0.500 | 0.250 | 0.250 | 0.9 | -3.9 | 8.4 | 0 | 0
+[LD1] COIN ALARM real | STABLE | OKX | 8 | 8 | 8 | 0.625 | 0.250 | 0.125 | 1.2 | 0.4 | 19.9 | 0 | 0
+[LD1] COIN ALARM real | STRK | BN | 4 | 4 | 4 | 1.000 | 0.000 | 0.000 | 3.1 | 2.6 | 34.6 | 0 | 0
+[LD1] COIN ALARM real | STRK | OKX | 4 | 4 | 4 | 1.000 | 0.000 | 0.000 | 3.4 | 2.7 | 34.8 | 0 | 0
+[LD1] COIN ALARM real | TRUMP | BN | 12 | 12 | 12 | 0.417 | 0.583 | 0.000 | 0.7 | 0.5 | 3.7 | 0 | 0
+[LD1] COIN ALARM real | TRUMP | OKX | 12 | 12 | 12 | 0.583 | 0.417 | 0.000 | 1.3 | 0.6 | 4.7 | 0 | 0
+[LD1] COIN ALARM real | VIRTUAL | BN | 7 | 7 | 7 | 0.714 | 0.286 | 0.000 | 2.2 | 1.2 | 10.3 | 0 | 0
+[LD1] COIN ALARM real | VIRTUAL | OKX | 7 | 7 | 7 | 0.714 | 0.286 | 0.000 | 2.2 | 1.2 | 3.4 | 0 | 0
+[LD1] COIN ALARM real | WIF | BN | 6 | 6 | 6 | 0.333 | 0.333 | 0.333 | 0.0 | -19.8 | 1.1 | 0 | 0
+[LD1] COIN ALARM real | WIF | OKX | 6 | 6 | 6 | 0.333 | 0.333 | 0.333 | 0.7 | -19.5 | 1.1 | 0 | 0
+[LD1] COIN ALARM real | WLFI | BN | 10 | 10 | 10 | 0.200 | 0.700 | 0.100 | 0.6 | 0.1 | 0.8 | 0 | 0
+[LD1] COIN ALARM real | WLFI | OKX | 10 | 10 | 10 | 0.500 | 0.500 | 0.000 | 1.2 | 0.6 | 2.9 | 0 | 0
+[LD1] COIN ALARM real | ZRO | BN | 7 | 7 | 7 | 0.286 | 0.571 | 0.143 | 0.2 | -0.5 | 9.4 | 0 | 0
+[LD1] COIN ALARM real | ZRO | OKX | 7 | 7 | 7 | 0.286 | 0.714 | 0.000 | 0.2 | -0.2 | 7.4 | 0 | 0
+[LD1] COIN ALARM real | kBONK | BN | 4 | 4 | 4 | 0.500 | 0.500 | 0.000 | 5.7 | 0.6 | 11.8 | 0 | 0
+[LD1] COIN ALARM real | kBONK | OKX | 4 | 4 | 4 | 0.500 | 0.500 | 0.000 | 2.3 | 0.6 | 6.7 | 0 | 0
+[LD1] COIN ALARM real | kFLOKI | BN | 5 | 5 | 5 | 1.000 | 0.000 | 0.000 | 77.3 | 66.5 | 93.1 | 0 | 0
+[LD1] COIN ALARM real | kFLOKI | OKX | 5 | 5 | 5 | 1.000 | 0.000 | 0.000 | 77.2 | 45.4 | 78.9 | 0 | 0
+[LD1] COIN ALARM false | AERO | BN | 61 | 61 | 60 | 0.383 | 0.350 | 0.267 | 0.6 | -1.3 | 3.1 | 0 | 1
+[LD1] COIN ALARM false | AERO | OKX | 61 | 61 | 60 | 0.450 | 0.267 | 0.283 | 0.6 | -2.0 | 2.4 | 0 | 1
+[LD1] COIN ALARM false | APT | BN | 40 | 40 | 40 | 0.625 | 0.275 | 0.100 | 1.6 | 0.7 | 4.4 | 0 | 0
+[LD1] COIN ALARM false | APT | OKX | 40 | 40 | 40 | 0.625 | 0.250 | 0.125 | 1.4 | 0.7 | 3.4 | 0 | 0
+[LD1] COIN ALARM false | CAKE | BN | 35 | 35 | 35 | 0.657 | 0.171 | 0.171 | 3.4 | 0.5 | 27.7 | 0 | 0
+[LD1] COIN ALARM false | CAKE | OKX | 35 | 0 | 0 | nan | nan | nan | nan | nan | nan | 0 | 0
+[LD1] COIN ALARM false | COMP | BN | 58 | 58 | 56 | 0.661 | 0.250 | 0.089 | 3.3 | 0.7 | 21.1 | 2 | 0
+[LD1] COIN ALARM false | COMP | OKX | 58 | 58 | 56 | 0.625 | 0.214 | 0.161 | 3.5 | 0.6 | 21.4 | 2 | 0
+[LD1] COIN ALARM false | CRV | BN | 61 | 61 | 60 | 0.633 | 0.250 | 0.117 | 2.2 | 0.5 | 27.6 | 0 | 1
+[LD1] COIN ALARM false | CRV | OKX | 61 | 61 | 61 | 0.574 | 0.344 | 0.082 | 1.3 | 0.6 | 3.1 | 0 | 0
+[LD1] COIN ALARM false | ENS | BN | 48 | 48 | 47 | 0.723 | 0.149 | 0.128 | 4.1 | 0.7 | 30.2 | 1 | 0
+[LD1] COIN ALARM false | ENS | OKX | 48 | 48 | 46 | 0.761 | 0.065 | 0.174 | 4.5 | 1.2 | 27.3 | 1 | 1
+[LD1] COIN ALARM false | ETHFI | BN | 50 | 50 | 48 | 0.479 | 0.354 | 0.167 | 0.9 | -0.2 | 6.4 | 0 | 0
+[LD1] COIN ALARM false | ETHFI | OKX | 50 | 50 | 47 | 0.489 | 0.383 | 0.128 | 0.8 | -0.2 | 6.5 | 0 | 1
+[LD1] COIN ALARM false | FET | BN | 50 | 50 | 50 | 0.660 | 0.180 | 0.160 | 2.4 | 0.6 | 13.8 | 0 | 0
+[LD1] COIN ALARM false | FET | OKX | 50 | 5 | 5 | 0.600 | 0.000 | 0.400 | 16.4 | -2.7 | 25.5 | 0 | 0
+[LD1] COIN ALARM false | GRASS | BN | 41 | 41 | 41 | 0.439 | 0.366 | 0.195 | 0.9 | 0.2 | 2.6 | 0 | 0
+[LD1] COIN ALARM false | GRASS | OKX | 41 | 41 | 41 | 0.439 | 0.341 | 0.220 | 0.7 | -0.1 | 2.8 | 0 | 0
+[LD1] COIN ALARM false | INJ | BN | 54 | 54 | 54 | 0.537 | 0.296 | 0.167 | 1.2 | 0.2 | 6.8 | 0 | 0
+[LD1] COIN ALARM false | INJ | OKX | 54 | 54 | 54 | 0.537 | 0.315 | 0.148 | 1.2 | 0.3 | 5.1 | 0 | 0
+[LD1] COIN ALARM false | LDO | BN | 67 | 67 | 67 | 0.522 | 0.373 | 0.104 | 1.1 | 0.4 | 3.2 | 0 | 0
+[LD1] COIN ALARM false | LDO | OKX | 67 | 67 | 67 | 0.582 | 0.284 | 0.134 | 1.3 | 0.6 | 4.0 | 0 | 0
+[LD1] COIN ALARM false | LIT | BN | 36 | 36 | 36 | 0.361 | 0.528 | 0.111 | 0.6 | -0.1 | 1.7 | 0 | 0
+[LD1] COIN ALARM false | LIT | OKX | 36 | 36 | 36 | 0.333 | 0.556 | 0.111 | 0.7 | -0.1 | 1.9 | 0 | 0
+[LD1] COIN ALARM false | OP | BN | 51 | 51 | 51 | 0.804 | 0.118 | 0.078 | 4.4 | 1.3 | 13.5 | 0 | 0
+[LD1] COIN ALARM false | OP | OKX | 51 | 51 | 51 | 0.843 | 0.078 | 0.078 | 4.5 | 1.5 | 20.4 | 0 | 0
+[LD1] COIN ALARM false | PENDLE | BN | 55 | 55 | 54 | 0.426 | 0.481 | 0.093 | 0.7 | 0.2 | 4.3 | 1 | 0
+[LD1] COIN ALARM false | PENDLE | OKX | 55 | 55 | 54 | 0.463 | 0.407 | 0.130 | 0.9 | 0.2 | 5.6 | 1 | 0
+[LD1] COIN ALARM false | PENGU | BN | 78 | 78 | 78 | 0.577 | 0.333 | 0.090 | 1.7 | 0.6 | 4.2 | 0 | 0
+[LD1] COIN ALARM false | PENGU | OKX | 78 | 78 | 78 | 0.590 | 0.282 | 0.128 | 1.4 | 0.5 | 3.6 | 0 | 0
+[LD1] COIN ALARM false | PYTH | BN | 52 | 52 | 52 | 0.615 | 0.269 | 0.115 | 2.1 | -0.1 | 16.7 | 0 | 0
+[LD1] COIN ALARM false | PYTH | OKX | 52 | 52 | 51 | 0.569 | 0.275 | 0.157 | 1.7 | -0.2 | 6.5 | 0 | 1
+[LD1] COIN ALARM false | SPX | BN | 38 | 38 | 37 | 0.351 | 0.514 | 0.135 | 0.6 | 0.1 | 4.3 | 0 | 1
+[LD1] COIN ALARM false | SPX | OKX | 38 | 38 | 37 | 0.378 | 0.432 | 0.189 | 0.5 | 0.0 | 3.9 | 0 | 1
+[LD1] COIN ALARM false | STABLE | BN | 45 | 45 | 45 | 0.533 | 0.333 | 0.133 | 1.2 | 0.2 | 6.5 | 0 | 0
+[LD1] COIN ALARM false | STABLE | OKX | 45 | 45 | 45 | 0.600 | 0.244 | 0.156 | 2.7 | 0.2 | 5.6 | 0 | 0
+[LD1] COIN ALARM false | STRK | BN | 49 | 49 | 49 | 0.571 | 0.327 | 0.102 | 1.3 | 0.5 | 7.9 | 0 | 0
+[LD1] COIN ALARM false | STRK | OKX | 49 | 49 | 49 | 0.653 | 0.224 | 0.122 | 2.1 | 0.5 | 8.6 | 0 | 0
+[LD1] COIN ALARM false | TRUMP | BN | 93 | 93 | 91 | 0.571 | 0.341 | 0.088 | 1.6 | 0.6 | 5.1 | 0 | 2
+[LD1] COIN ALARM false | TRUMP | OKX | 93 | 93 | 91 | 0.637 | 0.286 | 0.077 | 1.9 | 0.7 | 6.8 | 0 | 2
+[LD1] COIN ALARM false | VIRTUAL | BN | 44 | 44 | 44 | 0.500 | 0.409 | 0.091 | 1.1 | 0.2 | 2.7 | 0 | 0
+[LD1] COIN ALARM false | VIRTUAL | OKX | 44 | 44 | 44 | 0.545 | 0.364 | 0.091 | 1.2 | 0.2 | 3.6 | 0 | 0
+[LD1] COIN ALARM false | WIF | BN | 84 | 84 | 83 | 0.482 | 0.373 | 0.145 | 0.9 | 0.4 | 3.5 | 1 | 0
+[LD1] COIN ALARM false | WIF | OKX | 84 | 84 | 83 | 0.518 | 0.337 | 0.145 | 1.1 | 0.3 | 3.4 | 0 | 0
+[LD1] COIN ALARM false | WLFI | BN | 69 | 69 | 69 | 0.536 | 0.449 | 0.014 | 1.5 | 0.5 | 18.5 | 0 | 0
+[LD1] COIN ALARM false | WLFI | OKX | 69 | 69 | 69 | 0.449 | 0.478 | 0.072 | 0.9 | 0.5 | 4.5 | 0 | 0
+[LD1] COIN ALARM false | ZRO | BN | 30 | 30 | 30 | 0.333 | 0.467 | 0.200 | 0.4 | -0.3 | 1.7 | 0 | 0
+[LD1] COIN ALARM false | ZRO | OKX | 30 | 30 | 30 | 0.267 | 0.433 | 0.300 | -0.1 | -3.1 | 1.0 | 0 | 0
+[LD1] COIN ALARM false | kBONK | BN | 57 | 57 | 57 | 0.614 | 0.316 | 0.070 | 1.6 | 0.5 | 6.8 | 0 | 0
+[LD1] COIN ALARM false | kBONK | OKX | 57 | 57 | 57 | 0.544 | 0.368 | 0.088 | 1.3 | 0.6 | 4.1 | 0 | 0
+[LD1] COIN ALARM false | kFLOKI | BN | 24 | 24 | 22 | 0.773 | 0.182 | 0.045 | 4.9 | 1.7 | 36.6 | 0 | 0
+[LD1] COIN ALARM false | kFLOKI | OKX | 24 | 24 | 22 | 0.727 | 0.136 | 0.136 | 10.8 | 0.6 | 37.7 | 0 | 0
+[LD1] COIN BIG | AERO | BN | 405 | 405 | 405 | 0.622 | 0.175 | 0.202 | 3.0 | 0.3 | 29.8 | 0 | 0
+[LD1] COIN BIG | AERO | OKX | 405 | 405 | 405 | 0.541 | 0.200 | 0.259 | 1.7 | -1.4 | 25.8 | 0 | 0
+[LD1] COIN BIG | APT | BN | 196 | 196 | 196 | 0.704 | 0.230 | 0.066 | 3.7 | 0.8 | 14.2 | 0 | 0
+[LD1] COIN BIG | APT | OKX | 196 | 196 | 196 | 0.673 | 0.219 | 0.107 | 2.9 | 0.6 | 10.6 | 0 | 0
+[LD1] COIN BIG | CAKE | BN | 292 | 292 | 290 | 0.748 | 0.103 | 0.148 | 11.0 | 0.9 | 41.8 | 0 | 2
+[LD1] COIN BIG | CAKE | OKX | 292 | 0 | 0 | nan | nan | nan | nan | nan | nan | 0 | 0
+[LD1] COIN BIG | COMP | BN | 307 | 307 | 304 | 0.757 | 0.135 | 0.109 | 17.3 | 1.3 | 58.7 | 0 | 3
+[LD1] COIN BIG | COMP | OKX | 307 | 307 | 305 | 0.711 | 0.151 | 0.138 | 9.3 | 0.5 | 48.5 | 0 | 2
+[LD1] COIN BIG | CRV | BN | 282 | 282 | 282 | 0.631 | 0.255 | 0.113 | 3.3 | 0.5 | 40.4 | 0 | 0
+[LD1] COIN BIG | CRV | OKX | 282 | 282 | 282 | 0.582 | 0.262 | 0.156 | 1.8 | 0.2 | 13.9 | 0 | 0
+[LD1] COIN BIG | ENS | BN | 285 | 285 | 284 | 0.725 | 0.120 | 0.155 | 10.9 | 0.7 | 55.9 | 0 | 1
+[LD1] COIN BIG | ENS | OKX | 285 | 285 | 284 | 0.704 | 0.130 | 0.165 | 6.6 | 0.5 | 48.9 | 0 | 1
+[LD1] COIN BIG | ETHFI | BN | 263 | 263 | 263 | 0.608 | 0.247 | 0.144 | 2.6 | 0.3 | 21.1 | 0 | 0
+[LD1] COIN BIG | ETHFI | OKX | 263 | 263 | 263 | 0.567 | 0.255 | 0.179 | 1.6 | 0.2 | 16.2 | 0 | 0
+[LD1] COIN BIG | FET | BN | 320 | 320 | 320 | 0.716 | 0.144 | 0.141 | 7.2 | 0.8 | 37.1 | 0 | 0
+[LD1] COIN BIG | FET | OKX | 320 | 25 | 25 | 0.600 | 0.240 | 0.160 | 1.7 | 0.3 | 30.9 | 0 | 0
+[LD1] COIN BIG | GRASS | BN | 485 | 485 | 484 | 0.643 | 0.225 | 0.132 | 2.9 | 0.4 | 19.7 | 0 | 1
+[LD1] COIN BIG | GRASS | OKX | 485 | 485 | 484 | 0.628 | 0.219 | 0.153 | 2.7 | 0.3 | 17.6 | 0 | 1
+[LD1] COIN BIG | INJ | BN | 272 | 272 | 271 | 0.664 | 0.236 | 0.100 | 4.3 | 0.5 | 18.3 | 0 | 1
+[LD1] COIN BIG | INJ | OKX | 272 | 272 | 271 | 0.657 | 0.229 | 0.114 | 3.1 | 0.5 | 16.5 | 0 | 1
+[LD1] COIN BIG | LDO | BN | 370 | 370 | 370 | 0.662 | 0.230 | 0.108 | 3.5 | 0.6 | 21.7 | 0 | 0
+[LD1] COIN BIG | LDO | OKX | 370 | 370 | 370 | 0.611 | 0.238 | 0.151 | 2.3 | 0.5 | 18.5 | 0 | 0
+[LD1] COIN BIG | LIT | BN | 359 | 359 | 359 | 0.479 | 0.334 | 0.187 | 0.9 | -0.1 | 4.8 | 0 | 0
+[LD1] COIN BIG | LIT | OKX | 359 | 359 | 359 | 0.490 | 0.326 | 0.184 | 0.9 | -0.2 | 6.1 | 0 | 0
+[LD1] COIN BIG | OP | BN | 221 | 221 | 221 | 0.674 | 0.190 | 0.136 | 4.0 | 0.5 | 30.8 | 0 | 0
+[LD1] COIN BIG | OP | OKX | 221 | 221 | 221 | 0.683 | 0.176 | 0.140 | 4.2 | 0.6 | 29.7 | 0 | 0
+[LD1] COIN BIG | PENDLE | BN | 237 | 237 | 237 | 0.662 | 0.253 | 0.084 | 2.6 | 0.6 | 17.9 | 0 | 0
+[LD1] COIN BIG | PENDLE | OKX | 237 | 237 | 237 | 0.586 | 0.274 | 0.139 | 1.8 | 0.5 | 11.0 | 0 | 0
+[LD1] COIN BIG | PENGU | BN | 319 | 319 | 319 | 0.677 | 0.188 | 0.135 | 2.3 | 0.6 | 17.1 | 0 | 0
+[LD1] COIN BIG | PENGU | OKX | 319 | 319 | 319 | 0.677 | 0.163 | 0.160 | 2.4 | 0.6 | 14.1 | 0 | 0
+[LD1] COIN BIG | PYTH | BN | 239 | 239 | 239 | 0.607 | 0.272 | 0.121 | 3.5 | 0.2 | 25.1 | 0 | 0
+[LD1] COIN BIG | PYTH | OKX | 239 | 239 | 239 | 0.582 | 0.264 | 0.155 | 3.1 | 0.2 | 21.7 | 0 | 0
+[LD1] COIN BIG | SPX | BN | 294 | 294 | 294 | 0.537 | 0.303 | 0.160 | 1.4 | 0.0 | 15.0 | 0 | 0
+[LD1] COIN BIG | SPX | OKX | 294 | 294 | 294 | 0.493 | 0.323 | 0.184 | 0.9 | -0.1 | 8.9 | 0 | 0
+[LD1] COIN BIG | STABLE | BN | 482 | 482 | 482 | 0.600 | 0.270 | 0.131 | 2.3 | 0.4 | 20.1 | 0 | 0
+[LD1] COIN BIG | STABLE | OKX | 482 | 482 | 482 | 0.571 | 0.268 | 0.162 | 1.7 | 0.3 | 14.9 | 0 | 0
+[LD1] COIN BIG | STRK | BN | 408 | 408 | 408 | 0.618 | 0.267 | 0.115 | 3.1 | 0.4 | 25.5 | 0 | 0
+[LD1] COIN BIG | STRK | OKX | 408 | 408 | 408 | 0.598 | 0.279 | 0.123 | 2.6 | 0.4 | 25.5 | 0 | 0
+[LD1] COIN BIG | TRUMP | BN | 470 | 470 | 470 | 0.621 | 0.266 | 0.113 | 1.8 | 0.6 | 12.3 | 0 | 0
+[LD1] COIN BIG | TRUMP | OKX | 470 | 470 | 470 | 0.613 | 0.272 | 0.115 | 2.0 | 0.6 | 13.1 | 0 | 0
+[LD1] COIN BIG | VIRTUAL | BN | 292 | 292 | 292 | 0.658 | 0.236 | 0.106 | 2.4 | 0.6 | 15.9 | 0 | 0
+[LD1] COIN BIG | VIRTUAL | OKX | 292 | 292 | 292 | 0.606 | 0.247 | 0.147 | 1.7 | 0.5 | 11.2 | 0 | 0
+[LD1] COIN BIG | WIF | BN | 345 | 345 | 345 | 0.638 | 0.252 | 0.110 | 2.4 | 0.6 | 13.1 | 0 | 0
+[LD1] COIN BIG | WIF | OKX | 345 | 345 | 345 | 0.638 | 0.249 | 0.113 | 2.3 | 0.6 | 14.4 | 0 | 0
+[LD1] COIN BIG | WLFI | BN | 356 | 356 | 356 | 0.596 | 0.312 | 0.093 | 2.9 | 0.5 | 22.8 | 0 | 0
+[LD1] COIN BIG | WLFI | OKX | 356 | 356 | 356 | 0.556 | 0.331 | 0.112 | 1.5 | 0.5 | 14.3 | 0 | 0
+[LD1] COIN BIG | ZRO | BN | 394 | 394 | 394 | 0.449 | 0.368 | 0.183 | 0.7 | -0.1 | 6.4 | 0 | 0
+[LD1] COIN BIG | ZRO | OKX | 394 | 394 | 394 | 0.429 | 0.365 | 0.206 | 0.7 | -0.4 | 4.1 | 0 | 0
+[LD1] COIN BIG | kBONK | BN | 397 | 397 | 397 | 0.693 | 0.191 | 0.116 | 4.0 | 0.6 | 19.9 | 0 | 0
+[LD1] COIN BIG | kBONK | OKX | 397 | 397 | 397 | 0.652 | 0.217 | 0.131 | 3.1 | 0.5 | 13.9 | 0 | 0
+[LD1] COIN BIG | kFLOKI | BN | 327 | 327 | 327 | 0.826 | 0.092 | 0.083 | 17.2 | 3.0 | 62.3 | 0 | 0
+[LD1] COIN BIG | kFLOKI | OKX | 327 | 327 | 327 | 0.758 | 0.128 | 0.113 | 12.3 | 1.2 | 54.8 | 0 | 0
+[LD1] DONE
+```

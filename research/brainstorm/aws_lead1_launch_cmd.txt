@@ -9,3 +9,4 @@
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=lead1},{Key=Project,Value=pair-trading}]' \
   --user-data file://research/brainstorm/aws_lead1_userdata_run.sh --query 'Instances[0].InstanceId' --output text
 # On-demand r7i.large (~$0.16/h; user chose on-demand 2026-12-22 after two spot reclaims). Worst case: 150 min hard stop = ~$0.40 + 60 GB gp3 (~$0.03).
+# LAUNCHED 2026-12-22 (checker GO + user yes): payload sha 328943dcdbe465f94914fa2122b72598e32a9137cbd330dc6cb70f40bf8e44ec (lead1.py e87d97600023); _run 6753c560b934; on-demand i-068bc571338edaa55 r7i.large ap-northeast-1.
