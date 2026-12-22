@@ -23448,3 +23448,202 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [BU3] LAG 10 | 300 | OKX | not strict | 4,789 | 4,789 | 0.631 | 0.137 | 0.014 | 0.013 | 0.019 | 0.007 | 0.005 | 0.033 | 0.142 | 0.555 | 0.083 | -84.2 | 0.967
 [BU3] DONE
 ```
+
+## [FOLLOW1] Follow Binance onto Hyperliquid: real-time Binance trigger (K x move and K x volume over the last H s), HL entry after 1 / 2 / 5 s, fixed hold, real HL prints, round-trip costs 5 / 10 / 20 bp (user 2026-12-22)
+
+Script research/brainstorm/follow1.py; log research/brainstorm/logs/follow1/follow1.log (sha256 33dca0a13865, 171 lines); AWS i-06e11d029814a1d08 (Tokyo).
+Code follow1.py 7606f722cbe7 (imports burst1.py eb3314bdcdc4; rules in its docstring); checker GO after a look-ahead fix (the first draft entered at BURST1's burst start, which is known only afterwards; the trigger is now built in real time from past data only); on-demand. Description only. Trigger counts are not BURST1 burst counts (trailing window, one per move with an H-second gap). The trailing move is read against BURST1's forward-window norm: comparable, not identical. Fill prices are trade prints; spread, impact and fees are covered only by the cost levels. The same move can trigger at K = 5, 7.5 and 10: lines stand alone and are never added.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: cat).
+
+```
+[FO1] selftest PASS
+[FO1] RECEIPT coins 26; grid 24,883,199 seconds
+[FO1] COIN DONE AERO | HL on-book trades 3,112,739 | Binance triggers 14,102
+[FO1] COIN DONE APT | HL on-book trades 2,376,655 | Binance triggers 10,120
+[FO1] COIN DONE CAKE | HL on-book trades 1,186,977 | Binance triggers 14,429
+[FO1] COIN DONE COMP | HL on-book trades 828,082 | Binance triggers 14,470
+[FO1] COIN DONE CRV | HL on-book trades 3,154,980 | Binance triggers 7,840
+[FO1] COIN DONE ENS | HL on-book trades 763,471 | Binance triggers 14,489
+[FO1] COIN DONE ETHFI | HL on-book trades 2,543,324 | Binance triggers 11,572
+[FO1] COIN DONE FET | HL on-book trades 1,790,053 | Binance triggers 7,084
+[FO1] COIN DONE GRASS | HL on-book trades 3,194,034 | Binance triggers 17,249
+[FO1] COIN DONE INJ | HL on-book trades 2,783,225 | Binance triggers 10,361
+[FO1] COIN DONE LDO | HL on-book trades 1,946,256 | Binance triggers 12,325
+[FO1] COIN DONE LIT | HL on-book trades 16,100,949 | Binance triggers 11,921
+[FO1] COIN DONE OP | HL on-book trades 1,629,579 | Binance triggers 7,887
+[FO1] COIN DONE PENDLE | HL on-book trades 2,390,548 | Binance triggers 11,050
+[FO1] COIN DONE PENGU | HL on-book trades 2,772,730 | Binance triggers 11,333
+[FO1] COIN DONE PYTH | HL on-book trades 1,313,911 | Binance triggers 13,680
+[FO1] COIN DONE SPX | HL on-book trades 2,633,949 | Binance triggers 12,756
+[FO1] COIN DONE STABLE | HL on-book trades 1,515,973 | Binance triggers 23,699
+[FO1] COIN DONE STRK | HL on-book trades 2,904,322 | Binance triggers 14,504
+[FO1] COIN DONE TRUMP | HL on-book trades 3,137,789 | Binance triggers 13,314
+[FO1] COIN DONE VIRTUAL | HL on-book trades 2,739,834 | Binance triggers 10,692
+[FO1] COIN DONE WIF | HL on-book trades 1,917,380 | Binance triggers 9,916
+[FO1] COIN DONE WLFI | HL on-book trades 2,366,200 | Binance triggers 11,165
+[FO1] COIN DONE ZRO | HL on-book trades 6,643,146 | Binance triggers 14,519
+[FO1] COIN DONE kBONK | HL on-book trades 1,680,712 | Binance triggers 13,079
+[FO1] COIN DONE kFLOKI | HL on-book trades 694,995 | Binance triggers 13,550
+[FO1] FOLLOW K | H | delay s | hold s | triggers | filled | detect - ref median s | entry wait median s | HL moved before detect mean bp | HL moved by entry mean bp | gross mean bp | gross median bp | share gross > 0 | net mean at 5 bp | at 10 bp | at 20 bp | months with net mean > 0 at 10 bp / months
+[FO1] FOLLOW 5 | 60 | 1 | 60 | 187,051 | 163,481 | 53 | 3.06 | 33.70 | 48.40 | 1.56 | 0.00 | 0.486 | -3.44 | -8.44 | -18.44 | 0 / 10
+[FO1] FOLLOW 5 | 60 | 1 | 300 | 187,051 | 161,154 | 53 | 3.06 | 33.73 | 48.39 | 1.60 | -1.74 | 0.478 | -3.40 | -8.40 | -18.40 | 0 / 10
+[FO1] FOLLOW 5 | 60 | 2 | 60 | 187,051 | 162,882 | 53 | 3.62 | 33.73 | 49.00 | 0.99 | -0.46 | 0.480 | -4.01 | -9.01 | -19.01 | 0 / 10
+[FO1] FOLLOW 5 | 60 | 2 | 300 | 187,051 | 160,612 | 53 | 3.61 | 33.77 | 48.98 | 1.04 | -2.09 | 0.475 | -3.96 | -8.96 | -18.96 | 0 / 10
+[FO1] FOLLOW 5 | 60 | 5 | 60 | 187,051 | 161,896 | 53 | 4.83 | 33.80 | 49.49 | 0.50 | -0.61 | 0.477 | -4.50 | -9.50 | -19.50 | 0 / 10
+[FO1] FOLLOW 5 | 60 | 5 | 300 | 187,051 | 159,744 | 53 | 4.82 | 33.82 | 49.46 | 0.59 | -2.38 | 0.472 | -4.41 | -9.41 | -19.41 | 0 / 10
+[FO1] FOLLOW 5 | 300 | 1 | 60 | 31,052 | 28,560 | 259 | 1.77 | 107.26 | 121.49 | 1.11 | -1.67 | 0.470 | -3.89 | -8.89 | -18.89 | 0 / 10
+[FO1] FOLLOW 5 | 300 | 1 | 300 | 31,052 | 28,107 | 259 | 1.76 | 107.52 | 121.62 | 1.72 | -4.39 | 0.464 | -3.28 | -8.28 | -18.28 | 0 / 10
+[FO1] FOLLOW 5 | 300 | 2 | 60 | 31,052 | 28,511 | 259 | 2.12 | 107.30 | 122.14 | 0.47 | -1.96 | 0.465 | -4.53 | -9.53 | -19.53 | 0 / 10
+[FO1] FOLLOW 5 | 300 | 2 | 300 | 31,052 | 28,074 | 259 | 2.10 | 107.53 | 122.24 | 1.12 | -4.64 | 0.460 | -3.88 | -8.88 | -18.88 | 0 / 10
+[FO1] FOLLOW 5 | 300 | 5 | 60 | 31,052 | 28,381 | 259 | 2.96 | 107.44 | 122.69 | 0.06 | -1.96 | 0.464 | -4.94 | -9.94 | -19.94 | 0 / 10
+[FO1] FOLLOW 5 | 300 | 5 | 300 | 31,052 | 27,929 | 259 | 2.94 | 107.71 | 122.84 | 0.80 | -4.78 | 0.459 | -4.20 | -9.20 | -19.20 | 0 / 10
+[FO1] FOLLOW 7.5 | 60 | 1 | 60 | 65,756 | 59,926 | 53 | 1.69 | 52.65 | 70.26 | 1.39 | -1.47 | 0.472 | -3.61 | -8.61 | -18.61 | 0 / 10
+[FO1] FOLLOW 7.5 | 60 | 1 | 300 | 65,756 | 58,969 | 53 | 1.69 | 52.83 | 70.29 | 1.82 | -3.53 | 0.470 | -3.18 | -8.18 | -18.18 | 0 / 10
+[FO1] FOLLOW 7.5 | 60 | 2 | 60 | 65,756 | 59,762 | 53 | 2.03 | 52.74 | 71.17 | 0.54 | -2.00 | 0.465 | -4.46 | -9.46 | -19.46 | 0 / 10
+[FO1] FOLLOW 7.5 | 60 | 2 | 300 | 65,756 | 58,824 | 53 | 2.03 | 52.89 | 71.18 | 0.96 | -3.87 | 0.466 | -4.04 | -9.04 | -19.04 | 0 / 10
+[FO1] FOLLOW 7.5 | 60 | 5 | 60 | 65,756 | 59,354 | 53 | 2.93 | 52.89 | 71.93 | -0.11 | -2.13 | 0.463 | -5.11 | -10.11 | -20.11 | 0 / 10
+[FO1] FOLLOW 7.5 | 60 | 5 | 300 | 65,756 | 58,483 | 53 | 2.91 | 52.99 | 71.90 | 0.30 | -4.18 | 0.465 | -4.70 | -9.70 | -19.70 | 0 / 10
+[FO1] FOLLOW 7.5 | 300 | 1 | 60 | 10,005 | 9,508 | 264 | 1.10 | 153.81 | 172.07 | 2.48 | -2.83 | 0.465 | -2.52 | -7.52 | -17.52 | 2 / 10
+[FO1] FOLLOW 7.5 | 300 | 1 | 300 | 10,005 | 9,320 | 263 | 1.08 | 154.48 | 172.69 | 3.06 | -5.43 | 0.465 | -1.94 | -6.94 | -16.94 | 2 / 10
+[FO1] FOLLOW 7.5 | 300 | 2 | 60 | 10,005 | 9,486 | 264 | 1.29 | 153.86 | 173.33 | 1.44 | -3.63 | 0.455 | -3.56 | -8.56 | -18.56 | 1 / 10
+[FO1] FOLLOW 7.5 | 300 | 2 | 300 | 10,005 | 9,312 | 264 | 1.26 | 154.48 | 173.86 | 1.81 | -5.80 | 0.461 | -3.19 | -8.19 | -18.19 | 1 / 10
+[FO1] FOLLOW 7.5 | 300 | 5 | 60 | 10,005 | 9,461 | 264 | 1.80 | 153.98 | 174.15 | 1.02 | -3.79 | 0.452 | -3.98 | -8.98 | -18.98 | 1 / 10
+[FO1] FOLLOW 7.5 | 300 | 5 | 300 | 10,005 | 9,281 | 263 | 1.77 | 154.49 | 174.56 | 1.82 | -5.95 | 0.462 | -3.18 | -8.18 | -18.18 | 1 / 10
+[FO1] FOLLOW 10 | 60 | 1 | 60 | 29,046 | 27,137 | 54 | 1.14 | 70.68 | 91.25 | 1.25 | -3.29 | 0.457 | -3.75 | -8.75 | -18.75 | 0 / 10
+[FO1] FOLLOW 10 | 60 | 1 | 300 | 29,046 | 26,624 | 53 | 1.13 | 70.95 | 91.39 | 2.28 | -5.06 | 0.465 | -2.72 | -7.72 | -17.72 | 0 / 10
+[FO1] FOLLOW 10 | 60 | 2 | 60 | 29,046 | 27,051 | 54 | 1.42 | 70.74 | 92.48 | 0.08 | -3.85 | 0.450 | -4.92 | -9.92 | -19.92 | 0 / 10
+[FO1] FOLLOW 10 | 60 | 2 | 300 | 29,046 | 26,560 | 53 | 1.41 | 71.00 | 92.60 | 1.15 | -5.78 | 0.461 | -3.85 | -8.85 | -18.85 | 0 / 10
+[FO1] FOLLOW 10 | 60 | 5 | 60 | 29,046 | 26,916 | 54 | 2.03 | 70.94 | 93.14 | -0.50 | -3.81 | 0.446 | -5.50 | -10.50 | -20.50 | 0 / 10
+[FO1] FOLLOW 10 | 60 | 5 | 300 | 29,046 | 26,444 | 53 | 2.01 | 71.16 | 93.21 | 0.88 | -5.31 | 0.463 | -4.12 | -9.12 | -19.12 | 0 / 10
+[FO1] FOLLOW 10 | 300 | 1 | 60 | 4,196 | 4,042 | 266 | 0.81 | 201.65 | 223.61 | 5.53 | -5.23 | 0.451 | 0.53 | -4.47 | -14.47 | 3 / 10
+[FO1] FOLLOW 10 | 300 | 1 | 300 | 4,196 | 3,985 | 266 | 0.80 | 201.78 | 223.80 | 6.01 | -7.45 | 0.457 | 1.01 | -3.99 | -13.99 | 4 / 10
+[FO1] FOLLOW 10 | 300 | 2 | 60 | 4,196 | 4,029 | 266 | 0.95 | 201.79 | 225.90 | 3.66 | -5.85 | 0.444 | -1.34 | -6.34 | -16.34 | 2 / 10
+[FO1] FOLLOW 10 | 300 | 2 | 300 | 4,196 | 3,986 | 266 | 0.94 | 201.72 | 225.98 | 3.68 | -8.97 | 0.454 | -1.32 | -6.32 | -16.32 | 2 / 10
+[FO1] FOLLOW 10 | 300 | 5 | 60 | 4,196 | 4,013 | 266 | 1.27 | 202.01 | 227.24 | 2.93 | -6.65 | 0.436 | -2.07 | -7.07 | -17.07 | 2 / 10
+[FO1] FOLLOW 10 | 300 | 5 | 300 | 4,196 | 3,975 | 266 | 1.26 | 201.86 | 227.09 | 3.05 | -8.63 | 0.455 | -1.95 | -6.95 | -16.95 | 2 / 10
+[FO1] COIN coin | HL on-book trades | H | hold s | filled | HL moved by entry mean bp | gross mean bp | gross median bp | net mean at 10 bp | share gross > 0  (K = 7.5, delay 2 s)
+[FO1] COIN AERO | 3,112,739 | 60 | 60 | 2,553 | 67.61 | -0.17 | -1.86 | -10.17 | 0.465
+[FO1] COIN AERO | 3,112,739 | 60 | 300 | 2,510 | 67.69 | 2.85 | -0.28 | -7.15 | 0.496
+[FO1] COIN AERO | 3,112,739 | 300 | 60 | 383 | 171.78 | -0.58 | -1.87 | -10.58 | 0.467
+[FO1] COIN AERO | 3,112,739 | 300 | 300 | 374 | 171.56 | 6.05 | 0.21 | -3.95 | 0.500
+[FO1] COIN APT | 2,376,655 | 60 | 60 | 1,856 | 66.63 | -0.15 | -3.22 | -10.15 | 0.439
+[FO1] COIN APT | 2,376,655 | 60 | 300 | 1,839 | 66.59 | -0.05 | -5.74 | -10.05 | 0.446
+[FO1] COIN APT | 2,376,655 | 300 | 60 | 282 | 164.57 | 1.75 | -5.05 | -8.25 | 0.443
+[FO1] COIN APT | 2,376,655 | 300 | 300 | 279 | 164.62 | 1.36 | -8.01 | -8.64 | 0.441
+[FO1] COIN CAKE | 1,186,977 | 60 | 60 | 2,398 | 39.43 | 1.46 | 0.00 | -8.54 | 0.480
+[FO1] COIN CAKE | 1,186,977 | 60 | 300 | 2,298 | 39.27 | 2.34 | -0.94 | -7.66 | 0.483
+[FO1] COIN CAKE | 1,186,977 | 300 | 60 | 353 | 99.52 | 3.27 | -0.53 | -6.73 | 0.482
+[FO1] COIN CAKE | 1,186,977 | 300 | 300 | 351 | 100.58 | 7.15 | -0.47 | -2.85 | 0.490
+[FO1] COIN COMP | 828,082 | 60 | 60 | 2,308 | 51.80 | 0.28 | -1.69 | -9.72 | 0.465
+[FO1] COIN COMP | 828,082 | 60 | 300 | 2,247 | 51.11 | 0.84 | -1.08 | -9.16 | 0.483
+[FO1] COIN COMP | 828,082 | 300 | 60 | 405 | 119.66 | 1.39 | -1.76 | -8.61 | 0.454
+[FO1] COIN COMP | 828,082 | 300 | 300 | 379 | 121.06 | 2.00 | -4.42 | -8.00 | 0.456
+[FO1] COIN CRV | 3,154,980 | 60 | 60 | 1,481 | 65.90 | -0.21 | -2.20 | -10.21 | 0.458
+[FO1] COIN CRV | 3,154,980 | 60 | 300 | 1,465 | 65.91 | -3.20 | -5.23 | -13.20 | 0.444
+[FO1] COIN CRV | 3,154,980 | 300 | 60 | 214 | 173.92 | 4.75 | 0.43 | -5.25 | 0.509
+[FO1] COIN CRV | 3,154,980 | 300 | 300 | 210 | 175.21 | 3.68 | -0.61 | -6.32 | 0.500
+[FO1] COIN ENS | 763,471 | 60 | 60 | 2,283 | 47.47 | 2.37 | 0.89 | -7.63 | 0.519
+[FO1] COIN ENS | 763,471 | 60 | 300 | 2,211 | 47.05 | 6.15 | 0.80 | -3.85 | 0.505
+[FO1] COIN ENS | 763,471 | 300 | 60 | 362 | 127.26 | 1.42 | -1.09 | -8.58 | 0.478
+[FO1] COIN ENS | 763,471 | 300 | 300 | 362 | 127.32 | 10.81 | 0.60 | 0.81 | 0.508
+[FO1] COIN ETHFI | 2,543,324 | 60 | 60 | 1,986 | 77.93 | 2.58 | -0.66 | -7.42 | 0.486
+[FO1] COIN ETHFI | 2,543,324 | 60 | 300 | 1,974 | 77.71 | 3.59 | -3.59 | -6.41 | 0.480
+[FO1] COIN ETHFI | 2,543,324 | 300 | 60 | 307 | 193.76 | 4.31 | -4.08 | -5.69 | 0.463
+[FO1] COIN ETHFI | 2,543,324 | 300 | 300 | 299 | 193.92 | 6.31 | -4.06 | -3.69 | 0.478
+[FO1] COIN FET | 1,790,053 | 60 | 60 | 1,109 | 82.43 | 0.57 | -4.30 | -9.43 | 0.458
+[FO1] COIN FET | 1,790,053 | 60 | 300 | 1,082 | 82.33 | 0.85 | -4.32 | -9.15 | 0.458
+[FO1] COIN FET | 1,790,053 | 300 | 60 | 202 | 190.69 | -2.13 | -8.74 | -12.13 | 0.421
+[FO1] COIN FET | 1,790,053 | 300 | 300 | 197 | 191.07 | 1.82 | -4.79 | -8.18 | 0.457
+[FO1] COIN GRASS | 3,194,034 | 60 | 60 | 3,252 | 95.36 | 0.32 | -4.71 | -9.68 | 0.448
+[FO1] COIN GRASS | 3,194,034 | 60 | 300 | 3,211 | 95.53 | -0.98 | -6.73 | -10.98 | 0.462
+[FO1] COIN GRASS | 3,194,034 | 300 | 60 | 472 | 241.60 | 5.89 | -4.35 | -4.11 | 0.479
+[FO1] COIN GRASS | 3,194,034 | 300 | 300 | 460 | 243.22 | -3.86 | -10.12 | -13.86 | 0.435
+[FO1] COIN INJ | 2,783,225 | 60 | 60 | 1,780 | 75.00 | 0.73 | -2.57 | -9.27 | 0.465
+[FO1] COIN INJ | 2,783,225 | 60 | 300 | 1,761 | 75.42 | -2.04 | -8.02 | -12.04 | 0.438
+[FO1] COIN INJ | 2,783,225 | 300 | 60 | 284 | 179.68 | -4.98 | -12.52 | -14.98 | 0.380
+[FO1] COIN INJ | 2,783,225 | 300 | 300 | 280 | 181.07 | -8.71 | -15.60 | -18.71 | 0.396
+[FO1] COIN LDO | 1,946,256 | 60 | 60 | 2,339 | 66.84 | 0.82 | -1.50 | -9.18 | 0.469
+[FO1] COIN LDO | 1,946,256 | 60 | 300 | 2,292 | 66.75 | 3.90 | -1.83 | -6.10 | 0.479
+[FO1] COIN LDO | 1,946,256 | 300 | 60 | 381 | 165.99 | 0.56 | -5.98 | -9.44 | 0.436
+[FO1] COIN LDO | 1,946,256 | 300 | 300 | 380 | 165.87 | -2.37 | -9.38 | -12.37 | 0.434
+[FO1] COIN LIT | 16,100,949 | 60 | 60 | 2,317 | 111.35 | -5.17 | -7.71 | -15.17 | 0.425
+[FO1] COIN LIT | 16,100,949 | 60 | 300 | 2,317 | 111.36 | -11.20 | -12.25 | -21.20 | 0.429
+[FO1] COIN LIT | 16,100,949 | 300 | 60 | 275 | 265.05 | -13.27 | -12.01 | -23.27 | 0.393
+[FO1] COIN LIT | 16,100,949 | 300 | 300 | 275 | 265.05 | -19.47 | -19.16 | -29.47 | 0.407
+[FO1] COIN OP | 1,629,579 | 60 | 60 | 1,298 | 77.73 | 2.09 | 0.00 | -7.91 | 0.490
+[FO1] COIN OP | 1,629,579 | 60 | 300 | 1,311 | 77.52 | 1.43 | -3.48 | -8.57 | 0.474
+[FO1] COIN OP | 1,629,579 | 300 | 60 | 238 | 184.03 | 1.52 | -1.28 | -8.48 | 0.487
+[FO1] COIN OP | 1,629,579 | 300 | 300 | 241 | 184.16 | 2.43 | -3.94 | -7.57 | 0.477
+[FO1] COIN PENDLE | 2,390,548 | 60 | 60 | 1,960 | 73.61 | 0.24 | -3.20 | -9.76 | 0.451
+[FO1] COIN PENDLE | 2,390,548 | 60 | 300 | 1,931 | 73.49 | 2.64 | -1.63 | -7.36 | 0.483
+[FO1] COIN PENDLE | 2,390,548 | 300 | 60 | 264 | 182.08 | 5.40 | 0.66 | -4.60 | 0.504
+[FO1] COIN PENDLE | 2,390,548 | 300 | 300 | 255 | 183.95 | 6.77 | -1.29 | -3.23 | 0.482
+[FO1] COIN PENGU | 2,772,730 | 60 | 60 | 2,123 | 73.68 | 0.03 | -3.04 | -9.97 | 0.449
+[FO1] COIN PENGU | 2,772,730 | 60 | 300 | 2,109 | 73.81 | 0.21 | -6.38 | -9.79 | 0.450
+[FO1] COIN PENGU | 2,772,730 | 300 | 60 | 357 | 180.35 | 3.42 | -2.70 | -6.58 | 0.465
+[FO1] COIN PENGU | 2,772,730 | 300 | 300 | 350 | 180.13 | -6.80 | -9.31 | -16.80 | 0.449
+[FO1] COIN PYTH | 1,313,911 | 60 | 60 | 2,359 | 70.29 | 2.01 | -1.08 | -7.99 | 0.483
+[FO1] COIN PYTH | 1,313,911 | 60 | 300 | 2,311 | 69.87 | 1.29 | -2.97 | -8.71 | 0.468
+[FO1] COIN PYTH | 1,313,911 | 300 | 60 | 335 | 181.51 | 0.88 | -8.76 | -9.12 | 0.403
+[FO1] COIN PYTH | 1,313,911 | 300 | 300 | 334 | 181.05 | -5.16 | -8.89 | -15.16 | 0.449
+[FO1] COIN SPX | 2,633,949 | 60 | 60 | 2,422 | 82.11 | 1.41 | -1.56 | -8.59 | 0.475
+[FO1] COIN SPX | 2,633,949 | 60 | 300 | 2,378 | 81.84 | 2.42 | -4.22 | -7.58 | 0.469
+[FO1] COIN SPX | 2,633,949 | 300 | 60 | 339 | 209.96 | 0.23 | -3.39 | -9.77 | 0.454
+[FO1] COIN SPX | 2,633,949 | 300 | 300 | 332 | 209.50 | 5.80 | -5.78 | -4.20 | 0.470
+[FO1] COIN STABLE | 1,515,973 | 60 | 60 | 4,813 | 66.62 | 2.19 | -1.26 | -7.81 | 0.477
+[FO1] COIN STABLE | 1,515,973 | 60 | 300 | 4,701 | 66.47 | 3.76 | -2.73 | -6.24 | 0.473
+[FO1] COIN STABLE | 1,515,973 | 300 | 60 | 798 | 163.34 | 8.38 | 0.00 | -1.62 | 0.499
+[FO1] COIN STABLE | 1,515,973 | 300 | 300 | 770 | 164.25 | 14.58 | -2.82 | 4.58 | 0.479
+[FO1] COIN STRK | 2,904,322 | 60 | 60 | 2,935 | 76.97 | -0.02 | -2.88 | -10.02 | 0.443
+[FO1] COIN STRK | 2,904,322 | 60 | 300 | 2,910 | 76.92 | 2.05 | -5.52 | -7.95 | 0.456
+[FO1] COIN STRK | 2,904,322 | 300 | 60 | 491 | 194.46 | -2.00 | -3.90 | -12.00 | 0.452
+[FO1] COIN STRK | 2,904,322 | 300 | 300 | 483 | 194.89 | -1.07 | -3.95 | -11.07 | 0.470
+[FO1] COIN TRUMP | 3,137,789 | 60 | 60 | 2,780 | 66.23 | -0.85 | -2.83 | -10.85 | 0.458
+[FO1] COIN TRUMP | 3,137,789 | 60 | 300 | 2,736 | 66.47 | 1.58 | -4.61 | -8.42 | 0.461
+[FO1] COIN TRUMP | 3,137,789 | 300 | 60 | 525 | 158.76 | -2.04 | -7.08 | -12.04 | 0.408
+[FO1] COIN TRUMP | 3,137,789 | 300 | 300 | 519 | 159.05 | 5.25 | -7.40 | -4.75 | 0.457
+[FO1] COIN VIRTUAL | 2,739,834 | 60 | 60 | 2,021 | 70.25 | 1.54 | 0.00 | -8.46 | 0.499
+[FO1] COIN VIRTUAL | 2,739,834 | 60 | 300 | 1,999 | 70.08 | 1.93 | -0.48 | -8.07 | 0.496
+[FO1] COIN VIRTUAL | 2,739,834 | 300 | 60 | 325 | 177.84 | -3.82 | -3.95 | -13.82 | 0.443
+[FO1] COIN VIRTUAL | 2,739,834 | 300 | 300 | 323 | 178.01 | -3.64 | -8.62 | -13.64 | 0.449
+[FO1] COIN WIF | 1,917,380 | 60 | 60 | 1,788 | 76.81 | 0.28 | -1.86 | -9.72 | 0.474
+[FO1] COIN WIF | 1,917,380 | 60 | 300 | 1,761 | 76.81 | -1.39 | -6.67 | -11.39 | 0.446
+[FO1] COIN WIF | 1,917,380 | 300 | 60 | 351 | 172.75 | 6.74 | 1.92 | -3.26 | 0.524
+[FO1] COIN WIF | 1,917,380 | 300 | 300 | 344 | 173.30 | -0.09 | 0.00 | -10.09 | 0.494
+[FO1] COIN WLFI | 2,366,200 | 60 | 60 | 2,147 | 57.41 | 0.63 | -2.34 | -9.37 | 0.453
+[FO1] COIN WLFI | 2,366,200 | 60 | 300 | 2,125 | 57.46 | 0.37 | -5.43 | -9.63 | 0.439
+[FO1] COIN WLFI | 2,366,200 | 300 | 60 | 408 | 147.62 | -0.32 | -4.69 | -10.32 | 0.449
+[FO1] COIN WLFI | 2,366,200 | 300 | 300 | 400 | 148.17 | 0.25 | -10.04 | -9.75 | 0.435
+[FO1] COIN ZRO | 6,643,146 | 60 | 60 | 2,956 | 86.25 | -1.12 | -3.27 | -11.12 | 0.444
+[FO1] COIN ZRO | 6,643,146 | 60 | 300 | 2,933 | 86.35 | -0.23 | -5.11 | -10.23 | 0.467
+[FO1] COIN ZRO | 6,643,146 | 300 | 60 | 358 | 213.12 | 3.57 | -3.37 | -6.43 | 0.461
+[FO1] COIN ZRO | 6,643,146 | 300 | 300 | 358 | 213.12 | 4.23 | -11.36 | -5.77 | 0.455
+[FO1] COIN kBONK | 1,680,712 | 60 | 60 | 2,454 | 68.62 | -0.17 | -3.06 | -10.17 | 0.442
+[FO1] COIN kBONK | 1,680,712 | 60 | 300 | 2,425 | 68.52 | -1.01 | -7.39 | -11.01 | 0.434
+[FO1] COIN kBONK | 1,680,712 | 300 | 60 | 407 | 164.37 | 0.38 | -7.20 | -9.62 | 0.410
+[FO1] COIN kBONK | 1,680,712 | 300 | 300 | 401 | 164.39 | -0.64 | -10.17 | -10.64 | 0.434
+[FO1] COIN kFLOKI | 694,995 | 60 | 60 | 2,044 | 53.73 | 2.46 | -0.29 | -7.54 | 0.494
+[FO1] COIN kFLOKI | 694,995 | 60 | 300 | 1,987 | 53.23 | 2.77 | -2.35 | -7.23 | 0.481
+[FO1] COIN kFLOKI | 694,995 | 300 | 60 | 370 | 126.07 | 2.32 | -5.29 | -7.68 | 0.432
+[FO1] COIN kFLOKI | 694,995 | 300 | 300 | 356 | 125.28 | 2.14 | -4.29 | -7.86 | 0.475
+[FO1] DONE
+```
+
+## [FOLLOW1-SUM] FOLLOW1 summary: counts, ranges and best lines over the FOLLOW lines; COIN lines with net at 10 bp > 0
+
+Script research/brainstorm/follow1.py; log research/brainstorm/logs/follow1/follow1.log (sha256 33dca0a13865, 171 lines); AWS i-06e11d029814a1d08 (Tokyo).
+Printed by research/brainstorm/follow1_summary.awk from the FOLLOW1 log. The best line is picked across 36 settings and the positive COIN lines across 104, so some are expected by chance. Scope: the trigger needs a full K x move on Binance (median 53 s / 264 s after the move began at H = 60 / 300), so this tests following a visible burst, not the first seconds of Binance's move.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: awk -f research/brainstorm/follow1_summary.awk).
+
+```
+SUM FOLLOW lines 36 | net mean < 0 at 5 bp 34 | at 10 bp 36 | at 20 bp 36
+SUM FOLLOW gross mean bp min .. max | -0.50 .. 6.01
+SUM FOLLOW share gross > 0 min .. max | 0.436 .. 0.486 | lines with share >= 0.5 0
+SUM FOLLOW best net mean at 5 bp | 1.01 | K | H | delay | hold = 10 | 300 | 1 | 300
+SUM FOLLOW best net mean at 10 bp | -3.99 | K | H | delay | hold = 10 | 300 | 1 | 300
+SUM COIN data lines 104 | with net mean at 10 bp > 0 2
+SUM COIN net at 10 bp > 0 | COIN ENS | 763,471 | 300 | 300 | 362 | 127.32 | 10.81 | 0.60 | 0.81 | 0.508
+SUM COIN net at 10 bp > 0 | COIN STABLE | 1,515,973 | 300 | 300 | 770 | 164.25 | 14.58 | -2.82 | 4.58 | 0.479
+```
