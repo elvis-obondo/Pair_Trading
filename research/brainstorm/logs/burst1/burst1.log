@@ -1,0 +1,409 @@
+[BU1] selftest PASS
+[BU1] RECEIPT coins 26 (OKX 25); grid 24,883,199 seconds from 2025-12-31 to 2026-10-14 23:59:59.051000
+[BU1] NORM AERO | HL | 30 s | hours with norm 0.888 | hours floored to one tick 0.163 | hours lost to a zero activity norm 0.088 | price norm median 0.000221
+[BU1] NORM AERO | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000683
+[BU1] NORM AERO | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002174
+[BU1] NORM AERO | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.018 | hours lost to a zero activity norm 0.000 | price norm median 0.000640
+[BU1] NORM AERO | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000957
+[BU1] NORM AERO | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002463
+[BU1] NORM AERO | OKX | 30 s | hours with norm 0.942 | hours floored to one tick 0.172 | hours lost to a zero activity norm 0.033 | price norm median 0.000459
+[BU1] NORM AERO | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.029 | hours lost to a zero activity norm 0.000 | price norm median 0.000832
+[BU1] NORM AERO | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002311
+[BU1] COIN DONE AERO | HL trades 3,112,739 | BN trades 17,387,046 | OKX trades 11,414,024
+[BU1] NORM APT | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.102 | hours lost to a zero activity norm 0.000 | price norm median 0.000303
+[BU1] NORM APT | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000657
+[BU1] NORM APT | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001984
+[BU1] NORM APT | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000582
+[BU1] NORM APT | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000893
+[BU1] NORM APT | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002249
+[BU1] NORM APT | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.127 | hours lost to a zero activity norm 0.000 | price norm median 0.000557
+[BU1] NORM APT | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.005 | hours lost to a zero activity norm 0.000 | price norm median 0.000906
+[BU1] NORM APT | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002217
+[BU1] COIN DONE APT | HL trades 2,376,655 | BN trades 39,407,538 | OKX trades 72,546,954
+[BU1] NORM CAKE | HL | 30 s | hours with norm 0.424 | hours floored to one tick 0.763 | hours lost to a zero activity norm 0.552 | price norm median 0.000074
+[BU1] NORM CAKE | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000325
+[BU1] NORM CAKE | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001239
+[BU1] NORM CAKE | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000340
+[BU1] NORM CAKE | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000531
+[BU1] NORM CAKE | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001394
+[BU1] COIN DONE CAKE | HL trades 1,186,977 | BN trades 22,224,487 | OKX trades 0
+[BU1] NORM COMP | HL | 30 s | hours with norm 0.492 | hours floored to one tick 0.846 | hours lost to a zero activity norm 0.484 | price norm median 0.000058
+[BU1] NORM COMP | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000501
+[BU1] NORM COMP | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001677
+[BU1] NORM COMP | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.498 | hours lost to a zero activity norm 0.000 | price norm median 0.000566
+[BU1] NORM COMP | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.165 | hours lost to a zero activity norm 0.000 | price norm median 0.000745
+[BU1] NORM COMP | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.005 | hours lost to a zero activity norm 0.000 | price norm median 0.001813
+[BU1] NORM COMP | OKX | 30 s | hours with norm 0.826 | hours floored to one tick 0.776 | hours lost to a zero activity norm 0.150 | price norm median 0.000516
+[BU1] NORM COMP | OKX | 60 s | hours with norm 0.928 | hours floored to one tick 0.430 | hours lost to a zero activity norm 0.048 | price norm median 0.000574
+[BU1] NORM COMP | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.024 | hours lost to a zero activity norm 0.000 | price norm median 0.001715
+[BU1] COIN DONE COMP | HL trades 828,082 | BN trades 8,649,866 | OKX trades 11,169,590
+[BU1] NORM CRV | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.002 | hours lost to a zero activity norm 0.000 | price norm median 0.000231
+[BU1] NORM CRV | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000577
+[BU1] NORM CRV | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001864
+[BU1] NORM CRV | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.320 | hours lost to a zero activity norm 0.000 | price norm median 0.000879
+[BU1] NORM CRV | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.242 | hours lost to a zero activity norm 0.000 | price norm median 0.001335
+[BU1] NORM CRV | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.138 | hours lost to a zero activity norm 0.000 | price norm median 0.002890
+[BU1] NORM CRV | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.291 | hours lost to a zero activity norm 0.000 | price norm median 0.000483
+[BU1] NORM CRV | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.049 | hours lost to a zero activity norm 0.000 | price norm median 0.000835
+[BU1] NORM CRV | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002039
+[BU1] COIN DONE CRV | HL trades 3,154,980 | BN trades 15,729,203 | OKX trades 77,551,537
+[BU1] NORM ENS | HL | 30 s | hours with norm 0.246 | hours floored to one tick 0.906 | hours lost to a zero activity norm 0.730 | price norm median 0.000023
+[BU1] NORM ENS | HL | 60 s | hours with norm 0.959 | hours floored to one tick 0.028 | hours lost to a zero activity norm 0.017 | price norm median 0.000289
+[BU1] NORM ENS | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001535
+[BU1] NORM ENS | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.059 | hours lost to a zero activity norm 0.000 | price norm median 0.000482
+[BU1] NORM ENS | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.023 | hours lost to a zero activity norm 0.000 | price norm median 0.000738
+[BU1] NORM ENS | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001889
+[BU1] NORM ENS | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.136 | hours lost to a zero activity norm 0.000 | price norm median 0.000416
+[BU1] NORM ENS | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.037 | hours lost to a zero activity norm 0.000 | price norm median 0.000673
+[BU1] NORM ENS | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001838
+[BU1] COIN DONE ENS | HL trades 763,471 | BN trades 14,313,954 | OKX trades 13,902,131
+[BU1] NORM ETHFI | HL | 30 s | hours with norm 0.732 | hours floored to one tick 0.294 | hours lost to a zero activity norm 0.244 | price norm median 0.000229
+[BU1] NORM ETHFI | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000623
+[BU1] NORM ETHFI | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002136
+[BU1] NORM ETHFI | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000649
+[BU1] NORM ETHFI | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000972
+[BU1] NORM ETHFI | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002527
+[BU1] NORM ETHFI | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.016 | hours lost to a zero activity norm 0.000 | price norm median 0.000569
+[BU1] NORM ETHFI | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000914
+[BU1] NORM ETHFI | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002462
+[BU1] COIN DONE ETHFI | HL trades 2,543,324 | BN trades 23,528,280 | OKX trades 42,736,942
+[BU1] NORM FET | HL | 30 s | hours with norm 0.868 | hours floored to one tick 0.242 | hours lost to a zero activity norm 0.108 | price norm median 0.000242
+[BU1] NORM FET | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000716
+[BU1] NORM FET | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002288
+[BU1] NORM FET | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.168 | hours lost to a zero activity norm 0.000 | price norm median 0.000843
+[BU1] NORM FET | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.073 | hours lost to a zero activity norm 0.000 | price norm median 0.001240
+[BU1] NORM FET | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002703
+[BU1] NORM FET | OKX | 30 s | hours with norm 0.126 | hours floored to one tick 0.029 | hours lost to a zero activity norm 0.000 | price norm median 0.000848
+[BU1] NORM FET | OKX | 60 s | hours with norm 0.126 | hours floored to one tick 0.005 | hours lost to a zero activity norm 0.000 | price norm median 0.001291
+[BU1] NORM FET | OKX | 300 s | hours with norm 0.126 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.003226
+[BU1] COIN DONE FET | HL trades 1,790,053 | BN trades 21,794,927 | OKX trades 1,528,806
+[BU1] NORM GRASS | HL | 30 s | hours with norm 0.713 | hours floored to one tick 0.313 | hours lost to a zero activity norm 0.263 | price norm median 0.000388
+[BU1] NORM GRASS | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000824
+[BU1] NORM GRASS | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002870
+[BU1] NORM GRASS | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.018 | hours lost to a zero activity norm 0.000 | price norm median 0.000870
+[BU1] NORM GRASS | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001317
+[BU1] NORM GRASS | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.003350
+[BU1] NORM GRASS | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.101 | hours lost to a zero activity norm 0.000 | price norm median 0.000699
+[BU1] NORM GRASS | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.008 | hours lost to a zero activity norm 0.000 | price norm median 0.001187
+[BU1] NORM GRASS | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.003282
+[BU1] COIN DONE GRASS | HL trades 3,194,034 | BN trades 22,226,405 | OKX trades 43,615,471
+[BU1] NORM INJ | HL | 30 s | hours with norm 0.939 | hours floored to one tick 0.118 | hours lost to a zero activity norm 0.036 | price norm median 0.000233
+[BU1] NORM INJ | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000625
+[BU1] NORM INJ | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002071
+[BU1] NORM INJ | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.019 | hours lost to a zero activity norm 0.000 | price norm median 0.000647
+[BU1] NORM INJ | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000993
+[BU1] NORM INJ | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002422
+[BU1] NORM INJ | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.107 | hours lost to a zero activity norm 0.000 | price norm median 0.000558
+[BU1] NORM INJ | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.016 | hours lost to a zero activity norm 0.000 | price norm median 0.000846
+[BU1] NORM INJ | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002310
+[BU1] COIN DONE INJ | HL trades 2,783,225 | BN trades 32,453,092 | OKX trades 56,032,911
+[BU1] NORM LDO | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.004 | hours lost to a zero activity norm 0.000 | price norm median 0.000226
+[BU1] NORM LDO | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000604
+[BU1] NORM LDO | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001927
+[BU1] NORM LDO | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.010 | hours lost to a zero activity norm 0.000 | price norm median 0.000616
+[BU1] NORM LDO | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000921
+[BU1] NORM LDO | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002256
+[BU1] NORM LDO | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.099 | hours lost to a zero activity norm 0.000 | price norm median 0.000516
+[BU1] NORM LDO | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.001 | hours lost to a zero activity norm 0.000 | price norm median 0.000799
+[BU1] NORM LDO | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002162
+[BU1] COIN DONE LDO | HL trades 1,946,256 | BN trades 17,411,939 | OKX trades 40,462,569
+[BU1] NORM LIT | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000863
+[BU1] NORM LIT | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001357
+[BU1] NORM LIT | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.003633
+[BU1] NORM LIT | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.075 | hours lost to a zero activity norm 0.000 | price norm median 0.001033
+[BU1] NORM LIT | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.014 | hours lost to a zero activity norm 0.000 | price norm median 0.001539
+[BU1] NORM LIT | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.003759
+[BU1] NORM LIT | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.075 | hours lost to a zero activity norm 0.000 | price norm median 0.000979
+[BU1] NORM LIT | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.002 | hours lost to a zero activity norm 0.000 | price norm median 0.001509
+[BU1] NORM LIT | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.003755
+[BU1] COIN DONE LIT | HL trades 16,100,949 | BN trades 93,796,130 | OKX trades 115,702,782
+[BU1] NORM OP | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.113 | hours lost to a zero activity norm 0.000 | price norm median 0.000239
+[BU1] NORM OP | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000661
+[BU1] NORM OP | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002005
+[BU1] NORM OP | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.272 | hours lost to a zero activity norm 0.000 | price norm median 0.000868
+[BU1] NORM OP | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.128 | hours lost to a zero activity norm 0.000 | price norm median 0.001094
+[BU1] NORM OP | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002513
+[BU1] NORM OP | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.233 | hours lost to a zero activity norm 0.000 | price norm median 0.000775
+[BU1] NORM OP | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.110 | hours lost to a zero activity norm 0.000 | price norm median 0.000939
+[BU1] NORM OP | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002412
+[BU1] COIN DONE OP | HL trades 1,629,579 | BN trades 25,332,180 | OKX trades 92,407,932
+[BU1] NORM PENDLE | HL | 30 s | hours with norm 0.818 | hours floored to one tick 0.272 | hours lost to a zero activity norm 0.157 | price norm median 0.000315
+[BU1] NORM PENDLE | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000699
+[BU1] NORM PENDLE | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002203
+[BU1] NORM PENDLE | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000653
+[BU1] NORM PENDLE | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001009
+[BU1] NORM PENDLE | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002517
+[BU1] NORM PENDLE | OKX | 30 s | hours with norm 0.956 | hours floored to one tick 0.576 | hours lost to a zero activity norm 0.020 | price norm median 0.000750
+[BU1] NORM PENDLE | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.244 | hours lost to a zero activity norm 0.000 | price norm median 0.000883
+[BU1] NORM PENDLE | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002411
+[BU1] COIN DONE PENDLE | HL trades 2,390,548 | BN trades 46,081,786 | OKX trades 11,654,585
+[BU1] NORM PENGU | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.115 | hours lost to a zero activity norm 0.000 | price norm median 0.000312
+[BU1] NORM PENGU | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000741
+[BU1] NORM PENGU | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002213
+[BU1] NORM PENGU | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000679
+[BU1] NORM PENGU | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001017
+[BU1] NORM PENGU | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002511
+[BU1] NORM PENGU | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000605
+[BU1] NORM PENGU | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000972
+[BU1] NORM PENGU | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002456
+[BU1] COIN DONE PENGU | HL trades 2,772,730 | BN trades 42,970,695 | OKX trades 111,939,640
+[BU1] NORM PYTH | HL | 30 s | hours with norm 0.838 | hours floored to one tick 0.325 | hours lost to a zero activity norm 0.138 | price norm median 0.000125
+[BU1] NORM PYTH | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000577
+[BU1] NORM PYTH | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002125
+[BU1] NORM PYTH | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.011 | hours lost to a zero activity norm 0.000 | price norm median 0.000612
+[BU1] NORM PYTH | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000971
+[BU1] NORM PYTH | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002489
+[BU1] NORM PYTH | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.088 | hours lost to a zero activity norm 0.000 | price norm median 0.000515
+[BU1] NORM PYTH | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000882
+[BU1] NORM PYTH | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002412
+[BU1] COIN DONE PYTH | HL trades 1,313,911 | BN trades 18,002,598 | OKX trades 20,481,607
+[BU1] NORM SPX | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000324
+[BU1] NORM SPX | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000864
+[BU1] NORM SPX | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002664
+[BU1] NORM SPX | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.009 | hours lost to a zero activity norm 0.000 | price norm median 0.000785
+[BU1] NORM SPX | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001213
+[BU1] NORM SPX | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002999
+[BU1] NORM SPX | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.130 | hours lost to a zero activity norm 0.000 | price norm median 0.000639
+[BU1] NORM SPX | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.003 | hours lost to a zero activity norm 0.000 | price norm median 0.001063
+[BU1] NORM SPX | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002913
+[BU1] COIN DONE SPX | HL trades 2,633,949 | BN trades 15,949,678 | OKX trades 14,626,888
+[BU1] NORM STABLE | HL | 30 s | hours with norm 0.958 | hours floored to one tick 0.376 | hours lost to a zero activity norm 0.018 | price norm median 0.000061
+[BU1] NORM STABLE | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000585
+[BU1] NORM STABLE | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001986
+[BU1] NORM STABLE | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000601
+[BU1] NORM STABLE | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000897
+[BU1] NORM STABLE | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002339
+[BU1] NORM STABLE | OKX | 30 s | hours with norm 0.692 | hours floored to one tick 0.447 | hours lost to a zero activity norm 0.284 | price norm median 0.000612
+[BU1] NORM STABLE | OKX | 60 s | hours with norm 0.840 | hours floored to one tick 0.225 | hours lost to a zero activity norm 0.136 | price norm median 0.000845
+[BU1] NORM STABLE | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002286
+[BU1] COIN DONE STABLE | HL trades 1,515,973 | BN trades 49,262,327 | OKX trades 28,612,615
+[BU1] NORM STRK | HL | 30 s | hours with norm 0.917 | hours floored to one tick 0.610 | hours lost to a zero activity norm 0.058 | price norm median 0.000320
+[BU1] NORM STRK | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.051 | hours lost to a zero activity norm 0.000 | price norm median 0.000680
+[BU1] NORM STRK | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002050
+[BU1] NORM STRK | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.190 | hours lost to a zero activity norm 0.000 | price norm median 0.000652
+[BU1] NORM STRK | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.090 | hours lost to a zero activity norm 0.000 | price norm median 0.000985
+[BU1] NORM STRK | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002425
+[BU1] NORM STRK | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.150 | hours lost to a zero activity norm 0.000 | price norm median 0.000506
+[BU1] NORM STRK | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.018 | hours lost to a zero activity norm 0.000 | price norm median 0.000851
+[BU1] NORM STRK | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002241
+[BU1] COIN DONE STRK | HL trades 2,904,322 | BN trades 24,874,540 | OKX trades 100,505,004
+[BU1] NORM TRUMP | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.036 | hours lost to a zero activity norm 0.000 | price norm median 0.000232
+[BU1] NORM TRUMP | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000538
+[BU1] NORM TRUMP | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001676
+[BU1] NORM TRUMP | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.149 | hours lost to a zero activity norm 0.000 | price norm median 0.000620
+[BU1] NORM TRUMP | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.046 | hours lost to a zero activity norm 0.000 | price norm median 0.000884
+[BU1] NORM TRUMP | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002013
+[BU1] NORM TRUMP | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.312 | hours lost to a zero activity norm 0.000 | price norm median 0.000589
+[BU1] NORM TRUMP | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.077 | hours lost to a zero activity norm 0.000 | price norm median 0.000815
+[BU1] NORM TRUMP | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001984
+[BU1] COIN DONE TRUMP | HL trades 3,137,789 | BN trades 27,054,633 | OKX trades 131,745,675
+[BU1] NORM VIRTUAL | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000343
+[BU1] NORM VIRTUAL | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000744
+[BU1] NORM VIRTUAL | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002251
+[BU1] NORM VIRTUAL | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000666
+[BU1] NORM VIRTUAL | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001012
+[BU1] NORM VIRTUAL | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002513
+[BU1] NORM VIRTUAL | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.008 | hours lost to a zero activity norm 0.000 | price norm median 0.000579
+[BU1] NORM VIRTUAL | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000934
+[BU1] NORM VIRTUAL | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002433
+[BU1] COIN DONE VIRTUAL | HL trades 2,739,834 | BN trades 33,223,938 | OKX trades 52,772,951
+[BU1] NORM WIF | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.123 | hours lost to a zero activity norm 0.000 | price norm median 0.000251
+[BU1] NORM WIF | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000679
+[BU1] NORM WIF | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002103
+[BU1] NORM WIF | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.162 | hours lost to a zero activity norm 0.000 | price norm median 0.000719
+[BU1] NORM WIF | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.038 | hours lost to a zero activity norm 0.000 | price norm median 0.001064
+[BU1] NORM WIF | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002522
+[BU1] NORM WIF | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.340 | hours lost to a zero activity norm 0.000 | price norm median 0.000613
+[BU1] NORM WIF | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.116 | hours lost to a zero activity norm 0.000 | price norm median 0.001006
+[BU1] NORM WIF | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002415
+[BU1] COIN DONE WIF | HL trades 1,917,380 | BN trades 19,621,545 | OKX trades 80,340,878
+[BU1] NORM WLFI | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.031 | hours lost to a zero activity norm 0.000 | price norm median 0.000185
+[BU1] NORM WLFI | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000498
+[BU1] NORM WLFI | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001674
+[BU1] NORM WLFI | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.254 | hours lost to a zero activity norm 0.000 | price norm median 0.000679
+[BU1] NORM WLFI | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.144 | hours lost to a zero activity norm 0.000 | price norm median 0.001022
+[BU1] NORM WLFI | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002139
+[BU1] NORM WLFI | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.201 | hours lost to a zero activity norm 0.000 | price norm median 0.000370
+[BU1] NORM WLFI | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.050 | hours lost to a zero activity norm 0.000 | price norm median 0.000682
+[BU1] NORM WLFI | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001836
+[BU1] COIN DONE WLFI | HL trades 2,366,200 | BN trades 22,395,820 | OKX trades 71,399,848
+[BU1] NORM ZRO | HL | 30 s | hours with norm 0.974 | hours floored to one tick 0.011 | hours lost to a zero activity norm 0.001 | price norm median 0.000502
+[BU1] NORM ZRO | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000933
+[BU1] NORM ZRO | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002632
+[BU1] NORM ZRO | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000733
+[BU1] NORM ZRO | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001129
+[BU1] NORM ZRO | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002833
+[BU1] NORM ZRO | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.237 | hours lost to a zero activity norm 0.000 | price norm median 0.000698
+[BU1] NORM ZRO | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.099 | hours lost to a zero activity norm 0.000 | price norm median 0.001060
+[BU1] NORM ZRO | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002790
+[BU1] COIN DONE ZRO | HL trades 6,643,146 | BN trades 68,326,266 | OKX trades 56,026,993
+[BU1] NORM kBONK | HL | 30 s | hours with norm 0.976 | hours floored to one tick 0.452 | hours lost to a zero activity norm 0.000 | price norm median 0.000265
+[BU1] NORM kBONK | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.016 | hours lost to a zero activity norm 0.000 | price norm median 0.000633
+[BU1] NORM kBONK | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001928
+[BU1] NORM kBONK | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.006 | hours lost to a zero activity norm 0.000 | price norm median 0.000631
+[BU1] NORM kBONK | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000923
+[BU1] NORM kBONK | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002254
+[BU1] NORM kBONK | OKX | 30 s | hours with norm 0.976 | hours floored to one tick 0.079 | hours lost to a zero activity norm 0.000 | price norm median 0.000487
+[BU1] NORM kBONK | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.001 | hours lost to a zero activity norm 0.000 | price norm median 0.000798
+[BU1] NORM kBONK | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002118
+[BU1] COIN DONE kBONK | HL trades 1,680,712 | BN trades 27,779,303 | OKX trades 39,941,345
+[BU1] NORM kFLOKI | HL | 30 s | hours with norm 0.237 | hours floored to one tick 0.870 | hours lost to a zero activity norm 0.739 | price norm median 0.000037
+[BU1] NORM kFLOKI | HL | 60 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.000431
+[BU1] NORM kFLOKI | HL | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001624
+[BU1] NORM kFLOKI | BN | 30 s | hours with norm 0.976 | hours floored to one tick 0.204 | hours lost to a zero activity norm 0.000 | price norm median 0.000490
+[BU1] NORM kFLOKI | BN | 60 s | hours with norm 0.976 | hours floored to one tick 0.063 | hours lost to a zero activity norm 0.000 | price norm median 0.000791
+[BU1] NORM kFLOKI | BN | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.002012
+[BU1] NORM kFLOKI | OKX | 30 s | hours with norm 0.873 | hours floored to one tick 0.533 | hours lost to a zero activity norm 0.103 | price norm median 0.000388
+[BU1] NORM kFLOKI | OKX | 60 s | hours with norm 0.976 | hours floored to one tick 0.169 | hours lost to a zero activity norm 0.000 | price norm median 0.000673
+[BU1] NORM kFLOKI | OKX | 300 s | hours with norm 0.976 | hours floored to one tick 0.000 | hours lost to a zero activity norm 0.000 | price norm median 0.001867
+[BU1] COIN DONE kFLOKI | HL trades 694,995 | BN trades 11,504,259 | OKX trades 7,795,707
+[BU1] EXACT start trade found for 1.0000 of 5,529,094 bursts (else the end of the start second is used)
+[BU1] COUNT venue | K | H | bursts | coins with bursts | bursts per coin min..max
+[BU1] COUNT HL | 5 | 30 | 1,235,834 | 26 | 15643..71059
+[BU1] COUNT HL | 5 | 60 | 354,361 | 26 | 9439..18989
+[BU1] COUNT HL | 5 | 300 | 41,119 | 26 | 1213..2128
+[BU1] COUNT HL | 7.5 | 30 | 768,092 | 26 | 9491..53297
+[BU1] COUNT HL | 7.5 | 60 | 158,825 | 26 | 3595..11138
+[BU1] COUNT HL | 7.5 | 300 | 14,390 | 26 | 364..945
+[BU1] COUNT HL | 10 | 30 | 526,948 | 26 | 4597..42550
+[BU1] COUNT HL | 10 | 60 | 83,787 | 26 | 1589..7814
+[BU1] COUNT HL | 10 | 300 | 6,319 | 26 | 128..566
+[BU1] COUNT BN | 5 | 30 | 436,394 | 26 | 8759..28518
+[BU1] COUNT BN | 5 | 60 | 187,247 | 26 | 4454..11896
+[BU1] COUNT BN | 5 | 300 | 31,362 | 26 | 811..1973
+[BU1] COUNT BN | 7.5 | 30 | 159,324 | 26 | 2486..13287
+[BU1] COUNT BN | 7.5 | 60 | 65,683 | 26 | 1179..5444
+[BU1] COUNT BN | 7.5 | 300 | 10,091 | 26 | 212..854
+[BU1] COUNT BN | 10 | 30 | 72,301 | 26 | 890..7383
+[BU1] COUNT BN | 10 | 60 | 29,007 | 26 | 406..2975
+[BU1] COUNT BN | 10 | 300 | 4,208 | 26 | 73..489
+[BU1] COUNT OKX | 5 | 30 | 576,156 | 25 | 2433..39385
+[BU1] COUNT OKX | 5 | 60 | 234,952 | 25 | 978..14874
+[BU1] COUNT OKX | 5 | 300 | 33,619 | 25 | 110..2262
+[BU1] COUNT OKX | 7.5 | 30 | 237,023 | 25 | 737..19747
+[BU1] COUNT OKX | 7.5 | 60 | 90,692 | 25 | 280..7962
+[BU1] COUNT OKX | 7.5 | 300 | 10,990 | 25 | 25..1017
+[BU1] COUNT OKX | 10 | 30 | 113,772 | 25 | 277..10341
+[BU1] COUNT OKX | 10 | 60 | 41,982 | 25 | 83..4743
+[BU1] COUNT OKX | 10 | 300 | 4,616 | 25 | 9..553
+[BU1] MATCH K | H | HL bursts | checkable on BN | on BN | checkable on OKX | on OKX | checkable on both | on both | same direction BN | same direction OKX | BN start - HL start s median | p25 | p75 | OKX median | p25 | p75 | BN-only bursts | OKX-only bursts
+[BU1] MATCH 5 | 30 | 1,235,834 | 1,235,834 | 0.081 | 1,162,096 | 0.120 | 1,162,096 | 0.053 | 0.912 | 0.930 | -1.3 | -5.2 | 1.2 | -1.0 | -4.8 | 0.7 | 335,697 | 436,640
+[BU1] MATCH 5 | 60 | 354,361 | 354,361 | 0.122 | 329,363 | 0.169 | 329,363 | 0.077 | 0.976 | 0.984 | -1.4 | -5.2 | 1.1 | -1.2 | -4.9 | 0.4 | 144,168 | 179,154
+[BU1] MATCH 5 | 300 | 41,119 | 41,119 | 0.129 | 38,369 | 0.163 | 38,369 | 0.077 | 0.999 | 0.999 | -1.5 | -5.0 | 1.1 | -1.3 | -4.8 | 0.6 | 26,045 | 27,372
+[BU1] MATCH 7.5 | 30 | 768,092 | 768,092 | 0.055 | 720,603 | 0.092 | 720,603 | 0.039 | 0.937 | 0.948 | -1.2 | -5.0 | 1.2 | -1.0 | -4.6 | 0.6 | 116,931 | 170,922
+[BU1] MATCH 7.5 | 60 | 158,825 | 158,825 | 0.113 | 147,577 | 0.172 | 147,577 | 0.078 | 0.983 | 0.990 | -1.3 | -5.0 | 1.3 | -1.1 | -4.6 | 0.5 | 47,692 | 65,275
+[BU1] MATCH 7.5 | 300 | 14,390 | 14,390 | 0.141 | 13,473 | 0.179 | 13,473 | 0.090 | 1.000 | 0.999 | -1.4 | -5.1 | 1.4 | -1.2 | -4.7 | 1.0 | 8,068 | 8,573
+[BU1] MATCH 10 | 30 | 526,948 | 526,948 | 0.040 | 493,485 | 0.070 | 493,485 | 0.029 | 0.947 | 0.958 | -1.1 | -4.8 | 1.1 | -0.9 | -4.4 | 0.6 | 51,372 | 79,039
+[BU1] MATCH 10 | 60 | 83,787 | 83,787 | 0.102 | 77,930 | 0.166 | 77,930 | 0.074 | 0.987 | 0.991 | -1.2 | -4.8 | 1.5 | -1.1 | -4.5 | 0.5 | 20,424 | 29,075
+[BU1] MATCH 10 | 300 | 6,319 | 6,319 | 0.152 | 5,935 | 0.193 | 5,935 | 0.109 | 0.999 | 1.000 | -1.5 | -5.0 | 1.6 | -1.5 | -5.0 | 0.2 | 3,250 | 3,470
+[BU1] MONTH month | H | HL bursts | checkable on BN | on BN | checkable on OKX | on OKX | checkable on both | on both | same direction BN | same direction OKX | BN start - HL start s median | p25 | p75 | OKX median | p25 | p75 | BN-only bursts | OKX-only bursts  (K = 7.5)
+[BU1] MONTH 2026-01 | 30 | 67,039 | 67,039 | 0.039 | 63,654 | 0.067 | 63,654 | 0.028 | 0.922 | 0.926 | -1.8 | -5.6 | 1.3 | -1.4 | -5.0 | 1.0 | 10,801 | 18,334
+[BU1] MONTH 2026-02 | 30 | 75,748 | 75,748 | 0.039 | 72,554 | 0.069 | 72,554 | 0.028 | 0.932 | 0.928 | -1.6 | -5.3 | 2.1 | -1.7 | -5.4 | 1.2 | 12,887 | 19,552
+[BU1] MONTH 2026-03 | 30 | 77,930 | 77,930 | 0.035 | 75,630 | 0.069 | 75,630 | 0.024 | 0.935 | 0.942 | -1.7 | -5.3 | 1.3 | -1.4 | -5.1 | 0.5 | 9,710 | 16,658
+[BU1] MONTH 2026-04 | 30 | 88,140 | 88,140 | 0.044 | 85,306 | 0.090 | 85,306 | 0.029 | 0.912 | 0.938 | -1.6 | -5.3 | 0.9 | -1.2 | -4.8 | 0.3 | 13,840 | 24,517
+[BU1] MONTH 2026-05 | 30 | 79,191 | 79,191 | 0.057 | 72,723 | 0.098 | 72,723 | 0.042 | 0.943 | 0.951 | -1.2 | -4.8 | 1.5 | -1.0 | -4.5 | 0.7 | 11,869 | 17,150
+[BU1] MONTH 2026-06 | 30 | 76,818 | 76,818 | 0.056 | 72,095 | 0.096 | 72,095 | 0.042 | 0.948 | 0.953 | -1.1 | -5.0 | 1.1 | -0.9 | -4.6 | 0.3 | 9,770 | 13,791
+[BU1] MONTH 2026-07 | 30 | 98,618 | 98,618 | 0.056 | 91,742 | 0.089 | 91,742 | 0.040 | 0.938 | 0.953 | -0.8 | -4.6 | 0.6 | -0.7 | -4.3 | 0.0 | 12,110 | 15,772
+[BU1] MONTH 2026-08 | 30 | 101,861 | 101,861 | 0.080 | 92,487 | 0.125 | 92,487 | 0.054 | 0.934 | 0.948 | -1.0 | -4.9 | 1.0 | -0.7 | -4.4 | 0.6 | 21,190 | 26,609
+[BU1] MONTH 2026-09 | 30 | 73,712 | 73,712 | 0.073 | 67,521 | 0.107 | 67,521 | 0.053 | 0.950 | 0.967 | -1.0 | -4.8 | 1.3 | -0.8 | -4.4 | 1.1 | 11,111 | 14,365
+[BU1] MONTH 2026-10 | 30 | 29,035 | 29,035 | 0.082 | 26,891 | 0.106 | 26,891 | 0.064 | 0.952 | 0.967 | -0.7 | -4.1 | 2.0 | -0.7 | -3.8 | 1.1 | 3,645 | 4,178
+[BU1] MONTH 2026-01 | 60 | 15,578 | 15,578 | 0.086 | 14,578 | 0.134 | 14,578 | 0.054 | 0.964 | 0.976 | -2.0 | -5.8 | 1.8 | -1.6 | -5.0 | 0.7 | 4,302 | 6,302
+[BU1] MONTH 2026-02 | 60 | 19,498 | 19,498 | 0.076 | 18,010 | 0.119 | 18,010 | 0.052 | 0.972 | 0.982 | -1.7 | -5.6 | 2.3 | -1.8 | -5.5 | 1.0 | 4,927 | 6,604
+[BU1] MONTH 2026-03 | 60 | 16,867 | 16,867 | 0.068 | 15,161 | 0.115 | 15,161 | 0.046 | 0.983 | 0.987 | -1.6 | -5.4 | 1.9 | -1.3 | -5.0 | 0.7 | 3,644 | 5,141
+[BU1] MONTH 2026-04 | 60 | 17,739 | 17,739 | 0.093 | 16,895 | 0.161 | 16,895 | 0.060 | 0.986 | 0.991 | -1.6 | -5.2 | 1.1 | -1.4 | -4.8 | 0.3 | 5,289 | 9,148
+[BU1] MONTH 2026-05 | 60 | 16,077 | 16,077 | 0.116 | 14,909 | 0.184 | 14,909 | 0.084 | 0.988 | 0.993 | -1.2 | -4.8 | 1.6 | -1.0 | -4.5 | 0.5 | 4,611 | 6,142
+[BU1] MONTH 2026-06 | 60 | 14,007 | 14,007 | 0.140 | 13,152 | 0.220 | 13,152 | 0.101 | 0.987 | 0.992 | -1.3 | -5.0 | 0.8 | -1.1 | -4.6 | -0.1 | 4,393 | 5,437
+[BU1] MONTH 2026-07 | 60 | 16,187 | 16,187 | 0.140 | 14,966 | 0.225 | 14,966 | 0.097 | 0.987 | 0.993 | -0.9 | -4.9 | 0.8 | -0.8 | -4.4 | 0.1 | 5,362 | 7,847
+[BU1] MONTH 2026-08 | 60 | 23,805 | 23,805 | 0.137 | 22,016 | 0.187 | 22,016 | 0.089 | 0.980 | 0.990 | -1.1 | -4.7 | 1.0 | -0.8 | -4.3 | 0.6 | 9,403 | 11,421
+[BU1] MONTH 2026-09 | 60 | 14,023 | 14,023 | 0.154 | 13,088 | 0.202 | 13,088 | 0.112 | 0.989 | 0.994 | -1.3 | -5.0 | 1.5 | -1.0 | -4.3 | 0.9 | 4,408 | 5,548
+[BU1] MONTH 2026-10 | 60 | 5,044 | 5,044 | 0.174 | 4,802 | 0.227 | 4,802 | 0.133 | 0.994 | 0.995 | -1.1 | -4.1 | 1.0 | -0.9 | -3.7 | 1.0 | 1,353 | 1,686
+[BU1] MONTH 2026-01 | 300 | 1,300 | 1,300 | 0.115 | 1,212 | 0.176 | 1,212 | 0.077 | 1.000 | 1.000 | -1.8 | -5.1 | 1.8 | -1.8 | -5.3 | 0.6 | 705 | 736
+[BU1] MONTH 2026-02 | 300 | 1,605 | 1,605 | 0.126 | 1,508 | 0.136 | 1,508 | 0.074 | 1.000 | 1.000 | -1.5 | -5.0 | 1.7 | -1.7 | -4.7 | 1.0 | 821 | 903
+[BU1] MONTH 2026-03 | 300 | 991 | 991 | 0.104 | 899 | 0.139 | 899 | 0.065 | 1.000 | 1.000 | -2.3 | -6.6 | 1.8 | -2.0 | -5.4 | 1.6 | 582 | 613
+[BU1] MONTH 2026-04 | 300 | 1,406 | 1,406 | 0.122 | 1,334 | 0.174 | 1,334 | 0.079 | 1.000 | 1.000 | -2.6 | -5.8 | 1.4 | -1.5 | -5.1 | 0.6 | 780 | 940
+[BU1] MONTH 2026-05 | 300 | 1,544 | 1,544 | 0.135 | 1,420 | 0.187 | 1,420 | 0.091 | 1.000 | 1.000 | -1.6 | -4.7 | 1.1 | -0.9 | -4.3 | 2.2 | 856 | 823
+[BU1] MONTH 2026-06 | 300 | 1,596 | 1,596 | 0.144 | 1,516 | 0.186 | 1,516 | 0.090 | 1.000 | 1.000 | -1.0 | -5.2 | 1.7 | -1.5 | -5.5 | -0.3 | 882 | 924
+[BU1] MONTH 2026-07 | 300 | 1,443 | 1,443 | 0.135 | 1,336 | 0.186 | 1,336 | 0.080 | 1.000 | 1.000 | -0.6 | -4.5 | 0.6 | -0.6 | -4.1 | 1.0 | 816 | 895
+[BU1] MONTH 2026-08 | 300 | 2,580 | 2,580 | 0.148 | 2,425 | 0.175 | 2,425 | 0.092 | 0.997 | 0.995 | -1.2 | -4.8 | 0.3 | -0.8 | -4.2 | 1.2 | 1,614 | 1,647
+[BU1] MONTH 2026-09 | 300 | 1,346 | 1,346 | 0.187 | 1,267 | 0.223 | 1,267 | 0.135 | 1.000 | 1.000 | -1.6 | -4.8 | 1.6 | -1.0 | -4.5 | 1.8 | 707 | 767
+[BU1] MONTH 2026-10 | 300 | 579 | 579 | 0.225 | 556 | 0.248 | 556 | 0.153 | 1.000 | 1.000 | -1.0 | -3.3 | 2.2 | -1.0 | -3.7 | 0.8 | 305 | 325
+[BU1] COIN coin | H | HL bursts | checkable on BN | on BN | checkable on OKX | on OKX | checkable on both | on both | same direction BN | same direction OKX | BN start - HL start s median | p25 | p75 | OKX median | p25 | p75 | BN-only bursts | OKX-only bursts  (K = 7.5)
+[BU1] COIN AERO | 30 | 35,485 | 35,485 | 0.060 | 35,485 | 0.130 | 35,485 | 0.038 | 0.934 | 0.948 | -1.1 | -4.7 | 1.1 | -0.8 | -4.4 | 0.7 | 5,406 | 15,126
+[BU1] COIN APT | 30 | 26,436 | 26,436 | 0.064 | 26,436 | 0.093 | 26,436 | 0.047 | 0.962 | 0.968 | -1.8 | -5.4 | 1.5 | -1.6 | -5.2 | 0.3 | 2,953 | 4,183
+[BU1] COIN CAKE | 30 | 17,328 | 17,328 | 0.047 | 0 | nan | 0 | nan | 0.868 | nan | -1.7 | -5.2 | 0.3 | nan | nan | nan | 7,931 | 0
+[BU1] COIN COMP | 30 | 24,140 | 24,140 | 0.028 | 24,140 | 0.033 | 24,140 | 0.016 | 0.860 | 0.891 | -0.8 | -4.4 | 0.4 | -0.8 | -4.2 | 0.2 | 5,061 | 5,440
+[BU1] COIN CRV | 30 | 37,917 | 37,917 | 0.044 | 37,917 | 0.097 | 37,917 | 0.032 | 0.978 | 0.975 | -0.8 | -4.5 | 1.2 | -1.0 | -4.6 | 0.2 | 2,174 | 4,746
+[BU1] COIN ENS | 30 | 13,689 | 13,689 | 0.040 | 13,689 | 0.054 | 13,689 | 0.024 | 0.839 | 0.847 | -0.9 | -5.6 | 1.3 | -0.7 | -4.8 | 0.9 | 6,800 | 13,279
+[BU1] COIN ETHFI | 30 | 27,939 | 27,939 | 0.045 | 27,939 | 0.071 | 27,939 | 0.034 | 0.935 | 0.946 | -0.9 | -4.8 | 2.0 | -0.8 | -4.3 | 1.1 | 4,209 | 6,704
+[BU1] COIN FET | 30 | 33,428 | 33,428 | 0.019 | 3,267 | 0.080 | 3,267 | 0.027 | 0.922 | 0.962 | -1.4 | -5.3 | 2.3 | -0.5 | -3.7 | 1.5 | 1,980 | 455
+[BU1] COIN GRASS | 30 | 27,073 | 27,073 | 0.077 | 27,073 | 0.114 | 27,073 | 0.057 | 0.947 | 0.945 | -0.8 | -4.6 | 1.3 | -0.8 | -4.4 | 0.6 | 6,815 | 10,795
+[BU1] COIN INJ | 30 | 34,853 | 34,853 | 0.040 | 34,853 | 0.079 | 34,853 | 0.030 | 0.936 | 0.945 | -1.3 | -5.0 | 2.4 | -1.2 | -4.8 | 1.2 | 3,585 | 6,680
+[BU1] COIN LDO | 30 | 36,654 | 36,654 | 0.050 | 36,654 | 0.099 | 36,654 | 0.035 | 0.932 | 0.943 | -1.4 | -5.3 | 0.8 | -1.4 | -5.2 | 0.3 | 4,163 | 7,712
+[BU1] COIN LIT | 30 | 9,491 | 9,491 | 0.347 | 9,491 | 0.397 | 9,491 | 0.274 | 0.994 | 0.994 | -0.7 | -3.2 | 1.7 | -0.7 | -3.2 | 1.6 | 2,371 | 2,730
+[BU1] COIN OP | 30 | 34,695 | 34,695 | 0.021 | 34,695 | 0.038 | 34,695 | 0.015 | 0.928 | 0.905 | -1.6 | -6.0 | 2.2 | -1.6 | -5.5 | 0.8 | 1,752 | 3,289
+[BU1] COIN PENDLE | 30 | 30,966 | 30,966 | 0.046 | 30,966 | 0.062 | 30,966 | 0.023 | 0.937 | 0.977 | -1.9 | -5.8 | 0.9 | -0.7 | -3.9 | 0.8 | 3,932 | 2,897
+[BU1] COIN PENGU | 30 | 27,247 | 27,247 | 0.060 | 27,247 | 0.089 | 27,247 | 0.047 | 0.948 | 0.958 | -1.9 | -5.7 | 2.2 | -1.7 | -5.5 | 1.7 | 3,432 | 4,482
+[BU1] COIN PYTH | 30 | 53,297 | 53,297 | 0.032 | 53,297 | 0.053 | 53,297 | 0.022 | 0.878 | 0.880 | -1.1 | -5.2 | 0.5 | -1.0 | -4.7 | 0.1 | 6,000 | 10,439
+[BU1] COIN SPX | 30 | 35,345 | 35,345 | 0.068 | 35,345 | 0.125 | 35,345 | 0.048 | 0.948 | 0.963 | -0.9 | -4.8 | 0.3 | -0.8 | -4.2 | 0.2 | 4,425 | 7,396
+[BU1] COIN STABLE | 30 | 51,386 | 51,386 | 0.055 | 51,386 | 0.064 | 51,386 | 0.022 | 0.834 | 0.870 | -1.1 | -5.1 | 0.5 | -0.8 | -3.9 | 0.2 | 10,440 | 10,621
+[BU1] COIN STRK | 30 | 21,275 | 21,275 | 0.101 | 21,275 | 0.128 | 21,275 | 0.078 | 0.962 | 0.958 | -1.2 | -4.7 | 0.8 | -1.1 | -4.7 | 0.6 | 5,389 | 7,671
+[BU1] COIN TRUMP | 30 | 30,353 | 30,353 | 0.051 | 30,353 | 0.083 | 30,353 | 0.035 | 0.953 | 0.966 | -1.1 | -5.2 | 2.3 | -1.6 | -5.2 | 0.8 | 4,067 | 5,350
+[BU1] COIN VIRTUAL | 30 | 26,447 | 26,447 | 0.064 | 26,447 | 0.117 | 26,447 | 0.048 | 0.955 | 0.964 | -1.5 | -5.4 | 1.8 | -1.5 | -5.2 | 0.9 | 3,250 | 5,715
+[BU1] COIN WIF | 30 | 34,141 | 34,141 | 0.037 | 34,141 | 0.061 | 34,141 | 0.025 | 0.954 | 0.959 | -1.7 | -5.5 | 1.5 | -1.6 | -5.1 | 0.3 | 2,727 | 4,145
+[BU1] COIN WLFI | 30 | 38,816 | 38,816 | 0.041 | 38,816 | 0.102 | 38,816 | 0.027 | 0.919 | 0.937 | -0.9 | -4.8 | 0.6 | -0.9 | -4.5 | 0.1 | 3,785 | 8,309
+[BU1] COIN ZRO | 30 | 19,314 | 19,314 | 0.177 | 19,314 | 0.203 | 19,314 | 0.124 | 0.984 | 0.988 | -1.2 | -4.5 | 1.1 | -0.7 | -3.6 | 1.2 | 4,028 | 4,081
+[BU1] COIN kBONK | 30 | 29,176 | 29,176 | 0.057 | 29,176 | 0.106 | 29,176 | 0.041 | 0.936 | 0.949 | -2.3 | -5.9 | 0.1 | -2.0 | -5.6 | -0.2 | 4,431 | 7,458
+[BU1] COIN kFLOKI | 30 | 11,201 | 11,201 | 0.023 | 11,201 | 0.059 | 11,201 | 0.014 | 0.805 | 0.816 | -1.2 | -5.4 | 2.7 | -1.5 | -5.6 | 2.4 | 5,825 | 11,219
+[BU1] COIN AERO | 60 | 7,100 | 7,100 | 0.117 | 7,100 | 0.195 | 7,100 | 0.075 | 0.979 | 0.986 | -1.4 | -5.3 | 1.3 | -0.9 | -4.3 | 0.7 | 1,909 | 4,028
+[BU1] COIN APT | 60 | 4,598 | 4,598 | 0.141 | 4,598 | 0.178 | 4,598 | 0.097 | 0.992 | 0.995 | -1.9 | -5.5 | 1.4 | -1.8 | -5.3 | 0.3 | 1,253 | 1,556
+[BU1] COIN CAKE | 60 | 6,745 | 6,745 | 0.072 | 0 | nan | 0 | nan | 0.979 | nan | -1.4 | -5.0 | 1.7 | nan | nan | nan | 2,543 | 0
+[BU1] COIN COMP | 60 | 4,846 | 4,846 | 0.096 | 4,846 | 0.138 | 4,846 | 0.054 | 0.940 | 0.973 | -1.0 | -4.8 | 0.2 | -1.2 | -4.7 | -0.2 | 2,514 | 4,411
+[BU1] COIN CRV | 60 | 6,967 | 6,967 | 0.089 | 6,967 | 0.205 | 6,967 | 0.059 | 0.995 | 0.999 | -1.0 | -4.5 | 1.8 | -1.1 | -4.4 | 0.1 | 882 | 2,335
+[BU1] COIN ENS | 60 | 11,138 | 11,138 | 0.036 | 11,138 | 0.054 | 11,138 | 0.022 | 0.929 | 0.933 | -1.2 | -5.1 | 0.7 | -1.1 | -4.4 | 0.0 | 2,729 | 3,675
+[BU1] COIN ETHFI | 60 | 6,643 | 6,643 | 0.089 | 6,643 | 0.113 | 6,643 | 0.059 | 0.981 | 0.979 | -1.5 | -5.2 | 1.1 | -1.4 | -5.2 | 0.5 | 1,611 | 2,011
+[BU1] COIN FET | 60 | 4,929 | 4,929 | 0.065 | 426 | 0.230 | 426 | 0.040 | 0.975 | 1.000 | -0.9 | -4.8 | 3.5 | -0.5 | -2.5 | 1.2 | 860 | 176
+[BU1] COIN GRASS | 60 | 7,836 | 7,836 | 0.132 | 7,836 | 0.162 | 7,836 | 0.097 | 0.976 | 0.986 | -1.4 | -5.1 | 0.7 | -1.0 | -4.6 | 0.8 | 2,562 | 3,083
+[BU1] COIN INJ | 60 | 5,242 | 5,242 | 0.107 | 5,242 | 0.190 | 5,242 | 0.076 | 0.977 | 0.994 | -1.6 | -5.4 | 1.0 | -1.7 | -5.3 | 0.4 | 1,313 | 2,342
+[BU1] COIN LDO | 60 | 6,037 | 6,037 | 0.128 | 6,037 | 0.189 | 6,037 | 0.087 | 0.991 | 0.996 | -1.7 | -5.3 | 1.1 | -1.5 | -5.1 | 0.1 | 1,669 | 2,313
+[BU1] COIN LIT | 60 | 3,595 | 3,595 | 0.324 | 3,595 | 0.355 | 3,595 | 0.246 | 0.999 | 0.999 | -0.7 | -3.1 | 2.4 | -0.5 | -2.7 | 2.4 | 1,164 | 1,250
+[BU1] COIN OP | 60 | 4,471 | 4,471 | 0.085 | 4,471 | 0.142 | 4,471 | 0.054 | 0.995 | 0.994 | -1.9 | -6.1 | 1.9 | -1.7 | -5.0 | 0.2 | 978 | 1,570
+[BU1] COIN PENDLE | 60 | 6,722 | 6,722 | 0.094 | 6,722 | 0.154 | 6,722 | 0.052 | 0.986 | 0.993 | -1.0 | -5.0 | 1.3 | -0.8 | -3.9 | 0.4 | 1,473 | 1,834
+[BU1] COIN PENGU | 60 | 5,045 | 5,045 | 0.136 | 5,045 | 0.180 | 5,045 | 0.102 | 0.994 | 0.996 | -1.6 | -5.7 | 1.9 | -1.9 | -5.3 | 0.7 | 1,504 | 1,676
+[BU1] COIN PYTH | 60 | 7,128 | 7,128 | 0.093 | 7,128 | 0.132 | 7,128 | 0.061 | 0.970 | 0.982 | -1.5 | -5.4 | 1.2 | -1.5 | -5.3 | -0.2 | 2,070 | 2,877
+[BU1] COIN SPX | 60 | 5,370 | 5,370 | 0.161 | 5,370 | 0.243 | 5,370 | 0.108 | 0.993 | 0.996 | -1.4 | -5.2 | 0.1 | -1.0 | -4.6 | -0.1 | 1,659 | 2,577
+[BU1] COIN STABLE | 60 | 9,000 | 9,000 | 0.126 | 9,000 | 0.164 | 9,000 | 0.065 | 0.973 | 0.988 | -1.3 | -5.1 | 0.4 | -0.8 | -4.0 | 0.0 | 4,307 | 6,488
+[BU1] COIN STRK | 60 | 5,666 | 5,666 | 0.169 | 5,666 | 0.212 | 5,666 | 0.127 | 0.992 | 0.992 | -1.1 | -4.5 | 1.1 | -1.2 | -4.0 | 0.5 | 2,145 | 2,815
+[BU1] COIN TRUMP | 60 | 6,156 | 6,156 | 0.127 | 6,156 | 0.168 | 6,156 | 0.088 | 0.987 | 0.990 | -1.2 | -5.1 | 2.2 | -1.3 | -5.0 | 0.3 | 2,021 | 2,282
+[BU1] COIN VIRTUAL | 60 | 4,909 | 4,909 | 0.130 | 4,909 | 0.221 | 4,909 | 0.096 | 0.995 | 0.995 | -1.3 | -5.1 | 2.2 | -1.5 | -5.0 | 1.1 | 1,443 | 1,755
+[BU1] COIN WIF | 60 | 5,492 | 5,492 | 0.096 | 5,492 | 0.158 | 5,492 | 0.065 | 0.991 | 0.994 | -1.8 | -5.5 | 1.5 | -1.0 | -5.3 | 1.4 | 1,317 | 1,859
+[BU1] COIN WLFI | 60 | 6,670 | 6,670 | 0.089 | 6,670 | 0.187 | 6,670 | 0.052 | 0.983 | 0.992 | -1.1 | -4.9 | 0.8 | -1.1 | -4.5 | -0.2 | 1,651 | 2,872
+[BU1] COIN ZRO | 60 | 4,961 | 4,961 | 0.242 | 4,961 | 0.300 | 4,961 | 0.168 | 0.997 | 0.998 | -1.3 | -5.0 | 1.0 | -0.7 | -3.6 | 1.0 | 1,805 | 2,264
+[BU1] COIN kBONK | 60 | 6,600 | 6,600 | 0.102 | 6,600 | 0.173 | 6,600 | 0.070 | 0.988 | 0.988 | -2.0 | -5.7 | 1.1 | -1.9 | -5.3 | 0.0 | 1,911 | 2,742
+[BU1] COIN kFLOKI | 60 | 4,959 | 4,959 | 0.078 | 4,959 | 0.124 | 4,959 | 0.047 | 0.935 | 0.972 | -2.1 | -5.8 | 1.6 | -1.5 | -5.9 | 1.3 | 2,399 | 4,484
+[BU1] COIN AERO | 300 | 635 | 635 | 0.129 | 635 | 0.180 | 635 | 0.074 | 1.000 | 1.000 | -1.1 | -5.1 | 1.5 | -1.1 | -4.8 | 0.5 | 324 | 390
+[BU1] COIN APT | 300 | 430 | 430 | 0.142 | 430 | 0.174 | 430 | 0.093 | 1.000 | 1.000 | -2.4 | -5.6 | 0.3 | -2.1 | -6.0 | -0.5 | 226 | 242
+[BU1] COIN CAKE | 300 | 585 | 585 | 0.092 | 0 | nan | 0 | nan | 1.000 | nan | -1.1 | -4.7 | 1.6 | nan | nan | nan | 355 | 0
+[BU1] COIN COMP | 300 | 481 | 481 | 0.089 | 481 | 0.108 | 481 | 0.033 | 1.000 | 1.000 | -1.4 | -5.6 | 0.9 | -0.8 | -4.9 | 3.0 | 413 | 548
+[BU1] COIN CRV | 300 | 493 | 493 | 0.144 | 493 | 0.231 | 493 | 0.085 | 1.000 | 1.000 | -0.9 | -4.4 | 1.3 | -1.1 | -5.3 | 0.9 | 152 | 247
+[BU1] COIN ENS | 300 | 587 | 587 | 0.089 | 587 | 0.102 | 587 | 0.053 | 1.000 | 1.000 | -1.2 | -5.5 | 0.7 | -1.6 | -5.0 | -0.3 | 399 | 438
+[BU1] COIN ETHFI | 300 | 558 | 558 | 0.127 | 558 | 0.145 | 558 | 0.072 | 1.000 | 1.000 | -2.7 | -4.8 | 0.4 | -1.9 | -5.2 | 0.0 | 250 | 283
+[BU1] COIN FET | 300 | 364 | 364 | 0.096 | 32 | 0.219 | 32 | 0.094 | 1.000 | 1.000 | -1.1 | -5.2 | 3.2 | -3.1 | -4.5 | -1.0 | 177 | 17
+[BU1] COIN GRASS | 300 | 669 | 669 | 0.163 | 669 | 0.166 | 669 | 0.108 | 1.000 | 1.000 | -1.2 | -4.7 | 1.5 | -1.6 | -4.5 | 0.7 | 396 | 427
+[BU1] COIN INJ | 300 | 467 | 467 | 0.150 | 467 | 0.195 | 467 | 0.103 | 1.000 | 1.000 | -1.1 | -4.2 | 2.1 | -1.4 | -4.2 | 0.5 | 230 | 249
+[BU1] COIN LDO | 300 | 626 | 626 | 0.149 | 626 | 0.187 | 626 | 0.104 | 1.000 | 1.000 | -1.3 | -4.6 | 0.6 | -1.4 | -5.0 | 0.1 | 293 | 324
+[BU1] COIN LIT | 300 | 386 | 386 | 0.254 | 386 | 0.301 | 386 | 0.197 | 1.000 | 1.000 | -0.9 | -5.0 | 3.5 | 0.0 | -2.4 | 4.7 | 176 | 167
+[BU1] COIN OP | 300 | 453 | 453 | 0.108 | 453 | 0.135 | 453 | 0.064 | 1.000 | 1.000 | -1.1 | -4.1 | 1.5 | -1.2 | -5.0 | 2.2 | 197 | 259
+[BU1] COIN PENDLE | 300 | 456 | 456 | 0.118 | 456 | 0.191 | 456 | 0.055 | 1.000 | 0.989 | -2.0 | -5.4 | 0.4 | -0.8 | -3.9 | 1.0 | 220 | 266
+[BU1] COIN PENGU | 300 | 531 | 531 | 0.151 | 531 | 0.151 | 531 | 0.094 | 1.000 | 1.000 | -1.6 | -6.0 | 1.5 | -1.7 | -5.6 | 1.9 | 290 | 300
+[BU1] COIN PYTH | 300 | 501 | 501 | 0.124 | 501 | 0.144 | 501 | 0.078 | 0.984 | 0.986 | -1.2 | -3.9 | 0.1 | -0.8 | -4.2 | 0.2 | 319 | 338
+[BU1] COIN SPX | 300 | 503 | 503 | 0.175 | 503 | 0.207 | 503 | 0.111 | 1.000 | 1.000 | -1.8 | -5.6 | 0.1 | -1.5 | -4.5 | 0.0 | 255 | 286
+[BU1] COIN STABLE | 300 | 945 | 945 | 0.152 | 945 | 0.187 | 945 | 0.091 | 1.000 | 1.000 | -1.3 | -5.4 | 1.4 | -0.8 | -3.6 | 0.7 | 710 | 840
+[BU1] COIN STRK | 300 | 641 | 641 | 0.193 | 641 | 0.229 | 641 | 0.133 | 1.000 | 1.000 | -1.6 | -4.6 | 1.5 | -1.2 | -4.2 | 2.0 | 386 | 383
+[BU1] COIN TRUMP | 300 | 727 | 727 | 0.176 | 727 | 0.195 | 727 | 0.120 | 1.000 | 1.000 | -0.4 | -4.0 | 3.4 | -0.6 | -3.3 | 2.7 | 387 | 419
+[BU1] COIN VIRTUAL | 300 | 498 | 498 | 0.145 | 498 | 0.193 | 498 | 0.090 | 1.000 | 1.000 | -1.3 | -5.4 | 0.6 | -2.3 | -5.5 | 0.7 | 258 | 278
+[BU1] COIN WIF | 300 | 540 | 540 | 0.139 | 540 | 0.154 | 540 | 0.076 | 1.000 | 1.000 | -2.9 | -5.3 | 1.3 | -2.5 | -6.0 | -0.1 | 283 | 317
+[BU1] COIN WLFI | 300 | 649 | 649 | 0.142 | 649 | 0.208 | 649 | 0.080 | 1.000 | 1.000 | -1.5 | -3.8 | 0.0 | -1.1 | -4.7 | -0.1 | 328 | 406
+[BU1] COIN ZRO | 300 | 482 | 482 | 0.207 | 482 | 0.241 | 482 | 0.154 | 1.000 | 1.000 | -1.3 | -5.1 | 0.8 | -0.6 | -2.4 | 1.8 | 266 | 278
+[BU1] COIN kBONK | 300 | 629 | 629 | 0.108 | 629 | 0.178 | 629 | 0.073 | 1.000 | 1.000 | -1.7 | -5.7 | 0.8 | -2.1 | -5.5 | -0.5 | 356 | 371
+[BU1] COIN kFLOKI | 300 | 554 | 554 | 0.087 | 554 | 0.119 | 554 | 0.042 | 1.000 | 1.000 | -2.4 | -5.2 | 0.3 | -2.4 | -6.0 | -0.1 | 422 | 500
+[BU1] DONE
