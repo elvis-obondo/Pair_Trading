@@ -1,0 +1,12 @@
+# DIR1 launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/dir1.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/dir1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_dir1_userdata.sh -> aws_dir1_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":60,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=dir1},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_dir1_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand r7i.large (~$0.16/h; user chose on-demand 2026-12-22 after two spot reclaims). Worst case: 180 min hard stop = ~$0.48 + 60 GB gp3 (~$0.03).
+# LAUNCHED 2026-12-22 (checker GO + user yes): payload sha 83d59f41a1053ab3f26d365d1272285415141f7914ec525fc71d6a1fd8e86dc9 (dir1.py 21654ee2e860); _run 22672a7ef046; on-demand i-0558616f39d6bfe3a r7i.large ap-northeast-1.

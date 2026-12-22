@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1 from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -61,3 +61,5 @@ sec XV2D "OKX re-pull of kBONK, on-demand (user 2026-12-22: every coin from one 
   "cat" "Code xv2.py 3f3760b6fc82 with coin arg kBONK; checker GO. Replaces the XV2B kBONK files."
 sec LEAD1 "Tick-level lead test: does Binance or OKX cross 1x / 2x / 4x price_norm before HL, at alarms and big moves (user 2026-12-21/22)" lead1.py $L/lead1/lead1.log i-068bc571338edaa55 \
   "cat" "Code lead1.py (rules in its docstring); checker GO; on-demand. Description, nothing fitted; BIG events and the direction use HL prices after m. Crossings are measured on trades: on a thinly traded HL coin the first HL trade past a level can lag the true price by its trade gap, which makes the busier venue look first; leads of 1-3 s on thin coins are not read as a lead without saying so. Venue clocks differ by tens of ms, so only > 1 s bands are read. OKX: xv2 (all but k-coins), xv2d (kBONK), xv2c (kFLOKI); CAKE not on OKX; FET on OKX from 2026-09."
+sec DIR1 "Cross-venue direction test at alarm time: rolling-window HL / Binance / OKX measures vs the side of the next 5 min move; walk-forward HL-only vs ALL model (user 2026-12-22)" dir1.py $L/dir1/dir1.log i-0558616f39d6bfe3a \
+  "cat" "Code dir1.py (rules in its docstring); checker GO; on-demand. Measures use trades at or before T0 = m + 60 s only. BIG events are defined by the HL move from m, so part of it is already in the measures at T0 (continuation); the fair test of the other venues is ALL vs HL and BN+OKX-against-HL. Read accuracy against max(up share, 1 - up share); lead with AUC. Events in both ALARM and BIG are double-weighted in training. SIGN / AGREE lines cover all months (not held out); POOLED lines are the walk-forward test months 2026-04..10. Venue clocks differ by tens of ms."
