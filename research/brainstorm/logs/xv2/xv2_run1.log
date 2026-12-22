@@ -1,0 +1,607 @@
+[XV2] selftest PASS
+[XV2] INST AERO | AERO-USDT-SWAP | state live | ctVal 10 AERO | listTime 2025-07-03 06:15:00.260000 | price scale to HL 1
+[XV2] INST APT | APT-USDT-SWAP | state live | ctVal 1 APT | listTime 2022-10-19 01:18:48.522000 | price scale to HL 1
+[XV2] INST CAKE | CAKE-USDT-SWAP | not listed
+[XV2] INST COMP | COMP-USDT-SWAP | state live | ctVal 0.1 COMP | listTime 2020-04-21 10:12:51 | price scale to HL 1
+[XV2] INST CRV | CRV-USDT-SWAP | state live | ctVal 1 CRV | listTime 2020-09-04 10:12:51 | price scale to HL 1
+[XV2] INST ENS | ENS-USDT-SWAP | state live | ctVal 0.1 ENS | listTime 2021-11-11 09:45:46.265000 | price scale to HL 1
+[XV2] INST ETHFI | ETHFI-USDT-SWAP | state live | ctVal 1 ETHFI | listTime 2024-03-18 12:25:00.945000 | price scale to HL 1
+[XV2] INST FET | FET-USDT-SWAP | state live | ctVal 10 FET | listTime 2026-09-05 03:30:00 | price scale to HL 1
+[XV2] INST GRASS | GRASS-USDT-SWAP | state live | ctVal 1 GRASS | listTime 2024-10-28 14:30:00.597000 | price scale to HL 1
+[XV2] INST INJ | INJ-USDT-SWAP | state live | ctVal 0.1 INJ | listTime 2023-11-30 11:55:00.667000 | price scale to HL 1
+[XV2] INST LDO | LDO-USDT-SWAP | state live | ctVal 1 LDO | listTime 2023-02-02 07:02:49.323000 | price scale to HL 1
+[XV2] INST LIT | LIT-USDT-SWAP | state live | ctVal 1 LIT | listTime 2025-12-24 03:30:00 | price scale to HL 1
+[XV2] INST OP | OP-USDT-SWAP | state live | ctVal 1 OP | listTime 2022-06-01 03:55:17.137000 | price scale to HL 1
+[XV2] INST PENDLE | PENDLE-USDT-SWAP | state live | ctVal 1 PENDLE | listTime 2025-09-17 07:26:24.811000 | price scale to HL 1
+[XV2] INST PENGU | PENGU-USDT-SWAP | state live | ctVal 100 PENGU | listTime 2024-12-17 15:55:02.264000 | price scale to HL 1
+[XV2] INST PYTH | PYTH-USDT-SWAP | state live | ctVal 10 PYTH | listTime 2023-11-20 14:55:00.712000 | price scale to HL 1
+[XV2] INST SPX | SPX-USDT-SWAP | state live | ctVal 1 SPX | listTime 2025-07-17 05:00:00.453000 | price scale to HL 1
+[XV2] INST STABLE | STABLE-USDT-SWAP | state live | ctVal 100 STABLE | listTime 2025-12-08 13:30:00 | price scale to HL 1
+[XV2] INST STRK | STRK-USDT-SWAP | state live | ctVal 1 STRK | listTime 2024-02-20 12:55:00.141000 | price scale to HL 1
+[XV2] INST TRUMP | TRUMP-USDT-SWAP | state live | ctVal 0.1 TRUMP | listTime 2025-01-19 05:30:04.112000 | price scale to HL 1
+[XV2] INST VIRTUAL | VIRTUAL-USDT-SWAP | state live | ctVal 1 VIRTUAL | listTime 2024-12-11 10:00:00.140000 | price scale to HL 1
+[XV2] INST WIF | WIF-USDT-SWAP | state live | ctVal 1 WIF | listTime 2024-04-15 09:25:00.603000 | price scale to HL 1
+[XV2] INST WLFI | WLFI-USDT-SWAP | state live | ctVal 10 WLFI | listTime 2025-08-23 13:00:00.424000 | price scale to HL 1
+[XV2] INST ZRO | ZRO-USDT-SWAP | state live | ctVal 1 ZRO | listTime 2024-06-20 12:25:00.653000 | price scale to HL 1
+[XV2] INST kBONK | BONK-USDT-SWAP | state live | ctVal 100000 BONK | listTime 2024-01-08 06:26:57.299000 | price scale to HL 1000
+[XV2] INST kFLOKI | FLOKI-USDT-SWAP | state live | ctVal 100000 FLOKI | listTime 2023-02-20 06:55:00.607000 | price scale to HL 1000
+[XV2] LIST AERO | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST AERO | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE AERO | days listed 0 | MB listed 0.0
+[XV2] LIST APT | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST APT | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE APT | days listed 0 | MB listed 0.0
+[XV2] LIST COMP | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST COMP | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE COMP | days listed 0 | MB listed 0.0
+[XV2] LIST CRV | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST CRV | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE CRV | days listed 0 | MB listed 0.0
+[XV2] LIST ENS | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST ENS | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE ENS | days listed 0 | MB listed 0.0
+[XV2] LIST ETHFI | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST ETHFI | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE ETHFI | days listed 0 | MB listed 0.0
+[XV2] LIST FET | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST FET | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE FET | days listed 0 | MB listed 0.0
+[XV2] LIST GRASS | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST GRASS | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE GRASS | days listed 0 | MB listed 0.0
+[XV2] LIST INJ | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST INJ | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE INJ | days listed 0 | MB listed 0.0
+[XV2] LIST LDO | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST LDO | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE LDO | days listed 0 | MB listed 0.0
+[XV2] LIST LIT | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST LIT | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE LIT | days listed 0 | MB listed 0.0
+[XV2] LIST OP | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST OP | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE OP | days listed 0 | MB listed 0.0
+[XV2] LIST PENDLE | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST PENDLE | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE PENDLE | days listed 0 | MB listed 0.0
+[XV2] LIST PENGU | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST PENGU | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE PENGU | days listed 0 | MB listed 0.0
+[XV2] LIST PYTH | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST PYTH | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE PYTH | days listed 0 | MB listed 0.0
+[XV2] LIST SPX | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST SPX | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE SPX | days listed 0 | MB listed 0.0
+[XV2] LIST STABLE | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST STABLE | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE STABLE | days listed 0 | MB listed 0.0
+[XV2] LIST STRK | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST STRK | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE STRK | days listed 0 | MB listed 0.0
+[XV2] LIST TRUMP | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST TRUMP | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE TRUMP | days listed 0 | MB listed 0.0
+[XV2] LIST VIRTUAL | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST VIRTUAL | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE VIRTUAL | days listed 0 | MB listed 0.0
+[XV2] LIST WIF | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST WIF | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE WIF | days listed 0 | MB listed 0.0
+[XV2] LIST WLFI | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST WLFI | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE WLFI | days listed 0 | MB listed 0.0
+[XV2] LIST ZRO | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST ZRO | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE ZRO | days listed 0 | MB listed 0.0
+[XV2] LIST kBONK | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST kBONK | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE kBONK | days listed 0 | MB listed 0.0
+[XV2] LIST kFLOKI | 2025-12 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-01 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-02 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-03 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-04 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-05 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-06 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-07 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-08 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-09 | HTTP 400 | 0 files | b''
+[XV2] LIST kFLOKI | 2026-10 | HTTP 400 | 0 files | b''
+[XV2] SIZE kFLOKI | days listed 0 | MB listed 0.0
+[XV2] SIZE TOTAL | coins 25 | days listed 0 | GB listed 0.00
+[XV2] HL minute closes built for 26 coins; HL tick days 288; gap rule median < 50.0 bp
+[XV2] FILE coin | month | days ok | days failed | zip MB | rows | first time | last time | minutes compared | gap median bp | gap p90 bp | check
+[XV2] FILE AERO | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE AERO | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE APT | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE COMP | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE CRV | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ENS | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ETHFI | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE FET | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE GRASS | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE INJ | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LDO | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE LIT | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE OP | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENDLE | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PENGU | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE PYTH | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE SPX | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STABLE | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE STRK | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE TRUMP | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE VIRTUAL | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WIF | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE WLFI | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE ZRO | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kBONK | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2025-12 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-01 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-02 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-03 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-04 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-05 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-06 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-07 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-08 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-09 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] FILE kFLOKI | 2026-10 | 0 | 0 [] | 0 | 0 | - | - | 0 | nan | nan | -
+[XV2] TOTAL OKX zips 0.00 GB; rows 0; FLAG coin-months 0: []
+[XV2] DONE

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1 from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -53,3 +53,9 @@ sec EARLY1-RELABEL "EARLY1 re-run on the honest MID1 label (moved after T0): ear
   "early1.py relabel mode on the saved early1_rows with y = MID1 CLEAN; checker GO. Input p is the SPIKE3 score, fitted on the stored label (129 of 148 honest real are stored real), so w0 is an upper bound. 148 positives; some test months hold few real bursts (FOLD lines): quote the pooled interval. Windows sit inside the honest label's horizon (T0 .. T0 + 300 s), so AUC at 10-30 s partly restates the label. DESC AUCs are on all alarms, not held out."
 sec XV1 "Cross-venue data pull: Binance USD-M aggTrades (public archive) for the 26 coins, same-token price check vs HL, one OKX probe (user 2026-12-21)" xv1.py $L/xv1/xv1.log i-05c501debc88b40a8 \
   "cat" "Code xv1.py (rules in its docstring); checker GO. Data only, no analysis. Files from data.binance.vision only (no API); each zip sha256-checked against its published CHECKSUM. Check: median |Binance minute close / HL last on-book trade - 1| < 50 bp; it tests same token and unit, not lead or lag. 2025-12 and 2026-10 overlap HL on 1 and 13 days only (minutes compared column). Written to s3 brainstorm/xv1/ (binance/zip, binance/parquet, okx/probe)."
+sec XV2 "OKX trade data pull, run 2: 25 coins listed (CAKE not on OKX), same-token price check vs HL (user 2026-12-21)" xv2.py $L/xv2/xv2.log i-049428420f29def23 \
+  "cat" "Code xv2.py 91170e445840 (rules in its docstring); checker GO. Data only. Run 1 (i-0b6629c45b6e50b5d, log logs/xv2/xv2_run1.log) got HTTP 400 on every month-long listing and downloaded nothing. Run 2 was ended by a spot reclaim (Server.SpotInstanceTermination) during kBONK: no TOTAL / DONE line; 22 coins with 11 months plus FET (2 months with data, listed 2026-09-05) are used from it. kBONK and kFLOKI are taken from XV2D and XV2C (XV2B, i-0bb16985977e2cc13, log logs/xv2/xv2b.log, was also reclaimed and is not used). Partial sets left on S3 and never read: xv2/okx/parquet/kBONK (3 files), xv2b/okx/parquet/kFLOKI (10 files). OKX days are UTC+8; month parquets are exact UTC months."
+sec XV2C "OKX re-pull of kFLOKI, on-demand (user 2026-12-22)" xv2.py $L/xv2/xv2c.log i-0a7bda261ee5b3b27 \
+  "cat" "Code xv2.py 3f3760b6fc82 with coin arg kFLOKI; checker GO. Replaces the XV2B kFLOKI files (reclaimed run)."
+sec XV2D "OKX re-pull of kBONK, on-demand (user 2026-12-22: every coin from one complete run)" xv2.py $L/xv2/xv2d.log i-027e79f1df1e8bdb4 \
+  "cat" "Code xv2.py 3f3760b6fc82 with coin arg kBONK; checker GO. Replaces the XV2B kBONK files."

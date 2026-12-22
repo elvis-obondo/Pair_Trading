@@ -1,0 +1,14 @@
+# XV2B launch (top-up: kBONK, kFLOKI) (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/xv1.py research/brainstorm/xv2.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/xv2b/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_xv2b_userdata.sh -> aws_xv2b_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-market-options 'MarketType=spot,SpotOptions={MaxPrice=0.20,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}' \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=xv2b},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_xv2b_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# Worst case: 90 min hard stop x 0.20 MaxPrice + 30 GB gp3 = ~$0.31. If spot is refused, on-demand r7i.large (~$0.16/h) ~$0.25.
+# LAUNCHED 2026-12-22 (checker GO + user yes): payload sha 9f40e0d1579b8c6e85c6d1dca0f0d25d185afc15a17a72ff7d5ea31e554c8555 (xv2.py 3f3760b6fc82, xv1.py 6c7463d1446a); _run e47967c1e9a4; spot i-0bb16985977e2cc13 r7i.large ap-northeast-1.
+# XV2B (i-0bb16985977e2cc13) ended by spot reclaim after kFLOKI 2026-08 (Sep parquet unlogged, Oct absent); kBONK 11 months PASS used; kFLOKI re-pulled by XV2C.

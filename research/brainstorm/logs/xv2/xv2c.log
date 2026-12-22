@@ -1,0 +1,23 @@
+[XV2] selftest PASS
+[XV2] coins this run: ['kFLOKI']
+[XV2] INST kFLOKI | FLOKI-USDT-SWAP | state live | ctVal 100000 FLOKI | listTime 2023-02-20 06:55:00.607000 | price scale to HL 1000
+[XV2] CHUNK try 31 days | kFLOKI | HTTP 400 | b'{"code":"50076","data":[],"msg":"The time interval between the start date and end date cannot exceed 10 days."}'
+[XV2] CHUNK try 7 days | kFLOKI | HTTP 200 | b'{"code":"0","data":[{"dateAggrType":"daily","details":[{"ccy":"","dateRangeEnd":"1765036800000","dateRangeStart":"1764432000000","groupDetails":[{"dateTs":"1765036800000","filename":"FLOKI-USDT-SWAP-t'
+[XV2] CHUNK using 7-day listing calls
+[XV2] SIZE kFLOKI | days listed 346 | MB listed 52.5
+[XV2] SIZE TOTAL | coins 1 | days listed 346 | GB listed 0.05
+[XV2] HL minute closes built for 26 coins; HL tick days 288; gap rule median < 50.0 bp
+[XV2] FILE coin | month | days ok | days failed | zip MB | rows | first time | last time | minutes compared | gap median bp | gap p90 bp | check
+[XV2] FILE kFLOKI | 2025-12 | 32 | 0 [] | 6.6 | 948,500 | 2025-12-01 00:00:03.633000 | 2025-12-31 23:59:59.672000 | 1,214 | 3.5 | 9.0 | PASS
+[XV2] FILE kFLOKI | 2026-01 | 32 | 0 [] | 12.0 | 1,855,015 | 2026-01-01 00:00:00.214000 | 2026-01-31 23:59:47.056000 | 35,738 | 3.6 | 11.7 | PASS
+[XV2] FILE kFLOKI | 2026-02 | 29 | 0 [] | 6.5 | 864,253 | 2026-02-01 00:00:00.459000 | 2026-02-28 23:59:41.056000 | 32,239 | 4.0 | 12.4 | PASS
+[XV2] FILE kFLOKI | 2026-03 | 32 | 0 [] | 4.1 | 568,988 | 2026-03-01 00:00:00.935000 | 2026-03-31 23:59:41.647000 | 28,317 | 4.2 | 11.6 | PASS
+[XV2] FILE kFLOKI | 2026-04 | 31 | 0 [] | 4.4 | 603,668 | 2026-04-01 00:00:02.216000 | 2026-04-30 23:59:54.936000 | 29,115 | 4.4 | 11.9 | PASS
+[XV2] FILE kFLOKI | 2026-05 | 32 | 0 [] | 4.3 | 571,659 | 2026-05-01 00:00:00.414000 | 2026-05-31 23:59:53.008000 | 30,110 | 4.4 | 11.4 | PASS
+[XV2] FILE kFLOKI | 2026-06 | 31 | 0 [] | 4.0 | 545,382 | 2026-06-01 00:00:05.727000 | 2026-06-30 23:59:53.319000 | 30,395 | 5.0 | 13.4 | PASS
+[XV2] FILE kFLOKI | 2026-07 | 32 | 0 [] | 2.4 | 341,384 | 2026-07-01 00:00:00.699000 | 2026-07-31 23:59:50.029000 | 25,649 | 5.7 | 13.3 | PASS
+[XV2] FILE kFLOKI | 2026-08 | 32 | 0 [] | 3.6 | 495,902 | 2026-08-01 00:00:02.715000 | 2026-08-31 23:59:50.004000 | 26,685 | 7.1 | 17.0 | PASS
+[XV2] FILE kFLOKI | 2026-09 | 31 | 0 [] | 3.6 | 497,402 | 2026-09-01 00:00:10.009000 | 2026-09-30 23:59:31.583000 | 29,129 | 8.7 | 18.5 | PASS
+[XV2] FILE kFLOKI | 2026-10 | 32 | 0 [] | 3.6 | 503,554 | 2026-10-01 00:00:00.174000 | 2026-10-31 23:59:55.453000 | 14,610 | 7.8 | 16.7 | PASS
+[XV2] TOTAL OKX zips 0.06 GB; rows 7,795,707; FLAG coin-months 0: []
+[XV2] DONE

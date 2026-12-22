@@ -1,0 +1,23 @@
+[XV2] selftest PASS
+[XV2] coins this run: ['kBONK']
+[XV2] INST kBONK | BONK-USDT-SWAP | state live | ctVal 100000 BONK | listTime 2024-01-08 06:26:57.299000 | price scale to HL 1000
+[XV2] CHUNK try 31 days | kBONK | HTTP 400 | b'{"code":"50076","data":[],"msg":"The time interval between the start date and end date cannot exceed 10 days."}'
+[XV2] CHUNK try 7 days | kBONK | HTTP 200 | b'{"code":"0","data":[{"dateAggrType":"daily","details":[{"ccy":"","dateRangeEnd":"1765036800000","dateRangeStart":"1764432000000","groupDetails":[{"dateTs":"1765036800000","filename":"BONK-USDT-SWAP-tr'
+[XV2] CHUNK using 7-day listing calls
+[XV2] SIZE kBONK | days listed 346 | MB listed 250.8
+[XV2] SIZE TOTAL | coins 1 | days listed 346 | GB listed 0.25
+[XV2] HL minute closes built for 26 coins; HL tick days 288; gap rule median < 50.0 bp
+[XV2] FILE coin | month | days ok | days failed | zip MB | rows | first time | last time | minutes compared | gap median bp | gap p90 bp | check
+[XV2] FILE kBONK | 2025-12 | 32 | 0 [] | 28.9 | 4,391,274 | 2025-12-01 00:00:00.270000 | 2025-12-31 23:59:59.808000 | 1,387 | 2.6 | 5.3 | PASS
+[XV2] FILE kBONK | 2026-01 | 32 | 0 [] | 75.5 | 12,099,253 | 2026-01-01 00:00:01.823000 | 2026-01-31 23:59:59.446000 | 40,982 | 3.8 | 11.1 | PASS
+[XV2] FILE kBONK | 2026-02 | 29 | 0 [] | 27.3 | 3,972,168 | 2026-02-01 00:00:00.030000 | 2026-02-28 23:59:51.005000 | 35,827 | 3.6 | 11.5 | PASS
+[XV2] FILE kBONK | 2026-03 | 32 | 0 [] | 20.2 | 3,105,435 | 2026-03-01 00:00:00.182000 | 2026-03-31 23:59:49.938000 | 40,078 | 3.4 | 10.4 | PASS
+[XV2] FILE kBONK | 2026-04 | 31 | 0 [] | 15.3 | 2,330,648 | 2026-04-01 00:00:00.289000 | 2026-04-30 23:59:53.508000 | 38,467 | 5.3 | 12.4 | PASS
+[XV2] FILE kBONK | 2026-05 | 32 | 0 [] | 15.6 | 2,342,939 | 2026-05-01 00:00:00.310000 | 2026-05-31 23:59:53.209000 | 39,636 | 6.2 | 13.9 | PASS
+[XV2] FILE kBONK | 2026-06 | 31 | 0 [] | 12.7 | 1,809,672 | 2026-06-01 00:00:01.536000 | 2026-06-30 23:59:59.915000 | 37,331 | 6.8 | 14.8 | PASS
+[XV2] FILE kBONK | 2026-07 | 32 | 0 [] | 20.9 | 3,260,033 | 2026-07-01 00:00:00.585000 | 2026-07-31 23:59:59.324000 | 40,552 | 9.7 | 21.2 | PASS
+[XV2] FILE kBONK | 2026-08 | 32 | 0 [] | 14.3 | 2,019,619 | 2026-08-01 00:00:02.057000 | 2026-08-31 23:59:50.018000 | 38,661 | 8.5 | 19.1 | PASS
+[XV2] FILE kBONK | 2026-09 | 31 | 0 [] | 19.6 | 2,780,168 | 2026-09-01 00:00:00.394000 | 2026-09-30 23:59:46.795000 | 38,791 | 11.1 | 23.2 | PASS
+[XV2] FILE kBONK | 2026-10 | 32 | 0 [] | 12.7 | 1,830,136 | 2026-10-01 00:00:00.395000 | 2026-10-31 23:59:59.077000 | 17,844 | 6.0 | 16.1 | PASS
+[XV2] TOTAL OKX zips 0.26 GB; rows 39,941,345; FLAG coin-months 0: []
+[XV2] DONE
