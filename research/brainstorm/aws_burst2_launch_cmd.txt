@@ -1,0 +1,12 @@
+# BURST2 launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/burst1.py research/brainstorm/burst2.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/burst2/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_burst2_userdata.sh -> aws_burst2_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":60,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=burst2},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_burst2_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand r7i.large (~$0.16/h; user chose on-demand 2026-12-22 after two spot reclaims). Worst case: 240 min hard stop = ~$0.64 + 60 GB gp3 (~$0.03).
+# LAUNCHED 2026-12-22 (checker GO + user yes): payload sha 7eccefa0e1932ea24a4dd6992ab5af4b3f81c297bdaeb62356e22fb33edd74b2 (burst1.py eb3314bdcdc4, burst2.py 63b5de02f597); _run 3de690ffa820; on-demand i-066d72e54e332f266 r7i.large ap-northeast-1.
