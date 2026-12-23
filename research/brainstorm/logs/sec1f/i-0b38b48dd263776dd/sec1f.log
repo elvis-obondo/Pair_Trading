@@ -1,0 +1,39 @@
+[BU1] selftest PASS
+[FO1] selftest PASS
+[SF1] selftest PASS
+[SF1] RECEIPT grid 24,883,199 s; coins to build ['COMP', 'FET', 'OP', 'SPX', 'VIRTUAL', 'kBONK']; triggers 1,244,531; HL bursts 158,825
+[SF1] TIMING market series 97 s (once per run)
+[SF1] MONTH COMP | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.213 | BN 0.069 | OKX 0.111 | gap 0.000 | book 0.000 | 115 s
+[SF1] MONTH COMP | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.210 | BN 0.053 | OKX 0.097 | gap 0.000 | book 0.000 | 143 s
+[SF1] MONTH COMP | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.205 | BN 0.077 | OKX 0.120 | gap 0.000 | book 0.000 | 171 s
+[SF1] MONTH COMP | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.187 | BN 0.062 | OKX 0.105 | gap 0.000 | book 0.000 | 201 s
+[SF1] MONTH COMP | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.199 | BN 0.064 | OKX 0.109 | gap 0.000 | book 0.000 | 231 s
+[SF1] MONTH COMP | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.201 | BN 0.083 | OKX 0.117 | gap 0.000 | book 0.000 | 259 s
+[SF1] MONTH COMP | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.198 | BN 0.103 | OKX 0.142 | gap 0.000 | book 0.240 | 285 s
+[SF1] MONTH COMP | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.196 | BN 0.094 | OKX 0.487 | gap 0.000 | book 0.001 | 312 s
+[SF1] MONTH COMP | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.199 | BN 0.081 | OKX 0.117 | gap 0.000 | book 0.004 | 341 s
+[SF1] MONTH COMP | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.198 | BN 0.076 | OKX 0.119 | gap 0.000 | book 0.071 | 353 s
+[SF1] COIN COMP | lead check 50 rows, 10,257 values (windows, mv60, ac60, gap, book), max relative diff 1.49e-08 PASS | 374 s
+[SF1] MONTH FET | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.186 | BN 0.036 | OKX 1.000 | gap 0.500 | book 0.000 | 99 s
+[SF1] MONTH FET | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.204 | BN 0.044 | OKX 1.000 | gap 0.500 | book 0.000 | 124 s
+[SF1] MONTH FET | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.179 | BN 0.028 | OKX 1.000 | gap 0.500 | book 0.000 | 155 s
+[SF1] MONTH FET | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.179 | BN 0.025 | OKX 1.000 | gap 0.500 | book 0.000 | 183 s
+[SF1] MONTH FET | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.176 | BN 0.034 | OKX 1.000 | gap 0.500 | book 0.000 | 213 s
+[SF1] MONTH FET | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.168 | BN 0.026 | OKX 1.000 | gap 0.500 | book 0.000 | 243 s
+[SF1] MONTH FET | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.187 | BN 0.041 | OKX 1.000 | gap 0.500 | book 0.240 | 271 s
+[SF1] MONTH FET | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.180 | BN 0.041 | OKX 1.000 | gap 0.500 | book 0.001 | 299 s
+[SF1] MONTH FET | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.173 | BN 0.037 | OKX 0.332 | gap 0.069 | book 0.004 | 331 s
+[SF1] MONTH FET | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.165 | BN 0.029 | OKX 0.087 | gap 0.000 | book 0.071 | 346 s
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/brainstorm/sec1_features.py", line 444, in <module>
+    main(*sys.argv[2:])
+  File "/root/Pair_Trading/research/brainstorm/sec1_features.py", line 433, in main
+    worst, k, nchk = build_coin(c, ctx, OUT)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Pair_Trading/research/brainstorm/sec1_features.py", line 367, in build_coin
+    Sc = base(Tc, s - a0 + 1, a0, hl=(v == "HL"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Pair_Trading/research/brainstorm/sec1_features.py", line 92, in base
+    P = np.where(j > 0, px[np.maximum(j - 1, 0)], np.nan)
+                        ~~^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1, BURST1, BURST1-SUM, BURST2, BURST3, FOLLOW1, FOLLOW1-SUM, SEC1-LABELS, SEC1-LABELS-SUM, SEC1-FEAT-TIMING from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1, BURST1, BURST1-SUM, BURST2, BURST3, FOLLOW1, FOLLOW1-SUM, SEC1-LABELS, SEC1-LABELS-SUM, SEC1-FEAT-TIMING, SEC1-FEAT-<instance> (5 servers), SEC1-FEAT-SUM from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -81,3 +81,10 @@ sec SEC1-LABELS-SUM "SEC1 step 1 summary: ranges over the COIN lines" sec1_label
   "awk -f research/brainstorm/sec1_labels_summary.awk" "Printed by research/brainstorm/sec1_labels_summary.awk from the SEC1 step 1 log. y30 positives equal 30 x bursts when no positive second is blank (bursts are more than H = 60 s apart, so their 30 s windows never overlap)."
 sec SEC1-FEAT-TIMING "SEC1 step 2 timing run: every input for one coin (LIT, the busiest), all months (user 2026-12-23)" sec1_features.py $L/sec1f/sec1f.log i-079ddd4fcd7264846 \
   "cat" "Code sec1_features.py 77ed708c159f (imports burst1.py eb3314bdcdc4, follow1.py 7606f722cbe7; rules in its docstring and SEC1_DESIGN.md); checker GO; on-demand r7i.2xlarge; output s3 brainstorm/sec1/feat/i-079ddd4fcd7264846/. Wrapper log logs/sec1f/sec1f_run.log: start 00:56:30, run exit 01:14:10, finalize 01:15:00 UTC."
+for _g in "i-01eb7988e257ad70d g1" "i-06e9e45c70e91e316 g2" "i-0e0fbfe76c0a2bd99 g3" "i-0b38b48dd263776dd g4 (crashed in FET's lead check; COMP kept, FET superseded)" "i-0d47c76691eb256a9 g5 rerun (FET,OP,SPX,VIRTUAL,kBONK; code f6268913786d)"; do
+  _i=${_g%% *}
+  sec SEC1-FEAT-${_i} "SEC1 step 2 full build, server ${_g#* } (user 2026-12-23)" sec1_features.py $L/sec1f/${_i}/sec1f.log ${_i} \
+    "cat" "Code sec1_features.py 77ed708c159f (g5: f6268913786d, base() empty-frame fix only; non-empty output unchanged, checker); checker GO; on-demand r7i.2xlarge; wrapper aws_sec1f_userdata.sh 5393778f2dbf; output s3 brainstorm/sec1/feat/${_i}/. Coin -> prefix: sec1f_manifest.txt."
+done
+sec SEC1-FEAT-SUM "SEC1 step 2 summary over all 6 build logs: coin -> prefix manifest and totals" sec1f_summary.awk $L/sec1f/i-0d47c76691eb256a9/sec1f.log i-0d47c76691eb256a9 \
+  "awk -f research/brainstorm/sec1f_summary.awk $L/sec1f/sec1f.log $L/sec1f/i-*/sec1f.log; true" "Printed by research/brainstorm/sec1f_summary.awk over logs/sec1f/sec1f.log (timing run, LIT) and logs/sec1f/i-*/sec1f.log (the log named above is only one of the six read). The MANIFEST lines are also saved as sec1f_manifest.txt."

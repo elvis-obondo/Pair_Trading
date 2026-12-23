@@ -1,12 +1,25 @@
-# SEC1 step 2 timing launch (user yes needed; checker GO needed first).
+# SEC1 step 2 launches: timing run (LIT) and the full build on 4 servers (user yes 2026-12-23; checker GO needed first).
 # Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/burst1.py research/brainstorm/follow1.py research/brainstorm/sec1_features.py
-#   -> s3://pair-trading-hl-289869684922/brainstorm/sec1/payload/<sha>.tar.gz (key absent); sha and __COIN__ = LIT (the busiest HL coin: worst-case per-coin time) substituted into
-#   aws_sec1f_userdata.sh -> aws_sec1f_userdata_run.sh (untracked).
+#   -> s3://pair-trading-hl-289869684922/brainstorm/sec1/payload/<sha>.tar.gz (key absent); sha and __COINS__ substituted into
+#   aws_sec1f_userdata.sh -> aws_sec1f_userdata_run.sh (timing run) or aws_sec1f_<g>_userdata_run.sh (full build, one launch per group; untracked).
 ~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.2xlarge \
   --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
   --instance-initiated-shutdown-behavior terminate \
-  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":150,"VolumeType":"gp3"}}]' \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":250,"VolumeType":"gp3"}}]' \
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=sec1f},{Key=Project,Value=pair-trading}]' \
-  --user-data file://research/brainstorm/aws_sec1f_userdata_run.sh --query 'Instances[0].InstanceId' --output text
-# On-demand r7i.2xlarge (64 GB; ~$0.64/h, 4x r7i.large). Worst case: 180 min hard stop = ~$1.9 + 150 GB gp3 (~$0.06).
+  --user-data file://research/brainstorm/aws_sec1f_<g>_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand r7i.2xlarge (64 GB; ~$0.64/h). Timing run (LIT, 150 GB disk, 180 min stop) done: 758 s and 13.47 GB per coin.
+# Full build: the 25 other coins (sorted list from sec1/out/i-02dd7e04a9d4ffdbb/labels/, LIT dropped), round-robin over 4 servers, one run copy
+#   per server (aws_sec1f_<g>_userdata_run.sh, g = g1..g4), 250 GB disk, 300 min stop:
+#   g1 AERO,CRV,GRASS,PENDLE,STABLE,WIF,kFLOKI
+#   g2 APT,ENS,INJ,PENGU,STRK,WLFI
+#   g3 CAKE,ETHFI,LDO,PYTH,TRUMP,ZRO
+#   g4 COMP,FET,OP,SPX,VIRTUAL,kBONK
+# Worst case 4 x 300 min = ~$12.8 compute; expected ~1.5 h each = ~$4.
 # LAUNCHED 2026-12-23T00:56Z i-079ddd4fcd7264846 payload e1bef345887f coin LIT (user yes 2026-12-23)
+# LAUNCHED 2026-12-23T01:25Z i-055940846985e3e2f payload e1bef345887f EMPTY coin list (launch-loop bug: zsh arrays start at 1); terminated at once, 2026-12-23
+# LAUNCHED 2026-12-23T01:25Z i-01eb7988e257ad70d payload e1bef345887f g1 AERO,CRV,GRASS,PENDLE,STABLE,WIF,kFLOKI (user yes 2026-12-23)
+# LAUNCHED 2026-12-23T01:25Z i-06e9e45c70e91e316 payload e1bef345887f g2 APT,ENS,INJ,PENGU,STRK,WLFI (user yes 2026-12-23)
+# LAUNCHED 2026-12-23T01:25Z i-0e0fbfe76c0a2bd99 payload e1bef345887f g3 CAKE,ETHFI,LDO,PYTH,TRUMP,ZRO (user yes 2026-12-23)
+# LAUNCHED 2026-12-23T01:25Z i-0b38b48dd263776dd payload e1bef345887f g4 COMP,FET,OP,SPX,VIRTUAL,kBONK (replaces the empty launch; user yes 2026-12-23)
+# LAUNCHED 2026-12-23T02:33Z i-0d47c76691eb256a9 payload 900c3863570e (sec1_features.py f6268913786d, base() empty-frame fix) g5 FET,OP,SPX,VIRTUAL,kBONK (rerun after g4 crashed in FET's lead check; user yes 2026-12-23)

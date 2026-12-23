@@ -1,0 +1,62 @@
+[BU1] selftest PASS
+[FO1] selftest PASS
+[SF1] selftest PASS
+[SF1] RECEIPT grid 24,883,199 s; coins to build ['FET', 'OP', 'SPX', 'VIRTUAL', 'kBONK']; triggers 1,244,531; HL bursts 158,825
+[SF1] TIMING market series 89 s (once per run)
+[SF1] MONTH FET | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.186 | BN 0.036 | OKX 1.000 | gap 0.500 | book 0.000 | 91 s
+[SF1] MONTH FET | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.204 | BN 0.044 | OKX 1.000 | gap 0.500 | book 0.000 | 113 s
+[SF1] MONTH FET | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.179 | BN 0.028 | OKX 1.000 | gap 0.500 | book 0.000 | 141 s
+[SF1] MONTH FET | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.179 | BN 0.025 | OKX 1.000 | gap 0.500 | book 0.000 | 166 s
+[SF1] MONTH FET | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.176 | BN 0.034 | OKX 1.000 | gap 0.500 | book 0.000 | 192 s
+[SF1] MONTH FET | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.168 | BN 0.026 | OKX 1.000 | gap 0.500 | book 0.000 | 219 s
+[SF1] MONTH FET | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.187 | BN 0.041 | OKX 1.000 | gap 0.500 | book 0.240 | 244 s
+[SF1] MONTH FET | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.180 | BN 0.041 | OKX 1.000 | gap 0.500 | book 0.001 | 270 s
+[SF1] MONTH FET | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.173 | BN 0.037 | OKX 0.332 | gap 0.069 | book 0.004 | 298 s
+[SF1] MONTH FET | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.165 | BN 0.029 | OKX 0.087 | gap 0.000 | book 0.071 | 312 s
+[SF1] COIN FET | lead check 50 rows, 8,117 values (windows, mv60, ac60, gap, book), max relative diff 0.00e+00 PASS | 340 s
+[SF1] MONTH OP | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.189 | BN 0.036 | OKX 0.021 | gap 0.000 | book 0.000 | 115 s
+[SF1] MONTH OP | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.173 | BN 0.030 | OKX 0.011 | gap 0.000 | book 0.000 | 145 s
+[SF1] MONTH OP | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.173 | BN 0.036 | OKX 0.018 | gap 0.000 | book 0.000 | 177 s
+[SF1] MONTH OP | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.177 | BN 0.046 | OKX 0.038 | gap 0.000 | book 0.000 | 207 s
+[SF1] MONTH OP | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.178 | BN 0.042 | OKX 0.086 | gap 0.000 | book 0.000 | 237 s
+[SF1] MONTH OP | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.179 | BN 0.040 | OKX 0.057 | gap 0.000 | book 0.000 | 269 s
+[SF1] MONTH OP | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.184 | BN 0.044 | OKX 0.059 | gap 0.000 | book 0.240 | 300 s
+[SF1] MONTH OP | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.180 | BN 0.040 | OKX 0.056 | gap 0.000 | book 0.001 | 333 s
+[SF1] MONTH OP | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.172 | BN 0.023 | OKX 0.038 | gap 0.000 | book 0.004 | 369 s
+[SF1] MONTH OP | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.167 | BN 0.022 | OKX 0.034 | gap 0.000 | book 0.071 | 385 s
+[SF1] COIN OP | lead check 50 rows, 10,762 values (windows, mv60, ac60, gap, book), max relative diff 1.19e-07 PASS | 509 s
+[SF1] MONTH SPX | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.183 | BN 0.054 | OKX 0.095 | gap 0.000 | book 0.000 | 106 s
+[SF1] MONTH SPX | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.182 | BN 0.050 | OKX 0.081 | gap 0.000 | book 0.000 | 135 s
+[SF1] MONTH SPX | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.185 | BN 0.061 | OKX 0.098 | gap 0.000 | book 0.000 | 165 s
+[SF1] MONTH SPX | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.184 | BN 0.067 | OKX 0.103 | gap 0.000 | book 0.000 | 194 s
+[SF1] MONTH SPX | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.168 | BN 0.057 | OKX 0.087 | gap 0.000 | book 0.000 | 225 s
+[SF1] MONTH SPX | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.171 | BN 0.053 | OKX 0.082 | gap 0.000 | book 0.000 | 257 s
+[SF1] MONTH SPX | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.171 | BN 0.071 | OKX 0.103 | gap 0.000 | book 0.240 | 287 s
+[SF1] MONTH SPX | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.173 | BN 0.073 | OKX 0.105 | gap 0.000 | book 0.001 | 317 s
+[SF1] MONTH SPX | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.161 | BN 0.051 | OKX 0.094 | gap 0.000 | book 0.004 | 348 s
+[SF1] MONTH SPX | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.173 | BN 0.053 | OKX 0.096 | gap 0.000 | book 0.071 | 362 s
+[SF1] COIN SPX | lead check 50 rows, 10,520 values (windows, mv60, ac60, gap, book), max relative diff 1.49e-08 PASS | 399 s
+[SF1] MONTH VIRTUAL | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.168 | BN 0.024 | OKX 0.037 | gap 0.000 | book 0.000 | 114 s
+[SF1] MONTH VIRTUAL | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.168 | BN 0.028 | OKX 0.057 | gap 0.000 | book 0.000 | 146 s
+[SF1] MONTH VIRTUAL | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.164 | BN 0.029 | OKX 0.064 | gap 0.000 | book 0.000 | 182 s
+[SF1] MONTH VIRTUAL | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.176 | BN 0.035 | OKX 0.080 | gap 0.000 | book 0.000 | 214 s
+[SF1] MONTH VIRTUAL | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.157 | BN 0.030 | OKX 0.059 | gap 0.000 | book 0.000 | 251 s
+[SF1] MONTH VIRTUAL | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.171 | BN 0.029 | OKX 0.062 | gap 0.000 | book 0.000 | 285 s
+[SF1] MONTH VIRTUAL | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.176 | BN 0.042 | OKX 0.085 | gap 0.000 | book 0.240 | 317 s
+[SF1] MONTH VIRTUAL | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.171 | BN 0.044 | OKX 0.084 | gap 0.000 | book 0.001 | 351 s
+[SF1] MONTH VIRTUAL | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.158 | BN 0.030 | OKX 0.064 | gap 0.000 | book 0.004 | 386 s
+[SF1] MONTH VIRTUAL | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.167 | BN 0.032 | OKX 0.061 | gap 0.000 | book 0.071 | 400 s
+[SF1] COIN VIRTUAL | lead check 50 rows, 10,829 values (windows, mv60, ac60, gap, book), max relative diff 7.45e-09 PASS | 506 s
+[SF1] MONTH kBONK | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.176 | BN 0.024 | OKX 0.049 | gap 0.000 | book 0.000 | 109 s
+[SF1] MONTH kBONK | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.182 | BN 0.029 | OKX 0.067 | gap 0.000 | book 0.000 | 140 s
+[SF1] MONTH kBONK | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.181 | BN 0.030 | OKX 0.077 | gap 0.000 | book 0.000 | 173 s
+[SF1] MONTH kBONK | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.182 | BN 0.033 | OKX 0.081 | gap 0.000 | book 0.000 | 204 s
+[SF1] MONTH kBONK | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.182 | BN 0.036 | OKX 0.078 | gap 0.000 | book 0.000 | 237 s
+[SF1] MONTH kBONK | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.187 | BN 0.042 | OKX 0.079 | gap 0.000 | book 0.000 | 268 s
+[SF1] MONTH kBONK | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.172 | BN 0.037 | OKX 0.081 | gap 0.000 | book 0.240 | 300 s
+[SF1] MONTH kBONK | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.180 | BN 0.041 | OKX 0.088 | gap 0.000 | book 0.001 | 331 s
+[SF1] MONTH kBONK | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.177 | BN 0.037 | OKX 0.071 | gap 0.000 | book 0.004 | 363 s
+[SF1] MONTH kBONK | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.182 | BN 0.043 | OKX 0.077 | gap 0.000 | book 0.071 | 376 s
+[SF1] COIN kBONK | lead check 50 rows, 10,559 values (windows, mv60, ac60, gap, book), max relative diff 7.45e-09 PASS | 456 s
+[SF1] TIMING total 2299 s | features on disk 38.17 GB
+[SF1] DONE

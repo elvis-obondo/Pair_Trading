@@ -1,0 +1,28 @@
+# SEC1 step 2 feature manifest: coin -> the only S3 prefix step 3 may read for it (one prefix per coin).
+# Printed by: awk -f research/brainstorm/sec1f_summary.awk research/brainstorm/logs/sec1f/sec1f.log research/brainstorm/logs/sec1f/i-*/sec1f.log | grep '^MANIFEST'
+MANIFEST AERO s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/AERO/
+MANIFEST APT s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-06e9e45c70e91e316/features/APT/
+MANIFEST CAKE s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0e0fbfe76c0a2bd99/features/CAKE/
+MANIFEST COMP s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0b38b48dd263776dd/features/COMP/
+MANIFEST CRV s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/CRV/
+MANIFEST ENS s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-06e9e45c70e91e316/features/ENS/
+MANIFEST ETHFI s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0e0fbfe76c0a2bd99/features/ETHFI/
+MANIFEST FET s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0d47c76691eb256a9/features/FET/
+MANIFEST GRASS s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/GRASS/
+MANIFEST INJ s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-06e9e45c70e91e316/features/INJ/
+MANIFEST LDO s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0e0fbfe76c0a2bd99/features/LDO/
+MANIFEST LIT s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-079ddd4fcd7264846/features/LIT/
+MANIFEST OP s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0d47c76691eb256a9/features/OP/
+MANIFEST PENDLE s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/PENDLE/
+MANIFEST PENGU s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-06e9e45c70e91e316/features/PENGU/
+MANIFEST PYTH s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0e0fbfe76c0a2bd99/features/PYTH/
+MANIFEST SPX s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0d47c76691eb256a9/features/SPX/
+MANIFEST STABLE s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/STABLE/
+MANIFEST STRK s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-06e9e45c70e91e316/features/STRK/
+MANIFEST TRUMP s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0e0fbfe76c0a2bd99/features/TRUMP/
+MANIFEST VIRTUAL s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0d47c76691eb256a9/features/VIRTUAL/
+MANIFEST WIF s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/WIF/
+MANIFEST WLFI s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-06e9e45c70e91e316/features/WLFI/
+MANIFEST ZRO s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0e0fbfe76c0a2bd99/features/ZRO/
+MANIFEST kBONK s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-0d47c76691eb256a9/features/kBONK/
+MANIFEST kFLOKI s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb7988e257ad70d/features/kFLOKI/

@@ -89,8 +89,8 @@ def base(T, n, a0=0, hl=False):
     t, px, usd = ob.time.to_numpy(np.int64), ob.px.to_numpy(float), ob.usd.to_numpy(float)
     ends = (b1.S0 + a0 + np.arange(n)) * 1000 + 999
     j = np.searchsorted(t, ends, "right")
-    P = np.where(j > 0, px[np.maximum(j - 1, 0)], np.nan)
-    last = np.where(j > 0, (t[np.maximum(j - 1, 0)] // 1000) - b1.S0, -1)            # grid second of the last trade
+    P = np.r_[np.nan, px][j]                                                          # j = 0 (no trade yet, or no trades at all): blank
+    last = np.r_[-1, (t // 1000) - b1.S0][j]                                         # grid second of the last trade; -1 before the first
     k = (t // 1000) - b1.S0 - a0
     ok = (k >= 0) & (k < n)
     bc = lambda w: np.bincount(k[ok], weights=w[ok], minlength=n).astype(float)
@@ -254,6 +254,9 @@ def selftest():
     T = pd.DataFrame({"time": [(b1.S0 + 2) * 1000 + 10, (b1.S0 + 2) * 1000 + 500], "px": [10.0, 11.0], "usd": [100.0, 50.0], "side_buy": [True, False]})
     S = base(T, 5)
     assert np.isnan(S["P"][1]) and S["P"][2] == 11.0 and S["V"][2] == 150 and S["N"][2] == 2 and S["B"][2] == 100 and S["MX"][2] == 100 and S["last"][4] == 2
+    # base with no trades at all (a venue that lists the coin later, cut before its first trade): all blank, no error
+    S0_ = base(T.iloc[:0], 5)
+    assert np.isnan(S0_["P"]).all() and (S0_["last"] == -1).all() and S0_["V"].sum() == 0
     # book: minute starting at grid second 0 is available from second 59
     BK = pd.DataFrame({"minute": pd.to_datetime([b1.S0], unit="s"), "spread_bp": [3.0], "imb_10": [0.1], "imb_25": [0.2], "imb_50": [0.3],
                        **{c_: [1.0] for c_ in BOOKR}})
