@@ -30,7 +30,7 @@ The user chose the rebuild (2026-12-22) to test exactly that.
 | 2 | K = 7.5, H = 60 s | DECIDED (user 2026-12-22). 30 s is dominated by HL's one-tick floor (BURST1-SUM: floored 0.273 of hours on average, ENS 0.906); 300 s puts the start well before the fast part. 60 s is clean on HL (floored 0.004) with 158,825 HL bursts and a median move of 0.846% on all-3 bursts (BURST2 SIZE 7.5 \| 60) |
 | 3 | Warning window N = 30 s, with 10 s and 60 s labels reported as checks | DECIDED (user 2026-12-22). 10 s is mostly the 1-5 s outside lead; 60 s+ drifts into "the market is volatile" |
 | 4 | One row per second per coin | decided (user 2026-12-22) |
-| 5 | Seconds where a burst is already visible on HL by s (HL's own real-time trigger fired in s - H .. s) are left out of training and of the score; reported on their own | DECIDED (user 2026-12-22). This REVERSES SPIKE3's choice (rows in a burst kept). It is what makes the model predictive: it cannot score by noticing a burst in progress |
+| 5 | Seconds where a burst is already visible on HL by s (HL's own real-time rule qualified in s - H .. s) are left out of training and of the score; reported on their own | DECIDED (user 2026-12-22). This REVERSES SPIKE3's choice (rows in a burst kept). It is what makes the model predictive: it cannot score by noticing a burst in progress |
 | 6 | Outside-lead seconds (Binance / OKX already triggered, HL not yet) kept in training, tagged, and every result split by the tag | DECIDED (user 2026-12-22). Shows whether any skill is true prediction or just "Binance already moved", which FOLLOW1 says is not tradable |
 | 7 | Direction: a second target, trained on positive rows only | DECIDED (user 2026-12-22) |
 | 8 | Score usable live: a fixed alarm threshold set on the stop month for about 20 calls a day, applied unchanged to the test month (section 5) | DECIDED (user 2026-12-22: "I want a score that can also be used live"; then yes to the fixed threshold). Replaces SPIKE3's top-20-a-day ranking, which needs the whole day's scores |
@@ -57,10 +57,11 @@ tag, filter or input built from BURST1 bursts uses only bursts with start + H <=
 known when they fire.
 
 TAGS (report and filter only, never inputs):
-- IN-BURST(s): HL's own real-time trigger (FOLLOW1's trailing rule applied to HL, same K and H, past-only norms) fired in s - H .. s.
-  Choice 5: left out of training and the score.
-- OUTSIDE-LEAD(s): a Binance or OKX real-time trigger (FOLLOW1's rule, same K and H as FOLLOW1 and as the target) fired in s - H .. s,
-  and HL is not IN-BURST(s).
+- IN-BURST(s): HL's own real-time rule (FOLLOW1's trailing rule applied to HL, same K and H, past-only norms) qualified at some second
+  in s - H .. s (checker 2026-12-22: qualifying seconds, not only the first trigger second, so a run longer than H stays in). Choice 5:
+  left out of training and the score. The trigger-only version is stored as in_burst_trig.
+- OUTSIDE-LEAD(s): Binance's or OKX's real-time rule (FOLLOW1's rule, same K and H as the target) qualified at some second in
+  s - H .. s, and HL is not IN-BURST(s).
 - CALM(s): no HL BURST1 burst with start + H <= s started in the coin's previous 6 hours (as SPIKE3, with the known-by-s rule).
 - HINDSIGHT-IN-BURST (report-only split, never a filter): an HL BURST1 burst started in s - H .. s or is still qualifying at s.
 

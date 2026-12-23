@@ -23647,3 +23647,63 @@ SUM COIN data lines 104 | with net mean at 10 bp > 0 2
 SUM COIN net at 10 bp > 0 | COIN ENS | 763,471 | 300 | 300 | 362 | 127.32 | 10.81 | 0.60 | 0.81 | 0.508
 SUM COIN net at 10 bp > 0 | COIN STABLE | 1,515,973 | 300 | 300 | 770 | 164.25 | 14.58 | -2.82 | 4.58 | 0.479
 ```
+
+## [SEC1-LABELS] SEC1 step 1: labels, tags and real-time triggers for the seconds-level rebuild (HL burst 7.5x / 60 s starting within N = 10 / 30 / 60 s; user decisions 2026-12-22)
+
+Script research/brainstorm/sec1_labels.py; log research/brainstorm/logs/sec1/sec1.log (sha256 4e3af2aa933c, 34 lines); AWS i-02dd7e04a9d4ffdbb (Tokyo).
+Code sec1_labels.py 5afb7fb3764f (imports burst1.py eb3314bdcdc4, follow1.py 7606f722cbe7; rules in its docstring and SEC1_DESIGN.md); checker GO; on-demand. IN-BURST and OUTSIDE-LEAD use real-time qualifying seconds in s - H .. s (checker ruling 2026-12-22; the trigger-only versions are stored). The lead check tests the trailing rule and its recent() window on 200 random seconds per coin; the norms are past-only by burst1's construction. Shares in the COIN lines are over label rows (y30 not blank). Outputs: s3 brainstorm/sec1/out/i-02dd7e04a9d4ffdbb/ (labels/<coin>/<month>.parquet, bursts.parquet, triggers.parquet).
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: cat).
+
+```
+[BU1] selftest PASS
+[FO1] selftest PASS
+[SL1] selftest PASS
+[SL1] RECEIPT coins 26; grid 24,883,199 seconds; K 7.5, H 60, N (10, 30, 60)
+[SL1] COIN coin | HL bursts | label rows (y30 not blank) | blank share | y30 positives | y30 share | IN-BURST share | OUTSIDE-LEAD share | CALM share | lead check mismatches / checked
+[SL1] COIN AERO | 7,100 | 24,278,310 | 0.024 | 213,000 | 0.00877 | 0.0334 | 0.0081 | 0.172 | 0 / 200
+[SL1] COIN APT | 4,598 | 24,278,310 | 0.024 | 137,940 | 0.00568 | 0.0204 | 0.0011 | 0.252 | 0 / 200
+[SL1] COIN CAKE | 6,745 | 24,278,310 | 0.024 | 202,350 | 0.00833 | 0.0317 | 0.0036 | 0.116 | 0 / 200
+[SL1] COIN COMP | 4,846 | 24,278,310 | 0.024 | 145,380 | 0.00599 | 0.0243 | 0.0138 | 0.221 | 0 / 200
+[SL1] COIN CRV | 6,967 | 24,278,310 | 0.024 | 209,010 | 0.00861 | 0.0310 | 0.0021 | 0.175 | 0 / 200
+[SL1] COIN ENS | 11,138 | 23,857,052 | 0.041 | 334,131 | 0.01401 | 0.0609 | 0.0079 | 0.086 | 0 / 200
+[SL1] COIN ETHFI | 6,643 | 24,278,310 | 0.024 | 199,290 | 0.00821 | 0.0312 | 0.0016 | 0.168 | 0 / 200
+[SL1] COIN FET | 4,929 | 24,278,310 | 0.024 | 147,870 | 0.00609 | 0.0220 | 0.0004 | 0.242 | 0 / 200
+[SL1] COIN GRASS | 7,836 | 24,278,310 | 0.024 | 235,080 | 0.00968 | 0.0373 | 0.0042 | 0.151 | 0 / 200
+[SL1] COIN INJ | 5,242 | 24,278,310 | 0.024 | 157,260 | 0.00648 | 0.0242 | 0.0028 | 0.229 | 0 / 200
+[SL1] COIN LDO | 6,037 | 24,278,310 | 0.024 | 181,110 | 0.00746 | 0.0288 | 0.0017 | 0.207 | 0 / 200
+[SL1] COIN LIT | 3,595 | 24,278,310 | 0.024 | 107,850 | 0.00444 | 0.0158 | 0.0012 | 0.352 | 0 / 200
+[SL1] COIN OP | 4,471 | 24,278,310 | 0.024 | 134,130 | 0.00552 | 0.0198 | 0.0013 | 0.255 | 0 / 200
+[SL1] COIN PENDLE | 6,722 | 24,278,310 | 0.024 | 201,660 | 0.00831 | 0.0307 | 0.0021 | 0.192 | 0 / 200
+[SL1] COIN PENGU | 5,045 | 24,278,310 | 0.024 | 151,350 | 0.00623 | 0.0233 | 0.0005 | 0.274 | 0 / 200
+[SL1] COIN PYTH | 7,128 | 24,278,310 | 0.024 | 213,840 | 0.00881 | 0.0332 | 0.0035 | 0.127 | 0 / 200
+[SL1] COIN SPX | 5,370 | 24,278,310 | 0.024 | 161,100 | 0.00664 | 0.0238 | 0.0040 | 0.203 | 0 / 200
+[SL1] COIN STABLE | 9,000 | 24,278,310 | 0.024 | 270,000 | 0.01112 | 0.0499 | 0.0200 | 0.097 | 0 / 200
+[SL1] COIN STRK | 5,666 | 24,278,310 | 0.024 | 169,980 | 0.00700 | 0.0278 | 0.0040 | 0.223 | 0 / 200
+[SL1] COIN TRUMP | 6,156 | 24,278,310 | 0.024 | 184,680 | 0.00761 | 0.0357 | 0.0011 | 0.241 | 0 / 200
+[SL1] COIN VIRTUAL | 4,909 | 24,278,310 | 0.024 | 147,270 | 0.00607 | 0.0225 | 0.0012 | 0.276 | 0 / 200
+[SL1] COIN WIF | 5,492 | 24,278,310 | 0.024 | 164,760 | 0.00679 | 0.0264 | 0.0014 | 0.235 | 0 / 200
+[SL1] COIN WLFI | 6,670 | 24,278,310 | 0.024 | 200,100 | 0.00824 | 0.0346 | 0.0027 | 0.183 | 0 / 200
+[SL1] COIN ZRO | 4,961 | 24,278,310 | 0.024 | 148,830 | 0.00613 | 0.0222 | 0.0031 | 0.250 | 0 / 200
+[SL1] COIN kBONK | 6,600 | 24,278,310 | 0.024 | 198,000 | 0.00816 | 0.0311 | 0.0028 | 0.232 | 0 / 200
+[SL1] COIN kFLOKI | 4,959 | 24,278,310 | 0.024 | 148,770 | 0.00613 | 0.0235 | 0.0128 | 0.213 | 0 / 200
+[SL1] RECEIPT HL bursts total 158,825 (BURST1 COUNT HL | 7.5 | 60: 158,825) MATCH
+[SL1] TOTAL label rows 630,814,802 | y30 positives 4,764,741 | share 0.00755
+[SL1] DONE
+```
+
+## [SEC1-LABELS-SUM] SEC1 step 1 summary: ranges over the COIN lines
+
+Script research/brainstorm/sec1_labels.py; log research/brainstorm/logs/sec1/sec1.log (sha256 4e3af2aa933c, 34 lines); AWS i-02dd7e04a9d4ffdbb (Tokyo).
+Printed by research/brainstorm/sec1_labels_summary.awk from the SEC1 step 1 log. y30 positives equal 30 x bursts when no positive second is blank (bursts are more than H = 60 s apart, so their 30 s windows never overlap).
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: awk -f research/brainstorm/sec1_labels_summary.awk).
+
+```
+SUM SEC1 coins 26 | coins with y30 positives = 30 x HL bursts exactly 25 | coins with lead-check mismatches 0
+SUM SEC1 blank share min .. max | 0.024 (AERO) .. 0.041 (ENS)
+SUM SEC1 y30 share min .. max | 0.00444 (LIT) .. 0.01401 (ENS)
+SUM SEC1 IN-BURST share min .. max | 0.0158 (LIT) .. 0.0609 (ENS)
+SUM SEC1 OUTSIDE-LEAD share min .. max | 0.0004 (FET) .. 0.02 (STABLE)
+SUM SEC1 CALM share min .. max | 0.086 (ENS) .. 0.352 (LIT)
+```
