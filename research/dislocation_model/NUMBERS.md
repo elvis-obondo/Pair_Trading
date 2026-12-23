@@ -23707,3 +23707,31 @@ SUM SEC1 IN-BURST share min .. max | 0.0158 (LIT) .. 0.0609 (ENS)
 SUM SEC1 OUTSIDE-LEAD share min .. max | 0.0004 (FET) .. 0.02 (STABLE)
 SUM SEC1 CALM share min .. max | 0.086 (ENS) .. 0.352 (LIT)
 ```
+
+## [SEC1-FEAT-TIMING] SEC1 step 2 timing run: every input for one coin (LIT, the busiest), all months (user 2026-12-23)
+
+Script research/brainstorm/sec1_features.py; log research/brainstorm/logs/sec1f/sec1f.log (sha256 7fcdd82f86dc, 18 lines); AWS i-079ddd4fcd7264846 (Tokyo).
+Code sec1_features.py 77ed708c159f (imports burst1.py eb3314bdcdc4, follow1.py 7606f722cbe7; rules in its docstring and SEC1_DESIGN.md); checker GO; on-demand r7i.2xlarge; output s3 brainstorm/sec1/feat/i-079ddd4fcd7264846/. Wrapper log logs/sec1f/sec1f_run.log: start 00:56:30, run exit 01:14:10, finalize 01:15:00 UTC.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: cat).
+
+```
+[BU1] selftest PASS
+[FO1] selftest PASS
+[SF1] selftest PASS
+[SF1] RECEIPT grid 24,883,199 s; coins to build ['LIT']; triggers 1,244,531; HL bursts 158,825
+[SF1] TIMING market series 95 s (once per run)
+[SF1] MONTH LIT | 2026-01 | rows 2,160,001 | inputs 259 | blank HL 0.104 | BN 0.027 | OKX 0.034 | gap 0.000 | book 0.000 | 150 s
+[SF1] MONTH LIT | 2026-02 | rows 2,419,200 | inputs 259 | blank HL 0.116 | BN 0.042 | OKX 0.023 | gap 0.000 | book 0.000 | 186 s
+[SF1] MONTH LIT | 2026-03 | rows 2,678,400 | inputs 259 | blank HL 0.123 | BN 0.053 | OKX 0.033 | gap 0.000 | book 0.000 | 223 s
+[SF1] MONTH LIT | 2026-04 | rows 2,592,000 | inputs 259 | blank HL 0.113 | BN 0.038 | OKX 0.044 | gap 0.000 | book 0.000 | 264 s
+[SF1] MONTH LIT | 2026-05 | rows 2,678,400 | inputs 259 | blank HL 0.115 | BN 0.033 | OKX 0.048 | gap 0.000 | book 0.000 | 306 s
+[SF1] MONTH LIT | 2026-06 | rows 2,592,000 | inputs 259 | blank HL 0.085 | BN 0.018 | OKX 0.037 | gap 0.000 | book 0.000 | 350 s
+[SF1] MONTH LIT | 2026-07 | rows 2,678,400 | inputs 259 | blank HL 0.082 | BN 0.019 | OKX 0.038 | gap 0.000 | book 0.240 | 395 s
+[SF1] MONTH LIT | 2026-08 | rows 2,678,400 | inputs 259 | blank HL 0.091 | BN 0.025 | OKX 0.046 | gap 0.000 | book 0.001 | 439 s
+[SF1] MONTH LIT | 2026-09 | rows 2,592,000 | inputs 259 | blank HL 0.066 | BN 0.014 | OKX 0.023 | gap 0.000 | book 0.004 | 484 s
+[SF1] MONTH LIT | 2026-10 | rows 1,209,509 | inputs 259 | blank HL 0.089 | BN 0.020 | OKX 0.031 | gap 0.000 | book 0.071 | 503 s
+[SF1] COIN LIT | lead check 50 rows, 11,282 values (windows, mv60, ac60, gap, book), max relative diff 6.79e-08 PASS | 758 s
+[SF1] TIMING total 854 s | features on disk 13.47 GB
+[SF1] DONE
+```

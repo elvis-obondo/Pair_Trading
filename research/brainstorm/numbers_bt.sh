@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1, BURST1, BURST1-SUM, BURST2, BURST3, FOLLOW1, FOLLOW1-SUM, SEC1-LABELS, SEC1-LABELS-SUM from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1, BURST1, BURST1-SUM, BURST2, BURST3, FOLLOW1, FOLLOW1-SUM, SEC1-LABELS, SEC1-LABELS-SUM, SEC1-FEAT-TIMING from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -79,3 +79,5 @@ sec SEC1-LABELS "SEC1 step 1: labels, tags and real-time triggers for the second
   "cat" "Code sec1_labels.py 5afb7fb3764f (imports burst1.py eb3314bdcdc4, follow1.py 7606f722cbe7; rules in its docstring and SEC1_DESIGN.md); checker GO; on-demand. IN-BURST and OUTSIDE-LEAD use real-time qualifying seconds in s - H .. s (checker ruling 2026-12-22; the trigger-only versions are stored). The lead check tests the trailing rule and its recent() window on 200 random seconds per coin; the norms are past-only by burst1's construction. Shares in the COIN lines are over label rows (y30 not blank). Outputs: s3 brainstorm/sec1/out/i-02dd7e04a9d4ffdbb/ (labels/<coin>/<month>.parquet, bursts.parquet, triggers.parquet)."
 sec SEC1-LABELS-SUM "SEC1 step 1 summary: ranges over the COIN lines" sec1_labels.py $L/sec1/sec1.log i-02dd7e04a9d4ffdbb \
   "awk -f research/brainstorm/sec1_labels_summary.awk" "Printed by research/brainstorm/sec1_labels_summary.awk from the SEC1 step 1 log. y30 positives equal 30 x bursts when no positive second is blank (bursts are more than H = 60 s apart, so their 30 s windows never overlap)."
+sec SEC1-FEAT-TIMING "SEC1 step 2 timing run: every input for one coin (LIT, the busiest), all months (user 2026-12-23)" sec1_features.py $L/sec1f/sec1f.log i-079ddd4fcd7264846 \
+  "cat" "Code sec1_features.py 77ed708c159f (imports burst1.py eb3314bdcdc4, follow1.py 7606f722cbe7; rules in its docstring and SEC1_DESIGN.md); checker GO; on-demand r7i.2xlarge; output s3 brainstorm/sec1/feat/i-079ddd4fcd7264846/. Wrapper log logs/sec1f/sec1f_run.log: start 00:56:30, run exit 01:14:10, finalize 01:15:00 UTC."

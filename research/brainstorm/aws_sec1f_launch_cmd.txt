@@ -1,0 +1,12 @@
+# SEC1 step 2 timing launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/burst1.py research/brainstorm/follow1.py research/brainstorm/sec1_features.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/sec1/payload/<sha>.tar.gz (key absent); sha and __COIN__ = LIT (the busiest HL coin: worst-case per-coin time) substituted into
+#   aws_sec1f_userdata.sh -> aws_sec1f_userdata_run.sh (untracked).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.2xlarge \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":150,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=sec1f},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_sec1f_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand r7i.2xlarge (64 GB; ~$0.64/h, 4x r7i.large). Worst case: 180 min hard stop = ~$1.9 + 150 GB gp3 (~$0.06).
+# LAUNCHED 2026-12-23T00:56Z i-079ddd4fcd7264846 payload e1bef345887f coin LIT (user yes 2026-12-23)
