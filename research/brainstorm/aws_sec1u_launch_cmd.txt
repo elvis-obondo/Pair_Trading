@@ -1,0 +1,15 @@
+# SEC1 step 3 TUNE launch (user yes needed; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/burst1.py research/brainstorm/sec1_train.py research/brainstorm/sec1f_manifest.txt
+#   -> s3://pair-trading-hl-289869684922/brainstorm/sec1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_sec1u_userdata.sh -> aws_sec1u_userdata_run.sh (untracked, deleted after launch).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.8xlarge \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":300,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=sec1u},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_sec1u_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand r7i.8xlarge (256 GB, 32 vCPU; ~$2.65/h). Estimate 3-6 h (~$8-16): 30 main trials at ~5-12 min each (timing run: 1.18 s per
+#   round on Jan-Aug; Jan-May is ~5/8 of the rows; 255 leaves and lr 0.03 cost more) + 30 direction trials at ~1 min. Worst case 420 min
+#   hard stop ~$18.6 + 300 GB gp3 (~$0.2). The main result is written to sec1_tune_best.json before the direction search starts.
+# Memory: Jan-May sampled ~19 GB + all of June ~70 GB float32 + LightGBM bins; timing peak was 171.3 GB with Jan-Aug + September.
+# LAUNCHED 2026-12-23T15:31Z i-007ec121de78d58af payload a8bf8d36b325 (sec1_train.py bcf082631273; user yes 2026-12-23)

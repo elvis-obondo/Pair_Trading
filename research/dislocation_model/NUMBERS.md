@@ -24208,3 +24208,94 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [ST1] TIMING total 1298 s | peak 171.3 GB
 [ST1] DONE
 ```
+
+## [SEC1-TUNE] SEC1 step 3 tuning: Optuna 30 trials each for the main model (y30, June AP) and the direction model (next_dir, June AUC); train 2026-01..05 sampled, choose on all of 2026-06 (user 2026-12-23)
+
+Script research/brainstorm/sec1_train.py; log research/brainstorm/logs/sec1u/i-007ec121de78d58af/sec1u.log (sha256 90f1c38a4aa3, 89 lines); AWS i-007ec121de78d58af (Tokyo).
+Code sec1_train.py bcf082631273 (payload a8bf8d36b325; rules in its docstring and SEC1_DESIGN.md row 12 / section 5); checker GO; on-demand r7i.8xlarge (32 vCPU, 256 GB). Selftest lines (made-up data) left out. June is the choosing month (the stop month of the July fold), not a test month: its AP and AUC choose settings and are not results. Frozen settings: logs/sec1u/i-007ec121de78d58af/sec1_tune_best.json. Wrapper log sec1u_run.log holds the start and finalize times.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[ST1\]|^Traceback|Error' | grep -v 'rows read 8,000\|BLANK B \|SELFTEST').
+
+```
+[ST1] selftest PASS
+[ST1] RECEIPT coins 26; lightgbm 4.7.0; optuna 5.1.0; threads 32; default {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 200, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | train (sampled) | rows read 56,160,026 | eligible 54,337,768 | positives 404,045 | kept 3,101,393 | peak 15.3 GB
+[ST1] LOAD 2026-02 | train (sampled) | rows read 62,899,200 | eligible 60,590,461 | positives 497,023 | kept 3,503,484 | peak 20.6 GB
+[ST1] LOAD 2026-03 | train (sampled) | rows read 69,217,142 | eligible 67,289,101 | positives 445,903 | kept 3,786,589 | peak 25.4 GB
+[ST1] LOAD 2026-04 | train (sampled) | rows read 67,392,000 | eligible 65,315,469 | positives 461,724 | kept 3,703,180 | peak 29.5 GB
+[ST1] LOAD 2026-05 | train (sampled) | rows read 69,638,400 | eligible 67,826,812 | positives 416,870 | kept 3,784,881 | peak 33.7 GB
+[ST1] TRAIN rows 17,879,527 | positives 2,225,565 | weight sum 315,304,800 | 18.5 GB | peak 45.8 GB
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-06 | all eligible | rows read 67,392,000 | eligible 65,824,562 | positives 368,883 | kept 65,824,562 | peak 99.6 GB
+[ST1] CHOOSE 2026-06 rows 65,824,562 | positives 368,883 | positive share 0.00560 | 68.2 GB | peak 158.1 GB
+[ST1] DIRECTION rows train 2,225,565 (up share 0.5101) | choose 368,883 (up share 0.5176)
+[ST1] DATASET main built 68 s | peak 158.1 GB
+[ST1] TRIAL MAIN 0 | objective 0.039223 | logloss 0.030026 | rounds 275 | best round 275 | 319 s | peak 158.1 GB | learning_rate=0.05 num_leaves=63 min_child_samples=200 feature_fraction=0.8 bagging_fraction=0.8 lambda_l2=1
+[ST1] TRIAL MAIN 1 | objective 0.039146 | logloss 0.030027 | rounds 353 | best round 353 | 514 s | peak 158.1 GB | learning_rate=0.0346731 num_leaves=136 min_child_samples=374 feature_fraction=0.834079 bagging_fraction=0.988995 lambda_l2=0.492583
+[ST1] TRIAL MAIN 2 | objective 0.039248 | logloss 0.030019 | rounds 318 | best round 318 | 279 s | peak 158.1 GB | learning_rate=0.0776245 num_leaves=18 min_child_samples=171 feature_fraction=0.69993 bagging_fraction=0.839615 lambda_l2=10.4399
+[ST1] TRIAL MAIN 3 | objective 0.039275 | logloss 0.030023 | rounds 487 | best round 487 | 359 s | peak 158.1 GB | learning_rate=0.0617991 num_leaves=18 min_child_samples=187 feature_fraction=0.945756 bagging_fraction=0.606693 lambda_l2=0.18223
+[ST1] TRIAL MAIN 4 | objective 0.038182 | logloss 0.030088 | rounds 194 | best round 194 | 183 s | peak 158.1 GB | learning_rate=0.175529 num_leaves=16 min_child_samples=791 feature_fraction=0.970078 bagging_fraction=0.615151 lambda_l2=0.552649
+[ST1] TRIAL MAIN 5 | objective 0.037152 | logloss 0.030143 | rounds 83 | best round 83 | 142 s | peak 158.1 GB | learning_rate=0.168329 num_leaves=21 min_child_samples=554 feature_fraction=0.850246 bagging_fraction=0.834507 lambda_l2=0.218155
+[ST1] TRIAL MAIN 6 | objective 0.039875 | logloss 0.029997 | rounds 469 | best round 469 | 416 s | peak 158.1 GB | learning_rate=0.0442485 num_leaves=59 min_child_samples=276 feature_fraction=0.686441 bagging_fraction=0.682945 lambda_l2=15.4736
+[ST1] TRIAL MAIN 7 | objective 0.038821 | logloss 0.030063 | rounds 128 | best round 128 | 163 s | peak 158.1 GB | learning_rate=0.128949 num_leaves=36 min_child_samples=696 feature_fraction=0.565629 bagging_fraction=0.726421 lambda_l2=0.0581958
+[ST1] TRIAL MAIN 8 | objective 0.039048 | logloss 0.030044 | rounds 248 | best round 248 | 249 s | peak 158.1 GB | learning_rate=0.104414 num_leaves=42 min_child_samples=412 feature_fraction=0.831594 bagging_fraction=0.706496 lambda_l2=34.0499
+[ST1] TRIAL MAIN 9 | objective 0.039083 | logloss 0.030031 | rounds 293 | best round 293 | 358 s | peak 158.1 GB | learning_rate=0.0422471 num_leaves=122 min_child_samples=348 feature_fraction=0.655872 bagging_fraction=0.81719 lambda_l2=0.411653
+[ST1] TRIAL MAIN 10 | objective 0.040372 | logloss 0.029965 | rounds 874 | best round 874 | 616 s | peak 158.1 GB | learning_rate=0.0335853 num_leaves=30 min_child_samples=1324 feature_fraction=0.589291 bagging_fraction=0.641679 lambda_l2=7.10388
+[ST1] TRIAL MAIN 11 | objective 0.040125 | logloss 0.029975 | rounds 1069 | best round 1069 | 719 s | peak 158.1 GB | learning_rate=0.0370927 num_leaves=21 min_child_samples=3873 feature_fraction=0.674674 bagging_fraction=0.690945 lambda_l2=5.24232
+[ST1] TRIAL MAIN 12 | objective 0.040328 | logloss 0.029962 | rounds 865 | best round 865 | 613 s | peak 158.1 GB | learning_rate=0.0350004 num_leaves=24 min_child_samples=2638 feature_fraction=0.582576 bagging_fraction=0.672533 lambda_l2=3.44929
+[ST1] TRIAL MAIN 13 | objective 0.039997 | logloss 0.029979 | rounds 655 | best round 655 | 411 s | peak 158.1 GB | learning_rate=0.0434769 num_leaves=21 min_child_samples=1606 feature_fraction=0.419297 bagging_fraction=0.514681 lambda_l2=1.02594
+[ST1] TRIAL MAIN 14 | objective 0.040109 | logloss 0.029975 | rounds 546 | best round 546 | 455 s | peak 158.1 GB | learning_rate=0.0532416 num_leaves=29 min_child_samples=2320 feature_fraction=0.675312 bagging_fraction=0.798933 lambda_l2=28.3292
+[ST1] TRIAL MAIN 15 | objective 0.040141 | logloss 0.029982 | rounds 464 | best round 464 | 403 s | peak 158.1 GB | learning_rate=0.0510461 num_leaves=52 min_child_samples=2970 feature_fraction=0.619114 bagging_fraction=0.674898 lambda_l2=1.47886
+[ST1] TRIAL MAIN 16 | objective 0.040049 | logloss 0.029983 | rounds 928 | best round 928 | 594 s | peak 158.1 GB | learning_rate=0.032812 num_leaves=18 min_child_samples=1940 feature_fraction=0.50205 bagging_fraction=0.576568 lambda_l2=28.473
+[ST1] TRIAL MAIN 17 | objective 0.040426 | logloss 0.029968 | rounds 823 | best round 823 | 665 s | peak 158.1 GB | learning_rate=0.0312252 num_leaves=46 min_child_samples=2746 feature_fraction=0.540562 bagging_fraction=0.61684 lambda_l2=4.45054
+[ST1] TRIAL MAIN 18 | objective 0.039787 | logloss 0.029980 | rounds 496 | best round 496 | 487 s | peak 158.1 GB | learning_rate=0.0360577 num_leaves=106 min_child_samples=1803 feature_fraction=0.641404 bagging_fraction=0.53549 lambda_l2=24.6579
+[ST1] TRIAL MAIN 19 | objective 0.040084 | logloss 0.029981 | rounds 435 | best round 435 | 388 s | peak 158.1 GB | learning_rate=0.0365197 num_leaves=76 min_child_samples=1460 feature_fraction=0.441804 bagging_fraction=0.581474 lambda_l2=0.908819
+[ST1] TRIAL MAIN 20 | objective 0.040221 | logloss 0.029976 | rounds 725 | best round 725 | 534 s | peak 158.1 GB | learning_rate=0.0361193 num_leaves=29 min_child_samples=878 feature_fraction=0.548542 bagging_fraction=0.656152 lambda_l2=5.42118
+[ST1] TRIAL MAIN 21 | objective 0.040088 | logloss 0.029979 | rounds 521 | best round 521 | 537 s | peak 158.1 GB | learning_rate=0.0305975 num_leaves=59 min_child_samples=3739 feature_fraction=0.63723 bagging_fraction=0.772969 lambda_l2=6.06521
+[ST1] TRIAL MAIN 22 | objective 0.040443 | logloss 0.029964 | rounds 1619 | best round 1619 | 1107 s | peak 158.1 GB | learning_rate=0.0303195 num_leaves=17 min_child_samples=3383 feature_fraction=0.568234 bagging_fraction=0.803898 lambda_l2=11.0604
+[ST1] TRIAL MAIN 23 | objective 0.040354 | logloss 0.029962 | rounds 1430 | best round 1430 | 958 s | peak 158.1 GB | learning_rate=0.0342901 num_leaves=15 min_child_samples=4834 feature_fraction=0.663443 bagging_fraction=0.793829 lambda_l2=5.65371
+[ST1] TRIAL MAIN 24 | objective 0.040418 | logloss 0.029961 | rounds 1073 | best round 1073 | 727 s | peak 158.1 GB | learning_rate=0.0338778 num_leaves=26 min_child_samples=4247 feature_fraction=0.640687 bagging_fraction=0.575542 lambda_l2=2.20653
+[ST1] TRIAL MAIN 25 | objective 0.040220 | logloss 0.029967 | rounds 1217 | best round 1217 | 897 s | peak 158.1 GB | learning_rate=0.0329518 num_leaves=22 min_child_samples=3398 feature_fraction=0.552111 bagging_fraction=0.829724 lambda_l2=7.41036
+[ST1] TRIAL MAIN 26 | objective 0.040432 | logloss 0.029961 | rounds 1251 | best round 1251 | 795 s | peak 158.1 GB | learning_rate=0.035724 num_leaves=18 min_child_samples=4724 feature_fraction=0.733611 bagging_fraction=0.572286 lambda_l2=0.695628
+[ST1] TRIAL MAIN 27 | objective 0.040051 | logloss 0.029984 | rounds 536 | best round 536 | 526 s | peak 158.1 GB | learning_rate=0.0364401 num_leaves=49 min_child_samples=4872 feature_fraction=0.871672 bagging_fraction=0.61234 lambda_l2=0.154588
+[ST1] TRIAL MAIN 28 | objective 0.040382 | logloss 0.029965 | rounds 1002 | best round 1002 | 821 s | peak 158.1 GB | learning_rate=0.0301207 num_leaves=33 min_child_samples=4477 feature_fraction=0.548629 bagging_fraction=0.744594 lambda_l2=15.0865
+[ST1] TRIAL MAIN 29 | objective 0.040218 | logloss 0.029972 | rounds 1003 | best round 1003 | 813 s | peak 158.1 GB | learning_rate=0.0337402 num_leaves=29 min_child_samples=2971 feature_fraction=0.59454 bagging_fraction=0.922482 lambda_l2=7.94996
+[ST1] BEST MAIN trial 22 | objective 0.040443 | best round 1619 | trial 0 (DEFAULT) objective 0.039223 | learning_rate=0.0303195 num_leaves=17 min_child_samples=3383 feature_fraction=0.568234 bagging_fraction=0.803898 lambda_l2=11.0604
+[ST1] WROTE research/brainstorm/logs/sec1u/sec1_tune_best.json (main only)
+[ST1] DATASET direction built 3 s | peak 158.1 GB
+[ST1] TRIAL DIRECTION 0 | objective 0.718295 | logloss 0.614510 | rounds 95 | best round 95 | 17 s | peak 158.1 GB | learning_rate=0.05 num_leaves=63 min_child_samples=200 feature_fraction=0.8 bagging_fraction=0.8 lambda_l2=1
+[ST1] TRIAL DIRECTION 1 | objective 0.718487 | logloss 0.614224 | rounds 107 | best round 107 | 25 s | peak 158.1 GB | learning_rate=0.0346731 num_leaves=136 min_child_samples=374 feature_fraction=0.834079 bagging_fraction=0.988995 lambda_l2=0.492583
+[ST1] TRIAL DIRECTION 2 | objective 0.718664 | logloss 0.614438 | rounds 90 | best round 90 | 10 s | peak 158.1 GB | learning_rate=0.0776245 num_leaves=18 min_child_samples=171 feature_fraction=0.69993 bagging_fraction=0.839615 lambda_l2=10.4399
+[ST1] TRIAL DIRECTION 3 | objective 0.719002 | logloss 0.614526 | rounds 166 | best round 166 | 14 s | peak 158.1 GB | learning_rate=0.0617991 num_leaves=18 min_child_samples=187 feature_fraction=0.945756 bagging_fraction=0.606693 lambda_l2=0.18223
+[ST1] TRIAL DIRECTION 4 | objective 0.717697 | logloss 0.615591 | rounds 52 | best round 52 | 6 s | peak 158.1 GB | learning_rate=0.175529 num_leaves=16 min_child_samples=791 feature_fraction=0.970078 bagging_fraction=0.615151 lambda_l2=0.552649
+[ST1] TRIAL DIRECTION 5 | objective 0.716222 | logloss 0.616291 | rounds 25 | best round 25 | 7 s | peak 158.1 GB | learning_rate=0.168329 num_leaves=21 min_child_samples=554 feature_fraction=0.850246 bagging_fraction=0.834507 lambda_l2=0.218155
+[ST1] TRIAL DIRECTION 6 | objective 0.718630 | logloss 0.614492 | rounds 128 | best round 128 | 15 s | peak 158.1 GB | learning_rate=0.0442485 num_leaves=59 min_child_samples=276 feature_fraction=0.686441 bagging_fraction=0.682945 lambda_l2=15.4736
+[ST1] TRIAL DIRECTION 7 | objective 0.717099 | logloss 0.615320 | rounds 35 | best round 35 | 7 s | peak 158.1 GB | learning_rate=0.128949 num_leaves=36 min_child_samples=696 feature_fraction=0.565629 bagging_fraction=0.726421 lambda_l2=0.0581958
+[ST1] TRIAL DIRECTION 8 | objective 0.717763 | logloss 0.614770 | rounds 46 | best round 46 | 8 s | peak 158.1 GB | learning_rate=0.104414 num_leaves=42 min_child_samples=412 feature_fraction=0.831594 bagging_fraction=0.706496 lambda_l2=34.0499
+[ST1] TRIAL DIRECTION 9 | objective 0.718763 | logloss 0.613874 | rounds 91 | best round 91 | 16 s | peak 158.1 GB | learning_rate=0.0422471 num_leaves=122 min_child_samples=348 feature_fraction=0.655872 bagging_fraction=0.81719 lambda_l2=0.411653
+[ST1] TRIAL DIRECTION 10 | objective 0.715987 | logloss 0.616015 | rounds 36 | best round 36 | 9 s | peak 158.1 GB | learning_rate=0.096041 num_leaves=70 min_child_samples=58 feature_fraction=0.917289 bagging_fraction=0.684305 lambda_l2=0.0268493
+[ST1] TRIAL DIRECTION 11 | objective 0.718031 | logloss 0.614945 | rounds 54 | best round 54 | 14 s | peak 158.1 GB | learning_rate=0.0553783 num_leaves=138 min_child_samples=72 feature_fraction=0.927981 bagging_fraction=0.58576 lambda_l2=3.19959
+[ST1] TRIAL DIRECTION 12 | objective 0.718912 | logloss 0.614051 | rounds 139 | best round 139 | 17 s | peak 158.1 GB | learning_rate=0.0555848 num_leaves=23 min_child_samples=235 feature_fraction=0.936484 bagging_fraction=0.81758 lambda_l2=0.317888
+[ST1] TRIAL DIRECTION 13 | objective 0.718135 | logloss 0.614675 | rounds 112 | best round 112 | 13 s | peak 158.1 GB | learning_rate=0.0623389 num_leaves=24 min_child_samples=622 feature_fraction=0.977596 bagging_fraction=0.71281 lambda_l2=1.087
+[ST1] TRIAL DIRECTION 14 | objective 0.719841 | logloss 0.613748 | rounds 149 | best round 149 | 15 s | peak 158.1 GB | learning_rate=0.054798 num_leaves=20 min_child_samples=129 feature_fraction=0.895301 bagging_fraction=0.787384 lambda_l2=0.00408638
+[ST1] TRIAL DIRECTION 15 | objective 0.719527 | logloss 0.613930 | rounds 300 | best round 300 | 28 s | peak 158.1 GB | learning_rate=0.0431885 num_leaves=15 min_child_samples=162 feature_fraction=0.862506 bagging_fraction=0.939294 lambda_l2=0.0928483
+[ST1] TRIAL DIRECTION 16 | objective 0.719466 | logloss 0.614070 | rounds 271 | best round 271 | 24 s | peak 158.1 GB | learning_rate=0.0378227 num_leaves=15 min_child_samples=131 feature_fraction=0.850671 bagging_fraction=0.868075 lambda_l2=0.0363412
+[ST1] TRIAL DIRECTION 17 | objective 0.718579 | logloss 0.614533 | rounds 155 | best round 155 | 21 s | peak 158.1 GB | learning_rate=0.0462902 num_leaves=27 min_child_samples=246 feature_fraction=0.810432 bagging_fraction=0.93772 lambda_l2=0.0134097
+[ST1] TRIAL DIRECTION 18 | objective 0.718779 | logloss 0.614400 | rounds 189 | best round 189 | 22 s | peak 158.1 GB | learning_rate=0.0335345 num_leaves=27 min_child_samples=152 feature_fraction=0.972313 bagging_fraction=0.851494 lambda_l2=0.00715966
+[ST1] TRIAL DIRECTION 19 | objective 0.719296 | logloss 0.614281 | rounds 161 | best round 161 | 17 s | peak 158.1 GB | learning_rate=0.0613779 num_leaves=17 min_child_samples=320 feature_fraction=0.880664 bagging_fraction=0.93135 lambda_l2=0.00666071
+[ST1] TRIAL DIRECTION 20 | objective 0.718142 | logloss 0.614573 | rounds 169 | best round 169 | 24 s | peak 158.1 GB | learning_rate=0.0334303 num_leaves=23 min_child_samples=66 feature_fraction=0.982141 bagging_fraction=0.966196 lambda_l2=0.0814259
+[ST1] TRIAL DIRECTION 21 | objective 0.718930 | logloss 0.614273 | rounds 176 | best round 176 | 18 s | peak 158.1 GB | learning_rate=0.04739 num_leaves=16 min_child_samples=75 feature_fraction=0.908314 bagging_fraction=0.865968 lambda_l2=0.0186422
+[ST1] TRIAL DIRECTION 22 | objective 0.718830 | logloss 0.614394 | rounds 254 | best round 254 | 22 s | peak 158.1 GB | learning_rate=0.0340613 num_leaves=17 min_child_samples=127 feature_fraction=0.846202 bagging_fraction=0.774534 lambda_l2=0.00534095
+[ST1] TRIAL DIRECTION 23 | objective 0.718383 | logloss 0.614718 | rounds 198 | best round 198 | 22 s | peak 158.1 GB | learning_rate=0.0384626 num_leaves=15 min_child_samples=192 feature_fraction=0.80718 bagging_fraction=0.921027 lambda_l2=0.0813563
+[ST1] TRIAL DIRECTION 24 | objective 0.718156 | logloss 0.615009 | rounds 155 | best round 155 | 15 s | peak 158.1 GB | learning_rate=0.0694463 num_leaves=18 min_child_samples=77 feature_fraction=0.872324 bagging_fraction=0.836924 lambda_l2=0.00204953
+[ST1] TRIAL DIRECTION 25 | objective 0.719051 | logloss 0.614406 | rounds 167 | best round 167 | 18 s | peak 158.1 GB | learning_rate=0.0606795 num_leaves=17 min_child_samples=383 feature_fraction=0.818403 bagging_fraction=0.937868 lambda_l2=0.754465
+[ST1] TRIAL DIRECTION 26 | objective 0.718861 | logloss 0.614222 | rounds 169 | best round 169 | 23 s | peak 158.1 GB | learning_rate=0.0339379 num_leaves=29 min_child_samples=148 feature_fraction=0.846551 bagging_fraction=0.897426 lambda_l2=0.0608491
+[ST1] TRIAL DIRECTION 27 | objective 0.719128 | logloss 0.614046 | rounds 186 | best round 186 | 18 s | peak 158.1 GB | learning_rate=0.039924 num_leaves=19 min_child_samples=84 feature_fraction=0.712045 bagging_fraction=0.86975 lambda_l2=0.0278574
+[ST1] TRIAL DIRECTION 28 | objective 0.718975 | logloss 0.614355 | rounds 139 | best round 139 | 18 s | peak 158.1 GB | learning_rate=0.0550422 num_leaves=23 min_child_samples=118 feature_fraction=0.82955 bagging_fraction=0.972188 lambda_l2=0.149619
+[ST1] TRIAL DIRECTION 29 | objective 0.719691 | logloss 0.613852 | rounds 272 | best round 272 | 28 s | peak 158.1 GB | learning_rate=0.032581 num_leaves=16 min_child_samples=434 feature_fraction=0.882363 bagging_fraction=0.912558 lambda_l2=0.0131064
+[ST1] BEST DIRECTION trial 14 | objective 0.719841 | best round 149 | trial 0 (DEFAULT) objective 0.718295 | learning_rate=0.054798 num_leaves=20 min_child_samples=129 feature_fraction=0.895301 bagging_fraction=0.787384 lambda_l2=0.00408638
+[ST1] WROTE research/brainstorm/logs/sec1u/sec1_tune_best.json
+[ST1] TUNE total 16980 s | peak 158.1 GB
+[ST1] DONE
+```

@@ -1,7 +1,8 @@
-"""SEC1 step 3: training (SEC1_DESIGN.md section 5, TRAINING PLAN; user 2026-12-23). This file holds the shared loaders and the TIMING
-mode. The tuning and walk-forward modes are added later, each reviewed before it runs.
+"""SEC1 step 3: training (SEC1_DESIGN.md section 5, TRAINING PLAN; user 2026-12-23). This file holds the shared loaders, the TIMING
+mode and the TUNE mode. The walk-forward mode is added later, reviewed before it runs.
 
     python -I research/brainstorm/sec1_train.py timing <feat_dir> <manifest>
+    python -I research/brainstorm/sec1_train.py tune <feat_dir> <manifest> <out_json>
     python -I research/brainstorm/sec1_train.py selftest
 
 INPUT: <feat_dir>/<coin>/<YYYY-MM>.parquet, the step 2 files named by sec1f_manifest.txt (one S3 prefix per coin; the wrapper downloads
@@ -17,6 +18,22 @@ TIMING MODE (section 7 step 3): the 2026-10 fold's fit without its test month. T
   Early stopping uses log loss, not average precision: AP needs a full sort of about 68 million rows at every round. The weights
   restore the base rate, so log loss on unweighted September rows is consistent. Tuning's objective (AP on June) is computed once
   per trial, at the end.
+TUNE MODE (choice 12, user 2026-12-23): Optuna, once, fixed in advance, every trial logged.
+  Data: train = 2026-01..05 sampled (rows with s >= June start - 90 dropped); choose = every eligible row of 2026-06. July onward is
+  never read (the wrapper downloads 2026-01..06 only).
+  MAIN (y30): 30 trials, TPESampler(seed=7); trial 0 is DEFAULT. Each trial: lgb.train on the sampled train set, early stopping by
+    binary log loss on June (50 rounds patience, at most 2,000 rounds), then one pass over June: objective = average precision of y30.
+  DIRECTION (next_dir, up = 1): 30 trials, TPESampler(seed=7); trial 0 is DEFAULT. Rows = eligible positives only (y30 = 1), no
+    sampling, weight 1: train = Jan-May positives (same gap), choose = June positives. Early stopping by log loss on June positives,
+    objective = AUC of next_dir on June positives.
+  SEARCH SPACE (both models; bounds fixed here): learning_rate 0.03..0.2 (log), num_leaves 15..255 (log, int), min_child_samples
+    50..5,000 (log, int), feature_fraction 0.4..1.0, bagging_fraction 0.5..1.0 (bagging_freq 1), lambda_l2 0.001..100 (log). Other
+    settings as DEFAULT. Rounds: at most 2,000 (MAXR); the frozen setting is the best trial's settings plus its best round.
+  The datasets are built once (feature_pre_filter off, so min_child_samples can change per trial) and reused by every trial.
+  OUTPUT: <out_json> = the best trial of each model (settings, best round, June objective, trials done). Rewritten after every trial,
+    so the 420-min hard stop keeps the best of the trials done; finishing or accepting fewer than 30 is the user's call. The
+    walk-forward reads it unchanged.
+  Settings are chosen on June only; June is the stop month of the 2026-07 fold, not a test month.
 RECEIPTS (log): per month rows read, eligible, positives, kept; train rows and weight sum; dataset build seconds; rounds, best round,
   fit seconds; scoring seconds and rows; peak memory; September AP and log loss (the stop month of the October fold, not a test month).
 """
@@ -138,6 +155,100 @@ def logloss(y, p):
     return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
 
+def auc(y, p):
+    """Area under the ROC curve by ranks (ties get the average rank)."""
+    r = pd.Series(p).rank(method="average").to_numpy()
+    n1 = int(y.sum()); n0 = len(y) - n1
+    return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / max(n1 * n0, 1))
+
+
+def space(tr):
+    return dict(learning_rate=tr.suggest_float("learning_rate", 0.03, 0.2, log=True),
+                num_leaves=tr.suggest_int("num_leaves", 15, 255, log=True),
+                min_child_samples=tr.suggest_int("min_child_samples", 50, 5000, log=True),
+                feature_fraction=tr.suggest_float("feature_fraction", 0.4, 1.0),
+                bagging_fraction=tr.suggest_float("bagging_fraction", 0.5, 1.0),
+                lambda_l2=tr.suggest_float("lambda_l2", 0.001, 100.0, log=True))
+
+
+TUNED = ["learning_rate", "num_leaves", "min_child_samples", "feature_fraction", "bagging_fraction", "lambda_l2"]
+
+
+def search(tag, dt, dv, Xv, yv, score, n_trials=30, dump=None):
+    """One Optuna search: every trial fits on dt, stops on dv by log loss, then scores Xv once with score(yv, p). dump(best so far)
+    runs after every trial, so a hard stop keeps the best of the trials done."""
+    import lightgbm as lgb, optuna
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+    st = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=7))
+    st.enqueue_trial({k: DEFAULT[k] for k in TUNED})
+
+    def obj(tr):
+        t = time.time()
+        P = dict(DEFAULT, **space(tr))
+        bst = lgb.train(P, dt, num_boost_round=MAXR, valid_sets=[dv], valid_names=["stop"],
+                        callbacks=[lgb.early_stopping(PATIENCE, verbose=False)])
+        p = np.concatenate([bst.predict(Xv[i:i + 5_000_000], num_iteration=bst.best_iteration) for i in range(0, len(Xv), 5_000_000)])
+        v = score(yv, p)
+        tr.set_user_attr("best_round", int(bst.best_iteration))
+        log(f"TRIAL {tag} {tr.number} | objective {v:.6f} | logloss {logloss(yv, p):.6f} | rounds {bst.current_iteration()} | best round "
+            f"{bst.best_iteration} | {time.time() - t:.0f} s | peak {peak_gb():.1f} GB | " + " ".join(f"{k}={P[k]:.6g}" for k in TUNED))
+        return v
+    def best(st):
+        b = st.best_trial
+        return dict(settings=dict(DEFAULT, **b.params), best_round=b.user_attrs["best_round"], objective=b.value, trial=b.number,
+                    trials=sum(x.state == optuna.trial.TrialState.COMPLETE for x in st.trials))
+    st.optimize(obj, n_trials=n_trials, callbacks=[lambda st, tr: dump(best(st))] if dump else [])
+    b = st.best_trial
+    out = best(st)
+    log(f"BEST {tag} trial {b.number} | objective {b.value:.6f} | best round {out['best_round']} | trial 0 (DEFAULT) objective "
+        f"{st.trials[0].value:.6f} | " + " ".join(f"{k}={out['settings'][k]:.6g}" for k in TUNED))
+    return out
+
+
+def tune(FD, MAN, OUT):
+    import json, lightgbm as lgb, optuna
+    t0 = time.time()
+    coins = read_manifest(MAN)
+    log(f"RECEIPT coins {len(coins)}; lightgbm {lgb.__version__}; optuna {optuna.__version__}; threads {os.cpu_count()}; "
+        f"default {DEFAULT}")
+    Xt, yt, wt, Mt, names = load(FD, coins, [f"2026-{k:02d}" for k in range(1, 6)], True, cut=month_start("2026-06") - GAP)
+    log(f"TRAIN rows {len(yt):,} | positives {int(yt.sum()):,} | weight sum {wt.sum():,.0f} | {Xt.nbytes / 1e9:.1f} GB | "
+        f"peak {peak_gb():.1f} GB")
+    Xv, yv, _, Mv, _ = load(FD, coins, ["2026-06"], False)
+    log(f"CHOOSE 2026-06 rows {len(yv):,} | positives {int(yv.sum()):,} | positive share {yv.mean():.5f} | {Xv.nbytes / 1e9:.1f} GB | "
+        f"peak {peak_gb():.1f} GB")
+    # direction rows (positives only), taken before the main datasets free anything
+    pt, pv = yt == 1, yv == 1
+    Xdt, Xdv = Xt[pt], Xv[pv]
+    dt_, dv_ = Mt.next_dir.to_numpy()[pt], Mv.next_dir.to_numpy()[pv]
+    if not (np.isin(dt_, [-1, 1]).all() and np.isin(dv_, [-1, 1]).all()):
+        log(f"DIRECTION has values other than -1/1 on positives: {np.unique(dt_)} {np.unique(dv_)}"); sys.exit(2)
+    ydt, ydv = (dt_ == 1).astype(np.int8), (dv_ == 1).astype(np.int8)
+    log(f"DIRECTION rows train {len(ydt):,} (up share {ydt.mean():.4f}) | choose {len(ydv):,} (up share {ydv.mean():.4f})")
+    del Mt, Mv
+    t = time.time()
+    ds = dict(feature_pre_filter=False)
+    dt = lgb.Dataset(Xt, yt, weight=wt, feature_name=names, free_raw_data=True, params=ds).construct()
+    del Xt
+    dv = lgb.Dataset(Xv, yv, reference=dt, free_raw_data=True, params=ds).construct()
+    log(f"DATASET main built {time.time() - t:.0f} s | peak {peak_gb():.1f} GB")
+    def write(main, dirm):
+        json.dump(dict(main=main, direction=dirm, train_months="2026-01..05", choose_month="2026-06"), open(OUT, "w"), indent=1)
+    main = search("MAIN", dt, dv, Xv, yv, average_precision, dump=lambda b: write(b, None))
+    write(main, None)
+    log(f"WROTE {OUT} (main only)")
+    del dt, dv, Xv
+    t = time.time()
+    ddt = lgb.Dataset(Xdt, ydt, feature_name=names, free_raw_data=True, params=ds).construct()
+    ddv = lgb.Dataset(Xdv, ydv, reference=ddt, free_raw_data=True, params=ds).construct()
+    log(f"DATASET direction built {time.time() - t:.0f} s | peak {peak_gb():.1f} GB")
+    dirm = search("DIRECTION", ddt, ddv, Xdv, ydv, auc, dump=lambda b: write(main, b))
+    write(main, dirm)
+    log(f"WROTE {OUT}")
+    log(f"TUNE total {time.time() - t0:.0f} s | peak {peak_gb():.1f} GB")
+    log("DONE")
+
+
 def timing(FD, MAN):
     import lightgbm as lgb
     t0 = time.time()
@@ -193,6 +304,7 @@ def selftest():
     y = np.array([1, 0, 1, 0]); p = np.array([0.9, 0.8, 0.7, 0.1])
     assert abs(average_precision(y, p) - (1 + 2 / 3) / 2) < 1e-12
     assert abs(average_precision(np.array([1, 1, 0]), np.array([0.9, 0.8, 0.1])) - 1) < 1e-12
+    assert auc(np.array([1, 0, 1, 0]), np.array([0.9, 0.8, 0.7, 0.1])) == 0.75 and auc(np.array([1, 0]), np.array([0.5, 0.5])) == 0.5
     # load: eligibility, gap, sampling and weights on a made-up file
     import tempfile
     d = tempfile.mkdtemp()
@@ -214,6 +326,16 @@ def selftest():
     assert np.isnan(X[b, :3]).all() and (X[~b, 1] == 1).all() and (X[b, 7] == 7).all()                # B's OKX columns blank, rest kept
     X2, y2, w2, _, _ = load(d, ["A", "B"], ["2026-01"], False)
     assert len(y2) == 2 * (n - 2) and set(w2) == {1.0}
+    # search: two trials on made-up data, trial 0 = DEFAULT, objective and best round recorded
+    import lightgbm as lgb
+    rng = np.random.default_rng(0)
+    Xa = rng.normal(size=(3000, 5)).astype(np.float32); ya = (Xa[:, 0] + rng.normal(size=3000) > 1).astype(np.int8)
+    ds = dict(feature_pre_filter=False)
+    da = lgb.Dataset(Xa[:2000], ya[:2000], params=ds).construct()
+    dbb = lgb.Dataset(Xa[2000:], ya[2000:], reference=da, params=ds).construct()
+    seen = []
+    r = search("SELFTEST", da, dbb, Xa[2000:], ya[2000:], auc, n_trials=2, dump=seen.append)
+    assert [x["trials"] for x in seen] == [1, 2] and seen[-1] == r and r["trials"] == 2 and 0.6 < r["objective"] <= 1 and r["best_round"] >= 1 and set(TUNED) <= set(r["settings"])
     print("[ST1] selftest PASS")
 
 
@@ -222,3 +344,5 @@ if __name__ == "__main__":
         selftest()
     elif sys.argv[1] == "timing":
         timing(*sys.argv[2:4])
+    elif sys.argv[1] == "tune":
+        tune(*sys.argv[2:5])
