@@ -1,0 +1,354 @@
+[BU1] selftest PASS
+/root/Pair_Trading/research/brainstorm/sec1_train.py:54: RuntimeWarning: overflow encountered in scalar multiply
+  h = (s.astype(np.uint64) * np.uint64(0x9E3779B97F4A7C15)) ^ (np.uint64(ci + 1) * np.uint64(0xBF58476D1CE4E5B9))
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:186: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"x{i}"] = np.float32(i)
+/root/Pair_Trading/research/brainstorm/sec1_train.py:54: RuntimeWarning: overflow encountered in scalar multiply
+  h = (s.astype(np.uint64) * np.uint64(0x9E3779B97F4A7C15)) ^ (np.uint64(ci + 1) * np.uint64(0xBF58476D1CE4E5B9))
+[ST1] LOAD 2026-01 | train (sampled) | rows read 8,000 | eligible 5,996 | positives 58 | kept 349 | peak 0.1 GB
+[ST1] LOAD 2026-01 | all eligible | rows read 8,000 | eligible 7,996 | positives 78 | kept 7,996 | peak 0.2 GB
+[ST1] selftest PASS
+[ST1] RECEIPT coins 26; lightgbm 4.7.0; threads 32; settings {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 200, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+/root/Pair_Trading/research/brainstorm/sec1_train.py:54: RuntimeWarning: overflow encountered in scalar multiply
+  h = (s.astype(np.uint64) * np.uint64(0x9E3779B97F4A7C15)) ^ (np.uint64(ci + 1) * np.uint64(0xBF58476D1CE4E5B9))
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/brainstorm/sec1_train.py", line 202, in <module>
+    timing(*sys.argv[2:4])
+  File "/root/Pair_Trading/research/brainstorm/sec1_train.py", line 131, in timing
+    Xt, yt, wt, _, names = load(FD, coins, tr_m, True, cut=month_start("2026-09") - GAP)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Pair_Trading/research/brainstorm/sec1_train.py", line 86, in load
+    elif input_cols(D.columns) != names:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Pair_Trading/research/brainstorm/sec1_train.py", line 69, in input_cols
+    assert len(x) == N_INPUTS, len(x)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: 200

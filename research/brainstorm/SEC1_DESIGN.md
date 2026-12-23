@@ -37,6 +37,7 @@ The user chose the rebuild (2026-12-22) to test exactly that.
 | 9 | Usefulness gate: MOVE LEFT net mean at 10 bp > 0 over the pooled calls of all test months that are not OUTSIDE-LEAD, and net mean > 0 in at least half the test months | DECIDED (user 2026-12-22) |
 | 10 | Per-minute HL book snapshot as an input | DECIDED (user 2026-12-22: include) |
 | 11 | Rows trained and scored: every row not IN-BURST (CALM is a tag and a reported split, not a filter) | DECIDED (user 2026-12-23, after the step 2 build) |
+| 12 | Training: all positives + 1-in-20 weighted negatives; Optuna 30 trials once (train Jan-May, choose on June, average precision), settings frozen; test July-October. Direction model tuned the same way (30 trials, June AUC) | DECIDED (user 2026-12-23, budget; the full-data rule is set aside for training rows only, scoring uses every row) |
 
 ## 2. The target
 
@@ -117,7 +118,23 @@ prints the real count. With about 150 inputs, that is a few hundred GB uncompres
   full reach (s + N + H); the old 1-day embargo (SPIKE3 / EARLY1) was for 5-minute labels and 24 h inputs whose norms came from weekly
   blocks. Here norms are hourly and past-only, so only the label overlap needs a gap. A 1-day gap is a cheap alternative if the
   checker or user prefers it.
-- Model: LightGBM, as SPIKE2 / SPIKE3. One default fit first. A search happens only on the user's yes after that fit.
+- Model: LightGBM, as SPIKE2 / SPIKE3. TRAINING PLAN (user 2026-12-23, chosen for budget over a full-data search; replaces "one
+  default fit first"):
+  - Training rows: every eligible positive (y30 = 1) and a fixed 1-in-20 sample of eligible negatives, weight 20 (sample by a hash of
+    coin and s, so every fit sees the same rows). Choosing, stop and test months are scored on every eligible row (no sampling).
+  - Tuning, once: Optuna, 30 trials, fixed in advance and all reported. Train on 2026-01..05 (sampled), choose on 2026-06 (all rows),
+    objective = average precision of y30 on June's eligible rows, computed once per trial; early stopping by log loss on June (AP
+    would need a sort of every June row at every round; the weight 20 restores the base rate, so log loss is consistent). The best trial's settings are frozen.
+  - Walk-forward with the frozen settings: test months 2026-07, 08, 09, 10 (10 is partial, to the end of the data). For test month M:
+    train on months before M - 1 (sampled), early stopping (by log loss) and the threshold T on M - 1 (all rows), score M once. The 90 s boundary gap
+    applies at every boundary.
+  - The gate's "> 0 in at least half the months" means at least 2 of these 4 test months.
+  - Direction model (choice 7; tuned, user 2026-12-23): LightGBM on eligible positive rows only (y30 = 1), target next_dir (up = 1),
+    no sampling. Tuned once the same way: Optuna, 30 trials, train on 2026-01..05 positives, choose on 2026-06 positives, objective =
+    AUC of next_dir; settings frozen. Walk-forward as above: for test month M, train on positives before M - 1, early stopping on
+    M - 1 positives, then give a side to every call in M (calls include misses). It never sees July-October before scoring them.
+  - The timing run measures the sampled fit AND the scoring pass over one full month of eligible rows (early stopping and T run on
+    every row of M - 1), so the cost of the 4 fits is not understated.
 - THE SCORE (fixed before any result; usable live, user 2026-12-22): eligible rows are every row not IN-BURST(s) (causal). CALM is
   no longer a filter (user 2026-12-23, after the build: the 6 h window kept only 0.086-0.352 of rows per coin (NUMBERS [SEC1-LABELS-SUM], CALM line) and left the model
   silent on busy days); training uses the same rows. CALM(s) stays a tag, and every result is also reported on CALM rows only.
@@ -162,7 +179,7 @@ prints the real count. With about 150 inputs, that is a few hundred GB uncompres
    server, under $1).
 2. FEATURES: a timing run on one coin-month first, then all. Lead check: rebuild sample rows from raw ticks cut at the end of s and
    confirm every input is unchanged.
-3. TIMING for training, then one default fit per test month. Cost stated before launch.
+3. TIMING for training (the 2026-10 fold without its test month: sampled fit on 2026-01..08, the largest training set, early stopping and one scoring pass on all of 2026-09), then the Optuna tuning and the 4 walk-forward fits (section 5). Cost stated before each launch.
 4. REPORT as section 5. A search, and any backtest (the backtest planner's track), only on the user's yes.
 
 ## 8. User decisions (2026-12-22)

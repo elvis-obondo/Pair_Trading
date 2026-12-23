@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1, BURST1, BURST1-SUM, BURST2, BURST3, FOLLOW1, FOLLOW1-SUM, SEC1-LABELS, SEC1-LABELS-SUM, SEC1-FEAT-TIMING, SEC1-FEAT-<instance> (5 servers), SEC1-FEAT-SUM from their logs (no number typed by hand).
+# Prints the NUMBERS.md sections for BT1, BT2, BT2-WINS, BT2-HOLD, CEIL1, EXEC1, DIAG1, EARLY1, MID1, SCORE1, SCORE2, SCORE3, SCORE3-ZOOM, DIAG2, EARLY1-RELABEL, XV1, XV2, XV2C, XV2D, LEAD1, DIR1, BURST1, BURST1-SUM, BURST2, BURST3, FOLLOW1, FOLLOW1-SUM, SEC1-LABELS, SEC1-LABELS-SUM, SEC1-FEAT-TIMING, SEC1-FEAT-<instance> (5 servers), SEC1-FEAT-SUM, SEC1-TRAIN-TIMING-FAIL, SEC1-TRAIN-TIMING from their logs (no number typed by hand).
 # Usage: numbers_bt.sh [SECTION]  (no argument: every section; with one: only that section)
 L=research/brainstorm/logs
 want() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
@@ -88,3 +88,7 @@ for _g in "i-01eb7988e257ad70d g1" "i-06e9e45c70e91e316 g2" "i-0e0fbfe76c0a2bd99
 done
 sec SEC1-FEAT-SUM "SEC1 step 2 summary over all 6 build logs: coin -> prefix manifest and totals" sec1f_summary.awk $L/sec1f/i-0d47c76691eb256a9/sec1f.log i-0d47c76691eb256a9 \
   "awk -f research/brainstorm/sec1f_summary.awk $L/sec1f/sec1f.log $L/sec1f/i-*/sec1f.log; true" "Printed by research/brainstorm/sec1f_summary.awk over logs/sec1f/sec1f.log (timing run, LIT) and logs/sec1f/i-*/sec1f.log (the log named above is only one of the six read). The MANIFEST lines are also saved as sec1f_manifest.txt."
+sec SEC1-TRAIN-TIMING-FAIL "SEC1 step 3 timing run, first try: stopped at load (CAKE files have 200 inputs) (user 2026-12-23)" sec1_train.py $L/sec1t/i-02bb3b4ef5e1c3c94/sec1t.log i-02bb3b4ef5e1c3c94 \
+  "grep -E '^\\[ST1\\]|^Traceback|Error'" "Code sec1_train.py 4968382f96a6; checker GO; on-demand r7i.8xlarge. CAKE has no OKX data, so step 2 never wrote its 59 OKX_* window columns; the loader asserted 259. Fixed in f7ff34fae5b1 (missing OKX_* columns filled blank). Receipt only; no result."
+sec SEC1-TRAIN-TIMING "SEC1 step 3 timing run: the 2026-10 fold without its test month (sampled train 2026-01..08, early stopping and one scoring pass on all of 2026-09) (user 2026-12-23)" sec1_train.py $L/sec1t/i-0ef6fc40ced0212a6/sec1t.log i-0ef6fc40ced0212a6 \
+  "grep -E '^\\[ST1\\]|^Traceback|Error' | grep -v 'rows read 8,000\\|BLANK B '" "Code sec1_train.py f7ff34fae5b1 (imports burst1.py eb3314bdcdc4; rules in its docstring and SEC1_DESIGN.md section 5); checker GO; on-demand r7i.8xlarge (32 vCPU, 256 GB). Selftest lines (made-up data) left out. September is the stop month of the October fold, not a test month: its AP is a receipt, not a result. Wrapper log sec1t_run.log: start 04:54:49, run exit 05:39:28 UTC."

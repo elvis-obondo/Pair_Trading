@@ -24154,3 +24154,57 @@ MANIFEST kFLOKI s3://pair-trading-hl-289869684922/brainstorm/sec1/feat/i-01eb798
 SUM coins with PASS 26 | lead-check values 271305 (fewest on one coin 7560) | worst max relative diff 4.17e-07 | features on disk, sum of the TIMING lines 197.81 GB (i-0b38b48dd263776dd crashed before its TIMING line, so COMP and its superseded FET months are not in this sum)
 SUM no errors
 ```
+
+## [SEC1-TRAIN-TIMING-FAIL] SEC1 step 3 timing run, first try: stopped at load (CAKE files have 200 inputs) (user 2026-12-23)
+
+Script research/brainstorm/sec1_train.py; log research/brainstorm/logs/sec1t/i-02bb3b4ef5e1c3c94/sec1t.log (sha256 77e854922eee, 354 lines); AWS i-02bb3b4ef5e1c3c94 (Tokyo).
+Code sec1_train.py 4968382f96a6; checker GO; on-demand r7i.8xlarge. CAKE has no OKX data, so step 2 never wrote its 59 OKX_* window columns; the loader asserted 259. Fixed in f7ff34fae5b1 (missing OKX_* columns filled blank). Receipt only; no result.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[ST1\]|^Traceback|Error').
+
+```
+[ST1] LOAD 2026-01 | train (sampled) | rows read 8,000 | eligible 5,996 | positives 58 | kept 349 | peak 0.1 GB
+[ST1] LOAD 2026-01 | all eligible | rows read 8,000 | eligible 7,996 | positives 78 | kept 7,996 | peak 0.2 GB
+[ST1] selftest PASS
+[ST1] RECEIPT coins 26; lightgbm 4.7.0; threads 32; settings {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 200, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+Traceback (most recent call last):
+AssertionError: 200
+```
+
+## [SEC1-TRAIN-TIMING] SEC1 step 3 timing run: the 2026-10 fold without its test month (sampled train 2026-01..08, early stopping and one scoring pass on all of 2026-09) (user 2026-12-23)
+
+Script research/brainstorm/sec1_train.py; log research/brainstorm/logs/sec1t/i-0ef6fc40ced0212a6/sec1t.log (sha256 a316520a4090, 33 lines); AWS i-0ef6fc40ced0212a6 (Tokyo).
+Code sec1_train.py f7ff34fae5b1 (imports burst1.py eb3314bdcdc4; rules in its docstring and SEC1_DESIGN.md section 5); checker GO; on-demand r7i.8xlarge (32 vCPU, 256 GB). Selftest lines (made-up data) left out. September is the stop month of the October fold, not a test month: its AP is a receipt, not a result. Wrapper log sec1t_run.log: start 04:54:49, run exit 05:39:28 UTC.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[ST1\]|^Traceback|Error' | grep -v 'rows read 8,000\|BLANK B ').
+
+```
+[ST1] selftest PASS
+[ST1] RECEIPT coins 26; lightgbm 4.7.0; threads 32; settings {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 200, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | train (sampled) | rows read 56,160,026 | eligible 54,337,768 | positives 404,045 | kept 3,101,393 | peak 15.3 GB
+[ST1] LOAD 2026-02 | train (sampled) | rows read 62,899,200 | eligible 60,590,461 | positives 497,023 | kept 3,503,484 | peak 21.4 GB
+[ST1] LOAD 2026-03 | train (sampled) | rows read 69,217,142 | eligible 67,289,101 | positives 445,903 | kept 3,786,589 | peak 26.4 GB
+[ST1] LOAD 2026-04 | train (sampled) | rows read 67,392,000 | eligible 65,315,469 | positives 461,724 | kept 3,703,180 | peak 30.2 GB
+[ST1] LOAD 2026-05 | train (sampled) | rows read 69,638,400 | eligible 67,829,152 | positives 416,870 | kept 3,785,003 | peak 34.6 GB
+[ST1] LOAD 2026-06 | train (sampled) | rows read 67,392,000 | eligible 65,824,562 | positives 368,883 | kept 3,641,495 | peak 38.3 GB
+[ST1] LOAD 2026-07 | train (sampled) | rows read 69,638,400 | eligible 67,815,902 | positives 436,693 | kept 3,806,905 | peak 42.5 GB
+[ST1] LOAD 2026-08 | train (sampled) | rows read 69,638,400 | eligible 66,537,825 | positives 583,271 | kept 3,883,697 | peak 46.6 GB
+[ST1] TRAIN rows 29,211,746 | positives 3,614,412 | weight sum 515,561,088 | inputs 259 | 30.3 GB | 345 s | peak 69.6 GB
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-09 | all eligible | rows read 67,392,000 | eligible 65,846,230 | positives 362,084 | kept 65,846,230 | peak 112.7 GB
+[ST1] STOP 2026-09 rows 65,846,230 | positives 362,084 | 68.2 GB | 412 s | peak 171.3 GB
+[ST1] DATASET built 74 s | peak 171.3 GB
+[ST1] ROUND 50 | stop logloss 0.029488 | 74 s since last | peak 171.3 GB
+[ST1] ROUND 100 | stop logloss 0.029262 | 58 s since last | peak 171.3 GB
+[ST1] ROUND 150 | stop logloss 0.029208 | 55 s since last | peak 171.3 GB
+[ST1] ROUND 200 | stop logloss 0.029189 | 52 s since last | peak 171.3 GB
+[ST1] ROUND 250 | stop logloss 0.029178 | 48 s since last | peak 171.3 GB
+[ST1] ROUND 300 | stop logloss 0.029172 | 44 s since last | peak 171.3 GB
+[ST1] ROUND 350 | stop logloss 0.029172 | 36 s since last | peak 171.3 GB
+[ST1] FIT rounds 325 | best round 325 | 383 s | 1.18 s per round | peak 171.3 GB
+[ST1] SCORE 2026-09 rows 65,846,230 | 72 s | peak 171.3 GB
+[ST1] STOP-MONTH CHECK (2026-09, not a test month): AP 0.0435 | positive share 0.00550 | logloss 0.029170
+[ST1] TIMING total 1298 s | peak 171.3 GB
+[ST1] DONE
+```
