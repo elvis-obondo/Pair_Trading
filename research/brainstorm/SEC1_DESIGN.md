@@ -36,6 +36,7 @@ The user chose the rebuild (2026-12-22) to test exactly that.
 | 8 | Score usable live: a fixed alarm threshold set on the stop month for about 20 calls a day, applied unchanged to the test month (section 5) | DECIDED (user 2026-12-22: "I want a score that can also be used live"; then yes to the fixed threshold). Replaces SPIKE3's top-20-a-day ranking, which needs the whole day's scores |
 | 9 | Usefulness gate: MOVE LEFT net mean at 10 bp > 0 over the pooled calls of all test months that are not OUTSIDE-LEAD, and net mean > 0 in at least half the test months | DECIDED (user 2026-12-22) |
 | 10 | Per-minute HL book snapshot as an input | DECIDED (user 2026-12-22: include) |
+| 11 | Rows trained and scored: every row not IN-BURST (CALM is a tag and a reported split, not a filter) | DECIDED (user 2026-12-23, after the step 2 build) |
 
 ## 2. The target
 
@@ -117,7 +118,9 @@ prints the real count. With about 150 inputs, that is a few hundred GB uncompres
   blocks. Here norms are hourly and past-only, so only the label overlap needs a gap. A 1-day gap is a cheap alternative if the
   checker or user prefers it.
 - Model: LightGBM, as SPIKE2 / SPIKE3. One default fit first. A search happens only on the user's yes after that fit.
-- THE SCORE (fixed before any result; usable live, user 2026-12-22): eligible rows are CALM(s) and not IN-BURST(s), both causal.
+- THE SCORE (fixed before any result; usable live, user 2026-12-22): eligible rows are every row not IN-BURST(s) (causal). CALM is
+  no longer a filter (user 2026-12-23, after the build: the 6 h window kept only 0.086-0.352 of rows per coin (NUMBERS [SEC1-LABELS-SUM], CALM line) and left the model
+  silent on busy days); training uses the same rows. CALM(s) stays a tag, and every result is also reported on CALM rows only.
   On the stop month M - 1, set one threshold T on the model's score: T = the lowest value whose stop-month calls (rows with score >= T,
   taken in time order, at most one call per coin per H seconds) average at most 20 a day over the month's days, found by bisection. Apply T unchanged to test month M, in time order, with the same one-call rule. A call
   scores 1 + ln(ratio_big / 7.5) if an HL burst starts within N seconds, else 0. Month score = the mean per call; result = the mean of the
