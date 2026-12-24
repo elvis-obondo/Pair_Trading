@@ -138,7 +138,7 @@ def metrics(C):
     if not len(C):
         return "0 | nan | nan | nan | nan | nan | nan | 0 / 0"
     hit = C.y30.to_numpy() == 1
-    w = (C.next_exact_ms.to_numpy()[hit] - ((b1.S0 + C.s.to_numpy()[hit]) * 1000 + 999)) / 1000
+    w = (C.next_exact_ms.to_numpy()[hit] - ((b1.S0 + C.s.to_numpy(np.int64)[hit]) * 1000 + 999)) / 1000
     y10, y60 = C.y10.to_numpy(), C.y60.to_numpy()
     sh = lambda y: f"{(y[y >= 0] == 1).mean():.4f}" if (y >= 0).any() else "nan"
     return (f"{len(C):,} | {C.cscore.mean():.4f} | {hit.mean():.4f} | {np.median(w) if len(w) else np.nan:.1f} | "
@@ -357,7 +357,7 @@ def selftest():
     # call score
     assert np.allclose(call_score(np.array([1, 0, 1, -1]), np.array([7.5, 20.0, 7.5 * np.e, np.nan])), [1, 0, 2, 0])
     # metrics and moves
-    Cm = pd.DataFrame({"y30": [1, 0], "y10": [1, -1], "y60": [1, 1], "s": [0, 100], "next_exact_ms": [(b1.S0 + 5) * 1000 + 999, -1],
+    Cm = pd.DataFrame({"y30": [1, 0], "y10": [1, -1], "y60": [1, 1], "s": np.array([0, 100], np.int32), "next_exact_ms": [(b1.S0 + 5) * 1000 + 999, -1],
                        "cscore": [1.5, 0.0]})
     assert metrics(Cm) == "2 | 0.7500 | 0.5000 | 5.0 | 5.0 | 1.0000 | 1.0000 | 1 / 0", metrics(Cm)
     assert moves(np.array([20.0, -10.0, np.nan]), np.array(["2026-07", "2026-08", "2026-07"])) == \
@@ -368,7 +368,7 @@ def selftest():
                       "gross": [30.0, 5.0, 30.0, -500.0, 1.0], "month": ["2026-07", "2026-08", "2026-09", "2026-09", "2026-10"]})
     L, v = gate(res, G)
     assert v and "6.50 over 4" in L[1] and "| 2 / 4 |" in L[2], L
-    L, v = gate(dict(res, **{("HL10", 20): 0.6}), G)
+    L, v = gate({**res, ("HL10", 20): 0.6}, G)
     assert not v and L[0].endswith("FAIL")
     G2 = G.assign(gross=[30.0, 5.0, 5.0, 0.0, 5.0])                       # pooled 1.25 > 0 but only July > 0
     L, v = gate(res, G2)

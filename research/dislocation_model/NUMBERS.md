@@ -24370,3 +24370,601 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [ST1-W] walk output uploaded: 16 files
 [NUMBERS] wrapper start to finalize 2.69 h; at the launch file rate ~$2.65/h about $7.12 (plus gp3)
 ```
+
+## [SEC1-EVAL] SEC1 step 4 eval: thresholds on the stop month, calls, score vs the OUTSIDE-LEAD and HL10 baselines, MOVE LEFT and the usefulness gate (user 2026-12-24)
+
+Script research/brainstorm/sec1_eval.py; log research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e.log (sha256 6af16276c895, 579 lines); AWS i-045497be34f190aa1 (Tokyo).
+Code sec1_eval.py 7db05195d170 (payload a2ae1b4914d0; rules in its docstring and SEC1_DESIGN.md section 5, item 9: a no-call month scores 0); checker GO; on-demand r7i.2xlarge (8 vCPU, 64 GB). Reads the walk output of i-0351e781011f901ab and HL ticks. Test months 2026-07..10 (October to 2026-10-14, 14.0 days). Gate at 20 calls a day. Warning seconds run from the end of the call second to the burst's exact start (first trade moving in the burst direction, within H = 60 s of the start second), so they can exceed 30. MOVE LEFT is on MODEL calls only. calls.parquet on s3 brainstorm/sec1/eval/i-045497be34f190aa1/ (not committed).
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[SE1\]|^\[FO1\]|^Traceback|Error'; grep -E '\[SE1-T\] (instance id|payload sha256|run exit|finalize|eval output uploaded)' research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e_run.log; awk '/\[SE1-T\] instance id/{a=$(NF-2)} /\[SE1-T\] finalize/{b=$(NF-2)} END{split(a,x,":");split(b,y,":");h=(y[1]*3600+y[2]*60+y[3]-x[1]*3600-x[2]*60-x[3])/3600;printf "[NUMBERS] wrapper start to finalize %.2f h; at the launch file rate ~$0.66/h about $%.2f (plus gp3)\n",h,h*0.66}' research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e_run.log; echo '[NUMBERS] earlier runs (receipts, logs/sec1e/<id>/): i-062437952dd5b8dce stopped in the selftest (test-code TypeError), no eval; i-05c360c68f528c026 exit 0, warning seconds wrong (int32 overflow), lines other than the 2 warning columns of MONTH / SPLIT / COIN identical to this run; diff line counts (MONTH / SPLIT / COIN without the warning columns, then every other line except TICKS and EVAL total timing):'; s(){ grep -E '\] (MONTH|SPLIT|COIN) ' $1 | awk -F' \\| ' '{ if ($1 ~ /MONTH/) {$9="";$10=""} else {$7="";$8=""} print }'; }; diff <(s research/brainstorm/logs/sec1e/i-05c360c68f528c026/sec1e.log) <(s research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e.log) | wc -l | tr -d ' '; diff <(grep -vE '\] (MONTH|SPLIT|COIN|EVAL total|TICKS)' research/brainstorm/logs/sec1e/i-05c360c68f528c026/sec1e.log) <(grep -vE '\] (MONTH|SPLIT|COIN|EVAL total|TICKS)' research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e.log) | wc -l | tr -d ' ').
+
+```
+[FO1] selftest PASS
+[SE1] selftest PASS
+[SE1] SCHEMA 8 walk files hold every column read
+[SE1] RECEIPT coins 26; HL grid 24,883,199 seconds to 2026-10-14 23:59:59.051000; days 2026-06 30.0000 2026-07 31.0000 2026-08 31.0000 2026-09 30.0000 2026-10 14.0000
+[SE1] TICKS AERO | HL on-book trades 3,112,739 | HL10 blank share 0.0243 | peak 4.4 GB
+[SE1] TICKS APT | HL on-book trades 2,376,655 | HL10 blank share 0.0243 | peak 4.6 GB
+[SE1] TICKS CAKE | HL on-book trades 1,186,977 | HL10 blank share 0.0243 | peak 4.7 GB
+[SE1] TICKS COMP | HL on-book trades 828,082 | HL10 blank share 0.0243 | peak 4.9 GB
+[SE1] TICKS CRV | HL on-book trades 3,154,980 | HL10 blank share 0.0243 | peak 5.1 GB
+[SE1] TICKS ENS | HL on-book trades 763,471 | HL10 blank share 0.0412 | peak 5.2 GB
+[SE1] TICKS ETHFI | HL on-book trades 2,543,324 | HL10 blank share 0.0243 | peak 5.4 GB
+[SE1] TICKS FET | HL on-book trades 1,790,053 | HL10 blank share 0.0243 | peak 5.5 GB
+[SE1] TICKS GRASS | HL on-book trades 3,194,034 | HL10 blank share 0.0243 | peak 5.7 GB
+[SE1] TICKS INJ | HL on-book trades 2,783,225 | HL10 blank share 0.0243 | peak 5.9 GB
+[SE1] TICKS LDO | HL on-book trades 1,946,256 | HL10 blank share 0.0243 | peak 6.1 GB
+[SE1] TICKS LIT | HL on-book trades 16,100,949 | HL10 blank share 0.0243 | peak 6.8 GB
+[SE1] TICKS OP | HL on-book trades 1,629,579 | HL10 blank share 0.0243 | peak 7.0 GB
+[SE1] TICKS PENDLE | HL on-book trades 2,390,548 | HL10 blank share 0.0243 | peak 7.2 GB
+[SE1] TICKS PENGU | HL on-book trades 2,772,730 | HL10 blank share 0.0243 | peak 7.4 GB
+[SE1] TICKS PYTH | HL on-book trades 1,313,911 | HL10 blank share 0.0243 | peak 7.5 GB
+[SE1] TICKS SPX | HL on-book trades 2,633,949 | HL10 blank share 0.0243 | peak 7.6 GB
+[SE1] TICKS STABLE | HL on-book trades 1,515,973 | HL10 blank share 0.0243 | peak 7.8 GB
+[SE1] TICKS STRK | HL on-book trades 2,904,322 | HL10 blank share 0.0243 | peak 8.0 GB
+[SE1] TICKS TRUMP | HL on-book trades 3,137,789 | HL10 blank share 0.0243 | peak 8.2 GB
+[SE1] TICKS VIRTUAL | HL on-book trades 2,739,834 | HL10 blank share 0.0243 | peak 8.3 GB
+[SE1] TICKS WIF | HL on-book trades 1,917,380 | HL10 blank share 0.0243 | peak 8.5 GB
+[SE1] TICKS WLFI | HL on-book trades 2,366,200 | HL10 blank share 0.0243 | peak 8.7 GB
+[SE1] TICKS ZRO | HL on-book trades 6,643,146 | HL10 blank share 0.0243 | peak 9.0 GB
+[SE1] TICKS kBONK | HL on-book trades 1,680,712 | HL10 blank share 0.0243 | peak 9.1 GB
+[SE1] TICKS kFLOKI | HL on-book trades 694,995 | HL10 blank share 0.0243 | peak 9.2 GB
+[SE1] FILE fold 2026-07 stop 2026-06 | rows 65,824,562 | s in month True | gap rows 2,340 | base_ol not blank 5,224,772 | max s 15,724,799 (grid end 24,883,199; month end 15,724,800)
+[SE1] FILE fold 2026-07 test 2026-07 | rows 67,815,902 | s in month True | pdir blank 0 | base_ol not blank 7,132,110 | max s 18,403,199 (grid end 24,883,199; month end 18,403,200)
+[SE1] LEAD CHECK HL10 200 random 2026-07 rows rebuilt from ticks cut at the end of s | max rel diff 4.17e-08 | PASS
+[SE1] THRESH MODEL | 5 a day | fold 2026-07 | stop 2026-06 T 0.16764 | bisection steps 27 | stop calls 150 (5.00 a day) | test calls 299 (9.65 a day)
+[SE1] THRESH MODEL | 20 a day | fold 2026-07 | stop 2026-06 T 0.142135 | bisection steps 27 | stop calls 600 (20.00 a day) | test calls 989 (31.90 a day)
+[SE1] THRESH MODEL | 50 a day | fold 2026-07 | stop 2026-06 T 0.121769 | bisection steps 28 | stop calls 1,500 (50.00 a day) | test calls 2,026 (65.35 a day)
+[SE1] THRESH OUTSIDE-LEAD | 5 a day | fold 2026-07 | stop 2026-06 T 13.6331 | bisection steps 22 | stop calls 150 (5.00 a day) | test calls 572 (18.45 a day)
+[SE1] THRESH OUTSIDE-LEAD | 20 a day | fold 2026-07 | stop 2026-06 T 10.7198 | bisection steps 22 | stop calls 600 (20.00 a day) | test calls 1,669 (53.84 a day)
+[SE1] THRESH OUTSIDE-LEAD | 50 a day | fold 2026-07 | stop 2026-06 T 9.10418 | bisection steps 22 | stop calls 1,500 (50.00 a day) | test calls 3,141 (101.32 a day)
+[SE1] THRESH HL10 | 5 a day | fold 2026-07 | stop 2026-06 T 7629.19 | bisection steps 25 | stop calls 150 (5.00 a day) | test calls 258 (8.32 a day)
+[SE1] THRESH HL10 | 20 a day | fold 2026-07 | stop 2026-06 T 4018.81 | bisection steps 24 | stop calls 600 (20.00 a day) | test calls 984 (31.74 a day)
+[SE1] THRESH HL10 | 50 a day | fold 2026-07 | stop 2026-06 T 2226.22 | bisection steps 24 | stop calls 1,500 (50.00 a day) | test calls 2,423 (78.16 a day)
+[SE1] FILE fold 2026-08 stop 2026-07 | rows 67,815,902 | s in month True | gap rows 2,310 | base_ol not blank 7,132,110 | max s 18,403,199 (grid end 24,883,199; month end 18,403,200)
+[SE1] FILE fold 2026-08 test 2026-08 | rows 66,540,165 | s in month True | pdir blank 0 | base_ol not blank 8,986,049 | max s 21,081,599 (grid end 24,883,199; month end 21,081,600)
+[SE1] THRESH MODEL | 5 a day | fold 2026-08 | stop 2026-07 T 0.183628 | bisection steps 27 | stop calls 155 (5.00 a day) | test calls 525 (16.94 a day)
+[SE1] THRESH MODEL | 20 a day | fold 2026-08 | stop 2026-07 T 0.154745 | bisection steps 27 | stop calls 620 (20.00 a day) | test calls 1,965 (63.39 a day)
+[SE1] THRESH MODEL | 50 a day | fold 2026-08 | stop 2026-07 T 0.130972 | bisection steps 27 | stop calls 1,550 (50.00 a day) | test calls 4,578 (147.68 a day)
+[SE1] THRESH OUTSIDE-LEAD | 5 a day | fold 2026-08 | stop 2026-07 T 18.0741 | bisection steps 22 | stop calls 155 (5.00 a day) | test calls 230 (7.42 a day)
+[SE1] THRESH OUTSIDE-LEAD | 20 a day | fold 2026-08 | stop 2026-07 T 13.2828 | bisection steps 22 | stop calls 620 (20.00 a day) | test calls 1,016 (32.77 a day)
+[SE1] THRESH OUTSIDE-LEAD | 50 a day | fold 2026-08 | stop 2026-07 T 10.9137 | bisection steps 22 | stop calls 1,550 (50.00 a day) | test calls 2,480 (80.00 a day)
+[SE1] THRESH HL10 | 5 a day | fold 2026-08 | stop 2026-07 T 9156.98 | bisection steps 24 | stop calls 155 (5.00 a day) | test calls 95 (3.06 a day)
+[SE1] THRESH HL10 | 20 a day | fold 2026-08 | stop 2026-07 T 5144.36 | bisection steps 24 | stop calls 620 (20.00 a day) | test calls 390 (12.58 a day)
+[SE1] THRESH HL10 | 50 a day | fold 2026-08 | stop 2026-07 T 3055.18 | bisection steps 24 | stop calls 1,550 (50.00 a day) | test calls 1,058 (34.13 a day)
+[SE1] FILE fold 2026-09 stop 2026-08 | rows 66,540,165 | s in month True | gap rows 2,340 | base_ol not blank 8,986,049 | max s 21,081,599 (grid end 24,883,199; month end 21,081,600)
+[SE1] FILE fold 2026-09 test 2026-09 | rows 65,846,230 | s in month True | pdir blank 0 | base_ol not blank 7,040,428 | max s 23,673,599 (grid end 24,883,199; month end 23,673,600)
+[SE1] THRESH MODEL | 5 a day | fold 2026-09 | stop 2026-08 T 0.208357 | bisection steps 28 | stop calls 155 (5.00 a day) | test calls 34 (1.13 a day)
+[SE1] THRESH MODEL | 20 a day | fold 2026-09 | stop 2026-08 T 0.183574 | bisection steps 27 | stop calls 620 (20.00 a day) | test calls 144 (4.80 a day)
+[SE1] THRESH MODEL | 50 a day | fold 2026-09 | stop 2026-08 T 0.16354 | bisection steps 27 | stop calls 1,550 (50.00 a day) | test calls 409 (13.63 a day)
+[SE1] THRESH OUTSIDE-LEAD | 5 a day | fold 2026-09 | stop 2026-08 T 19.4576 | bisection steps 22 | stop calls 155 (5.00 a day) | test calls 51 (1.70 a day)
+[SE1] THRESH OUTSIDE-LEAD | 20 a day | fold 2026-09 | stop 2026-08 T 14.7798 | bisection steps 22 | stop calls 620 (20.00 a day) | test calls 196 (6.53 a day)
+[SE1] THRESH OUTSIDE-LEAD | 50 a day | fold 2026-09 | stop 2026-08 T 12.0443 | bisection steps 22 | stop calls 1,550 (50.00 a day) | test calls 503 (16.77 a day)
+[SE1] THRESH HL10 | 5 a day | fold 2026-09 | stop 2026-08 T 7688.47 | bisection steps 25 | stop calls 155 (5.00 a day) | test calls 216 (7.20 a day)
+[SE1] THRESH HL10 | 20 a day | fold 2026-09 | stop 2026-08 T 4107.3 | bisection steps 24 | stop calls 620 (20.00 a day) | test calls 711 (23.70 a day)
+[SE1] THRESH HL10 | 50 a day | fold 2026-09 | stop 2026-08 T 2384.07 | bisection steps 24 | stop calls 1,550 (50.00 a day) | test calls 1,701 (56.70 a day)
+[SE1] FILE fold 2026-10 stop 2026-09 | rows 65,846,230 | s in month True | gap rows 2,340 | base_ol not blank 7,040,428 | max s 23,673,599 (grid end 24,883,199; month end 23,673,600)
+[SE1] FILE fold 2026-10 test 2026-10 | rows 30,870,442 | s in month True | pdir blank 0 | base_ol not blank 2,256,445 | max s 24,883,108 (grid end 24,883,199; month end 26,352,000)
+[SE1] THRESH MODEL | 5 a day | fold 2026-10 | stop 2026-09 T 0.18905 | bisection steps 27 | stop calls 150 (5.00 a day) | test calls 87 (6.21 a day)
+[SE1] THRESH MODEL | 20 a day | fold 2026-10 | stop 2026-09 T 0.160253 | bisection steps 27 | stop calls 600 (20.00 a day) | test calls 293 (20.93 a day)
+[SE1] THRESH MODEL | 50 a day | fold 2026-10 | stop 2026-09 T 0.136115 | bisection steps 28 | stop calls 1,500 (50.00 a day) | test calls 702 (50.14 a day)
+[SE1] THRESH OUTSIDE-LEAD | 5 a day | fold 2026-10 | stop 2026-09 T 15.7485 | bisection steps 23 | stop calls 150 (5.00 a day) | test calls 28 (2.00 a day)
+[SE1] THRESH OUTSIDE-LEAD | 20 a day | fold 2026-10 | stop 2026-09 T 11.6152 | bisection steps 23 | stop calls 600 (20.00 a day) | test calls 146 (10.43 a day)
+[SE1] THRESH OUTSIDE-LEAD | 50 a day | fold 2026-10 | stop 2026-09 T 9.49646 | bisection steps 23 | stop calls 1,500 (50.00 a day) | test calls 361 (25.79 a day)
+[SE1] THRESH HL10 | 5 a day | fold 2026-10 | stop 2026-09 T 9102.16 | bisection steps 24 | stop calls 150 (5.00 a day) | test calls 32 (2.29 a day)
+[SE1] THRESH HL10 | 20 a day | fold 2026-10 | stop 2026-09 T 4517.16 | bisection steps 25 | stop calls 600 (20.00 a day) | test calls 160 (11.43 a day)
+[SE1] THRESH HL10 | 50 a day | fold 2026-10 | stop 2026-09 T 2589.65 | bisection steps 25 | stop calls 1,500 (50.00 a day) | test calls 404 (28.86 a day)
+[SE1] SAVED calls.parquet rows 30,876
+[SE1] MONTH scorer | a day | month | days | calls | calls a day | month score | hit share | warning s median | mean | y10 share | y60 share | y10 / y60 blank
+[SE1] MONTH MODEL | 5 | 2026-07 | 31.0000 | 299 | 9.65 | 0.2761 | 0.1538 | 23.7 | 27.6 | 0.0435 | 0.2575 | 0 / 0
+[SE1] MONTH MODEL | 5 | 2026-08 | 31.0000 | 525 | 16.94 | 0.2802 | 0.1657 | 24.0 | 27.1 | 0.0590 | 0.2838 | 0 / 0
+[SE1] MONTH MODEL | 5 | 2026-09 | 30.0000 | 34 | 1.13 | 0.3375 | 0.2353 | 27.2 | 30.4 | 0.0882 | 0.4118 | 0 / 0
+[SE1] MONTH MODEL | 5 | 2026-10 | 14.0000 | 87 | 6.21 | 0.3825 | 0.2414 | 19.6 | 23.1 | 0.1034 | 0.3563 | 0 / 0
+[SE1] RESULT MODEL | 5 a day | result (mean of 4 month scores) 0.3191 | months 0.2761 0.2802 0.3375 0.3825 | calls a day 9.65 16.94 1.13 6.21
+[SE1] MONTH MODEL | 20 | 2026-07 | 31.0000 | 989 | 31.90 | 0.2240 | 0.1426 | 23.0 | 26.3 | 0.0485 | 0.2396 | 0 / 0
+[SE1] MONTH MODEL | 20 | 2026-08 | 31.0000 | 1,965 | 63.39 | 0.2550 | 0.1567 | 23.7 | 26.2 | 0.0621 | 0.2753 | 0 / 0
+[SE1] MONTH MODEL | 20 | 2026-09 | 30.0000 | 144 | 4.80 | 0.2611 | 0.1667 | 20.4 | 25.4 | 0.0625 | 0.2708 | 0 / 0
+[SE1] MONTH MODEL | 20 | 2026-10 | 14.0000 | 293 | 20.93 | 0.3467 | 0.2116 | 22.1 | 23.0 | 0.0614 | 0.3106 | 0 / 0
+[SE1] RESULT MODEL | 20 a day | result (mean of 4 month scores) 0.2717 | months 0.2240 0.2550 0.2611 0.3467 | calls a day 31.90 63.39 4.80 20.93
+[SE1] MONTH MODEL | 50 | 2026-07 | 31.0000 | 2,026 | 65.35 | 0.2113 | 0.1352 | 25.0 | 28.6 | 0.0479 | 0.2290 | 0 / 0
+[SE1] MONTH MODEL | 50 | 2026-08 | 31.0000 | 4,578 | 147.68 | 0.2365 | 0.1464 | 25.1 | 28.0 | 0.0544 | 0.2558 | 0 / 0
+[SE1] MONTH MODEL | 50 | 2026-09 | 30.0000 | 409 | 13.63 | 0.2522 | 0.1687 | 19.8 | 25.0 | 0.0587 | 0.2592 | 0 / 0
+[SE1] MONTH MODEL | 50 | 2026-10 | 14.0000 | 702 | 50.14 | 0.2367 | 0.1496 | 22.3 | 22.8 | 0.0584 | 0.2650 | 0 / 0
+[SE1] RESULT MODEL | 50 a day | result (mean of 4 month scores) 0.2342 | months 0.2113 0.2365 0.2522 0.2367 | calls a day 65.35 147.68 13.63 50.14
+[SE1] MONTH OUTSIDE-LEAD | 5 | 2026-07 | 31.0000 | 572 | 18.45 | 0.0635 | 0.0402 | 31.3 | 36.6 | 0.0227 | 0.0524 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 5 | 2026-08 | 31.0000 | 230 | 7.42 | 0.1299 | 0.0522 | 47.7 | 49.1 | 0.0304 | 0.0913 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 5 | 2026-09 | 30.0000 | 51 | 1.70 | 0.1234 | 0.0784 | 64.5 | 64.5 | 0.0000 | 0.0784 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 5 | 2026-10 | 14.0000 | 28 | 2.00 | 0.0373 | 0.0357 | 11.3 | 11.3 | 0.0357 | 0.0357 | 0 / 0
+[SE1] RESULT OUTSIDE-LEAD | 5 a day | result (mean of 4 month scores) 0.0885 | months 0.0635 0.1299 0.1234 0.0373 | calls a day 18.45 7.42 1.70 2.00
+[SE1] MONTH OUTSIDE-LEAD | 20 | 2026-07 | 31.0000 | 1,669 | 53.84 | 0.0524 | 0.0342 | 41.0 | 39.8 | 0.0120 | 0.0479 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 20 | 2026-08 | 31.0000 | 1,016 | 32.77 | 0.1086 | 0.0522 | 46.1 | 44.1 | 0.0236 | 0.0846 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 20 | 2026-09 | 30.0000 | 196 | 6.53 | 0.0615 | 0.0357 | 46.4 | 49.3 | 0.0153 | 0.0663 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 20 | 2026-10 | 14.0000 | 146 | 10.43 | 0.0693 | 0.0479 | 34.3 | 33.8 | 0.0137 | 0.0822 | 0 / 0
+[SE1] RESULT OUTSIDE-LEAD | 20 a day | result (mean of 4 month scores) 0.0730 | months 0.0524 0.1086 0.0615 0.0693 | calls a day 53.84 32.77 6.53 10.43
+[SE1] MONTH OUTSIDE-LEAD | 50 | 2026-07 | 31.0000 | 3,141 | 101.32 | 0.0430 | 0.0283 | 38.7 | 39.6 | 0.0092 | 0.0474 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 50 | 2026-08 | 31.0000 | 2,480 | 80.00 | 0.0786 | 0.0427 | 41.4 | 42.3 | 0.0181 | 0.0851 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 50 | 2026-09 | 30.0000 | 503 | 16.77 | 0.0511 | 0.0278 | 35.9 | 39.3 | 0.0179 | 0.0616 | 0 / 0
+[SE1] MONTH OUTSIDE-LEAD | 50 | 2026-10 | 14.0000 | 361 | 25.79 | 0.0450 | 0.0277 | 36.5 | 35.7 | 0.0111 | 0.0554 | 0 / 0
+[SE1] RESULT OUTSIDE-LEAD | 50 a day | result (mean of 4 month scores) 0.0544 | months 0.0430 0.0786 0.0511 0.0450 | calls a day 101.32 80.00 16.77 25.79
+[SE1] MONTH HL10 | 5 | 2026-07 | 31.0000 | 258 | 8.32 | 0.0174 | 0.0155 | 24.9 | 27.5 | 0.0116 | 0.0388 | 0 / 0
+[SE1] MONTH HL10 | 5 | 2026-08 | 31.0000 | 95 | 3.06 | 0.0628 | 0.0421 | 10.6 | 10.4 | 0.0211 | 0.0737 | 0 / 0
+[SE1] MONTH HL10 | 5 | 2026-09 | 30.0000 | 216 | 7.20 | 0.0436 | 0.0324 | 6.5 | 13.2 | 0.0278 | 0.0556 | 0 / 0
+[SE1] MONTH HL10 | 5 | 2026-10 | 14.0000 | 32 | 2.29 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] RESULT HL10 | 5 a day | result (mean of 4 month scores) 0.0309 | months 0.0174 0.0628 0.0436 0.0000 | calls a day 8.32 3.06 7.20 2.29
+[SE1] MONTH HL10 | 20 | 2026-07 | 31.0000 | 984 | 31.74 | 0.0247 | 0.0193 | 27.5 | 28.5 | 0.0091 | 0.0396 | 0 / 0
+[SE1] MONTH HL10 | 20 | 2026-08 | 31.0000 | 390 | 12.58 | 0.0399 | 0.0282 | 11.2 | 20.7 | 0.0179 | 0.0564 | 0 / 0
+[SE1] MONTH HL10 | 20 | 2026-09 | 30.0000 | 711 | 23.70 | 0.0237 | 0.0169 | 16.4 | 15.0 | 0.0098 | 0.0380 | 0 / 0
+[SE1] MONTH HL10 | 20 | 2026-10 | 14.0000 | 160 | 11.43 | 0.0151 | 0.0125 | 21.3 | 21.3 | 0.0000 | 0.0125 | 0 / 0
+[SE1] RESULT HL10 | 20 a day | result (mean of 4 month scores) 0.0259 | months 0.0247 0.0399 0.0237 0.0151 | calls a day 31.74 12.58 23.70 11.43
+[SE1] MONTH HL10 | 50 | 2026-07 | 31.0000 | 2,423 | 78.16 | 0.0299 | 0.0210 | 29.6 | 32.4 | 0.0087 | 0.0376 | 0 / 0
+[SE1] MONTH HL10 | 50 | 2026-08 | 31.0000 | 1,058 | 34.13 | 0.0372 | 0.0255 | 28.3 | 28.7 | 0.0151 | 0.0529 | 0 / 0
+[SE1] MONTH HL10 | 50 | 2026-09 | 30.0000 | 1,701 | 56.70 | 0.0281 | 0.0200 | 18.4 | 25.0 | 0.0082 | 0.0382 | 0 / 0
+[SE1] MONTH HL10 | 50 | 2026-10 | 14.0000 | 404 | 28.86 | 0.0179 | 0.0124 | 22.5 | 32.0 | 0.0025 | 0.0173 | 0 / 0
+[SE1] RESULT HL10 | 50 a day | result (mean of 4 month scores) 0.0283 | months 0.0299 0.0372 0.0281 0.0179 | calls a day 78.16 34.13 56.70 28.86
+[SE1] SPLIT scorer | a day | split | calls | score mean per call | hit share | warning s median | mean | y10 share | y60 share | y10 / y60 blank  (pooled over the 4 test months)
+[SE1] SPLIT MODEL | 5 | ALL | 945 | 0.2904 | 0.1714 | 23.9 | 26.9 | 0.0593 | 0.2868 | 0 / 0
+[SE1] SPLIT MODEL | 5 | OUTSIDE-LEAD yes | 110 | 0.2916 | 0.1545 | 30.0 | 32.7 | 0.0364 | 0.2909 | 0 / 0
+[SE1] SPLIT MODEL | 5 | OUTSIDE-LEAD no | 835 | 0.2902 | 0.1737 | 23.3 | 26.2 | 0.0623 | 0.2862 | 0 / 0
+[SE1] SPLIT MODEL | 5 | CALM yes | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] SPLIT MODEL | 5 | CALM no | 945 | 0.2904 | 0.1714 | 23.9 | 26.9 | 0.0593 | 0.2868 | 0 / 0
+[SE1] SPLIT MODEL | 20 | ALL | 3,391 | 0.2541 | 0.1578 | 23.1 | 25.8 | 0.0581 | 0.2678 | 0 / 0
+[SE1] SPLIT MODEL | 20 | OUTSIDE-LEAD yes | 403 | 0.2651 | 0.1489 | 23.1 | 30.0 | 0.0645 | 0.2556 | 0 / 0
+[SE1] SPLIT MODEL | 20 | OUTSIDE-LEAD no | 2,988 | 0.2526 | 0.1590 | 23.1 | 25.3 | 0.0572 | 0.2694 | 0 / 0
+[SE1] SPLIT MODEL | 20 | CALM yes | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] SPLIT MODEL | 20 | CALM no | 3,391 | 0.2541 | 0.1578 | 23.1 | 25.8 | 0.0581 | 0.2678 | 0 / 0
+[SE1] SPLIT MODEL | 50 | ALL | 7,715 | 0.2307 | 0.1449 | 24.5 | 27.4 | 0.0533 | 0.2498 | 0 / 0
+[SE1] SPLIT MODEL | 50 | OUTSIDE-LEAD yes | 888 | 0.2530 | 0.1430 | 27.7 | 31.7 | 0.0495 | 0.2342 | 0 / 0
+[SE1] SPLIT MODEL | 50 | OUTSIDE-LEAD no | 6,827 | 0.2278 | 0.1452 | 24.1 | 26.9 | 0.0538 | 0.2518 | 0 / 0
+[SE1] SPLIT MODEL | 50 | CALM yes | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] SPLIT MODEL | 50 | CALM no | 7,715 | 0.2307 | 0.1449 | 24.5 | 27.4 | 0.0533 | 0.2498 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 5 | ALL | 881 | 0.0835 | 0.0454 | 43.0 | 42.5 | 0.0238 | 0.0636 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 5 | OUTSIDE-LEAD yes | 881 | 0.0835 | 0.0454 | 43.0 | 42.5 | 0.0238 | 0.0636 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 5 | OUTSIDE-LEAD no | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 5 | CALM yes | 25 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0400 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 5 | CALM no | 856 | 0.0859 | 0.0467 | 43.0 | 42.5 | 0.0245 | 0.0643 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 20 | ALL | 3,027 | 0.0727 | 0.0410 | 41.3 | 41.9 | 0.0162 | 0.0631 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 20 | OUTSIDE-LEAD yes | 3,027 | 0.0727 | 0.0410 | 41.3 | 41.9 | 0.0162 | 0.0631 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 20 | OUTSIDE-LEAD no | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 20 | CALM yes | 83 | 0.0303 | 0.0241 | 54.1 | 54.1 | 0.0241 | 0.0361 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 20 | CALM no | 2,944 | 0.0739 | 0.0414 | 40.6 | 41.6 | 0.0160 | 0.0639 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 50 | ALL | 6,485 | 0.0573 | 0.0338 | 39.5 | 40.7 | 0.0134 | 0.0634 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 50 | OUTSIDE-LEAD yes | 6,485 | 0.0573 | 0.0338 | 39.5 | 40.7 | 0.0134 | 0.0634 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 50 | OUTSIDE-LEAD no | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 50 | CALM yes | 189 | 0.0190 | 0.0159 | 57.7 | 55.3 | 0.0106 | 0.0212 | 0 / 0
+[SE1] SPLIT OUTSIDE-LEAD | 50 | CALM no | 6,296 | 0.0585 | 0.0343 | 38.8 | 40.5 | 0.0135 | 0.0646 | 0 / 0
+[SE1] SPLIT HL10 | 5 | ALL | 601 | 0.0330 | 0.0250 | 6.5 | 16.2 | 0.0183 | 0.0483 | 0 / 0
+[SE1] SPLIT HL10 | 5 | OUTSIDE-LEAD yes | 31 | 0.0749 | 0.0323 | 15.8 | 15.8 | 0.0000 | 0.0323 | 0 / 0
+[SE1] SPLIT HL10 | 5 | OUTSIDE-LEAD no | 570 | 0.0308 | 0.0246 | 5.9 | 16.3 | 0.0193 | 0.0491 | 0 / 0
+[SE1] SPLIT HL10 | 5 | CALM yes | 39 | 0.0302 | 0.0256 | 58.9 | 58.9 | 0.0256 | 0.0256 | 0 / 0
+[SE1] SPLIT HL10 | 5 | CALM no | 562 | 0.0332 | 0.0249 | 5.9 | 13.2 | 0.0178 | 0.0498 | 0 / 0
+[SE1] SPLIT HL10 | 20 | ALL | 2,245 | 0.0263 | 0.0196 | 19.9 | 22.6 | 0.0102 | 0.0401 | 0 / 0
+[SE1] SPLIT HL10 | 20 | OUTSIDE-LEAD yes | 76 | 0.0877 | 0.0526 | 22.0 | 21.1 | 0.0263 | 0.0921 | 0 / 0
+[SE1] SPLIT HL10 | 20 | OUTSIDE-LEAD no | 2,169 | 0.0242 | 0.0184 | 19.9 | 22.7 | 0.0097 | 0.0383 | 0 / 0
+[SE1] SPLIT HL10 | 20 | CALM yes | 191 | 0.0176 | 0.0157 | 25.8 | 35.4 | 0.0052 | 0.0209 | 0 / 0
+[SE1] SPLIT HL10 | 20 | CALM no | 2,054 | 0.0272 | 0.0200 | 18.7 | 21.6 | 0.0107 | 0.0419 | 0 / 0
+[SE1] SPLIT HL10 | 50 | ALL | 5,586 | 0.0299 | 0.0209 | 26.4 | 29.4 | 0.0093 | 0.0392 | 0 / 0
+[SE1] SPLIT HL10 | 50 | OUTSIDE-LEAD yes | 137 | 0.0831 | 0.0511 | 28.3 | 31.5 | 0.0146 | 0.0730 | 0 / 0
+[SE1] SPLIT HL10 | 50 | OUTSIDE-LEAD no | 5,449 | 0.0285 | 0.0202 | 26.0 | 29.2 | 0.0092 | 0.0384 | 0 / 0
+[SE1] SPLIT HL10 | 50 | CALM yes | 496 | 0.0068 | 0.0060 | 25.8 | 36.4 | 0.0020 | 0.0101 | 0 / 0
+[SE1] SPLIT HL10 | 50 | CALM no | 5,090 | 0.0321 | 0.0224 | 27.0 | 29.2 | 0.0100 | 0.0420 | 0 / 0
+[SE1] COIN scorer | a day | coin | calls | score mean per call | hit share | warning s median | mean | y10 share | y60 share | y10 / y60 blank  (pooled; CAKE has no OKX inputs, so its OUTSIDE-LEAD score is Binance only)
+[SE1] COIN MODEL | 5 | AERO | 23 | 0.2019 | 0.1304 | 29.4 | 28.8 | 0.0435 | 0.2609 | 0 / 0
+[SE1] COIN MODEL | 5 | APT | 11 | 0.3160 | 0.1818 | 17.8 | 17.8 | 0.0909 | 0.3636 | 0 / 0
+[SE1] COIN MODEL | 5 | CAKE | 8 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN MODEL | 5 | COMP | 19 | 0.2708 | 0.1579 | 36.1 | 43.8 | 0.0000 | 0.2105 | 0 / 0
+[SE1] COIN MODEL | 5 | CRV | 68 | 0.2082 | 0.1324 | 26.3 | 39.8 | 0.0294 | 0.2206 | 0 / 0
+[SE1] COIN MODEL | 5 | ENS | 57 | 0.3555 | 0.1754 | 26.2 | 31.4 | 0.0526 | 0.3333 | 0 / 0
+[SE1] COIN MODEL | 5 | ETHFI | 89 | 0.2279 | 0.1573 | 14.5 | 23.0 | 0.0674 | 0.2921 | 0 / 0
+[SE1] COIN MODEL | 5 | FET | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN MODEL | 5 | GRASS | 8 | 0.4327 | 0.2500 | 24.0 | 24.0 | 0.0000 | 0.2500 | 0 / 0
+[SE1] COIN MODEL | 5 | INJ | 6 | 0.3171 | 0.1667 | 35.9 | 35.9 | 0.0000 | 0.3333 | 0 / 0
+[SE1] COIN MODEL | 5 | LDO | 46 | 0.2643 | 0.1739 | 28.1 | 25.8 | 0.0652 | 0.2609 | 0 / 0
+[SE1] COIN MODEL | 5 | LIT | 10 | 0.1059 | 0.1000 | 19.8 | 19.8 | 0.0000 | 0.4000 | 0 / 0
+[SE1] COIN MODEL | 5 | OP | 8 | 0.3371 | 0.2500 | 66.4 | 66.4 | 0.0000 | 0.3750 | 0 / 0
+[SE1] COIN MODEL | 5 | PENDLE | 2 | 1.5001 | 1.0000 | 30.9 | 30.9 | 0.5000 | 1.0000 | 0 / 0
+[SE1] COIN MODEL | 5 | PENGU | 130 | 0.2890 | 0.1923 | 14.6 | 22.5 | 0.1154 | 0.3154 | 0 / 0
+[SE1] COIN MODEL | 5 | PYTH | 32 | 0.3141 | 0.1562 | 47.0 | 36.8 | 0.0625 | 0.2812 | 0 / 0
+[SE1] COIN MODEL | 5 | SPX | 20 | 0.0605 | 0.0500 | 16.1 | 16.1 | 0.0000 | 0.2000 | 0 / 0
+[SE1] COIN MODEL | 5 | STABLE | 36 | 0.1408 | 0.0556 | 18.5 | 18.5 | 0.0278 | 0.1944 | 0 / 0
+[SE1] COIN MODEL | 5 | STRK | 35 | 0.3845 | 0.2571 | 15.0 | 15.5 | 0.0857 | 0.3143 | 0 / 0
+[SE1] COIN MODEL | 5 | TRUMP | 53 | 0.3985 | 0.2453 | 18.8 | 17.6 | 0.0943 | 0.3585 | 0 / 0
+[SE1] COIN MODEL | 5 | VIRTUAL | 113 | 0.2892 | 0.1681 | 23.9 | 23.9 | 0.0531 | 0.2920 | 0 / 0
+[SE1] COIN MODEL | 5 | WIF | 30 | 0.1004 | 0.0667 | 29.5 | 29.5 | 0.0000 | 0.2333 | 0 / 0
+[SE1] COIN MODEL | 5 | WLFI | 104 | 0.3615 | 0.1827 | 24.3 | 29.5 | 0.0577 | 0.2885 | 0 / 0
+[SE1] COIN MODEL | 5 | ZRO | 19 | 0.3155 | 0.2105 | 41.4 | 42.2 | 0.0000 | 0.2632 | 0 / 0
+[SE1] COIN MODEL | 5 | kBONK | 13 | 0.4718 | 0.1538 | 25.9 | 25.9 | 0.0000 | 0.1538 | 0 / 0
+[SE1] COIN MODEL | 5 | kFLOKI | 5 | 1.6565 | 0.8000 | 31.7 | 36.5 | 0.2000 | 0.8000 | 0 / 0
+[SE1] COIN MODEL | 20 | AERO | 133 | 0.1434 | 0.0902 | 24.2 | 28.0 | 0.0376 | 0.2180 | 0 / 0
+[SE1] COIN MODEL | 20 | APT | 43 | 0.5039 | 0.3023 | 18.1 | 17.6 | 0.1628 | 0.4186 | 0 / 0
+[SE1] COIN MODEL | 20 | CAKE | 43 | 0.2304 | 0.1395 | 30.5 | 35.7 | 0.0465 | 0.2093 | 0 / 0
+[SE1] COIN MODEL | 20 | COMP | 74 | 0.3593 | 0.1757 | 32.0 | 37.0 | 0.0541 | 0.2703 | 0 / 0
+[SE1] COIN MODEL | 20 | CRV | 185 | 0.1758 | 0.1189 | 25.8 | 31.3 | 0.0324 | 0.2378 | 0 / 0
+[SE1] COIN MODEL | 20 | ENS | 156 | 0.2821 | 0.1603 | 23.1 | 26.1 | 0.0769 | 0.2500 | 0 / 0
+[SE1] COIN MODEL | 20 | ETHFI | 286 | 0.2661 | 0.1853 | 20.2 | 23.2 | 0.0734 | 0.2797 | 0 / 0
+[SE1] COIN MODEL | 20 | FET | 11 | 0.3596 | 0.1818 | 22.3 | 22.3 | 0.1818 | 0.5455 | 0 / 0
+[SE1] COIN MODEL | 20 | GRASS | 40 | 0.2315 | 0.1250 | 22.0 | 32.8 | 0.0750 | 0.2500 | 0 / 0
+[SE1] COIN MODEL | 20 | INJ | 48 | 0.3060 | 0.2083 | 20.6 | 19.1 | 0.1042 | 0.2500 | 0 / 0
+[SE1] COIN MODEL | 20 | LDO | 162 | 0.2074 | 0.1481 | 22.6 | 22.6 | 0.0617 | 0.2346 | 0 / 0
+[SE1] COIN MODEL | 20 | LIT | 75 | 0.1237 | 0.1067 | 11.5 | 15.3 | 0.0400 | 0.2400 | 0 / 0
+[SE1] COIN MODEL | 20 | OP | 27 | 0.1734 | 0.1111 | 22.3 | 22.1 | 0.0370 | 0.3333 | 0 / 0
+[SE1] COIN MODEL | 20 | PENDLE | 16 | 0.1827 | 0.1250 | 26.2 | 26.2 | 0.0000 | 0.2500 | 0 / 0
+[SE1] COIN MODEL | 20 | PENGU | 355 | 0.2553 | 0.1746 | 25.6 | 25.5 | 0.0648 | 0.3183 | 0 / 0
+[SE1] COIN MODEL | 20 | PYTH | 122 | 0.3505 | 0.1885 | 36.1 | 34.8 | 0.0820 | 0.3033 | 0 / 0
+[SE1] COIN MODEL | 20 | SPX | 85 | 0.1708 | 0.1176 | 21.7 | 24.0 | 0.0471 | 0.1765 | 0 / 0
+[SE1] COIN MODEL | 20 | STABLE | 142 | 0.1731 | 0.0915 | 16.5 | 20.9 | 0.0423 | 0.2042 | 0 / 0
+[SE1] COIN MODEL | 20 | STRK | 157 | 0.2537 | 0.1656 | 18.5 | 21.7 | 0.0446 | 0.2611 | 0 / 0
+[SE1] COIN MODEL | 20 | TRUMP | 288 | 0.2671 | 0.1562 | 23.6 | 23.0 | 0.0556 | 0.2569 | 0 / 0
+[SE1] COIN MODEL | 20 | VIRTUAL | 342 | 0.2391 | 0.1550 | 22.0 | 24.9 | 0.0439 | 0.2865 | 0 / 0
+[SE1] COIN MODEL | 20 | WIF | 115 | 0.2720 | 0.1652 | 22.3 | 22.8 | 0.0783 | 0.2870 | 0 / 0
+[SE1] COIN MODEL | 20 | WLFI | 255 | 0.3315 | 0.1804 | 27.6 | 29.3 | 0.0471 | 0.2627 | 0 / 0
+[SE1] COIN MODEL | 20 | ZRO | 104 | 0.2222 | 0.1538 | 16.3 | 20.7 | 0.0769 | 0.2788 | 0 / 0
+[SE1] COIN MODEL | 20 | kBONK | 92 | 0.3139 | 0.1848 | 33.6 | 31.9 | 0.0543 | 0.2717 | 0 / 0
+[SE1] COIN MODEL | 20 | kFLOKI | 35 | 0.4192 | 0.2000 | 36.0 | 46.6 | 0.0286 | 0.3143 | 0 / 0
+[SE1] COIN MODEL | 50 | AERO | 314 | 0.1626 | 0.1051 | 23.4 | 27.5 | 0.0478 | 0.1943 | 0 / 0
+[SE1] COIN MODEL | 50 | APT | 103 | 0.3774 | 0.2233 | 19.1 | 21.7 | 0.0777 | 0.3398 | 0 / 0
+[SE1] COIN MODEL | 50 | CAKE | 138 | 0.1872 | 0.1304 | 27.8 | 30.8 | 0.0580 | 0.1884 | 0 / 0
+[SE1] COIN MODEL | 50 | COMP | 175 | 0.3608 | 0.1714 | 37.9 | 43.4 | 0.0514 | 0.2343 | 0 / 0
+[SE1] COIN MODEL | 50 | CRV | 386 | 0.2077 | 0.1347 | 27.3 | 29.6 | 0.0415 | 0.2383 | 0 / 0
+[SE1] COIN MODEL | 50 | ENS | 361 | 0.2667 | 0.1496 | 23.1 | 30.8 | 0.0499 | 0.2465 | 0 / 0
+[SE1] COIN MODEL | 50 | ETHFI | 539 | 0.2129 | 0.1521 | 19.8 | 22.7 | 0.0668 | 0.2709 | 0 / 0
+[SE1] COIN MODEL | 50 | FET | 31 | 0.0582 | 0.0323 | 31.3 | 31.3 | 0.0323 | 0.2581 | 0 / 0
+[SE1] COIN MODEL | 50 | GRASS | 126 | 0.2181 | 0.1429 | 18.0 | 25.3 | 0.0635 | 0.2143 | 0 / 0
+[SE1] COIN MODEL | 50 | INJ | 145 | 0.2585 | 0.1724 | 26.4 | 27.0 | 0.0552 | 0.2621 | 0 / 0
+[SE1] COIN MODEL | 50 | LDO | 394 | 0.1600 | 0.1015 | 29.2 | 29.1 | 0.0381 | 0.2157 | 0 / 0
+[SE1] COIN MODEL | 50 | LIT | 234 | 0.1573 | 0.1154 | 18.0 | 16.4 | 0.0470 | 0.2137 | 0 / 0
+[SE1] COIN MODEL | 50 | OP | 98 | 0.2829 | 0.1939 | 26.4 | 30.6 | 0.0918 | 0.2857 | 0 / 0
+[SE1] COIN MODEL | 50 | PENDLE | 74 | 0.1653 | 0.1216 | 13.0 | 15.5 | 0.0676 | 0.2703 | 0 / 0
+[SE1] COIN MODEL | 50 | PENGU | 651 | 0.2341 | 0.1613 | 24.9 | 26.8 | 0.0584 | 0.2826 | 0 / 0
+[SE1] COIN MODEL | 50 | PYTH | 309 | 0.2453 | 0.1489 | 29.5 | 32.2 | 0.0647 | 0.2686 | 0 / 0
+[SE1] COIN MODEL | 50 | SPX | 193 | 0.1981 | 0.1347 | 25.3 | 28.2 | 0.0518 | 0.2435 | 0 / 0
+[SE1] COIN MODEL | 50 | STABLE | 317 | 0.2611 | 0.1483 | 29.6 | 32.6 | 0.0473 | 0.2303 | 0 / 0
+[SE1] COIN MODEL | 50 | STRK | 444 | 0.2225 | 0.1532 | 19.9 | 21.8 | 0.0495 | 0.2523 | 0 / 0
+[SE1] COIN MODEL | 50 | TRUMP | 652 | 0.2765 | 0.1610 | 23.6 | 23.9 | 0.0567 | 0.2745 | 0 / 0
+[SE1] COIN MODEL | 50 | VIRTUAL | 591 | 0.2142 | 0.1404 | 22.1 | 25.7 | 0.0389 | 0.2453 | 0 / 0
+[SE1] COIN MODEL | 50 | WIF | 294 | 0.2502 | 0.1565 | 28.0 | 31.3 | 0.0680 | 0.2687 | 0 / 0
+[SE1] COIN MODEL | 50 | WLFI | 450 | 0.2583 | 0.1422 | 28.7 | 32.5 | 0.0444 | 0.2556 | 0 / 0
+[SE1] COIN MODEL | 50 | ZRO | 286 | 0.2141 | 0.1434 | 17.3 | 20.3 | 0.0594 | 0.2622 | 0 / 0
+[SE1] COIN MODEL | 50 | kBONK | 301 | 0.2125 | 0.1296 | 29.0 | 29.0 | 0.0432 | 0.2093 | 0 / 0
+[SE1] COIN MODEL | 50 | kFLOKI | 109 | 0.3069 | 0.1560 | 38.0 | 40.3 | 0.0826 | 0.2385 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | AERO | 12 | 0.0941 | 0.0833 | 69.6 | 69.6 | 0.0833 | 0.1667 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | APT | 3 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | CAKE | 24 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | COMP | 30 | 0.0740 | 0.0667 | 27.4 | 27.4 | 0.0333 | 0.0667 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | CRV | 7 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | ENS | 61 | 0.1079 | 0.0492 | 68.9 | 70.4 | 0.0164 | 0.0820 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | ETHFI | 1 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | FET | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | GRASS | 3 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | INJ | 1 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | LDO | 3 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | LIT | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | OP | 4 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | PENDLE | 3 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | PENGU | 1 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | PYTH | 21 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | SPX | 21 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0476 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | STABLE | 554 | 0.0862 | 0.0505 | 35.5 | 39.2 | 0.0289 | 0.0704 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | STRK | 22 | 0.0839 | 0.0455 | 71.1 | 71.1 | 0.0000 | 0.0455 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | TRUMP | 4 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | VIRTUAL | 2 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | WIF | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | WLFI | 12 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | ZRO | 3 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | kBONK | 10 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 5 | kFLOKI | 79 | 0.1770 | 0.0633 | 46.0 | 39.0 | 0.0253 | 0.0759 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | AERO | 93 | 0.0522 | 0.0323 | 58.6 | 61.8 | 0.0108 | 0.0323 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | APT | 23 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | CAKE | 97 | 0.0372 | 0.0206 | 29.5 | 29.5 | 0.0103 | 0.0309 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | COMP | 137 | 0.0717 | 0.0511 | 33.9 | 33.1 | 0.0146 | 0.0657 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | CRV | 53 | 0.0421 | 0.0189 | 5.6 | 5.6 | 0.0189 | 0.0189 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | ENS | 268 | 0.0923 | 0.0485 | 42.7 | 42.5 | 0.0149 | 0.1007 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | ETHFI | 10 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | FET | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | GRASS | 28 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0357 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | INJ | 11 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | LDO | 8 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | LIT | 2 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | OP | 23 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0870 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | PENDLE | 26 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | PENGU | 9 | 0.1388 | 0.1111 | 47.5 | 47.5 | 0.0000 | 0.1111 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | PYTH | 86 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0349 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | SPX | 109 | 0.0532 | 0.0367 | 36.3 | 39.2 | 0.0183 | 0.0734 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | STABLE | 1,384 | 0.0861 | 0.0491 | 40.4 | 41.2 | 0.0202 | 0.0658 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | STRK | 103 | 0.0598 | 0.0388 | 66.4 | 63.9 | 0.0000 | 0.0388 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | TRUMP | 26 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | VIRTUAL | 12 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | WIF | 8 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | WLFI | 64 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0156 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | ZRO | 22 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | kBONK | 85 | 0.0354 | 0.0235 | 44.2 | 44.2 | 0.0000 | 0.0471 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 20 | kFLOKI | 340 | 0.1159 | 0.0559 | 40.2 | 42.4 | 0.0294 | 0.0971 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | AERO | 239 | 0.0469 | 0.0335 | 56.3 | 51.1 | 0.0126 | 0.0795 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | APT | 56 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | CAKE | 222 | 0.0281 | 0.0135 | 41.5 | 43.7 | 0.0090 | 0.0360 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | COMP | 334 | 0.0469 | 0.0329 | 46.1 | 41.0 | 0.0180 | 0.0689 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | CRV | 170 | 0.0131 | 0.0059 | 21.6 | 21.6 | 0.0000 | 0.0353 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | ENS | 582 | 0.0693 | 0.0412 | 44.1 | 42.7 | 0.0120 | 0.0773 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | ETHFI | 38 | 0.0330 | 0.0263 | 33.0 | 33.0 | 0.0263 | 0.0263 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | FET | 7 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | GRASS | 95 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0316 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | INJ | 47 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0213 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | LDO | 36 | 0.0298 | 0.0278 | 22.6 | 22.6 | 0.0000 | 0.0278 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | LIT | 14 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | OP | 67 | 0.0919 | 0.0448 | 73.7 | 65.3 | 0.0000 | 0.0896 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | PENDLE | 83 | 0.0146 | 0.0120 | 17.1 | 17.1 | 0.0120 | 0.0602 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | PENGU | 43 | 0.0254 | 0.0233 | 32.5 | 32.5 | 0.0000 | 0.0465 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | PYTH | 227 | 0.0213 | 0.0132 | 62.3 | 48.9 | 0.0088 | 0.0352 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | SPX | 267 | 0.0535 | 0.0375 | 26.5 | 31.0 | 0.0225 | 0.0749 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | STABLE | 2,311 | 0.0663 | 0.0389 | 37.8 | 38.1 | 0.0143 | 0.0658 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | STRK | 242 | 0.0340 | 0.0207 | 39.5 | 49.8 | 0.0124 | 0.0455 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | TRUMP | 62 | 0.0206 | 0.0161 | 16.5 | 16.5 | 0.0000 | 0.0323 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | VIRTUAL | 76 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0395 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | WIF | 36 | 0.0967 | 0.0556 | 69.5 | 69.5 | 0.0000 | 0.0556 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | WLFI | 188 | 0.0278 | 0.0160 | 34.4 | 38.1 | 0.0053 | 0.0372 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | ZRO | 65 | 0.0302 | 0.0154 | 5.0 | 5.0 | 0.0154 | 0.0308 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | kBONK | 257 | 0.0608 | 0.0428 | 35.9 | 38.8 | 0.0233 | 0.0700 | 0 / 0
+[SE1] COIN OUTSIDE-LEAD | 50 | kFLOKI | 721 | 0.1071 | 0.0541 | 41.5 | 44.6 | 0.0208 | 0.0915 | 0 / 0
+[SE1] COIN HL10 | 5 | AERO | 7 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | APT | 9 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | CAKE | 9 | 0.1897 | 0.1111 | 3.5 | 3.5 | 0.1111 | 0.1111 | 0 / 0
+[SE1] COIN HL10 | 5 | COMP | 9 | 0.1306 | 0.1111 | 45.5 | 45.5 | 0.0000 | 0.1111 | 0 / 0
+[SE1] COIN HL10 | 5 | CRV | 14 | 0.0751 | 0.0714 | 4.4 | 4.4 | 0.0714 | 0.0714 | 0 / 0
+[SE1] COIN HL10 | 5 | ENS | 10 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | ETHFI | 4 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | FET | 41 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0244 | 0 / 0
+[SE1] COIN HL10 | 5 | GRASS | 2 | 0.5430 | 0.5000 | 1.2 | 1.2 | 0.5000 | 0.5000 | 0 / 0
+[SE1] COIN HL10 | 5 | INJ | 7 | 0.1693 | 0.1429 | 1.3 | 1.3 | 0.1429 | 0.1429 | 0 / 0
+[SE1] COIN HL10 | 5 | LDO | 25 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | LIT | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN HL10 | 5 | OP | 12 | 0.0981 | 0.0833 | 58.9 | 58.9 | 0.0833 | 0.0833 | 0 / 0
+[SE1] COIN HL10 | 5 | PENDLE | 8 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | PENGU | 61 | 0.0387 | 0.0328 | 34.0 | 34.0 | 0.0164 | 0.0328 | 0 / 0
+[SE1] COIN HL10 | 5 | PYTH | 8 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | SPX | 3 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | STABLE | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN HL10 | 5 | STRK | 38 | 0.0746 | 0.0526 | 9.2 | 9.2 | 0.0526 | 0.0789 | 0 / 0
+[SE1] COIN HL10 | 5 | TRUMP | 70 | 0.0166 | 0.0143 | 1.2 | 1.2 | 0.0143 | 0.0429 | 0 / 0
+[SE1] COIN HL10 | 5 | VIRTUAL | 8 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | WIF | 55 | 0.0485 | 0.0364 | 10.1 | 10.1 | 0.0182 | 0.0909 | 0 / 0
+[SE1] COIN HL10 | 5 | WLFI | 55 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0364 | 0 / 0
+[SE1] COIN HL10 | 5 | ZRO | 1 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 5 | kBONK | 122 | 0.0093 | 0.0082 | 5.4 | 5.4 | 0.0082 | 0.0410 | 0 / 0
+[SE1] COIN HL10 | 5 | kFLOKI | 23 | 0.1009 | 0.0435 | 15.8 | 15.8 | 0.0000 | 0.0870 | 0 / 0
+[SE1] COIN HL10 | 20 | AERO | 41 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 20 | APT | 58 | 0.0659 | 0.0345 | 29.2 | 29.2 | 0.0345 | 0.0517 | 0 / 0
+[SE1] COIN HL10 | 20 | CAKE | 33 | 0.0851 | 0.0606 | 20.2 | 20.2 | 0.0303 | 0.0909 | 0 / 0
+[SE1] COIN HL10 | 20 | COMP | 41 | 0.0287 | 0.0244 | 45.5 | 45.5 | 0.0000 | 0.0488 | 0 / 0
+[SE1] COIN HL10 | 20 | CRV | 62 | 0.0611 | 0.0484 | 25.9 | 19.9 | 0.0323 | 0.0968 | 0 / 0
+[SE1] COIN HL10 | 20 | ENS | 32 | 0.0392 | 0.0312 | 17.4 | 17.4 | 0.0000 | 0.0312 | 0 / 0
+[SE1] COIN HL10 | 20 | ETHFI | 36 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0556 | 0 / 0
+[SE1] COIN HL10 | 20 | FET | 122 | 0.0099 | 0.0082 | 6.1 | 6.1 | 0.0082 | 0.0328 | 0 / 0
+[SE1] COIN HL10 | 20 | GRASS | 10 | 0.1086 | 0.1000 | 1.2 | 1.2 | 0.1000 | 0.1000 | 0 / 0
+[SE1] COIN HL10 | 20 | INJ | 32 | 0.0370 | 0.0312 | 1.3 | 1.3 | 0.0312 | 0.0312 | 0 / 0
+[SE1] COIN HL10 | 20 | LDO | 106 | 0.0474 | 0.0377 | 26.7 | 25.5 | 0.0000 | 0.0377 | 0 / 0
+[SE1] COIN HL10 | 20 | LIT | 0 | nan | nan | nan | nan | nan | nan | 0 / 0
+[SE1] COIN HL10 | 20 | OP | 76 | 0.0155 | 0.0132 | 59.9 | 59.9 | 0.0132 | 0.0132 | 0 / 0
+[SE1] COIN HL10 | 20 | PENDLE | 46 | 0.0948 | 0.0652 | 26.0 | 18.2 | 0.0652 | 0.0870 | 0 / 0
+[SE1] COIN HL10 | 20 | PENGU | 241 | 0.0303 | 0.0249 | 15.4 | 20.3 | 0.0124 | 0.0332 | 0 / 0
+[SE1] COIN HL10 | 20 | PYTH | 55 | 0.0227 | 0.0182 | 22.1 | 22.1 | 0.0000 | 0.0364 | 0 / 0
+[SE1] COIN HL10 | 20 | SPX | 35 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 20 | STABLE | 2 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 20 | STRK | 132 | 0.0434 | 0.0303 | 26.0 | 35.6 | 0.0227 | 0.0606 | 0 / 0
+[SE1] COIN HL10 | 20 | TRUMP | 231 | 0.0106 | 0.0087 | 19.4 | 19.4 | 0.0043 | 0.0260 | 0 / 0
+[SE1] COIN HL10 | 20 | VIRTUAL | 66 | 0.0492 | 0.0455 | 23.9 | 26.2 | 0.0000 | 0.0758 | 0 / 0
+[SE1] COIN HL10 | 20 | WIF | 200 | 0.0277 | 0.0150 | 15.9 | 15.0 | 0.0050 | 0.0350 | 0 / 0
+[SE1] COIN HL10 | 20 | WLFI | 172 | 0.0126 | 0.0116 | 37.6 | 37.6 | 0.0058 | 0.0407 | 0 / 0
+[SE1] COIN HL10 | 20 | ZRO | 9 | 0.1245 | 0.1111 | 1.2 | 1.2 | 0.1111 | 0.2222 | 0 / 0
+[SE1] COIN HL10 | 20 | kBONK | 339 | 0.0033 | 0.0029 | 5.4 | 5.4 | 0.0029 | 0.0295 | 0 / 0
+[SE1] COIN HL10 | 20 | kFLOKI | 68 | 0.0341 | 0.0147 | 15.8 | 15.8 | 0.0000 | 0.0441 | 0 / 0
+[SE1] COIN HL10 | 50 | AERO | 125 | 0.0098 | 0.0080 | 25.9 | 25.9 | 0.0000 | 0.0080 | 0 / 0
+[SE1] COIN HL10 | 50 | APT | 155 | 0.0322 | 0.0194 | 39.8 | 46.4 | 0.0129 | 0.0258 | 0 / 0
+[SE1] COIN HL10 | 50 | CAKE | 98 | 0.0640 | 0.0408 | 23.5 | 25.5 | 0.0204 | 0.0612 | 0 / 0
+[SE1] COIN HL10 | 50 | COMP | 99 | 0.0119 | 0.0101 | 45.5 | 45.5 | 0.0000 | 0.0404 | 0 / 0
+[SE1] COIN HL10 | 50 | CRV | 169 | 0.0224 | 0.0178 | 25.9 | 19.9 | 0.0118 | 0.0355 | 0 / 0
+[SE1] COIN HL10 | 50 | ENS | 83 | 0.0441 | 0.0241 | 42.1 | 42.1 | 0.0000 | 0.0241 | 0 / 0
+[SE1] COIN HL10 | 50 | ETHFI | 126 | 0.0539 | 0.0397 | 24.6 | 31.4 | 0.0159 | 0.0556 | 0 / 0
+[SE1] COIN HL10 | 50 | FET | 308 | 0.0109 | 0.0097 | 32.6 | 34.6 | 0.0032 | 0.0260 | 0 / 0
+[SE1] COIN HL10 | 50 | GRASS | 37 | 0.0294 | 0.0270 | 1.2 | 1.2 | 0.0270 | 0.0270 | 0 / 0
+[SE1] COIN HL10 | 50 | INJ | 94 | 0.0253 | 0.0213 | 13.9 | 13.9 | 0.0213 | 0.0213 | 0 / 0
+[SE1] COIN HL10 | 50 | LDO | 318 | 0.0463 | 0.0346 | 22.5 | 23.7 | 0.0126 | 0.0503 | 0 / 0
+[SE1] COIN HL10 | 50 | LIT | 2 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 50 | OP | 201 | 0.0123 | 0.0100 | 61.5 | 61.5 | 0.0100 | 0.0199 | 0 / 0
+[SE1] COIN HL10 | 50 | PENDLE | 154 | 0.0367 | 0.0260 | 14.0 | 14.2 | 0.0260 | 0.0325 | 0 / 0
+[SE1] COIN HL10 | 50 | PENGU | 569 | 0.0326 | 0.0246 | 20.1 | 21.8 | 0.0176 | 0.0404 | 0 / 0
+[SE1] COIN HL10 | 50 | PYTH | 232 | 0.0478 | 0.0388 | 32.4 | 33.3 | 0.0086 | 0.0690 | 0 / 0
+[SE1] COIN HL10 | 50 | SPX | 119 | 0.0231 | 0.0168 | 18.4 | 18.4 | 0.0084 | 0.0252 | 0 / 0
+[SE1] COIN HL10 | 50 | STABLE | 18 | 0.0000 | 0.0000 | nan | nan | 0.0000 | 0.0000 | 0 / 0
+[SE1] COIN HL10 | 50 | STRK | 354 | 0.0369 | 0.0254 | 18.6 | 34.5 | 0.0085 | 0.0621 | 0 / 0
+[SE1] COIN HL10 | 50 | TRUMP | 462 | 0.0172 | 0.0108 | 37.5 | 25.4 | 0.0043 | 0.0281 | 0 / 0
+[SE1] COIN HL10 | 50 | VIRTUAL | 222 | 0.0234 | 0.0180 | 32.1 | 40.7 | 0.0000 | 0.0495 | 0 / 0
+[SE1] COIN HL10 | 50 | WIF | 385 | 0.0380 | 0.0234 | 21.7 | 26.0 | 0.0104 | 0.0312 | 0 / 0
+[SE1] COIN HL10 | 50 | WLFI | 347 | 0.0370 | 0.0231 | 30.5 | 39.2 | 0.0086 | 0.0490 | 0 / 0
+[SE1] COIN HL10 | 50 | ZRO | 27 | 0.0415 | 0.0370 | 1.2 | 1.2 | 0.0370 | 0.0741 | 0 / 0
+[SE1] COIN HL10 | 50 | kBONK | 738 | 0.0244 | 0.0163 | 30.7 | 34.7 | 0.0041 | 0.0393 | 0 / 0
+[SE1] COIN HL10 | 50 | kFLOKI | 144 | 0.0280 | 0.0139 | 22.0 | 22.0 | 0.0069 | 0.0347 | 0 / 0
+[SE1] MOVE a day | split | month | filled | gross mean bp | gross median bp | share gross > 0 | net mean at 5 | 10 | 20 bp [| months net > 0 at 10 bp]  (MODEL calls, side = up if pdir >= 0.5, entry first HL trade >= call + 2 s, hold 60 s)
+[SE1] MOVE 5 | ALL | pooled | 938 | 0.66 | 0.61 | 0.510 | -4.34 | -9.34 | -19.34 | 0 / 4
+[SE1] MOVE 5 | ALL | 2026-07 | 295 | 2.86 | 1.91 | 0.519 | -2.14 | -7.14 | -17.14
+[SE1] MOVE 5 | ALL | 2026-08 | 523 | -0.24 | 0.00 | 0.493 | -5.24 | -10.24 | -20.24
+[SE1] MOVE 5 | ALL | 2026-09 | 33 | 5.70 | 8.38 | 0.606 | 0.70 | -4.30 | -14.30
+[SE1] MOVE 5 | ALL | 2026-10 | 87 | -3.34 | 3.37 | 0.540 | -8.34 | -13.34 | -23.34
+[SE1] MOVE 5 | OUTSIDE-LEAD yes | pooled | 108 | 0.24 | -0.13 | 0.472 | -4.76 | -9.76 | -19.76 | 1 / 4
+[SE1] MOVE 5 | OUTSIDE-LEAD yes | 2026-07 | 49 | 2.45 | 0.00 | 0.469 | -2.55 | -7.55 | -17.55
+[SE1] MOVE 5 | OUTSIDE-LEAD yes | 2026-08 | 52 | 1.77 | 0.18 | 0.500 | -3.23 | -8.23 | -18.23
+[SE1] MOVE 5 | OUTSIDE-LEAD yes | 2026-09 | 2 | 25.32 | 25.32 | 0.500 | 20.32 | 15.32 | 5.32
+[SE1] MOVE 5 | OUTSIDE-LEAD yes | 2026-10 | 5 | -47.29 | -91.05 | 0.200 | -52.29 | -57.29 | -67.29
+[SE1] MOVE 5 | OUTSIDE-LEAD no | pooled | 830 | 0.71 | 0.95 | 0.514 | -4.29 | -9.29 | -19.29 | 0 / 4
+[SE1] MOVE 5 | OUTSIDE-LEAD no | 2026-07 | 246 | 2.95 | 3.01 | 0.528 | -2.05 | -7.05 | -17.05
+[SE1] MOVE 5 | OUTSIDE-LEAD no | 2026-08 | 471 | -0.46 | 0.00 | 0.493 | -5.46 | -10.46 | -20.46
+[SE1] MOVE 5 | OUTSIDE-LEAD no | 2026-09 | 31 | 4.44 | 8.38 | 0.613 | -0.56 | -5.56 | -15.56
+[SE1] MOVE 5 | OUTSIDE-LEAD no | 2026-10 | 82 | -0.66 | 5.57 | 0.561 | -5.66 | -10.66 | -20.66
+[SE1] MOVE 5 | CALM yes | pooled | 0 | nan | nan | nan | nan | nan | nan | 0 / 4
+[SE1] MOVE 5 | CALM yes | 2026-07 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | CALM yes | 2026-08 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | CALM yes | 2026-09 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | CALM yes | 2026-10 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | CALM no | pooled | 938 | 0.66 | 0.61 | 0.510 | -4.34 | -9.34 | -19.34 | 0 / 4
+[SE1] MOVE 5 | CALM no | 2026-07 | 295 | 2.86 | 1.91 | 0.519 | -2.14 | -7.14 | -17.14
+[SE1] MOVE 5 | CALM no | 2026-08 | 523 | -0.24 | 0.00 | 0.493 | -5.24 | -10.24 | -20.24
+[SE1] MOVE 5 | CALM no | 2026-09 | 33 | 5.70 | 8.38 | 0.606 | 0.70 | -4.30 | -14.30
+[SE1] MOVE 5 | CALM no | 2026-10 | 87 | -3.34 | 3.37 | 0.540 | -8.34 | -13.34 | -23.34
+[SE1] MOVE 5 | OUTSIDE-LEAD no, CALM yes | pooled | 0 | nan | nan | nan | nan | nan | nan | 0 / 4
+[SE1] MOVE 5 | OUTSIDE-LEAD no, CALM yes | 2026-07 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | OUTSIDE-LEAD no, CALM yes | 2026-08 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | OUTSIDE-LEAD no, CALM yes | 2026-09 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | OUTSIDE-LEAD no, CALM yes | 2026-10 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | coin AERO | pooled | 23 | -3.92 | -2.91 | 0.348 | -8.92 | -13.92 | -23.92
+[SE1] MOVE 5 | coin APT | pooled | 11 | -5.65 | 1.43 | 0.545 | -10.65 | -15.65 | -25.65
+[SE1] MOVE 5 | coin CAKE | pooled | 8 | 4.98 | -10.54 | 0.375 | -0.02 | -5.02 | -15.02
+[SE1] MOVE 5 | coin COMP | pooled | 18 | -7.27 | -2.52 | 0.444 | -12.27 | -17.27 | -27.27
+[SE1] MOVE 5 | coin CRV | pooled | 68 | 0.99 | 0.18 | 0.500 | -4.01 | -9.01 | -19.01
+[SE1] MOVE 5 | coin ENS | pooled | 54 | -2.53 | -3.92 | 0.444 | -7.53 | -12.53 | -22.53
+[SE1] MOVE 5 | coin ETHFI | pooled | 89 | -0.45 | -0.55 | 0.483 | -5.45 | -10.45 | -20.45
+[SE1] MOVE 5 | coin FET | pooled | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 5 | coin GRASS | pooled | 8 | 9.69 | 20.76 | 0.625 | 4.69 | -0.31 | -10.31
+[SE1] MOVE 5 | coin INJ | pooled | 6 | -15.60 | -15.22 | 0.333 | -20.60 | -25.60 | -35.60
+[SE1] MOVE 5 | coin LDO | pooled | 46 | 5.41 | 3.71 | 0.543 | 0.41 | -4.59 | -14.59
+[SE1] MOVE 5 | coin LIT | pooled | 10 | 8.29 | 0.83 | 0.600 | 3.29 | -1.71 | -11.71
+[SE1] MOVE 5 | coin OP | pooled | 8 | 31.55 | 30.66 | 0.750 | 26.55 | 21.55 | 11.55
+[SE1] MOVE 5 | coin PENDLE | pooled | 2 | 34.03 | 34.03 | 1.000 | 29.03 | 24.03 | 14.03
+[SE1] MOVE 5 | coin PENGU | pooled | 130 | -0.85 | -0.67 | 0.477 | -5.85 | -10.85 | -20.85
+[SE1] MOVE 5 | coin PYTH | pooled | 32 | -3.33 | 0.58 | 0.531 | -8.33 | -13.33 | -23.33
+[SE1] MOVE 5 | coin SPX | pooled | 20 | -0.67 | -2.90 | 0.400 | -5.67 | -10.67 | -20.67
+[SE1] MOVE 5 | coin STABLE | pooled | 35 | -4.70 | -0.26 | 0.429 | -9.70 | -14.70 | -24.70
+[SE1] MOVE 5 | coin STRK | pooled | 35 | -12.67 | 8.38 | 0.600 | -17.67 | -22.67 | -32.67
+[SE1] MOVE 5 | coin TRUMP | pooled | 53 | 1.51 | 0.59 | 0.528 | -3.49 | -8.49 | -18.49
+[SE1] MOVE 5 | coin VIRTUAL | pooled | 113 | 3.26 | 4.49 | 0.558 | -1.74 | -6.74 | -16.74
+[SE1] MOVE 5 | coin WIF | pooled | 30 | 4.96 | 3.58 | 0.600 | -0.04 | -5.04 | -15.04
+[SE1] MOVE 5 | coin WLFI | pooled | 103 | 3.25 | 0.58 | 0.515 | -1.75 | -6.75 | -16.75
+[SE1] MOVE 5 | coin ZRO | pooled | 19 | 1.68 | 6.38 | 0.526 | -3.32 | -8.32 | -18.32
+[SE1] MOVE 5 | coin kBONK | pooled | 12 | 10.73 | 3.44 | 0.667 | 5.73 | 0.73 | -9.27
+[SE1] MOVE 5 | coin kFLOKI | pooled | 5 | 16.14 | 13.73 | 0.600 | 11.14 | 6.14 | -3.86
+[SE1] MOVE 20 | ALL | pooled | 3,341 | -0.02 | 0.00 | 0.492 | -5.02 | -10.02 | -20.02 | 0 / 4
+[SE1] MOVE 20 | ALL | 2026-07 | 968 | 0.87 | 0.00 | 0.495 | -4.13 | -9.13 | -19.13
+[SE1] MOVE 20 | ALL | 2026-08 | 1,944 | -0.57 | -0.23 | 0.489 | -5.57 | -10.57 | -20.57
+[SE1] MOVE 20 | ALL | 2026-09 | 140 | 8.11 | 3.56 | 0.550 | 3.11 | -1.89 | -11.89
+[SE1] MOVE 20 | ALL | 2026-10 | 289 | -3.21 | -1.36 | 0.481 | -8.21 | -13.21 | -23.21
+[SE1] MOVE 20 | OUTSIDE-LEAD yes | pooled | 385 | 1.31 | 0.50 | 0.514 | -3.69 | -8.69 | -18.69 | 0 / 4
+[SE1] MOVE 20 | OUTSIDE-LEAD yes | 2026-07 | 158 | 3.28 | 1.38 | 0.519 | -1.72 | -6.72 | -16.72
+[SE1] MOVE 20 | OUTSIDE-LEAD yes | 2026-08 | 207 | 0.45 | 1.68 | 0.517 | -4.55 | -9.55 | -19.55
+[SE1] MOVE 20 | OUTSIDE-LEAD yes | 2026-09 | 8 | -2.27 | -1.36 | 0.500 | -7.27 | -12.27 | -22.27
+[SE1] MOVE 20 | OUTSIDE-LEAD yes | 2026-10 | 12 | -7.37 | -1.10 | 0.417 | -12.37 | -17.37 | -27.37
+[SE1] MOVE 20 | OUTSIDE-LEAD no | pooled | 2,956 | -0.19 | -0.21 | 0.490 | -5.19 | -10.19 | -20.19 | 0 / 4
+[SE1] MOVE 20 | OUTSIDE-LEAD no | 2026-07 | 810 | 0.40 | 0.00 | 0.490 | -4.60 | -9.60 | -19.60
+[SE1] MOVE 20 | OUTSIDE-LEAD no | 2026-08 | 1,737 | -0.69 | -0.38 | 0.485 | -5.69 | -10.69 | -20.69
+[SE1] MOVE 20 | OUTSIDE-LEAD no | 2026-09 | 132 | 8.74 | 4.75 | 0.553 | 3.74 | -1.26 | -11.26
+[SE1] MOVE 20 | OUTSIDE-LEAD no | 2026-10 | 277 | -3.03 | -1.39 | 0.484 | -8.03 | -13.03 | -23.03
+[SE1] MOVE 20 | CALM yes | pooled | 0 | nan | nan | nan | nan | nan | nan | 0 / 4
+[SE1] MOVE 20 | CALM yes | 2026-07 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | CALM yes | 2026-08 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | CALM yes | 2026-09 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | CALM yes | 2026-10 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | CALM no | pooled | 3,341 | -0.02 | 0.00 | 0.492 | -5.02 | -10.02 | -20.02 | 0 / 4
+[SE1] MOVE 20 | CALM no | 2026-07 | 968 | 0.87 | 0.00 | 0.495 | -4.13 | -9.13 | -19.13
+[SE1] MOVE 20 | CALM no | 2026-08 | 1,944 | -0.57 | -0.23 | 0.489 | -5.57 | -10.57 | -20.57
+[SE1] MOVE 20 | CALM no | 2026-09 | 140 | 8.11 | 3.56 | 0.550 | 3.11 | -1.89 | -11.89
+[SE1] MOVE 20 | CALM no | 2026-10 | 289 | -3.21 | -1.36 | 0.481 | -8.21 | -13.21 | -23.21
+[SE1] MOVE 20 | OUTSIDE-LEAD no, CALM yes | pooled | 0 | nan | nan | nan | nan | nan | nan | 0 / 4
+[SE1] MOVE 20 | OUTSIDE-LEAD no, CALM yes | 2026-07 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | OUTSIDE-LEAD no, CALM yes | 2026-08 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | OUTSIDE-LEAD no, CALM yes | 2026-09 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | OUTSIDE-LEAD no, CALM yes | 2026-10 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 20 | coin AERO | pooled | 132 | 1.35 | 0.00 | 0.500 | -3.65 | -8.65 | -18.65
+[SE1] MOVE 20 | coin APT | pooled | 43 | 5.76 | 1.55 | 0.512 | 0.76 | -4.24 | -14.24
+[SE1] MOVE 20 | coin CAKE | pooled | 42 | -0.92 | -3.49 | 0.357 | -5.92 | -10.92 | -20.92
+[SE1] MOVE 20 | coin COMP | pooled | 67 | -2.70 | -6.67 | 0.388 | -7.70 | -12.70 | -22.70
+[SE1] MOVE 20 | coin CRV | pooled | 185 | 0.63 | 1.20 | 0.524 | -4.37 | -9.37 | -19.37
+[SE1] MOVE 20 | coin ENS | pooled | 144 | 1.38 | 2.01 | 0.535 | -3.62 | -8.62 | -18.62
+[SE1] MOVE 20 | coin ETHFI | pooled | 286 | 0.65 | -0.23 | 0.486 | -4.35 | -9.35 | -19.35
+[SE1] MOVE 20 | coin FET | pooled | 11 | 2.50 | 0.00 | 0.455 | -2.50 | -7.50 | -17.50
+[SE1] MOVE 20 | coin GRASS | pooled | 40 | 2.54 | 5.29 | 0.575 | -2.46 | -7.46 | -17.46
+[SE1] MOVE 20 | coin INJ | pooled | 48 | -5.67 | -0.92 | 0.458 | -10.67 | -15.67 | -25.67
+[SE1] MOVE 20 | coin LDO | pooled | 162 | 0.33 | -1.42 | 0.481 | -4.67 | -9.67 | -19.67
+[SE1] MOVE 20 | coin LIT | pooled | 75 | 7.10 | 4.80 | 0.573 | 2.10 | -2.90 | -12.90
+[SE1] MOVE 20 | coin OP | pooled | 27 | -1.22 | 1.68 | 0.519 | -6.22 | -11.22 | -21.22
+[SE1] MOVE 20 | coin PENDLE | pooled | 16 | -11.83 | -10.82 | 0.375 | -16.83 | -21.83 | -31.83
+[SE1] MOVE 20 | coin PENGU | pooled | 352 | 0.46 | 1.52 | 0.520 | -4.54 | -9.54 | -19.54
+[SE1] MOVE 20 | coin PYTH | pooled | 119 | -6.16 | -2.43 | 0.429 | -11.16 | -16.16 | -26.16
+[SE1] MOVE 20 | coin SPX | pooled | 82 | 0.60 | -0.28 | 0.476 | -4.40 | -9.40 | -19.40
+[SE1] MOVE 20 | coin STABLE | pooled | 138 | 2.63 | 0.36 | 0.507 | -2.37 | -7.37 | -17.37
+[SE1] MOVE 20 | coin STRK | pooled | 155 | -5.67 | -5.57 | 0.445 | -10.67 | -15.67 | -25.67
+[SE1] MOVE 20 | coin TRUMP | pooled | 287 | -0.12 | 0.54 | 0.502 | -5.12 | -10.12 | -20.12
+[SE1] MOVE 20 | coin VIRTUAL | pooled | 339 | -0.08 | -0.35 | 0.484 | -5.08 | -10.08 | -20.08
+[SE1] MOVE 20 | coin WIF | pooled | 115 | -4.39 | -0.97 | 0.478 | -9.39 | -14.39 | -24.39
+[SE1] MOVE 20 | coin WLFI | pooled | 249 | -0.04 | -0.37 | 0.490 | -5.04 | -10.04 | -20.04
+[SE1] MOVE 20 | coin ZRO | pooled | 104 | 2.25 | -0.46 | 0.462 | -2.75 | -7.75 | -17.75
+[SE1] MOVE 20 | coin kBONK | pooled | 89 | 3.20 | 2.92 | 0.517 | -1.80 | -6.80 | -16.80
+[SE1] MOVE 20 | coin kFLOKI | pooled | 34 | 2.95 | 7.05 | 0.618 | -2.05 | -7.05 | -17.05
+[SE1] MOVE 50 | ALL | pooled | 7,564 | 0.40 | 0.00 | 0.499 | -4.60 | -9.60 | -19.60 | 0 / 4
+[SE1] MOVE 50 | ALL | 2026-07 | 1,972 | 0.11 | 0.49 | 0.506 | -4.89 | -9.89 | -19.89
+[SE1] MOVE 50 | ALL | 2026-08 | 4,499 | -0.07 | 0.00 | 0.489 | -5.07 | -10.07 | -20.07
+[SE1] MOVE 50 | ALL | 2026-09 | 398 | 3.47 | 3.98 | 0.545 | -1.53 | -6.53 | -16.53
+[SE1] MOVE 50 | ALL | 2026-10 | 695 | 2.47 | 1.76 | 0.515 | -2.53 | -7.53 | -17.53
+[SE1] MOVE 50 | OUTSIDE-LEAD yes | pooled | 849 | -0.03 | 0.00 | 0.491 | -5.03 | -10.03 | -20.03 | 0 / 4
+[SE1] MOVE 50 | OUTSIDE-LEAD yes | 2026-07 | 309 | -0.10 | 0.00 | 0.485 | -5.10 | -10.10 | -20.10
+[SE1] MOVE 50 | OUTSIDE-LEAD yes | 2026-08 | 480 | 0.93 | 0.43 | 0.502 | -4.07 | -9.07 | -19.07
+[SE1] MOVE 50 | OUTSIDE-LEAD yes | 2026-09 | 19 | -18.80 | -2.90 | 0.368 | -23.80 | -28.80 | -38.80
+[SE1] MOVE 50 | OUTSIDE-LEAD yes | 2026-10 | 41 | -2.12 | -0.42 | 0.463 | -7.12 | -12.12 | -22.12
+[SE1] MOVE 50 | OUTSIDE-LEAD no | pooled | 6,715 | 0.45 | 0.00 | 0.499 | -4.55 | -9.55 | -19.55 | 0 / 4
+[SE1] MOVE 50 | OUTSIDE-LEAD no | 2026-07 | 1,663 | 0.15 | 0.68 | 0.509 | -4.85 | -9.85 | -19.85
+[SE1] MOVE 50 | OUTSIDE-LEAD no | 2026-08 | 4,019 | -0.19 | 0.00 | 0.487 | -5.19 | -10.19 | -20.19
+[SE1] MOVE 50 | OUTSIDE-LEAD no | 2026-09 | 379 | 4.59 | 5.30 | 0.554 | -0.41 | -5.41 | -15.41
+[SE1] MOVE 50 | OUTSIDE-LEAD no | 2026-10 | 654 | 2.76 | 2.13 | 0.518 | -2.24 | -7.24 | -17.24
+[SE1] MOVE 50 | CALM yes | pooled | 0 | nan | nan | nan | nan | nan | nan | 0 / 4
+[SE1] MOVE 50 | CALM yes | 2026-07 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | CALM yes | 2026-08 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | CALM yes | 2026-09 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | CALM yes | 2026-10 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | CALM no | pooled | 7,564 | 0.40 | 0.00 | 0.499 | -4.60 | -9.60 | -19.60 | 0 / 4
+[SE1] MOVE 50 | CALM no | 2026-07 | 1,972 | 0.11 | 0.49 | 0.506 | -4.89 | -9.89 | -19.89
+[SE1] MOVE 50 | CALM no | 2026-08 | 4,499 | -0.07 | 0.00 | 0.489 | -5.07 | -10.07 | -20.07
+[SE1] MOVE 50 | CALM no | 2026-09 | 398 | 3.47 | 3.98 | 0.545 | -1.53 | -6.53 | -16.53
+[SE1] MOVE 50 | CALM no | 2026-10 | 695 | 2.47 | 1.76 | 0.515 | -2.53 | -7.53 | -17.53
+[SE1] MOVE 50 | OUTSIDE-LEAD no, CALM yes | pooled | 0 | nan | nan | nan | nan | nan | nan | 0 / 4
+[SE1] MOVE 50 | OUTSIDE-LEAD no, CALM yes | 2026-07 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | OUTSIDE-LEAD no, CALM yes | 2026-08 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | OUTSIDE-LEAD no, CALM yes | 2026-09 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | OUTSIDE-LEAD no, CALM yes | 2026-10 | 0 | nan | nan | nan | nan | nan | nan
+[SE1] MOVE 50 | coin AERO | pooled | 312 | -0.83 | -0.20 | 0.494 | -5.83 | -10.83 | -20.83
+[SE1] MOVE 50 | coin APT | pooled | 103 | -4.26 | 0.00 | 0.476 | -9.26 | -14.26 | -24.26
+[SE1] MOVE 50 | coin CAKE | pooled | 134 | -1.13 | -2.55 | 0.418 | -6.13 | -11.13 | -21.13
+[SE1] MOVE 50 | coin COMP | pooled | 151 | -2.06 | -1.12 | 0.457 | -7.06 | -12.06 | -22.06
+[SE1] MOVE 50 | coin CRV | pooled | 385 | 0.60 | 0.89 | 0.514 | -4.40 | -9.40 | -19.40
+[SE1] MOVE 50 | coin ENS | pooled | 335 | -0.05 | -0.16 | 0.496 | -5.05 | -10.05 | -20.05
+[SE1] MOVE 50 | coin ETHFI | pooled | 534 | 0.35 | -0.12 | 0.494 | -4.65 | -9.65 | -19.65
+[SE1] MOVE 50 | coin FET | pooled | 30 | -0.70 | 10.07 | 0.533 | -5.70 | -10.70 | -20.70
+[SE1] MOVE 50 | coin GRASS | pooled | 124 | 1.61 | 4.49 | 0.556 | -3.39 | -8.39 | -18.39
+[SE1] MOVE 50 | coin INJ | pooled | 145 | 0.46 | 0.00 | 0.497 | -4.54 | -9.54 | -19.54
+[SE1] MOVE 50 | coin LDO | pooled | 391 | 0.51 | 1.50 | 0.524 | -4.49 | -9.49 | -19.49
+[SE1] MOVE 50 | coin LIT | pooled | 234 | -3.85 | -3.31 | 0.449 | -8.85 | -13.85 | -23.85
+[SE1] MOVE 50 | coin OP | pooled | 94 | -0.36 | -2.41 | 0.468 | -5.36 | -10.36 | -20.36
+[SE1] MOVE 50 | coin PENDLE | pooled | 74 | -3.95 | -3.14 | 0.432 | -8.95 | -13.95 | -23.95
+[SE1] MOVE 50 | coin PENGU | pooled | 649 | 1.42 | 1.30 | 0.505 | -3.58 | -8.58 | -18.58
+[SE1] MOVE 50 | coin PYTH | pooled | 297 | 1.01 | -1.46 | 0.475 | -3.99 | -8.99 | -18.99
+[SE1] MOVE 50 | coin SPX | pooled | 189 | 4.08 | 1.58 | 0.545 | -0.92 | -5.92 | -15.92
+[SE1] MOVE 50 | coin STABLE | pooled | 305 | -0.79 | -0.83 | 0.469 | -5.79 | -10.79 | -20.79
+[SE1] MOVE 50 | coin STRK | pooled | 439 | 2.37 | 3.00 | 0.522 | -2.63 | -7.63 | -17.63
+[SE1] MOVE 50 | coin TRUMP | pooled | 650 | 1.44 | 0.60 | 0.505 | -3.56 | -8.56 | -18.56
+[SE1] MOVE 50 | coin VIRTUAL | pooled | 588 | 1.78 | 2.51 | 0.531 | -3.22 | -8.22 | -18.22
+[SE1] MOVE 50 | coin WIF | pooled | 282 | -1.64 | -0.27 | 0.482 | -6.64 | -11.64 | -21.64
+[SE1] MOVE 50 | coin WLFI | pooled | 440 | 1.56 | 0.68 | 0.525 | -3.44 | -8.44 | -18.44
+[SE1] MOVE 50 | coin ZRO | pooled | 286 | 0.31 | -0.18 | 0.486 | -4.69 | -9.69 | -19.69
+[SE1] MOVE 50 | coin kBONK | pooled | 295 | -0.44 | 0.00 | 0.461 | -5.44 | -10.44 | -20.44
+[SE1] MOVE 50 | coin kFLOKI | pooled | 98 | -4.01 | -3.68 | 0.469 | -9.01 | -14.01 | -24.01
+[SE1] GATE (a) MODEL result 0.2717 vs OUTSIDE-LEAD 0.0730 and HL10 0.0259 (at 20 a day) | PASS
+[SE1] GATE (b) MOVE LEFT, MODEL calls not OUTSIDE-LEAD, pooled net mean at 10 bp -10.19 over 2,956 filled | FAIL
+[SE1] GATE (c) months with that net mean > 0: 2026-07 -9.60 2026-08 -10.69 2026-09 -1.26 2026-10 -13.03 | 0 / 4 | FAIL
+[SE1] VERDICT FAIL
+[SE1] GATE calls a day per test month (at 20): MODEL 31.90 63.39 4.80 20.93 ; OUTSIDE-LEAD 53.84 32.77 6.53 10.43 ; HL10 31.74 12.58 23.70 11.43
+[SE1] EVAL total 499 s | peak 23.3 GB
+[SE1] DONE
+[SE1-T] instance id: i-045497be34f190aa1  Thu Dec 24 19:17:14 UTC 2026
+[SE1-T] payload sha256 a2ae1b4914d06d8263e2b4d76dd6c1c059211992d496d9c97e8adb8dbf1a7dc8 (expected a2ae1b4914d06d8263e2b4d76dd6c1c059211992d496d9c97e8adb8dbf1a7dc8)
+[SE1-T] run exit 0 Thu Dec 24 19:27:05 UTC 2026
+[SE1-T] finalize: exit_code=0 Thu Dec 24 19:27:05 UTC 2026
+[SE1-T] eval output uploaded: 1 files
+[NUMBERS] wrapper start to finalize 0.16 h; at the launch file rate ~$0.66/h about $0.11 (plus gp3)
+[NUMBERS] earlier runs (receipts, logs/sec1e/<id>/): i-062437952dd5b8dce stopped in the selftest (test-code TypeError), no eval; i-05c360c68f528c026 exit 0, warning seconds wrong (int32 overflow), lines other than the 2 warning columns of MONTH / SPLIT / COIN identical to this run; diff line counts (MONTH / SPLIT / COIN without the warning columns, then every other line except TICKS and EVAL total timing):
+0
+0
+```

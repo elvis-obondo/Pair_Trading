@@ -1,0 +1,8 @@
+[FO1] selftest PASS
+Traceback (most recent call last):
+  File "/root/Pair_Trading/research/brainstorm/sec1_eval.py", line 385, in <module>
+    selftest()
+  File "/root/Pair_Trading/research/brainstorm/sec1_eval.py", line 371, in selftest
+    L, v = gate(dict(res, **{("HL10", 20): 0.6}), G)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: keywords must be strings

@@ -9,10 +9,14 @@
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=sec1e},{Key=Project,Value=pair-trading}]' \
   --user-data file://research/brainstorm/aws_sec1e_userdata_run.sh --query 'Instances[0].InstanceId' --output text
 # On-demand r7i.2xlarge (64 GB, 8 vCPU; ~$0.66/h, a quarter of the r7i.8xlarge's ~$2.65/h). 80 GB gp3: ticks 2.56 GB on S3 (576 files,
-#   s3 ls --summarize 2026-12-24) + the 8 walk files (8 files, 6.76 GB, s3 ls summed by awk 2026-12-24).
+#   s3 ls --summarize 2026-12-24; 288 parquet + 288 json side files, only the parquet are downloaded) + the 8 walk files (8 files, 6.76 GB, s3 ls summed by awk 2026-12-24).
 # Memory: HL ticks in memory (t, px, usd for ~75 M on-book trades, FOLLOW1 COIN DONE lines: ~1.8 GB) + HL10 grids (26 x ~25 M x 4 B
 #   ~2.7 GB) + one fold's stop and test rows (~65 M rows each, 12 columns ~2.5 GB each, about double while sorting) + one coin's grid
 #   temporaries (~2 GB): about 20 GB peak.
 # Estimate ~1 h (~$0.7): downloads ~5 min; per-coin norms 26 x ~1 min; 36 thresholds x ~27 bisection steps; no fitting.
 #   Worst case 180 min hard stop ~$2.0 + gp3 (~$0.03).
 # LAUNCHED 2026-12-24T18:42Z i-062437952dd5b8dce payload 11ddbe53e3cb (sec1_eval.py 0cfc9e371065; user yes 2026-12-24)
+# FAILED i-062437952dd5b8dce: selftest TypeError at sec1_eval.py line 371 (test code: tuple key through **), exit 1 at 18:44:30Z, no eval run; fixed in b4c371ad196b (checker GO)
+# LAUNCHED 2026-12-24T18:56Z i-05c360c68f528c026 payload e88acc0ccdec (sec1_eval.py b4c371ad196b; user yes 2026-12-24 to the relaunch)
+# DONE i-05c360c68f528c026: exit 0, VERDICT FAIL; warning seconds wrong (int32 overflow in metrics), fixed in 7db05195d170 (checker GO); log kept as a receipt
+# LAUNCHED 2026-12-24T19:16Z i-045497be34f190aa1 payload a2ae1b4914d0 (sec1_eval.py 7db05195d170; user yes 2026-12-24 to the rerun)
