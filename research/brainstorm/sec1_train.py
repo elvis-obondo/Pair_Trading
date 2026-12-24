@@ -1,8 +1,9 @@
 """SEC1 step 3: training (SEC1_DESIGN.md section 5, TRAINING PLAN; user 2026-12-23). This file holds the shared loaders, the TIMING
-mode and the TUNE mode. The walk-forward mode is added later, reviewed before it runs.
+mode, the TUNE mode and the WALK mode (training and saved scores; thresholds, calls and the gate are sec1_eval.py, reviewed apart).
 
     python -I research/brainstorm/sec1_train.py timing <feat_dir> <manifest>
     python -I research/brainstorm/sec1_train.py tune <feat_dir> <manifest> <out_json>
+    python -I research/brainstorm/sec1_train.py walk <feat_dir> <manifest> <tune_json> <out_dir>
     python -I research/brainstorm/sec1_train.py selftest
 
 INPUT: <feat_dir>/<coin>/<YYYY-MM>.parquet, the step 2 files named by sec1f_manifest.txt (one S3 prefix per coin; the wrapper downloads
@@ -34,6 +35,29 @@ TUNE MODE (choice 12, user 2026-12-23): Optuna, once, fixed in advance, every tr
     so the 420-min hard stop keeps the best of the trials done; finishing or accepting fewer than 30 is the user's call. The
     walk-forward reads it unchanged.
   Settings are chosen on June only; June is the stop month of the 2026-07 fold, not a test month.
+WALK MODE (section 5, user 2026-12-23): the frozen settings of <tune_json> (main and direction), unchanged. Test months M = 2026-07,
+  08, 09, 10 (10 to the end of the data); S = M - 1 is M's stop month.
+  For fold M:
+    MAIN train = sampled rows (all positives + KEEP negatives, weight 20) of every month before S, with s < start(S) - 90.
+    STOP = every eligible row of S; rows with s >= start(M) - 90 get weight 0 in the stop set (the 90 s gap at the S/M boundary),
+      every other stop row weight 1. Early stopping by binary log loss on STOP, 50 rounds patience, at most 2,000 rounds.
+    DIRECTION train = the positives (y30 = 1) of MAIN train, weight 1, target next_dir == 1; its stop set = the positives of STOP
+      with s < start(M) - 90. Same early stopping.
+    SCORE: the main model (its best round) on every eligible row of S and of M; the direction model on every eligible row of M.
+  Each fit uses only months before M; M is read only to be scored, after both fits of fold M are done. Every full month (June to
+  October) is read once: M stays in memory as the next fold's S, and its sampled rows join the training pool then.
+  BASELINE INPUT saved beside the scores: base_ol = the larger of BN_mv60 and OKX_mv60, each counted only where that venue's
+  r6(ac60) >= 7.5 (else blank; blank when neither qualifies) - the OUTSIDE-LEAD baseline (section 5). The HL 10 s activity baseline is
+  not among the inputs and is built from HL ticks in sec1_eval.py.
+  OUTPUT (<out_dir>, uploaded to brainstorm/sec1/walk/<instance id>/):
+    fold_<M>/main.txt, fold_<M>/dir.txt  the two models (best round only; LightGBM text), the same files the backtest and paper
+                                          trading load
+    fold_<M>/stop_<S>.parquet           every eligible row of S: coin, s, p (main score), gap (s >= start(M) - 90), base_ol, y10, y30,
+                                          y60, next_dt, next_dir, next_ratio, next_exact_ms, outside_lead, calm
+    fold_<M>/test_<M>.parquet           every eligible row of M: the same columns plus pdir (direction score, P(up))
+  No test-month or stop-month figure is logged here (stop months 07-09 are test months of earlier folds): the month score,
+  baselines, MOVE LEFT and the gate are sec1_eval.py's. The wrapper syncs <out_dir> to S3 every 60 s, so finished folds survive a
+  hard stop.
 RECEIPTS (log): per month rows read, eligible, positives, kept; train rows and weight sum; dataset build seconds; rounds, best round,
   fit seconds; scoring seconds and rows; peak memory; September AP and log loss (the stop month of the October fold, not a test month).
 """
@@ -249,6 +273,120 @@ def tune(FD, MAN, OUT):
     log("DONE")
 
 
+OUTCOLS = ["s", "y10", "y30", "y60", "next_dt", "next_dir", "next_ratio", "next_exact_ms", "outside_lead", "calm"]
+
+
+def base_ol(X, names):
+    """OUTSIDE-LEAD baseline score: max over BN / OKX of mv60 where that venue's r6(ac60) >= 7.5 (blank otherwise)."""
+    out = np.full(len(X), np.nan, np.float32)
+    for v in ("BN", "OKX"):
+        mv, ac = X[:, names.index(f"{v}_mv60")], X[:, names.index(f"{v}_ac60")]
+        q = b1.r6v(ac) >= 7.5
+        out = np.where(q, np.fmax(out, mv), out).astype(np.float32)
+    return out
+
+
+def predict(bst, X):
+    return np.concatenate([bst.predict(X[i:i + 5_000_000], num_iteration=bst.best_iteration) for i in range(0, len(X), 5_000_000)]
+                          ).astype(np.float32)
+
+
+def save_scores(path, coins, M, p, X, names, extra):
+    D = pd.DataFrame({"coin": pd.Categorical.from_codes(M.ci.to_numpy(), categories=coins)})
+    for c in OUTCOLS:
+        D[c] = M[c].to_numpy()
+    D["p"] = p
+    D["base_ol"] = base_ol(X, names)
+    for k, v in extra.items():
+        D[k] = v
+    D.to_parquet(path, index=False)
+    log(f"SAVED {path} rows {len(D):,} | base_ol not blank {int(np.isfinite(D.base_ol).sum()):,}")
+
+
+def fit(P, dt, dv, tag):
+    import lightgbm as lgb
+    t = time.time()
+    bst = lgb.train(P, dt, num_boost_round=MAXR, valid_sets=[dv], valid_names=["stop"],
+                    callbacks=[lgb.early_stopping(PATIENCE, verbose=False)])
+    log(f"FIT {tag} best round {bst.best_iteration} | stop logloss {bst.best_score['stop']['binary_logloss']:.6f} | "
+        f"{time.time() - t:.0f} s | peak {peak_gb():.1f} GB")
+    return bst
+
+
+def walk(FD, MAN, TUNE, OUT, months=None):
+    import json, lightgbm as lgb
+    t0 = time.time()
+    cfg = json.load(open(TUNE))
+    PM, PDIR = cfg["main"]["settings"], cfg["direction"]["settings"]
+    coins = read_manifest(MAN) if months is None else sorted(os.listdir(FD))
+    months = months or [f"2026-{k:02d}" for k in range(1, 11)]
+    tests = months[-4:]
+    log(f"RECEIPT coins {len(coins)}; lightgbm {lgb.__version__}; threads {os.cpu_count()}; tune file {TUNE}; tests {tests}; "
+        f"main {PM}; direction {PDIR}")
+    ds = dict(feature_pre_filter=False)
+    # training pool: sampled rows of the months before the first stop month
+    first_s = months[months.index(tests[0]) - 1]
+    Xp, yp, wp, Mp, names = load(FD, coins, months[:months.index(first_s)], True)
+    pool = [(Xp, yp, wp, Mp.s.to_numpy(np.int64), Mp.next_dir.to_numpy())]
+    del Mp
+    full = None
+    for M in tests:
+        S = months[months.index(M) - 1]
+        ft = time.time()
+        os.makedirs(os.path.join(OUT, f"fold_{M}"), exist_ok=True)
+        if full is None or full[0] != S:
+            full = (S,) + load(FD, coins, [S], False)
+        _, Xv, yv, _, Mv, _ = full
+        cS, cM = month_start(S) - GAP, month_start(M) - GAP
+        sv = Mv.s.to_numpy(np.int64)
+        keep = [s < cS for _, _, _, s, _ in pool]
+        Xt = np.concatenate([x[k] for (x, _, _, _, _), k in zip(pool, keep)])
+        yt = np.concatenate([y[k] for (_, y, _, _, _), k in zip(pool, keep)])
+        wt = np.concatenate([w[k] for (_, _, w, _, _), k in zip(pool, keep)])
+        dirt = np.concatenate([d[k] for (_, _, _, _, d), k in zip(pool, keep)])
+        gap = sv >= cM
+        log(f"FOLD {M} | stop {S} | train rows {len(yt):,} | positives {int(yt.sum()):,} | weight sum {wt.sum():,.0f} | stop rows "
+            f"{len(yv):,} | stop positives {int(yv.sum()):,} | stop rows in the gap (weight 0) {int(gap.sum()):,} | peak {peak_gb():.1f} GB")
+        pt, pv = yt == 1, (yv == 1) & ~gap
+        Xdt, ydt = Xt[pt], (dirt[pt] == 1).astype(np.int8)
+        Xdv, ydv = Xv[pv], (Mv.next_dir.to_numpy()[pv] == 1).astype(np.int8)
+        if not (np.isin(dirt[pt], [-1, 1]).all() and np.isin(Mv.next_dir.to_numpy()[pv], [-1, 1]).all()):
+            log("DIRECTION has values other than -1/1 on positives"); sys.exit(2)
+        dt = lgb.Dataset(Xt, yt, weight=wt, feature_name=names, free_raw_data=True, params=ds).construct()
+        del Xt, yt, wt, dirt
+        dv = lgb.Dataset(Xv, yv, weight=np.where(gap, 0.0, 1.0).astype(np.float32), reference=dt, free_raw_data=True, params=ds).construct()
+        bm = fit(PM, dt, dv, f"MAIN {M}")
+        del dt, dv
+        log(f"DIRECTION {M} | train rows {len(ydt):,} (up share {ydt.mean():.4f}) | stop rows {len(ydv):,} (up share {ydv.mean():.4f})")
+        ddt = lgb.Dataset(Xdt, ydt, feature_name=names, free_raw_data=True, params=ds).construct()
+        ddv = lgb.Dataset(Xdv, ydv, reference=ddt, free_raw_data=True, params=ds).construct()
+        bd = fit(PDIR, ddt, ddv, f"DIRECTION {M}")
+        del ddt, ddv, Xdt, Xdv
+        bm.save_model(os.path.join(OUT, f"fold_{M}", "main.txt"), num_iteration=bm.best_iteration)
+        bd.save_model(os.path.join(OUT, f"fold_{M}", "dir.txt"), num_iteration=bd.best_iteration)
+        pS = predict(bm, Xv)
+        log(f"STOP-MONTH {S} scored (early-stopped on; no figure logged) | positive share {yv[~gap].mean():.5f}")
+        save_scores(os.path.join(OUT, f"fold_{M}", f"stop_{S}.parquet"), coins, Mv, pS, Xv, names, {"gap": gap})
+        # S joins the training pool (sampled rows), then S is freed and M is read, once, to be scored
+        ci, pos = Mv.ci.to_numpy(), yv == 1
+        k = np.zeros(len(yv), bool)
+        for c in np.unique(ci):
+            m = ci == c
+            k[m] = pos[m] | keep_neg(int(c), sv[m])
+        pool.append((Xv[k], yv[k], np.where(pos[k], 1.0, float(NEG_KEEP)).astype(np.float32), sv[k], Mv.next_dir.to_numpy()[k]))
+        del full, Xv, yv, Mv, sv, pS
+        full = (M,) + load(FD, coins, [M], False)
+        _, Xm, ym, _, Mm, _ = full
+        t = time.time()
+        pM, dM = predict(bm, Xm), predict(bd, Xm)
+        log(f"SCORE {M} rows {len(pM):,} | main and direction {time.time() - t:.0f} s | peak {peak_gb():.1f} GB")
+        save_scores(os.path.join(OUT, f"fold_{M}", f"test_{M}.parquet"), coins, Mm, pM, Xm, names, {"pdir": dM})
+        del Xm, ym, Mm, pM, dM, bm, bd
+        log(f"FOLD {M} done {time.time() - ft:.0f} s | peak {peak_gb():.1f} GB")
+    log(f"WALK total {time.time() - t0:.0f} s | peak {peak_gb():.1f} GB")
+    log("DONE")
+
+
 def timing(FD, MAN):
     import lightgbm as lgb
     t0 = time.time()
@@ -336,6 +474,40 @@ def selftest():
     seen = []
     r = search("SELFTEST", da, dbb, Xa[2000:], ya[2000:], auc, n_trials=2, dump=seen.append)
     assert [x["trials"] for x in seen] == [1, 2] and seen[-1] == r and r["trials"] == 2 and 0.6 < r["objective"] <= 1 and r["best_round"] >= 1 and set(TUNED) <= set(r["settings"])
+    # walk: 10 made-up months, 2 coins; folds see only earlier months; outputs written
+    import json
+    d2, o2 = tempfile.mkdtemp(), tempfile.mkdtemp()
+    nm2 = ["BN_mv60", "BN_ac60", "OKX_mv60", "OKX_ac60"] + [f"x{i}" for i in range(N_INPUTS - 4)]
+    ms = [f"2026-{k:02d}" for k in range(1, 11)]
+    for c in ["A", "B"]:
+        os.makedirs(os.path.join(d2, c))
+        for m in ms:
+            n2 = 1500
+            Z = pd.DataFrame({c_: np.zeros(n2) for c_ in LABELS})
+            nxt = month_start(ms[ms.index(m) + 1]) if m != ms[-1] else month_start("2026-11")
+            Z["s"] = month_start(m) + np.arange(n2) * 1600                # inside the month (Feb has 2,419,200 s)
+            Z.loc[n2 - 1, "s"] = nxt - 30                                  # one row inside the 90 s gap before the next month
+            Xz = rng.normal(size=(n2, N_INPUTS)).astype(np.float32)
+            Z["y30"] = (Xz[:, 10] + 0.5 * rng.normal(size=n2) > 1.6).astype(np.int8)
+            Z["next_dir"] = np.where(Xz[:, 11] > 0, 1, -1).astype(np.int8)
+            Z["in_burst"] = False
+            Xz[:, 1] = np.where(np.arange(n2) % 3 == 0, 8.0, 2.0); Xz[:, 3] = 1.0              # BN qualifies on every 3rd row, OKX never
+            Z = pd.concat([Z, pd.DataFrame(Xz, columns=nm2)], axis=1)
+            Z.to_parquet(os.path.join(d2, c, f"{m}.parquet"))
+    small = dict(DEFAULT, min_child_samples=20, num_leaves=7)
+    tj = os.path.join(o2, "t.json"); json.dump({"main": {"settings": small}, "direction": {"settings": small}}, open(tj, "w"))
+    walk(d2, None, tj, o2, months=ms)
+    for M in ms[-4:]:
+        S = ms[ms.index(M) - 1]
+        A = pd.read_parquet(os.path.join(o2, f"fold_{M}", f"stop_{S}.parquet")); B_ = pd.read_parquet(os.path.join(o2, f"fold_{M}", f"test_{M}.parquet"))
+        assert len(A) == len(B_) == 3000 and "pdir" in B_ and "pdir" not in A and A.p.between(0, 1).all() and B_.pdir.between(0, 1).all()
+        assert (A.s >= month_start(S)).all() and (A.s < month_start(M)).all() and (B_.s >= month_start(M)).all()
+        assert (A.gap == (A.s >= month_start(M) - GAP)).all()
+        assert A.gap.sum() == 2 and np.isfinite(A.base_ol).sum() == 1000
+        assert os.path.exists(os.path.join(o2, f"fold_{M}", "main.txt")) and os.path.exists(os.path.join(o2, f"fold_{M}", "dir.txt"))
+    X3 = np.array([[3.0, 8.0, 5.0, 9.0], [3.0, 2.0, 5.0, 9.0], [3.0, 2.0, 5.0, 1.0], [np.nan, 8.0, np.nan, np.nan]], np.float32)
+    bo = base_ol(X3, ["BN_mv60", "BN_ac60", "OKX_mv60", "OKX_ac60"])
+    assert bo[0] == 5 and bo[1] == 5 and np.isnan(bo[2]) and np.isnan(bo[3])
     print("[ST1] selftest PASS")
 
 
@@ -346,3 +518,5 @@ if __name__ == "__main__":
         timing(*sys.argv[2:4])
     elif sys.argv[1] == "tune":
         tune(*sys.argv[2:5])
+    elif sys.argv[1] == "walk":
+        walk(*sys.argv[2:6])

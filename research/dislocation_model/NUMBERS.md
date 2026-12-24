@@ -24299,3 +24299,74 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [ST1] TUNE total 16980 s | peak 158.1 GB
 [ST1] DONE
 ```
+
+## [SEC1-WALK] SEC1 step 3 walk-forward: 4 folds (test 2026-07..10) with the frozen settings; main and direction models, saved scores (user 2026-12-23/24)
+
+Script research/brainstorm/sec1_train.py; log research/brainstorm/logs/sec1w/i-0351e781011f901ab/sec1w.log (sha256 76fec0b4c7c6, 113 lines); AWS i-0351e781011f901ab (Tokyo).
+Code sec1_train.py f4230043ce88 (payload dcdf83d5a0b2; rules in its docstring and SEC1_DESIGN.md section 5); checker GO; on-demand r7i.8xlarge (32 vCPU, 256 GB). Selftest lines (made-up data) before RECEIPT are left out. By design no test-month or stop-month figure is logged: scores, thresholds, baselines, MOVE LEFT and the gate are sec1_eval.py's. Outputs s3 brainstorm/sec1/walk/i-0351e781011f901ab/fold_<M>/ (main.txt, dir.txt, stop_<S>.parquet, test_<M>.parquet; not committed).
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: awk '/\] RECEIPT coins 26/{f=1} f' | grep -E '^\[ST1\]|^Traceback|Error'; grep -E '\[ST1-W\] (instance id|payload sha256|run exit|finalize|walk output uploaded)' research/brainstorm/logs/sec1w/i-0351e781011f901ab/sec1w_run.log; awk '/\[ST1-W\] instance id/{a=$(NF-2)} /\[ST1-W\] finalize/{b=$(NF-2)} END{split(a,x,":");split(b,y,":");h=(y[1]*3600+y[2]*60+y[3]-x[1]*3600-x[2]*60-x[3])/3600;printf "[NUMBERS] wrapper start to finalize %.2f h; at the launch file rate ~$2.65/h about $%.2f (plus gp3)\n",h,h*2.65}' research/brainstorm/logs/sec1w/i-0351e781011f901ab/sec1w_run.log).
+
+```
+[ST1] RECEIPT coins 26; lightgbm 4.7.0; threads 32; tune file research/brainstorm/logs/sec1u/i-007ec121de78d58af/sec1_tune_best.json; tests ['2026-07', '2026-08', '2026-09', '2026-10']; main {'objective': 'binary', 'learning_rate': 0.030319521542300176, 'num_leaves': 17, 'min_child_samples': 3383, 'feature_fraction': 0.5682336051131951, 'bagging_fraction': 0.8038982164135894, 'bagging_freq': 1, 'lambda_l2': 11.060433786804124, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}; direction {'objective': 'binary', 'learning_rate': 0.05479796379390479, 'num_leaves': 20, 'min_child_samples': 129, 'feature_fraction': 0.8953007401097912, 'bagging_fraction': 0.787384310060666, 'bagging_freq': 1, 'lambda_l2': 0.004086379097768151, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | train (sampled) | rows read 56,160,026 | eligible 54,337,768 | positives 404,045 | kept 3,101,393 | peak 15.1 GB
+[ST1] LOAD 2026-02 | train (sampled) | rows read 62,899,200 | eligible 60,590,461 | positives 497,023 | kept 3,503,484 | peak 21.2 GB
+[ST1] LOAD 2026-03 | train (sampled) | rows read 69,217,142 | eligible 67,289,101 | positives 445,903 | kept 3,786,589 | peak 26.0 GB
+[ST1] LOAD 2026-04 | train (sampled) | rows read 67,392,000 | eligible 65,315,469 | positives 461,724 | kept 3,703,180 | peak 30.5 GB
+[ST1] LOAD 2026-05 | train (sampled) | rows read 69,638,400 | eligible 67,829,152 | positives 416,870 | kept 3,785,003 | peak 34.8 GB
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-06 | all eligible | rows read 67,392,000 | eligible 65,824,562 | positives 368,883 | kept 65,824,562 | peak 100.7 GB
+[ST1] FOLD 2026-07 | stop 2026-06 | train rows 17,879,527 | positives 2,225,565 | weight sum 315,304,800 | stop rows 65,824,562 | stop positives 368,883 | stop rows in the gap (weight 0) 2,340 | peak 159.3 GB
+[ST1] FIT MAIN 2026-07 best round 1619 | stop logloss 0.029959 | 803 s | peak 159.3 GB
+[ST1] DIRECTION 2026-07 | train rows 2,225,565 (up share 0.5101) | stop rows 368,823 (up share 0.5175)
+[ST1] FIT DIRECTION 2026-07 best round 149 | stop logloss 0.613815 | 15 s | peak 159.3 GB
+[ST1] STOP-MONTH 2026-06 scored (early-stopped on; no figure logged) | positive share 0.00560
+[ST1] SAVED /data/bu/walk/fold_2026-07/stop_2026-06.parquet rows 65,824,562 | base_ol not blank 5,224,772
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-07 | all eligible | rows read 69,638,400 | eligible 67,815,902 | positives 436,693 | kept 67,815,902 | peak 159.3 GB
+[ST1] SCORE 2026-07 rows 67,815,902 | main and direction 317 s | peak 169.5 GB
+[ST1] SAVED /data/bu/walk/fold_2026-07/test_2026-07.parquet rows 67,815,902 | base_ol not blank 7,132,110
+[ST1] FOLD 2026-07 done 2085 s | peak 169.5 GB
+[ST1] FOLD 2026-08 | stop 2026-07 | train rows 21,520,960 | positives 2,594,388 | weight sum 381,125,824 | stop rows 67,815,902 | stop positives 436,693 | stop rows in the gap (weight 0) 2,310 | peak 169.5 GB
+[ST1] FIT MAIN 2026-08 best round 1577 | stop logloss 0.035479 | 917 s | peak 169.5 GB
+[ST1] DIRECTION 2026-08 | train rows 2,594,388 (up share 0.5111) | stop rows 436,668 (up share 0.5183)
+[ST1] FIT DIRECTION 2026-08 best round 188 | stop logloss 0.624456 | 21 s | peak 169.5 GB
+[ST1] STOP-MONTH 2026-07 scored (early-stopped on; no figure logged) | positive share 0.00644
+[ST1] SAVED /data/bu/walk/fold_2026-08/stop_2026-07.parquet rows 67,815,902 | base_ol not blank 7,132,110
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-08 | all eligible | rows read 69,638,400 | eligible 66,540,165 | positives 583,301 | kept 66,540,165 | peak 169.5 GB
+[ST1] SCORE 2026-08 rows 66,540,165 | main and direction 330 s | peak 176.6 GB
+[ST1] SAVED /data/bu/walk/fold_2026-08/test_2026-08.parquet rows 66,540,165 | base_ol not blank 8,986,049
+[ST1] FOLD 2026-08 done 1832 s | peak 176.6 GB
+[ST1] FOLD 2026-09 | stop 2026-08 | train rows 25,327,911 | positives 3,031,116 | weight sum 448,967,040 | stop rows 66,540,165 | stop positives 583,301 | stop rows in the gap (weight 0) 2,340 | peak 176.6 GB
+[ST1] FIT MAIN 2026-09 best round 1362 | stop logloss 0.042477 | 1076 s | peak 176.6 GB
+[ST1] DIRECTION 2026-09 | train rows 3,031,116 (up share 0.5122) | stop rows 583,271 (up share 0.5021)
+[ST1] FIT DIRECTION 2026-09 best round 105 | stop logloss 0.649457 | 18 s | peak 176.6 GB
+[ST1] STOP-MONTH 2026-08 scored (early-stopped on; no figure logged) | positive share 0.00877
+[ST1] SAVED /data/bu/walk/fold_2026-09/stop_2026-08.parquet rows 66,540,165 | base_ol not blank 8,986,049
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-09 | all eligible | rows read 67,392,000 | eligible 65,846,230 | positives 362,084 | kept 65,846,230 | peak 176.6 GB
+[ST1] SCORE 2026-09 rows 65,846,230 | main and direction 271 s | peak 181.0 GB
+[ST1] SAVED /data/bu/walk/fold_2026-09/test_2026-09.parquet rows 65,846,230 | base_ol not blank 7,040,428
+[ST1] FOLD 2026-09 done 1955 s | peak 181.0 GB
+[ST1] FOLD 2026-10 | stop 2026-09 | train rows 29,211,746 | positives 3,614,412 | weight sum 515,561,088 | stop rows 65,846,230 | stop positives 362,084 | stop rows in the gap (weight 0) 2,340 | peak 181.0 GB
+[ST1] FIT MAIN 2026-10 best round 1752 | stop logloss 0.029132 | 1311 s | peak 181.0 GB
+[ST1] DIRECTION 2026-10 | train rows 3,614,412 (up share 0.5106) | stop rows 362,084 (up share 0.4971)
+[ST1] FIT DIRECTION 2026-10 best round 218 | stop logloss 0.634206 | 30 s | peak 181.0 GB
+[ST1] STOP-MONTH 2026-09 scored (early-stopped on; no figure logged) | positive share 0.00550
+[ST1] SAVED /data/bu/walk/fold_2026-10/stop_2026-09.parquet rows 65,846,230 | base_ol not blank 7,040,428
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-10 | all eligible | rows read 31,447,234 | eligible 30,870,442 | positives 129,405 | kept 30,870,442 | peak 181.0 GB
+[ST1] SCORE 2026-10 rows 30,870,442 | main and direction 173 s | peak 181.0 GB
+[ST1] SAVED /data/bu/walk/fold_2026-10/test_2026-10.parquet rows 30,870,442 | base_ol not blank 2,256,445
+[ST1] FOLD 2026-10 done 2066 s | peak 181.0 GB
+[ST1] WALK total 8135 s | peak 181.0 GB
+[ST1] DONE
+[ST1-W] instance id: i-0351e781011f901ab  Thu Dec 24 15:58:12 UTC 2026
+[ST1-W] payload sha256 dcdf83d5a0b2316c3f561454aaba14be6460af5145a1fdda48f5f99ae32ddb50 (expected dcdf83d5a0b2316c3f561454aaba14be6460af5145a1fdda48f5f99ae32ddb50)
+[ST1-W] run exit 0 Thu Dec 24 18:39:31 UTC 2026
+[ST1-W] finalize: exit_code=0 Thu Dec 24 18:39:31 UTC 2026
+[ST1-W] walk output uploaded: 16 files
+[NUMBERS] wrapper start to finalize 2.69 h; at the launch file rate ~$2.65/h about $7.12 (plus gp3)
+```

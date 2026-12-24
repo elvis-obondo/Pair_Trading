@@ -192,3 +192,4 @@ prints the real count. With about 150 inputs, that is a few hundred GB uncompres
 6. Score: "I want a score that can also be used live" -> the fixed stop-month threshold for about 20 calls a day: yes.
 7. Per-minute HL book snapshot as an input: include.
 8. Usefulness gate at 10 bp, pooled, plus at least half the months positive: yes.
+9. A test month with no calls scores 0 in the result mean (user 2026-12-24, on the eval draft; checker recommended 0).
