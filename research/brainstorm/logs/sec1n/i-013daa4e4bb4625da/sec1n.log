@@ -1,0 +1,169 @@
+[BU1] selftest PASS
+[ST1] BLANK B has no 3 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | train (sampled) | rows read 8,000 | eligible 5,996 | positives 58 | kept 349 | peak 0.1 GB
+[ST1] BLANK B has no 3 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | all eligible | rows read 8,000 | eligible 7,996 | positives 78 | kept 7,996 | peak 0.2 GB
+[ST1] BLANK B has no 3 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | all eligible | rows read 8,000 | eligible 7,996 | positives 78 | kept 7,996 | peak 0.2 GB
+[ST1] TRIAL SELFTEST 0 | objective 0.838695 | logloss 0.406506 | rounds 93 | best round 93 | 0 s | peak 0.2 GB | learning_rate=0.05 num_leaves=63 min_child_samples=200 feature_fraction=0.8 bagging_fraction=0.8 lambda_l2=1
+[ST1] TRIAL SELFTEST 1 | objective 0.839090 | logloss 0.406204 | rounds 282 | best round 282 | 0 s | peak 0.2 GB | learning_rate=0.0346731 num_leaves=136 min_child_samples=374 feature_fraction=0.834079 bagging_fraction=0.988995 lambda_l2=0.492583
+[ST1] BEST SELFTEST trial 1 | objective 0.839090 | best round 282 | trial 0 (DEFAULT) objective 0.838695 | learning_rate=0.0346731 num_leaves=136 min_child_samples=374 feature_fraction=0.834079 bagging_fraction=0.988995 lambda_l2=0.492583
+[ST1] RECEIPT coins 2; lightgbm 4.7.0; threads 32; tune file /tmp/tmpgj72qexp/t.json; tests ['2026-07', '2026-08', '2026-09', '2026-10']; main {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 7, 'min_child_samples': 20, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}; direction {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 7, 'min_child_samples': 20, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+[ST1] LOAD 2026-01 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 241 | kept 391 | peak 0.2 GB
+[ST1] LOAD 2026-02 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 209 | kept 334 | peak 0.2 GB
+[ST1] LOAD 2026-03 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 253 | kept 375 | peak 0.2 GB
+[ST1] LOAD 2026-04 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 243 | kept 382 | peak 0.2 GB
+[ST1] LOAD 2026-05 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 218 | kept 365 | peak 0.2 GB
+[ST1] INPUTS 259 used
+[ST1] LOAD 2026-06 | all eligible | rows read 3,000 | eligible 3,000 | positives 231 | kept 3,000 | peak 0.2 GB
+[ST1] FOLD 2026-07 | stop 2026-06 | train rows 1,847 | positives 1,164 | weight sum 14,824 | stop rows 3,000 | stop positives 231 | stop rows in the gap (weight 0) 2 | peak 0.2 GB
+[ST1] FIT MAIN 2026-07 best round 45 | stop logloss 0.140037 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-07 | train rows 1,164 (up share 0.5103) | stop rows 231 (up share 0.4805)
+[ST1] FIT DIRECTION 2026-07 best round 2000 | stop logloss 0.000035 | 0 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-06 scored (early-stopped on; no figure logged) | positive share 0.07705
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-07/stop_2026-06.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-07 | all eligible | rows read 3,000 | eligible 3,000 | positives 234 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-07 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-07/test_2026-07.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-07 done 1 s | peak 0.3 GB
+[ST1] FOLD 2026-08 | stop 2026-07 | train rows 2,219 | positives 1,395 | weight sum 17,875 | stop rows 3,000 | stop positives 234 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-08 best round 48 | stop logloss 0.133302 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-08 | train rows 1,395 (up share 0.5054) | stop rows 234 (up share 0.5214)
+[ST1] FIT DIRECTION 2026-08 best round 2000 | stop logloss 0.000028 | 1 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-07 scored (early-stopped on; no figure logged) | positive share 0.07805
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-08/stop_2026-07.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-08 | all eligible | rows read 3,000 | eligible 3,000 | positives 216 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-08 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-08/test_2026-08.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-08 done 1 s | peak 0.3 GB
+[ST1] FOLD 2026-09 | stop 2026-08 | train rows 2,581 | positives 1,629 | weight sum 20,669 | stop rows 3,000 | stop positives 216 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-09 best round 57 | stop logloss 0.125647 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-09 | train rows 1,629 (up share 0.5077) | stop rows 216 (up share 0.5370)
+[ST1] FIT DIRECTION 2026-09 best round 2000 | stop logloss 0.000024 | 1 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-08 scored (early-stopped on; no figure logged) | positive share 0.07205
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-09/stop_2026-08.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-09 | all eligible | rows read 3,000 | eligible 3,000 | positives 226 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-09 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-09/test_2026-09.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-09 done 1 s | peak 0.3 GB
+[ST1] FOLD 2026-10 | stop 2026-09 | train rows 2,938 | positives 1,845 | weight sum 23,705 | stop rows 3,000 | stop positives 226 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-10 best round 46 | stop logloss 0.137025 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-10 | train rows 1,845 (up share 0.5111) | stop rows 226 (up share 0.5442)
+[ST1] FIT DIRECTION 2026-10 best round 2000 | stop logloss 0.000021 | 1 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-09 scored (early-stopped on; no figure logged) | positive share 0.07538
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-10/stop_2026-09.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-10 | all eligible | rows read 3,000 | eligible 3,000 | positives 231 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-10 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpgj72qexp/fold_2026-10/test_2026-10.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-10 done 1 s | peak 0.3 GB
+[ST1] WALK total 3 s | peak 0.3 GB
+[ST1] DONE
+[ST1] RECEIPT coins 2; lightgbm 4.7.0; threads 32; tune file /tmp/tmpgj72qexp/t.json; tests ['2026-07', '2026-08', '2026-09', '2026-10']; main {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 7, 'min_child_samples': 20, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}; direction {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 7, 'min_child_samples': 20, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+[ST1] LOAD 2026-01 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 241 | kept 391 | peak 0.3 GB
+[ST1] LOAD 2026-02 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 209 | kept 334 | peak 0.3 GB
+[ST1] LOAD 2026-03 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 253 | kept 375 | peak 0.3 GB
+[ST1] LOAD 2026-04 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 243 | kept 382 | peak 0.3 GB
+[ST1] LOAD 2026-05 | train (sampled) | rows read 3,000 | eligible 3,000 | positives 218 | kept 365 | peak 0.3 GB
+[ST1] INPUTS 231 used; NO-NODE: left out 28 (HL_forced_*, HL_bsadl_*, HL_close_*, HL_twap_*)
+[ST1] LOAD 2026-06 | all eligible | rows read 3,000 | eligible 3,000 | positives 231 | kept 3,000 | peak 0.3 GB
+[ST1] FOLD 2026-07 | stop 2026-06 | train rows 1,847 | positives 1,164 | weight sum 14,824 | stop rows 3,000 | stop positives 231 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-07 best round 2 | stop logloss 0.271535 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-07 | train rows 1,164 (up share 0.5103) | stop rows 231 (up share 0.4805)
+[ST1] FIT DIRECTION 2026-07 best round 1 | stop logloss 0.695267 | 0 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-06 scored (early-stopped on; no figure logged) | positive share 0.07705
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-07/stop_2026-06.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-07 | all eligible | rows read 3,000 | eligible 3,000 | positives 234 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-07 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-07/test_2026-07.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-07 done 0 s | peak 0.3 GB
+[ST1] FOLD 2026-08 | stop 2026-07 | train rows 2,219 | positives 1,395 | weight sum 17,875 | stop rows 3,000 | stop positives 234 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-08 best round 1 | stop logloss 0.273764 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-08 | train rows 1,395 (up share 0.5054) | stop rows 234 (up share 0.5214)
+[ST1] FIT DIRECTION 2026-08 best round 1 | stop logloss 0.691807 | 0 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-07 scored (early-stopped on; no figure logged) | positive share 0.07805
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-08/stop_2026-07.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-08 | all eligible | rows read 3,000 | eligible 3,000 | positives 216 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-08 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-08/test_2026-08.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-08 done 0 s | peak 0.3 GB
+[ST1] FOLD 2026-09 | stop 2026-08 | train rows 2,581 | positives 1,629 | weight sum 20,669 | stop rows 3,000 | stop positives 216 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-09 best round 1 | stop logloss 0.259346 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-09 | train rows 1,629 (up share 0.5077) | stop rows 216 (up share 0.5370)
+[ST1] FIT DIRECTION 2026-09 best round 24 | stop logloss 0.685173 | 0 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-08 scored (early-stopped on; no figure logged) | positive share 0.07205
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-09/stop_2026-08.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-09 | all eligible | rows read 3,000 | eligible 3,000 | positives 226 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-09 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-09/test_2026-09.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-09 done 0 s | peak 0.3 GB
+[ST1] FOLD 2026-10 | stop 2026-09 | train rows 2,938 | positives 1,845 | weight sum 23,705 | stop rows 3,000 | stop positives 226 | stop rows in the gap (weight 0) 2 | peak 0.3 GB
+[ST1] FIT MAIN 2026-10 best round 1 | stop logloss 0.267638 | 0 s | peak 0.3 GB
+[ST1] DIRECTION 2026-10 | train rows 1,845 (up share 0.5111) | stop rows 226 (up share 0.5442)
+[ST1] FIT DIRECTION 2026-10 best round 40 | stop logloss 0.686067 | 0 s | peak 0.3 GB
+[ST1] STOP-MONTH 2026-09 scored (early-stopped on; no figure logged) | positive share 0.07538
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-10/stop_2026-09.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] LOAD 2026-10 | all eligible | rows read 3,000 | eligible 3,000 | positives 231 | kept 3,000 | peak 0.3 GB
+[ST1] SCORE 2026-10 rows 3,000 | main and direction 0 s | peak 0.3 GB
+[ST1] SAVED /tmp/tmpqwawpqk1/fold_2026-10/test_2026-10.parquet rows 3,000 | base_ol not blank 1,000
+[ST1] FOLD 2026-10 done 0 s | peak 0.3 GB
+[ST1] WALK total 1 s | peak 0.3 GB
+[ST1] DONE
+[ST1] selftest PASS
+[FO1] selftest PASS
+[SE1] selftest PASS
+[ST1] RECEIPT coins 26; lightgbm 4.7.0; threads 32; tune file research/brainstorm/logs/sec1u/i-007ec121de78d58af/sec1_tune_best.json; tests ['2026-07', '2026-08', '2026-09', '2026-10']; main {'objective': 'binary', 'learning_rate': 0.030319521542300176, 'num_leaves': 17, 'min_child_samples': 3383, 'feature_fraction': 0.5682336051131951, 'bagging_fraction': 0.8038982164135894, 'bagging_freq': 1, 'lambda_l2': 11.060433786804124, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}; direction {'objective': 'binary', 'learning_rate': 0.05479796379390479, 'num_leaves': 20, 'min_child_samples': 129, 'feature_fraction': 0.8953007401097912, 'bagging_fraction': 0.787384310060666, 'bagging_freq': 1, 'lambda_l2': 0.004086379097768151, 'seed': 7, 'verbosity': -1, 'metric': 'binary_logloss'}
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-01 | train (sampled) | rows read 56,160,026 | eligible 54,337,768 | positives 404,045 | kept 3,101,393 | peak 13.3 GB
+[ST1] LOAD 2026-02 | train (sampled) | rows read 62,899,200 | eligible 60,590,461 | positives 497,023 | kept 3,503,484 | peak 19.4 GB
+[ST1] LOAD 2026-03 | train (sampled) | rows read 69,217,142 | eligible 67,289,101 | positives 445,903 | kept 3,786,589 | peak 24.1 GB
+[ST1] LOAD 2026-04 | train (sampled) | rows read 67,392,000 | eligible 65,315,469 | positives 461,724 | kept 3,703,180 | peak 28.2 GB
+[ST1] LOAD 2026-05 | train (sampled) | rows read 69,638,400 | eligible 67,829,152 | positives 416,870 | kept 3,785,003 | peak 32.4 GB
+[ST1] INPUTS 231 used; NO-NODE: left out 28 (HL_forced_*, HL_bsadl_*, HL_close_*, HL_twap_*)
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-06 | all eligible | rows read 67,392,000 | eligible 65,824,562 | positives 368,883 | kept 65,824,562 | peak 91.1 GB
+[ST1] FOLD 2026-07 | stop 2026-06 | train rows 17,879,527 | positives 2,225,565 | weight sum 315,304,800 | stop rows 65,824,562 | stop positives 368,883 | stop rows in the gap (weight 0) 2,340 | peak 143.1 GB
+[ST1] FIT MAIN 2026-07 best round 1461 | stop logloss 0.029962 | 666 s | peak 143.1 GB
+[ST1] DIRECTION 2026-07 | train rows 2,225,565 (up share 0.5101) | stop rows 368,823 (up share 0.5175)
+[ST1] FIT DIRECTION 2026-07 best round 131 | stop logloss 0.614352 | 12 s | peak 143.1 GB
+[ST1] STOP-MONTH 2026-06 scored (early-stopped on; no figure logged) | positive share 0.00560
+[ST1] SAVED /data/bu/walk/fold_2026-07/stop_2026-06.parquet rows 65,824,562 | base_ol not blank 5,224,772
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-07 | all eligible | rows read 69,638,400 | eligible 67,815,902 | positives 436,693 | kept 67,815,902 | peak 143.1 GB
+[ST1] SCORE 2026-07 rows 67,815,902 | main and direction 261 s | peak 153.4 GB
+[ST1] SAVED /data/bu/walk/fold_2026-07/test_2026-07.parquet rows 67,815,902 | base_ol not blank 7,132,110
+[ST1] FOLD 2026-07 done 1832 s | peak 153.4 GB
+[ST1] FOLD 2026-08 | stop 2026-07 | train rows 21,520,960 | positives 2,594,388 | weight sum 381,125,824 | stop rows 67,815,902 | stop positives 436,693 | stop rows in the gap (weight 0) 2,310 | peak 153.4 GB
+[ST1] FIT MAIN 2026-08 best round 1388 | stop logloss 0.035476 | 784 s | peak 153.4 GB
+[ST1] DIRECTION 2026-08 | train rows 2,594,388 (up share 0.5111) | stop rows 436,668 (up share 0.5183)
+[ST1] FIT DIRECTION 2026-08 best round 289 | stop logloss 0.624752 | 23 s | peak 153.4 GB
+[ST1] STOP-MONTH 2026-07 scored (early-stopped on; no figure logged) | positive share 0.00644
+[ST1] SAVED /data/bu/walk/fold_2026-08/stop_2026-07.parquet rows 67,815,902 | base_ol not blank 7,132,110
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-08 | all eligible | rows read 69,638,400 | eligible 66,540,165 | positives 583,301 | kept 66,540,165 | peak 153.4 GB
+[ST1] SCORE 2026-08 rows 66,540,165 | main and direction 277 s | peak 157.9 GB
+[ST1] SAVED /data/bu/walk/fold_2026-08/test_2026-08.parquet rows 66,540,165 | base_ol not blank 8,986,049
+[ST1] FOLD 2026-08 done 1575 s | peak 157.9 GB
+[ST1] FOLD 2026-09 | stop 2026-08 | train rows 25,327,911 | positives 3,031,116 | weight sum 448,967,040 | stop rows 66,540,165 | stop positives 583,301 | stop rows in the gap (weight 0) 2,340 | peak 157.9 GB
+[ST1] FIT MAIN 2026-09 best round 1575 | stop logloss 0.042485 | 958 s | peak 157.9 GB
+[ST1] DIRECTION 2026-09 | train rows 3,031,116 (up share 0.5122) | stop rows 583,271 (up share 0.5021)
+[ST1] FIT DIRECTION 2026-09 best round 118 | stop logloss 0.649009 | 17 s | peak 157.9 GB
+[ST1] STOP-MONTH 2026-08 scored (early-stopped on; no figure logged) | positive share 0.00877
+[ST1] SAVED /data/bu/walk/fold_2026-09/stop_2026-08.parquet rows 66,540,165 | base_ol not blank 8,986,049
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-09 | all eligible | rows read 67,392,000 | eligible 65,846,230 | positives 362,084 | kept 65,846,230 | peak 157.9 GB
+[ST1] SCORE 2026-09 rows 65,846,230 | main and direction 291 s | peak 158.7 GB
+[ST1] SAVED /data/bu/walk/fold_2026-09/test_2026-09.parquet rows 65,846,230 | base_ol not blank 7,040,428
+[ST1] FOLD 2026-09 done 1833 s | peak 158.7 GB
+[ST1] FOLD 2026-10 | stop 2026-09 | train rows 29,211,746 | positives 3,614,412 | weight sum 515,561,088 | stop rows 65,846,230 | stop positives 362,084 | stop rows in the gap (weight 0) 2,340 | peak 158.7 GB
+[ST1] FIT MAIN 2026-10 best round 1823 | stop logloss 0.029135 | 1153 s | peak 158.7 GB
+[ST1] DIRECTION 2026-10 | train rows 3,614,412 (up share 0.5106) | stop rows 362,084 (up share 0.4971)
+[ST1] FIT DIRECTION 2026-10 best round 200 | stop logloss 0.634667 | 22 s | peak 158.7 GB
+[ST1] STOP-MONTH 2026-09 scored (early-stopped on; no figure logged) | positive share 0.00550
+[ST1] SAVED /data/bu/walk/fold_2026-10/stop_2026-09.parquet rows 65,846,230 | base_ol not blank 7,040,428
+[ST1] BLANK CAKE has no 59 OKX window columns (no OKX data): filled blank
+[ST1] LOAD 2026-10 | all eligible | rows read 31,447,234 | eligible 30,870,442 | positives 129,405 | kept 30,870,442 | peak 158.7 GB
+[ST1] SCORE 2026-10 rows 30,870,442 | main and direction 160 s | peak 158.7 GB
+[ST1] SAVED /data/bu/walk/fold_2026-10/test_2026-10.parquet rows 30,870,442 | base_ol not blank 2,256,445
+[ST1] FOLD 2026-10 done 1844 s | peak 158.7 GB
+[ST1] WALK total 7264 s | peak 158.7 GB
+[ST1] DONE

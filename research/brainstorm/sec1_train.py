@@ -3,7 +3,7 @@ mode, the TUNE mode and the WALK mode (training and saved scores; thresholds, ca
 
     python -I research/brainstorm/sec1_train.py timing <feat_dir> <manifest>
     python -I research/brainstorm/sec1_train.py tune <feat_dir> <manifest> <out_json>
-    python -I research/brainstorm/sec1_train.py walk <feat_dir> <manifest> <tune_json> <out_dir>
+    python -I research/brainstorm/sec1_train.py walk <feat_dir> <manifest> <tune_json> <out_dir> [nonode]
     python -I research/brainstorm/sec1_train.py selftest
 
 INPUT: <feat_dir>/<coin>/<YYYY-MM>.parquet, the step 2 files named by sec1f_manifest.txt (one S3 prefix per coin; the wrapper downloads
@@ -35,6 +35,9 @@ TUNE MODE (choice 12, user 2026-12-23): Optuna, once, fixed in advance, every tr
     so the 420-min hard stop keeps the best of the trials done; finishing or accepting fewer than 30 is the user's call. The
     walk-forward reads it unchanged.
   Settings are chosen on June only; June is the stop month of the 2026-07 fold, not a test month.
+NO-NODE (user 2026-12-25, LIVE1_DESIGN.md section 5): walk with "nonode" leaves out the 28 inputs only a self-run HL node gives
+  (HL_forced_*, HL_bsadl_*, HL_close_*, HL_twap_*; 4 x 7 windows) from every fit and score; 231 inputs. Everything else is unchanged,
+  including the tuned settings (chosen with all 259 inputs).
 WALK MODE (section 5, user 2026-12-23): the frozen settings of <tune_json> (main and direction), unchanged. Test months M = 2026-07,
   08, 09, 10 (10 to the end of the data); S = M - 1 is M's stop month.
   For fold M:
@@ -75,6 +78,8 @@ NEG_KEEP = 20
 DEFAULT = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_child_samples=200, feature_fraction=0.8,
                bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, seed=7, verbosity=-1, metric="binary_logloss")
 MAXR, PATIENCE = 2000, 50
+NODE_ONLY = ("HL_forced_", "HL_bsadl_", "HL_close_", "HL_twap_")                       # inputs only a self-run HL node gives (LIVE1)
+N_NODE = 28
 
 
 def log(m):
@@ -122,9 +127,10 @@ def align(cols, names):
     return miss
 
 
-def load(FD, coins, months, sample, cut=None):
+def load(FD, coins, months, sample, cut=None, drop=()):
     """Rows of the given months for every coin. sample: training rows (positives + kept negatives, weights) or every eligible row.
-    cut: drop rows with s >= cut (boundary gap). Returns X float32, y, w, meta (coin index, s, label and tag columns), input names."""
+    cut: drop rows with s >= cut (boundary gap). Returns X float32, y, w, meta (coin index, s, label and tag columns), input names.
+    drop: input-name prefixes left out of X and of the returned names (the files are read unchanged)."""
     Xs, ys, ws, metas, names, blanked = [], [], [], [], None, set()
     for m in months:
         rd = el = po = kp = 0
@@ -137,6 +143,7 @@ def load(FD, coins, months, sample, cut=None):
                 names = input_cols(D.columns)
                 if len(names) != N_INPUTS:
                     log(f"FIRST FILE {c} {m} has {len(names)} inputs, want {N_INPUTS}"); sys.exit(2)
+                use = [n for n in names if not n.startswith(tuple(drop))] if drop else names
             miss = align(D.columns, names)
             if miss:
                 if (c, len(miss)) not in blanked:
@@ -154,7 +161,7 @@ def load(FD, coins, months, sample, cut=None):
             if sample:
                 ok &= pos | keep_neg(ci, s)
             kp += int(ok.sum())
-            Xs.append(D.loc[ok, names].to_numpy(np.float32))
+            Xs.append(D.loc[ok, use].to_numpy(np.float32))
             ys.append(pos[ok].astype(np.int8))
             ws.append(np.where(pos[ok], 1.0, float(NEG_KEEP) if sample else 1.0).astype(np.float32))
             M = D.loc[ok, LABELS].copy()
@@ -164,7 +171,7 @@ def load(FD, coins, months, sample, cut=None):
         log(f"LOAD {m} | {'train (sampled)' if sample else 'all eligible'} | rows read {rd:,} | eligible {el:,} | positives {po:,} | "
             f"kept {kp:,} | peak {peak_gb():.1f} GB")
     X = np.concatenate(Xs); del Xs
-    return X, np.concatenate(ys), np.concatenate(ws), pd.concat(metas, ignore_index=True), names
+    return X, np.concatenate(ys), np.concatenate(ws), pd.concat(metas, ignore_index=True), use
 
 
 def average_precision(y, p):
@@ -313,7 +320,7 @@ def fit(P, dt, dv, tag):
     return bst
 
 
-def walk(FD, MAN, TUNE, OUT, months=None):
+def walk(FD, MAN, TUNE, OUT, months=None, nonode=False):
     import json, lightgbm as lgb
     t0 = time.time()
     cfg = json.load(open(TUNE))
@@ -326,7 +333,11 @@ def walk(FD, MAN, TUNE, OUT, months=None):
     ds = dict(feature_pre_filter=False)
     # training pool: sampled rows of the months before the first stop month
     first_s = months[months.index(tests[0]) - 1]
-    Xp, yp, wp, Mp, names = load(FD, coins, months[:months.index(first_s)], True)
+    drop = NODE_ONLY if nonode else ()
+    Xp, yp, wp, Mp, names = load(FD, coins, months[:months.index(first_s)], True, drop=drop)
+    if len(names) != N_INPUTS - (N_NODE if nonode else 0):
+        log(f"INPUTS {len(names)}, want {N_INPUTS - (N_NODE if nonode else 0)}"); sys.exit(2)
+    log(f"INPUTS {len(names)} used" + (f"; NO-NODE: left out {N_NODE} ({', '.join(p + '*' for p in NODE_ONLY)})" if nonode else ""))
     pool = [(Xp, yp, wp, Mp.s.to_numpy(np.int64), Mp.next_dir.to_numpy())]
     del Mp
     full = None
@@ -335,7 +346,7 @@ def walk(FD, MAN, TUNE, OUT, months=None):
         ft = time.time()
         os.makedirs(os.path.join(OUT, f"fold_{M}"), exist_ok=True)
         if full is None or full[0] != S:
-            full = (S,) + load(FD, coins, [S], False)
+            full = (S,) + load(FD, coins, [S], False, drop=drop)
         _, Xv, yv, _, Mv, _ = full
         cS, cM = month_start(S) - GAP, month_start(M) - GAP
         sv = Mv.s.to_numpy(np.int64)
@@ -375,7 +386,7 @@ def walk(FD, MAN, TUNE, OUT, months=None):
             k[m] = pos[m] | keep_neg(int(c), sv[m])
         pool.append((Xv[k], yv[k], np.where(pos[k], 1.0, float(NEG_KEEP)).astype(np.float32), sv[k], Mv.next_dir.to_numpy()[k]))
         del full, Xv, yv, Mv, sv, pS
-        full = (M,) + load(FD, coins, [M], False)
+        full = (M,) + load(FD, coins, [M], False, drop=drop)
         _, Xm, ym, _, Mm, _ = full
         t = time.time()
         pM, dM = predict(bm, Xm), predict(bd, Xm)
@@ -464,6 +475,8 @@ def selftest():
     assert np.isnan(X[b, :3]).all() and (X[~b, 1] == 1).all() and (X[b, 7] == 7).all()                # B's OKX columns blank, rest kept
     X2, y2, w2, _, _ = load(d, ["A", "B"], ["2026-01"], False)
     assert len(y2) == 2 * (n - 2) and set(w2) == {1.0}
+    X4, _, _, _, nm4 = load(d, ["A", "B"], ["2026-01"], False, drop=("x1",))          # prefix x1: x10-x19, x100-x199 = 110 (x1 is OKX_x1 here)
+    assert X4.shape[1] == len(nm4) == N_INPUTS - 110 and not any(c.startswith("x1") for c in nm4) and X4[0, nm4.index("x7")] == 7
     # search: two trials on made-up data, trial 0 = DEFAULT, objective and best round recorded
     import lightgbm as lgb
     rng = np.random.default_rng(0)
@@ -477,7 +490,8 @@ def selftest():
     # walk: 10 made-up months, 2 coins; folds see only earlier months; outputs written
     import json
     d2, o2 = tempfile.mkdtemp(), tempfile.mkdtemp()
-    nm2 = ["BN_mv60", "BN_ac60", "OKX_mv60", "OKX_ac60"] + [f"x{i}" for i in range(N_INPUTS - 4)]
+    nodecols = [f"{p}{w}" for p in NODE_ONLY for w in (1, 5, 15, 60, 300, 900, 3600)]
+    nm2 = ["BN_mv60", "BN_ac60", "OKX_mv60", "OKX_ac60"] + nodecols + [f"x{i}" for i in range(N_INPUTS - 4 - N_NODE)]
     ms = [f"2026-{k:02d}" for k in range(1, 11)]
     for c in ["A", "B"]:
         os.makedirs(os.path.join(d2, c))
@@ -497,6 +511,14 @@ def selftest():
     small = dict(DEFAULT, min_child_samples=20, num_leaves=7)
     tj = os.path.join(o2, "t.json"); json.dump({"main": {"settings": small}, "direction": {"settings": small}}, open(tj, "w"))
     walk(d2, None, tj, o2, months=ms)
+    o3 = tempfile.mkdtemp()
+    walk(d2, None, tj, o3, months=ms, nonode=True)                         # no-node: 28 node-only inputs left out of fits and scores
+    for M in ms[-4:]:
+        for f, k in (("main.txt", N_INPUTS - N_NODE), ("dir.txt", N_INPUTS - N_NODE)):
+            bst = lgb.Booster(model_file=os.path.join(o3, f"fold_{M}", f))
+            assert bst.num_feature() == k and not set(bst.feature_name()) & set(nodecols), (M, f, bst.num_feature())
+        assert lgb.Booster(model_file=os.path.join(o2, f"fold_{M}", "main.txt")).num_feature() == N_INPUTS
+        assert len(pd.read_parquet(os.path.join(o3, f"fold_{M}", f"test_{M}.parquet"))) == 3000
     for M in ms[-4:]:
         S = ms[ms.index(M) - 1]
         A = pd.read_parquet(os.path.join(o2, f"fold_{M}", f"stop_{S}.parquet")); B_ = pd.read_parquet(os.path.join(o2, f"fold_{M}", f"test_{M}.parquet"))
@@ -519,4 +541,6 @@ if __name__ == "__main__":
     elif sys.argv[1] == "tune":
         tune(*sys.argv[2:5])
     elif sys.argv[1] == "walk":
-        walk(*sys.argv[2:6])
+        if sys.argv[6:] not in ([], ["nonode"]):
+            sys.exit(__doc__)
+        walk(*sys.argv[2:6], nonode=sys.argv[6:] == ["nonode"])

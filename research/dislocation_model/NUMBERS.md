@@ -25065,3 +25065,71 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [CF1-T] finalize: exit_code=0 Fri Dec 25 00:38:46 UTC 2026
 [NUMBERS] wrapper start to finalize 0.01 h; at the launch file rate ~$0.165/h about $0.00 (plus gp3)
 ```
+
+## [SEC1-NONODE] SEC1 no-node test: the walk and eval with the 28 node-only HL inputs left out (231 inputs), against the 259-input eval (user 2026-12-25, LIVE1_DESIGN.md section 5)
+
+Script research/brainstorm/sec1_train.py; log research/brainstorm/logs/sec1n/i-013daa4e4bb4625da/sec1ne.log (sha256 4b24973e6005, 577 lines); AWS i-013daa4e4bb4625da (Tokyo).
+Code sec1_train.py 4cee31b0d120 walk nonode (payload 78ab26f7ae15) then sec1_eval.py 7db05195d170 unchanged, on one on-demand r7i.8xlarge; checker GO. The tuned settings are the 259-input ones (sec1_tune_best.json); a re-tune without the 28 inputs was not done (the user's call if needed). The log named above is the eval log; the walk lines come from sec1n.log (the second INPUTS 231 block is the real run; earlier blocks are selftests on made-up data). Outputs s3 brainstorm/sec1/walk/i-013daa4e4bb4625da/ and brainstorm/sec1/eval/i-013daa4e4bb4625da/ (not committed).
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[SE1\] (SCHEMA|LEAD|RESULT|GATE|VERDICT|EVAL total)|^\[SE1\] SPLIT MODEL \| (5|20|50) \| ALL|^\[SE1\] MOVE 20 \| (ALL|OUTSIDE-LEAD no) \| pooled|^Traceback|Error'; grep -E '^\[ST1\] (INPUTS 231|FIT|FOLD .* done|WALK total)' research/brainstorm/logs/sec1n/i-013daa4e4bb4625da/sec1n.log | awk '/INPUTS 231/{n++} n==2'; grep -E '\[SN1-T\] (instance id|payload sha256|walk exit|eval exit|finalize|walk output uploaded|eval output uploaded)' research/brainstorm/logs/sec1n/i-013daa4e4bb4625da/sec1n_run.log; awk '/\[SN1-T\] instance id/{a=$(NF-2)} /\[SN1-T\] finalize/{b=$(NF-2)} END{split(a,x,":");split(b,y,":");h=(y[1]*3600+y[2]*60+y[3]-x[1]*3600-x[2]*60-x[3])/3600;printf "[NUMBERS] wrapper start to finalize %.2f h; at the launch file rate ~$2.65/h about $%.2f (plus gp3)\n",h,h*2.65}' research/brainstorm/logs/sec1n/i-013daa4e4bb4625da/sec1n_run.log; echo '[NUMBERS] 259-input eval i-045497be34f190aa1, same lines for comparison:'; grep -E '^\[SE1\] RESULT MODEL|^\[SE1\] SPLIT MODEL \| (5|20|50) \| ALL|^\[SE1\] MOVE 20 \| (ALL|OUTSIDE-LEAD no) \| pooled' research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e.log; echo '[NUMBERS] baselines must be identical (same rows, labels and baseline inputs); diff line counts vs i-045497be34f190aa1 for RESULT / THRESH / SPLIT / COIN of OUTSIDE-LEAD and HL10:'; for p in RESULT THRESH SPLIT COIN; do diff <(grep -E "\] $p (OUTSIDE-LEAD|HL10) " research/brainstorm/logs/sec1e/i-045497be34f190aa1/sec1e.log) <(grep -E "\] $p (OUTSIDE-LEAD|HL10) " research/brainstorm/logs/sec1n/i-013daa4e4bb4625da/sec1ne.log) | wc -l | tr -d ' '; done).
+
+```
+[SE1] SCHEMA 8 walk files hold every column read
+[SE1] LEAD CHECK HL10 200 random 2026-07 rows rebuilt from ticks cut at the end of s | max rel diff 4.17e-08 | PASS
+[SE1] RESULT MODEL | 5 a day | result (mean of 4 month scores) 0.3326 | months 0.2476 0.3003 0.3237 0.4587 | calls a day 11.61 18.61 1.40 4.93
+[SE1] RESULT MODEL | 20 a day | result (mean of 4 month scores) 0.2519 | months 0.2121 0.2658 0.1851 0.3445 | calls a day 35.90 59.61 5.47 19.57
+[SE1] RESULT MODEL | 50 a day | result (mean of 4 month scores) 0.2465 | months 0.2114 0.2439 0.2542 0.2766 | calls a day 70.10 139.35 15.63 44.64
+[SE1] RESULT OUTSIDE-LEAD | 5 a day | result (mean of 4 month scores) 0.0885 | months 0.0635 0.1299 0.1234 0.0373 | calls a day 18.45 7.42 1.70 2.00
+[SE1] RESULT OUTSIDE-LEAD | 20 a day | result (mean of 4 month scores) 0.0730 | months 0.0524 0.1086 0.0615 0.0693 | calls a day 53.84 32.77 6.53 10.43
+[SE1] RESULT OUTSIDE-LEAD | 50 a day | result (mean of 4 month scores) 0.0544 | months 0.0430 0.0786 0.0511 0.0450 | calls a day 101.32 80.00 16.77 25.79
+[SE1] RESULT HL10 | 5 a day | result (mean of 4 month scores) 0.0309 | months 0.0174 0.0628 0.0436 0.0000 | calls a day 8.32 3.06 7.20 2.29
+[SE1] RESULT HL10 | 20 a day | result (mean of 4 month scores) 0.0259 | months 0.0247 0.0399 0.0237 0.0151 | calls a day 31.74 12.58 23.70 11.43
+[SE1] RESULT HL10 | 50 a day | result (mean of 4 month scores) 0.0283 | months 0.0299 0.0372 0.0281 0.0179 | calls a day 78.16 34.13 56.70 28.86
+[SE1] SPLIT MODEL | 5 | ALL | 1,048 | 0.2936 | 0.1708 | 23.8 | 27.3 | 0.0601 | 0.2853 | 0 / 0
+[SE1] SPLIT MODEL | 20 | ALL | 3,399 | 0.2507 | 0.1542 | 24.0 | 27.1 | 0.0556 | 0.2618 | 0 / 0
+[SE1] SPLIT MODEL | 50 | ALL | 7,587 | 0.2379 | 0.1489 | 24.3 | 27.6 | 0.0551 | 0.2519 | 0 / 0
+[SE1] MOVE 20 | ALL | pooled | 3,331 | 0.21 | 0.00 | 0.492 | -4.79 | -9.79 | -19.79 | 0 / 4
+[SE1] MOVE 20 | OUTSIDE-LEAD no | pooled | 2,930 | -0.02 | 0.00 | 0.491 | -5.02 | -10.02 | -20.02 | 0 / 4
+[SE1] GATE (a) MODEL result 0.2519 vs OUTSIDE-LEAD 0.0730 and HL10 0.0259 (at 20 a day) | PASS
+[SE1] GATE (b) MOVE LEFT, MODEL calls not OUTSIDE-LEAD, pooled net mean at 10 bp -10.02 over 2,930 filled | FAIL
+[SE1] GATE (c) months with that net mean > 0: 2026-07 -10.23 2026-08 -10.28 2026-09 -7.55 2026-10 -9.12 | 0 / 4 | FAIL
+[SE1] VERDICT FAIL
+[SE1] GATE calls a day per test month (at 20): MODEL 35.90 59.61 5.47 19.57 ; OUTSIDE-LEAD 53.84 32.77 6.53 10.43 ; HL10 31.74 12.58 23.70 11.43
+[SE1] EVAL total 477 s | peak 24.4 GB
+[ST1] INPUTS 231 used; NO-NODE: left out 28 (HL_forced_*, HL_bsadl_*, HL_close_*, HL_twap_*)
+[ST1] FIT MAIN 2026-07 best round 1461 | stop logloss 0.029962 | 666 s | peak 143.1 GB
+[ST1] FIT DIRECTION 2026-07 best round 131 | stop logloss 0.614352 | 12 s | peak 143.1 GB
+[ST1] FOLD 2026-07 done 1832 s | peak 153.4 GB
+[ST1] FIT MAIN 2026-08 best round 1388 | stop logloss 0.035476 | 784 s | peak 153.4 GB
+[ST1] FIT DIRECTION 2026-08 best round 289 | stop logloss 0.624752 | 23 s | peak 153.4 GB
+[ST1] FOLD 2026-08 done 1575 s | peak 157.9 GB
+[ST1] FIT MAIN 2026-09 best round 1575 | stop logloss 0.042485 | 958 s | peak 157.9 GB
+[ST1] FIT DIRECTION 2026-09 best round 118 | stop logloss 0.649009 | 17 s | peak 157.9 GB
+[ST1] FOLD 2026-09 done 1833 s | peak 158.7 GB
+[ST1] FIT MAIN 2026-10 best round 1823 | stop logloss 0.029135 | 1153 s | peak 158.7 GB
+[ST1] FIT DIRECTION 2026-10 best round 200 | stop logloss 0.634667 | 22 s | peak 158.7 GB
+[ST1] FOLD 2026-10 done 1844 s | peak 158.7 GB
+[ST1] WALK total 7264 s | peak 158.7 GB
+[SN1-T] instance id: i-013daa4e4bb4625da  Fri Dec 25 00:58:13 UTC 2026
+[SN1-T] payload sha256 78ab26f7ae1557cb7c0c5b11e9b0c9c6948345ff59be315fea9f3a4064fd5a6f (expected 78ab26f7ae1557cb7c0c5b11e9b0c9c6948345ff59be315fea9f3a4064fd5a6f)
+[SN1-T] walk exit 0 Fri Dec 25 03:24:22 UTC 2026
+[SN1-T] eval exit 0 Fri Dec 25 03:32:38 UTC 2026
+[SN1-T] finalize: exit_code=0 Fri Dec 25 03:32:38 UTC 2026
+[SN1-T] walk output uploaded: 16 files
+[SN1-T] eval output uploaded: 1 files
+[NUMBERS] wrapper start to finalize 2.57 h; at the launch file rate ~$2.65/h about $6.82 (plus gp3)
+[NUMBERS] 259-input eval i-045497be34f190aa1, same lines for comparison:
+[SE1] RESULT MODEL | 5 a day | result (mean of 4 month scores) 0.3191 | months 0.2761 0.2802 0.3375 0.3825 | calls a day 9.65 16.94 1.13 6.21
+[SE1] RESULT MODEL | 20 a day | result (mean of 4 month scores) 0.2717 | months 0.2240 0.2550 0.2611 0.3467 | calls a day 31.90 63.39 4.80 20.93
+[SE1] RESULT MODEL | 50 a day | result (mean of 4 month scores) 0.2342 | months 0.2113 0.2365 0.2522 0.2367 | calls a day 65.35 147.68 13.63 50.14
+[SE1] SPLIT MODEL | 5 | ALL | 945 | 0.2904 | 0.1714 | 23.9 | 26.9 | 0.0593 | 0.2868 | 0 / 0
+[SE1] SPLIT MODEL | 20 | ALL | 3,391 | 0.2541 | 0.1578 | 23.1 | 25.8 | 0.0581 | 0.2678 | 0 / 0
+[SE1] SPLIT MODEL | 50 | ALL | 7,715 | 0.2307 | 0.1449 | 24.5 | 27.4 | 0.0533 | 0.2498 | 0 / 0
+[SE1] MOVE 20 | ALL | pooled | 3,341 | -0.02 | 0.00 | 0.492 | -5.02 | -10.02 | -20.02 | 0 / 4
+[SE1] MOVE 20 | OUTSIDE-LEAD no | pooled | 2,956 | -0.19 | -0.21 | 0.490 | -5.19 | -10.19 | -20.19 | 0 / 4
+[NUMBERS] baselines must be identical (same rows, labels and baseline inputs); diff line counts vs i-045497be34f190aa1 for RESULT / THRESH / SPLIT / COIN of OUTSIDE-LEAD and HL10:
+0
+0
+0
+0
+```
