@@ -1,0 +1,17 @@
+# LIVE1 step 3 7-day recorder launch (user yes 2026-12-25: "yes, build the 7-day recorder", after ~$0.17/h, ~$4/day, ~$120/month was stated; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/live1_rec.py research/brainstorm/live1_sample.py research/brainstorm/sec1f_manifest.txt
+#   -> s3://pair-trading-hl-289869684922/brainstorm/live1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_live1r_userdata.sh -> aws_live1r_userdata_run.sh (untracked, deleted after launch).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type m7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=live1r},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_live1r_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand m7i.large (8 GB, 2 vCPU; the live sample's machine, which ran the same 4 connections; about $0.13/h, an estimate).
+# 7 days x 24 h x ~$0.13 = ~$22 (+ 30 GB gp3 for a week ~$0.6). Worst case the 7 d + 3 h hard stop ~$22.5 + gp3. (Under the ~$0.17/h
+#   stated to the user: m7i.large is the smaller machine; r7i.large was the planning figure.)
+# Disk: hour files are uploaded and deleted within ~5 min of closing. Live sample sizes (lz4, 64 min): HL trades 0.67 MB, HL book 2.1 MB,
+#   OKX trades 2.1 MB, OKX trades-all 4.1 MB; Binance unknown (0 in the sample). S3 for 7 days: roughly 1.5-3 GB lz4, under $0.10/month.
+# Watch: the background watcher wakes the builder when the instance stops (7 days, or earlier on a failure).
+# LAUNCHED 2026-12-25T04:27Z i-05951a1943c68c238 payload 844cee9ce858 (live1_rec.py eaa2393142eb, wrapper 5000f6e34541; user yes 2026-12-25; checker GO)
