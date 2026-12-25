@@ -1,0 +1,14 @@
+[BC1] selftest PASS
+[BC1] start 2026-12-25 03:10:11 UTC
+[BC1] REST R1 futures aggTrades | HTTP 200 | [{"a":3651743655,"p":"49244.10","q":"0.073","nq":"0.073","f":8583771932,"l":8583771932,"T":1798168210729,"m":true}]
+[BC1] REST R2 futures time | HTTP 200 | {"serverTime":1798168211132}
+[BC1] REST R3 spot time | HTTP 200 | {"serverTime":1798168211144}
+[BC1] WS V1 combined, 1 symbol | connected | listened 30 s | messages 0 | first: None
+[BC1] WS V2 raw /ws | connected | listened 30 s | messages 0 | first: None
+[BC1] WS V3 SUBSCRIBE on /ws | connected | listened 30 s | messages 1 | first: {"result":null,"id":1}
+[BC1] WS V4 trade stream | connected | listened 30 s | messages 902 | first: {"e":"trade","E":1798168327922,"T":1798168327922,"s":"BTCUSDT","t":8583777174,"p":"49219.90","q":"0.004","X":"MARKET","m":true,"st":1}
+[BC1] WS V5 live sample 26-symbol URL | connected | listened 30 s | messages 0 | first: None
+[BC1] WS V6 /market path | connected | listened 30 s | messages 330 | first: {"stream":"btcusdt@aggTrade","data":{"e":"aggTrade","E":1798168402257,"a":3651746125,"s":"BTCUSDT","p":"49237.60","q":"0.017","nq":"0.017","f":8583778804,"l":8583778805,"T":1798168402125,"m":false,"st
+[BC1] WS V7 /public path | connected | listened 30 s | messages 0 | first: None
+[BC1] WS V8 spot control | connected | listened 30 s | messages 303 | first: {"e":"aggTrade","E":1798168478681,"s":"BTCUSDT","a":4181747081,"p":"49261.52000000","q":"0.00046000","f":7076800146,"l":7076800146,"T":1798168478681,"m":false,"M":true}
+[BC1] DONE

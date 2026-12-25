@@ -1,0 +1,13 @@
+# LIVE1 Binance check launch (user yes 2026-12-25: "yes, run the Binance check", after "a few cents" was stated; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/live1_bncheck.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/live1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_live1b_userdata.sh -> aws_live1b_userdata_run.sh (untracked, deleted after launch).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type m7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":20,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=live1b},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_live1b_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand m7i.large (as the live sample; about $0.13/h, an estimate). 3 REST GETs + 8 websockets x 30 s = about 4-5 min + ~5 min setup.
+# Estimate ~10 min (~$0.02). Worst case 30 min hard stop ~$0.07 + gp3.
+# LAUNCHED 2026-12-25T03:09Z i-0df46312b4376ee66 payload 17e8e2cbd694 (live1_bncheck.py 24b796edcd76; user yes 2026-12-25; checker GO)
