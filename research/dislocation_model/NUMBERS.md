@@ -24968,3 +24968,69 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 0
 0
 ```
+
+## [SEC1-SIZE] SEC1 burst size in bp: the bursts the calls hit, and all HL bursts of the test months (user 2026-12-24)
+
+Script research/brainstorm/sec1_size.py; log research/brainstorm/logs/sec1z/i-011c3747c775d902a/sec1z.log (sha256 395d96488529, 76 lines); AWS i-011c3747c775d902a (Tokyo).
+Code sec1_size.py f7528eda8a4d (payload 87ec4943c4ad; rules in its docstring); checker GO; on-demand r7i.large (2 vCPU, 16 GB). Reads calls.parquet of i-045497be34f190aa1, bursts.parquet of i-02dd7e04a9d4ffdbb and HL ticks. BURST MOVE = the furthest the HL price got from the start price within 60 s (burst1's BIG_60 at the start). FROM CALL is an upper bound, not a trade: hindsight direction, best price in the window, no delay. ALL HL BURSTS includes bursts that start inside another burst, where no call could be made (calls are only on rows not IN-BURST). COIN DONE progress lines are left out. sizes.parquet on s3 brainstorm/sec1/size/i-011c3747c775d902a/ (not committed).
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[SZ1\]|^Traceback|Error' | grep -v 'COIN DONE'; grep -E '\[SZ1-T\] (instance id|payload sha256|run exit|finalize|size output uploaded)' research/brainstorm/logs/sec1z/i-011c3747c775d902a/sec1z_run.log; awk '/\[SZ1-T\] instance id/{a=$(NF-2)} /\[SZ1-T\] finalize/{b=$(NF-2)} END{split(a,x,":");split(b,y,":");h=(y[1]*3600+y[2]*60+y[3]-x[1]*3600-x[2]*60-x[3])/3600;printf "[NUMBERS] wrapper start to finalize %.2f h; at the launch file rate ~$0.165/h about $%.2f (plus gp3)\n",h,h*0.165}' research/brainstorm/logs/sec1z/i-011c3747c775d902a/sec1z_run.log).
+
+```
+[SZ1] selftest PASS
+[SZ1] RECEIPT hit calls 2,374 | HL bursts 158,825 | coins 26 | grid 24,883,199 s | test-month start 15,724,800
+[SZ1] JOIN every hit matched its burst (start within 30 s, exact_ms and ratio equal) | blank burst_bp: hits 0, all bursts 0 | blank from_call_bp 0
+[SZ1] BURST MOVE group | count | mean | p10 | p25 | median | p75 | p90 | max (bp)
+[SZ1] BURST MOVE ALL HL BURSTS (test months, 26 coins) | 59,059 | 54.5 | 27.1 | 34.9 | 48.4 | 66.7 | 88.0 | 914.5
+[SZ1] BURST MOVE MODEL 5 a day hits | 162 | 48.0 | 24.5 | 37.0 | 43.6 | 52.6 | 72.3 | 160.8
+[SZ1] BURST MOVE MODEL 20 a day hits | 535 | 47.4 | 25.7 | 34.3 | 42.7 | 54.7 | 74.1 | 160.8
+[SZ1] BURST MOVE MODEL 50 a day hits | 1,118 | 49.8 | 26.6 | 34.4 | 44.5 | 58.6 | 77.8 | 218.1
+[SZ1] BURST MOVE OUTSIDE-LEAD 20 a day hits | 124 | 47.2 | 28.8 | 33.2 | 41.1 | 52.2 | 81.2 | 172.8
+[SZ1] BURST MOVE HL10 20 a day hits | 44 | 49.6 | 32.5 | 34.7 | 42.4 | 61.3 | 79.6 | 111.2
+[SZ1] FROM CALL group | count | mean | p10 | p25 | median | p75 | p90 | max (bp)
+[SZ1] FROM CALL MODEL 5 a day hits | 162 | 42.1 | 18.9 | 26.9 | 38.2 | 51.3 | 68.5 | 165.5
+[SZ1] FROM CALL MODEL 20 a day hits | 535 | 39.7 | 18.8 | 25.1 | 35.6 | 48.7 | 67.2 | 154.8
+[SZ1] FROM CALL MODEL 50 a day hits | 1,118 | 42.3 | 18.6 | 26.6 | 37.9 | 51.4 | 69.2 | 233.4
+[SZ1] FROM CALL OUTSIDE-LEAD 20 a day hits | 124 | 47.0 | 18.8 | 30.7 | 42.2 | 56.4 | 83.4 | 249.2
+[SZ1] FROM CALL HL10 20 a day hits | 44 | 40.7 | 15.3 | 24.5 | 34.3 | 48.0 | 78.9 | 104.3
+[SZ1] MONTH MODEL 20 | month | BURST MOVE count | mean | p10 | p25 | median | p75 | p90 | max (bp) || FROM CALL median
+[SZ1] MONTH MODEL 20 | 2026-07 | 141 | 45.1 | 28.1 | 37.4 | 44.2 | 50.7 | 59.7 | 125.6 || 38.0
+[SZ1] MONTH MODEL 20 | 2026-08 | 308 | 42.1 | 24.1 | 32.0 | 39.5 | 49.1 | 60.2 | 128.2 || 32.6
+[SZ1] MONTH MODEL 20 | 2026-09 | 24 | 56.1 | 30.0 | 38.6 | 57.8 | 66.6 | 82.7 | 103.8 || 48.2
+[SZ1] MONTH MODEL 20 | 2026-10 | 62 | 75.5 | 37.5 | 60.4 | 70.6 | 83.6 | 112.8 | 160.8 || 57.0
+[SZ1] COIN MODEL 20 | coin | hits | BURST MOVE median | p75 | FROM CALL median || ALL HL BURSTS count | median (test months)
+[SZ1] COIN MODEL 20 | AERO | 12 | 43.4 | 59.1 | 28.4 || 2,410 | 54.3
+[SZ1] COIN MODEL 20 | APT | 13 | 32.3 | 47.7 | 34.3 || 1,945 | 42.7
+[SZ1] COIN MODEL 20 | CAKE | 6 | 31.9 | 32.8 | 25.6 || 2,330 | 35.0
+[SZ1] COIN MODEL 20 | COMP | 13 | 26.1 | 48.5 | 32.4 || 2,158 | 36.3
+[SZ1] COIN MODEL 20 | CRV | 22 | 41.1 | 51.0 | 32.1 || 2,600 | 46.7
+[SZ1] COIN MODEL 20 | ENS | 25 | 27.1 | 32.1 | 23.8 || 2,413 | 37.7
+[SZ1] COIN MODEL 20 | ETHFI | 53 | 51.0 | 67.5 | 51.9 || 2,031 | 69.0
+[SZ1] COIN MODEL 20 | FET | 2 | 39.0 | 44.8 | 30.7 || 2,283 | 41.0
+[SZ1] COIN MODEL 20 | GRASS | 5 | 93.3 | 95.8 | 93.3 || 2,583 | 68.7
+[SZ1] COIN MODEL 20 | INJ | 10 | 51.9 | 67.5 | 42.2 || 1,860 | 52.3
+[SZ1] COIN MODEL 20 | LDO | 24 | 46.9 | 58.2 | 38.7 || 2,034 | 54.5
+[SZ1] COIN MODEL 20 | LIT | 8 | 60.8 | 81.0 | 47.3 || 1,273 | 87.4
+[SZ1] COIN MODEL 20 | OP | 3 | 35.3 | 58.5 | 49.7 || 1,854 | 51.5
+[SZ1] COIN MODEL 20 | PENDLE | 2 | 39.7 | 41.1 | 32.1 || 1,615 | 52.4
+[SZ1] COIN MODEL 20 | PENGU | 62 | 41.2 | 50.3 | 37.5 || 2,049 | 50.3
+[SZ1] COIN MODEL 20 | PYTH | 23 | 50.8 | 60.2 | 38.5 || 3,051 | 56.5
+[SZ1] COIN MODEL 20 | SPX | 10 | 48.9 | 51.5 | 33.8 || 2,094 | 59.7
+[SZ1] COIN MODEL 20 | STABLE | 13 | 35.2 | 44.2 | 34.0 || 3,136 | 37.1
+[SZ1] COIN MODEL 20 | STRK | 26 | 89.3 | 111.3 | 71.1 || 2,770 | 59.9
+[SZ1] COIN MODEL 20 | TRUMP | 45 | 35.0 | 50.2 | 29.4 || 2,534 | 36.1
+[SZ1] COIN MODEL 20 | VIRTUAL | 53 | 42.7 | 45.4 | 38.7 || 2,009 | 46.4
+[SZ1] COIN MODEL 20 | WIF | 19 | 38.4 | 49.6 | 27.1 || 2,144 | 45.2
+[SZ1] COIN MODEL 20 | WLFI | 46 | 29.1 | 40.0 | 24.0 || 3,054 | 29.0
+[SZ1] COIN MODEL 20 | ZRO | 16 | 47.2 | 51.4 | 31.7 || 2,124 | 68.4
+[SZ1] COIN MODEL 20 | kBONK | 17 | 41.1 | 60.5 | 31.4 || 2,861 | 53.9
+[SZ1] COIN MODEL 20 | kFLOKI | 7 | 40.8 | 53.8 | 26.6 || 1,844 | 40.2
+[SZ1] SIZE total 116 s | peak 3.4 GB
+[SZ1] DONE
+[SZ1-T] instance id: i-011c3747c775d902a  Fri Dec 25 00:22:25 UTC 2026
+[SZ1-T] payload sha256 87ec4943c4ad386b0727fe8aaf303c7800b5c5b4d477441e7d2188a067c154ed (expected 87ec4943c4ad386b0727fe8aaf303c7800b5c5b4d477441e7d2188a067c154ed)
+[SZ1-T] run exit 0 Fri Dec 25 00:25:08 UTC 2026
+[SZ1-T] finalize: exit_code=0 Fri Dec 25 00:25:08 UTC 2026
+[SZ1-T] size output uploaded: 1 files
+[NUMBERS] wrapper start to finalize 0.05 h; at the launch file rate ~$0.165/h about $0.01 (plus gp3)
+```

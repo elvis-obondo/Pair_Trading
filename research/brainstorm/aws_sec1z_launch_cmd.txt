@@ -1,0 +1,16 @@
+# SEC1 BURST SIZE launch (user yes 2026-12-24: "yes, run it to get the sizes in bp"; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/burst1.py research/brainstorm/sec1_train.py research/brainstorm/sec1_size.py
+#   -> s3://pair-trading-hl-289869684922/brainstorm/sec1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_sec1z_userdata.sh -> aws_sec1z_userdata_run.sh (untracked, deleted after launch).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type r7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=sec1z},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_sec1z_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand r7i.large (16 GB, 2 vCPU; ~$0.165/h, a quarter of the r7i.2xlarge's ~$0.66/h). 30 GB gp3: ticks 2.56 GB (parquet only) +
+#   calls.parquet 837,251 B + bursts.parquet 6,501,839 B (s3 ls 2026-12-24).
+# Memory: one coin at a time: its HL ticks + the full grid (~25 M seconds: ends, index, P, V, ~0.2 GB each): ~2-3 GB peak.
+# Estimate ~20 min (~$0.06): setup and downloads ~6 min; 26 coins x load + grid ~20 s; python loops over ~55 k test-month bursts and
+#   ~2.3 k hit calls (61-second slices). Worst case 60 min hard stop ~$0.17 + gp3 (~$0.01).
+# LAUNCHED 2026-12-25T00:22Z i-011c3747c775d902a payload 87ec4943c4ad (sec1_size.py f7528eda8a4d; user yes 2026-12-24; checker GO)
