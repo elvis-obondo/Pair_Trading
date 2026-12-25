@@ -1,0 +1,17 @@
+# LIVE1 step 2 part 1 live sample launch (user yes 2026-12-25: "yes, run the one-hour live sample now", after "a few cents" was stated; checker GO needed first).
+# Payload: COPYFILE_DISABLE=1 tar czf of research/brainstorm/live1_sample.py research/brainstorm/sec1f_manifest.txt
+#   -> s3://pair-trading-hl-289869684922/brainstorm/live1/payload/<sha>.tar.gz (key absent); sha substituted into
+#   aws_live1s_userdata.sh -> aws_live1s_userdata_run.sh (untracked, deleted after launch).
+~/.local/bin/aws ec2 run-instances --region ap-northeast-1 --image-id ami-0c0af60eae4cc564b --instance-type m7i.large \
+  --subnet-id subnet-0e680073c0ec73356 --security-group-ids sg-0f7e004024e90ac9a --iam-instance-profile Name=hl-build2-ec2 \
+  --instance-initiated-shutdown-behavior terminate \
+  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"DeleteOnTermination":true,"VolumeSize":30,"VolumeType":"gp3"}}]' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=live1s},{Key=Project,Value=pair-trading}]' \
+  --user-data file://research/brainstorm/aws_live1s_userdata_run.sh --query 'Instances[0].InstanceId' --output text
+# On-demand m7i.large (8 GB, 2 vCPU; REC-TEST's machine, there spot at MaxPrice 0.20/h; on-demand here so the recording is not cut;
+#   about $0.13/h, an estimate, not a quote). Recording 61-121 min (to 60 s past the first whole UTC hour) + ~5 min setup + report.
+# Size: REC-TEST HL l2Book + trades + ctx was 40.6 MB raw per hour for 26 coins; Binance + OKX add an unknown amount (measured here);
+#   30 GB disk is ample. Raw files kept in S3 lz4 (well under 1 GB; storage under $0.03/month).
+# Estimate ~1.5-2.2 h (~$0.20-0.30). Worst case 150 min hard stop ~$0.33 + gp3 (~$0.01).
+# Part 2 (compare with the HL node-fills archive hour, Binance and OKX daily archives) is a separate script and run, once they publish.
+# LAUNCHED 2026-12-25T01:55Z i-00dec5ea3f2f2e2a5 payload 272879658b98 (live1_sample.py 7eab150751b2; user yes 2026-12-25; checker GO)

@@ -1,0 +1,56 @@
+[LS1] selftest PASS
+[LS1] recording to 03:01:00 UTC (3862 s)
+[LS1] bn_aggTrade connection 1 up, 0 subscription messages 01:56:37
+[LS1] hl connection 1 up, 52 subscription messages 01:56:37
+[LS1] okx_trades connection 1 up, 1 subscription messages 01:56:37
+[LS1] okx_tradesall connection 1 up, 1 subscription messages 01:56:37
+[LS1] record done: hl connections 1 down 0.0 s | bn_aggTrade connections 1 down 0.0 s | okx_trades connections 1 down 0.0 s | okx_tradesall connections 1 down 0.0 s
+[LS1] RECORDED 3862 s from 2026-12-25 01:56:37 UTC; coins 26, OKX coins 25
+[LS1] STREAM stream | connections | down s | messages | rows | non-data messages | coins with rows | first / last receive UTC
+[LS1] STREAM hl_trades | 1 | 0.0 | 3,714 | 6,805 | 176 | 26 | 01:56:37 / 03:01:00
+[LS1] STREAM hl_trades non-data sample: {"channel":"subscriptionResponse","data":{"method":"subscribe","subscription":{"type":"trades","coin":"AERO"}}}
+[LS1] STREAM hl_trades non-data sample: {"channel":"subscriptionResponse","data":{"method":"subscribe","subscription":{"type":"l2Book","coin":"AERO","nSigFigs":
+[LS1] STREAM hl_trades non-data sample: {"channel":"subscriptionResponse","data":{"method":"subscribe","subscription":{"type":"trades","coin":"APT"}}}
+[LS1] STREAM hl_l2Book | 1 | 0.0 | 5,512 | 5,512 | 0 | 26 | 01:56:37 / 03:00:52
+[LS1] STREAM bn_aggTrade | 1 | 0.0 | 0 | 0 | 0 | 0 | none
+[LS1] STREAM okx_trades | 1 | 0.0 | 44,851 | 44,634 | 217 | 25 | 01:56:37 / 03:01:00
+[LS1] STREAM okx_trades non-data sample: {"event":"notice","msg":"WebSocket port 8443 will be retired soon. Please migrate to port 443.","code":"64010","connId":
+[LS1] STREAM okx_trades non-data sample: {"event":"subscribe","arg":{"channel":"trades","instId":"AERO-USDT-SWAP"},"connId":"32abcbaa"}
+[LS1] STREAM okx_trades non-data sample: {"event":"subscribe","arg":{"channel":"trades","instId":"APT-USDT-SWAP"},"connId":"32abcbaa"}
+[LS1] STREAM okx_tradesall | 1 | 0.0 | 151,572 | 151,355 | 217 | 25 | 01:56:37 / 03:01:00
+[LS1] STREAM okx_tradesall non-data sample: {"event":"notice","msg":"WebSocket port 8443 will be retired soon. Please migrate to port 443.","code":"64010","connId":
+[LS1] STREAM okx_tradesall non-data sample: {"event":"subscribe","arg":{"channel":"trades-all","instId":"AERO-USDT-SWAP"},"connId":"23f17a1d"}
+[LS1] STREAM okx_tradesall non-data sample: {"event":"subscribe","arg":{"channel":"trades-all","instId":"APT-USDT-SWAP"},"connId":"23f17a1d"}
+[LS1] HL TRADES fields ['coin', 'hash', 'px', 'side', 'sz', 'tid', 'time', 'users'] | side counts {'A': 3035, 'B': 3770} | share with 2 users 1.0000 | rows 6,805 | distinct tid 6,805
+[LS1] HL BOOK levels per side: bids min/median/max 20/20/20 | asks 20/20/20 | seconds between messages, median over coins of the per-coin median 18.321
+[LS1] FIELDS okx_trades ['count', 'instId', 'px', 'seqId', 'side', 'source', 'sz', 'tradeId', 'ts']
+[LS1] FIELDS okx_tradesall ['instId', 'px', 'side', 'source', 'sz', 'tradeId', 'ts']
+[LS1] COIN coin | HL trades | HL books | BN aggTrades | OKX trades | OKX trades-all
+[LS1] COIN AERO | 180 | 212 | 0 | 1481 | 2513
+[LS1] COIN APT | 102 | 212 | 0 | 866 | 3388
+[LS1] COIN CAKE | 48 | 212 | 0 | not on OKX | not on OKX
+[LS1] COIN COMP | 42 | 212 | 0 | 202 | 329
+[LS1] COIN CRV | 191 | 212 | 0 | 506 | 1573
+[LS1] COIN ENS | 41 | 212 | 0 | 212 | 458
+[LS1] COIN ETHFI | 366 | 212 | 0 | 1735 | 3735
+[LS1] COIN FET | 138 | 212 | 0 | 824 | 1452
+[LS1] COIN GRASS | 93 | 212 | 0 | 1123 | 1825
+[LS1] COIN INJ | 164 | 212 | 0 | 1379 | 4764
+[LS1] COIN LDO | 100 | 212 | 0 | 356 | 1209
+[LS1] COIN LIT | 1,253 | 212 | 0 | 4187 | 6488
+[LS1] COIN OP | 89 | 212 | 0 | 2264 | 6902
+[LS1] COIN PENDLE | 76 | 212 | 0 | 702 | 1137
+[LS1] COIN PENGU | 75 | 212 | 0 | 1177 | 3031
+[LS1] COIN PYTH | 97 | 212 | 0 | 838 | 1427
+[LS1] COIN SPX | 59 | 212 | 0 | 374 | 834
+[LS1] COIN STABLE | 34 | 212 | 0 | 74 | 133
+[LS1] COIN STRK | 2,138 | 212 | 0 | 14002 | 67522
+[LS1] COIN TRUMP | 182 | 212 | 0 | 3947 | 21189
+[LS1] COIN VIRTUAL | 94 | 212 | 0 | 839 | 1893
+[LS1] COIN WIF | 179 | 212 | 0 | 1098 | 2593
+[LS1] COIN WLFI | 502 | 212 | 0 | 3335 | 8412
+[LS1] COIN ZRO | 464 | 212 | 0 | 2864 | 7686
+[LS1] COIN kBONK | 45 | 212 | 0 | 144 | 634
+[LS1] COIN kFLOKI | 53 | 212 | 0 | 105 | 228
+[LS1] FULL HOURS inside every stream's up time (for the part 2 compare): ['2026-12-25 02:00']
+[LS1] DONE
