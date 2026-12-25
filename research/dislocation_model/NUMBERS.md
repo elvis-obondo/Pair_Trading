@@ -25034,3 +25034,34 @@ Lines below are copied from the log by research/brainstorm/numbers_bt.sh (select
 [SZ1-T] size output uploaded: 1 files
 [NUMBERS] wrapper start to finalize 0.05 h; at the launch file rate ~$0.165/h about $0.01 (plus gp3)
 ```
+
+## [SEC1-CONF] SEC1 model confidence vs burst size: MODEL calls in 5 bands of p, hit share and burst bp per band (user 2026-12-25)
+
+Script research/brainstorm/sec1_conf.py; log research/brainstorm/logs/sec1c/i-049b41ca7f3d8afc9/sec1c.log (sha256 846601f600e9, 16 lines); AWS i-049b41ca7f3d8afc9 (Tokyo).
+Code sec1_conf.py ce062601612c (payload 50a504e8b7ce; rules in its docstring); checker GO; on-demand r7i.large. Reads calls.parquet of i-045497be34f190aa1 and sizes.parquet of i-011c3747c775d902a. p is pooled across the 4 folds' models (a description). September has only 24 MODEL hits at 20 a day, so the bands mostly reflect July, August and October. FROM CALL is an upper bound, not a trade. Spearman numbers are reported as they are, with no significance claim.
+
+Lines below are copied from the log by research/brainstorm/numbers_bt.sh (selection: grep -E '^\[CF1\]|^Traceback|Error'; grep -E '\[CF1-T\] (instance id|payload sha256|run exit|finalize)' research/brainstorm/logs/sec1c/i-049b41ca7f3d8afc9/sec1c_run.log; awk '/\[CF1-T\] instance id/{a=$(NF-2)} /\[CF1-T\] finalize/{b=$(NF-2)} END{split(a,x,":");split(b,y,":");h=(y[1]*3600+y[2]*60+y[3]-x[1]*3600-x[2]*60-x[3])/3600;printf "[NUMBERS] wrapper start to finalize %.2f h; at the launch file rate ~$0.165/h about $%.2f (plus gp3)\n",h,h*0.165}' research/brainstorm/logs/sec1c/i-049b41ca7f3d8afc9/sec1c_run.log).
+
+```
+[CF1] selftest PASS
+[CF1] RECEIPT calls 30,876 | sizes rows 2,374 | hit calls 2,374 | every hit has a size and no miss has one: True
+[CF1] BAND target | band | calls | p low - high | hit share | hits | burst bp median | mean | FROM CALL median (upper bound)
+[CF1] BAND 20 | 1 of 5 | 679 | 0.1421 - 0.1527 | 0.1443 | 98 | 44.6 | 46.2 | 37.7
+[CF1] BAND 20 | 2 of 5 | 678 | 0.1528 - 0.1573 | 0.1342 | 91 | 38.4 | 40.7 | 31.3
+[CF1] BAND 20 | 3 of 5 | 678 | 0.1573 - 0.1618 | 0.1563 | 106 | 43.3 | 48.6 | 34.6
+[CF1] BAND 20 | 4 of 5 | 678 | 0.1618 - 0.1726 | 0.1814 | 123 | 41.6 | 48.4 | 36.9
+[CF1] BAND 20 | 5 of 5 | 678 | 0.1727 - 0.2745 | 0.1726 | 117 | 46.9 | 51.5 | 37.2
+[CF1] SPEARMAN 20 | hits 535 | p vs burst bp 0.076 | p vs FROM CALL bp 0.038
+[CF1] BAND 50 | 1 of 5 | 1,543 | 0.1218 - 0.1316 | 0.1296 | 200 | 44.8 | 48.9 | 38.3
+[CF1] BAND 50 | 2 of 5 | 1,543 | 0.1316 - 0.1350 | 0.1316 | 203 | 39.9 | 45.4 | 34.5
+[CF1] BAND 50 | 3 of 5 | 1,543 | 0.1350 - 0.1411 | 0.1393 | 215 | 45.3 | 52.6 | 40.8
+[CF1] BAND 50 | 4 of 5 | 1,543 | 0.1412 - 0.1574 | 0.1465 | 226 | 41.4 | 48.1 | 36.8
+[CF1] BAND 50 | 5 of 5 | 1,543 | 0.1574 - 0.2745 | 0.1776 | 274 | 48.8 | 52.7 | 39.7
+[CF1] SPEARMAN 50 | hits 1,118 | p vs burst bp 0.067 | p vs FROM CALL bp 0.011
+[CF1] DONE
+[CF1-T] instance id: i-049b41ca7f3d8afc9  Fri Dec 25 00:38:11 UTC 2026
+[CF1-T] payload sha256 50a504e8b7ce8937a61066dcaf503a976c77aab2780b46945a990ed7065cdace (expected 50a504e8b7ce8937a61066dcaf503a976c77aab2780b46945a990ed7065cdace)
+[CF1-T] run exit 0 Fri Dec 25 00:38:46 UTC 2026
+[CF1-T] finalize: exit_code=0 Fri Dec 25 00:38:46 UTC 2026
+[NUMBERS] wrapper start to finalize 0.01 h; at the launch file rate ~$0.165/h about $0.00 (plus gp3)
+```

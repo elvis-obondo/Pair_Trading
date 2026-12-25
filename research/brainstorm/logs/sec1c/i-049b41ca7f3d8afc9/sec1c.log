@@ -1,0 +1,16 @@
+[CF1] selftest PASS
+[CF1] RECEIPT calls 30,876 | sizes rows 2,374 | hit calls 2,374 | every hit has a size and no miss has one: True
+[CF1] BAND target | band | calls | p low - high | hit share | hits | burst bp median | mean | FROM CALL median (upper bound)
+[CF1] BAND 20 | 1 of 5 | 679 | 0.1421 - 0.1527 | 0.1443 | 98 | 44.6 | 46.2 | 37.7
+[CF1] BAND 20 | 2 of 5 | 678 | 0.1528 - 0.1573 | 0.1342 | 91 | 38.4 | 40.7 | 31.3
+[CF1] BAND 20 | 3 of 5 | 678 | 0.1573 - 0.1618 | 0.1563 | 106 | 43.3 | 48.6 | 34.6
+[CF1] BAND 20 | 4 of 5 | 678 | 0.1618 - 0.1726 | 0.1814 | 123 | 41.6 | 48.4 | 36.9
+[CF1] BAND 20 | 5 of 5 | 678 | 0.1727 - 0.2745 | 0.1726 | 117 | 46.9 | 51.5 | 37.2
+[CF1] SPEARMAN 20 | hits 535 | p vs burst bp 0.076 | p vs FROM CALL bp 0.038
+[CF1] BAND 50 | 1 of 5 | 1,543 | 0.1218 - 0.1316 | 0.1296 | 200 | 44.8 | 48.9 | 38.3
+[CF1] BAND 50 | 2 of 5 | 1,543 | 0.1316 - 0.1350 | 0.1316 | 203 | 39.9 | 45.4 | 34.5
+[CF1] BAND 50 | 3 of 5 | 1,543 | 0.1350 - 0.1411 | 0.1393 | 215 | 45.3 | 52.6 | 40.8
+[CF1] BAND 50 | 4 of 5 | 1,543 | 0.1412 - 0.1574 | 0.1465 | 226 | 41.4 | 48.1 | 36.8
+[CF1] BAND 50 | 5 of 5 | 1,543 | 0.1574 - 0.2745 | 0.1776 | 274 | 48.8 | 52.7 | 39.7
+[CF1] SPEARMAN 50 | hits 1,118 | p vs burst bp 0.067 | p vs FROM CALL bp 0.011
+[CF1] DONE
